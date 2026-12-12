@@ -1,0 +1,268 @@
+id: cafe-bar
+title: Café and bar orders
+description: Coffee, drinks and something to nibble, the way people really order.
+order: 2
+items:
+  # What you say
+  - id: cb-que-te-pongo
+    es: "¿Qué te {pongo}?"
+    en: "What can I get you?"
+    speaker: you
+    priority: 1
+    note: "The classic bar question. Poner = to serve, in a bar."
+
+  - id: cb-que-os-pongo
+    es: "¿Qué os {pongo}?"
+    en: "What can I get you (all)?"
+    speaker: you
+    priority: 1
+    note: "Os = you all (vosotros). Used in Spain for groups."
+
+  - id: cb-aqui-o-llevar
+    es: "¿Para tomar aquí o para {llevar}?"
+    en: "For here or to take away?"
+    speaker: you
+    priority: 1
+
+  - id: cb-sirvo-mesa
+    es: "¿Te lo {sirvo} en la mesa?"
+    en: "Shall I bring it to your table?"
+    speaker: you
+
+  - id: cb-vaso-taza
+    es: "¿En {vaso} o en taza?"
+    en: "In a glass or a cup?"
+    speaker: you
+    note: "Some people like their cortado or café con leche in a small glass."
+
+  - id: cb-fria-tiempo
+    es: "¿Fría o del {tiempo}?"
+    en: "Cold or room temperature?"
+    speaker: you
+    priority: 1
+    note: "Del tiempo = not from the fridge. Asked about water and soft drinks."
+
+  - id: cb-con-hielo
+    es: "¿Con {hielo}?"
+    en: "With ice?"
+    speaker: you
+
+  - id: cb-algo-picar
+    es: "¿Queréis algo para {picar}?"
+    en: "Would you like something to nibble?"
+    speaker: you
+    note: "Picar = to snack, to nibble."
+
+  # What customers say
+  - id: cb-me-pones-cafe
+    es: "¿Me {pones} un café con leche?"
+    en: "Can I get a coffee with milk?"
+    speaker: customer
+    priority: 1
+    note: "¿Me pones...? is the most common way to order in Spain."
+
+  - id: cb-ponme-cana
+    es: "{Ponme} una caña, porfa."
+    en: "Give me a small beer, please."
+    speaker: customer
+    priority: 1
+    note: "Porfa = por favor, casual."
+
+  - id: cb-cortado
+    es: "Un {cortado}, por favor."
+    en: "An espresso with a splash of milk, please."
+    speaker: customer
+    priority: 1
+
+  - id: cb-solo
+    es: "Para mí, un café {solo}."
+    en: "For me, an espresso."
+    speaker: customer
+    priority: 1
+    note: "Café solo = espresso, no milk."
+
+  - id: cb-americano
+    es: "Un {americano} con la leche fría aparte."
+    en: "An americano with cold milk on the side."
+    speaker: customer
+
+  - id: cb-avena
+    es: "Un café con leche, con leche de {avena}."
+    en: "A coffee with milk, made with oat milk."
+    speaker: customer
+    priority: 1
+
+  - id: cb-sin-lactosa
+    es: "¿Tenéis leche sin {lactosa}?"
+    en: "Do you have lactose-free milk?"
+    speaker: customer
+
+  - id: cb-descafeinado
+    es: "Un {descafeinado} de máquina."
+    en: "A decaf from the machine."
+    speaker: customer
+    note: "De máquina = made with the coffee machine; de sobre = instant, from a sachet."
+
+  - id: cb-corto-cafe
+    es: "Un café con leche, {corto} de café."
+    en: "A coffee with milk, but weak (less coffee)."
+    speaker: customer
+
+  - id: cb-templado
+    es: "Con la leche {templada}, por favor."
+    en: "With the milk lukewarm, please."
+    speaker: customer
+
+  - id: cb-manzanilla
+    es: "Una {manzanilla}, por favor."
+    en: "A chamomile tea, please."
+    speaker: customer
+
+  - id: cb-zumo
+    es: "Un {zumo} de naranja natural."
+    en: "A freshly squeezed orange juice."
+    speaker: customer
+    priority: 1
+    note: "Zumo in Spain (jugo in Latin America)."
+
+  - id: cb-carajillo
+    es: "Un {carajillo}."
+    en: "An espresso with a shot of liqueur."
+    speaker: customer
+    priority: 3
+    note: "Common in Barcelona, usually with brandy or rum."
+
+  - id: cb-cana
+    es: "Una {caña}."
+    en: "A small draught beer."
+    speaker: customer
+    priority: 1
+
+  - id: cb-doble
+    es: "Una {doble}, por favor."
+    en: "A bigger draught beer, please."
+    speaker: customer
+
+  - id: cb-tercio
+    es: "Un {tercio}."
+    en: "A third-of-a-litre bottle of beer."
+    speaker: customer
+
+  - id: cb-clara
+    es: "Una {clara}."
+    en: "A beer mixed with lemon soda (shandy)."
+    speaker: customer
+    priority: 1
+
+  - id: cb-tinto-verano
+    es: "Un {tinto de verano}."
+    en: "Red wine mixed with lemon soda."
+    speaker: customer
+    priority: 1
+
+  - id: cb-copa-tinto
+    es: "Una {copa} de vino tinto."
+    en: "A glass of red wine."
+    speaker: customer
+    priority: 1
+
+  - id: cb-que-vinos
+    es: "¿Qué {vinos} tenéis?"
+    en: "What wines do you have?"
+    speaker: customer
+
+  - id: cb-vermut
+    es: "Un {vermut}, por favor."
+    en: "A vermouth, please."
+    speaker: customer
+    note: "Very popular in Barcelona, especially before lunch on weekends."
+
+  - id: cb-agua-gas
+    es: "Un agua con {gas}."
+    en: "A sparkling water."
+    speaker: customer
+
+  - id: cb-otra-ronda
+    es: "Otra {ronda}, por favor."
+    en: "Another round, please."
+    speaker: customer
+
+  - id: cb-lo-mismo
+    es: "Lo {mismo}, por favor."
+    en: "The same again, please."
+    speaker: customer
+
+  - id: cb-algo-picar-cliente
+    es: "¿Tenéis algo para {picar}?"
+    en: "Do you have anything to nibble?"
+    speaker: customer
+
+  - id: cb-pincho-tortilla
+    es: "Un {pincho} de tortilla."
+    en: "A slice of Spanish omelette."
+    speaker: customer
+    priority: 1
+    note: "Pincho = a single portion of something, often on bread."
+
+  - id: cb-racion-bravas
+    es: "Una {ración} de bravas."
+    en: "A full portion of spicy potatoes."
+    speaker: customer
+    priority: 1
+    note: "Sizes: tapa (small) < media ración (half) < ración (full)."
+
+  - id: cb-media-croquetas
+    es: "{Media} de croquetas."
+    en: "A half portion of croquettes."
+    speaker: customer
+
+  - id: cb-bocadillo
+    es: "Un {bocadillo} de jamón."
+    en: "A ham sandwich (on a baguette)."
+    speaker: customer
+    priority: 1
+
+  - id: cb-bolleria
+    es: "¿Qué tenéis de {bollería}?"
+    en: "What pastries do you have?"
+    speaker: customer
+
+  - id: cb-napolitana
+    es: "Una {napolitana} de chocolate."
+    en: "A chocolate-filled pastry."
+    speaker: customer
+
+  - id: cb-tostada
+    es: "Una {tostada} con tomate."
+    en: "Toast with tomato."
+    speaker: customer
+    note: "A standard Spanish breakfast."
+
+  # Things on the counter
+  - id: cb-barra
+    es: "la {barra}"
+    en: "the bar counter"
+    priority: 1
+
+  - id: cb-terraza
+    es: "la {terraza}"
+    en: "the outdoor seating area"
+    priority: 1
+
+  - id: cb-servilleta
+    es: "la {servilleta}"
+    en: "the napkin"
+
+  - id: cb-sacarina
+    es: "¿Me das una {sacarina}?"
+    en: "Can I have a sweetener?"
+    speaker: customer
+
+  - id: cb-cucharilla
+    es: "la {cucharilla}"
+    en: "the teaspoon"
+
+  - id: cb-pajita
+    es: "la {pajita}"
+    en: "the straw"
+    priority: 3

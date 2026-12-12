@@ -1,0 +1,159 @@
+id: bill
+title: Bill and payment
+description: Asking for the bill, splitting it, prices, cards and change.
+order: 4
+items:
+  - id: bl-cuenta
+    es: "¿Me traes la {cuenta}, por favor?"
+    en: "Can you bring me the bill, please?"
+    speaker: customer
+    priority: 1
+
+  - id: bl-cuando-puedas
+    es: "La cuenta, cuando {puedas}."
+    en: "The bill, whenever you can."
+    speaker: customer
+
+  - id: bl-cobras
+    es: "¿Me {cobras}?"
+    en: "Can I pay? (lit. will you charge me?)"
+    speaker: customer
+    priority: 1
+    note: "Very common at the bar. Also: ¿Me cobras, cuando puedas?"
+
+  - id: bl-juntos
+    es: "¿{Juntos} o por separado?"
+    en: "Together or separately?"
+    speaker: you
+    priority: 1
+
+  - id: bl-medias
+    es: "Lo pagamos a {medias}."
+    en: "We'll split it half and half."
+    speaker: customer
+
+  - id: bl-cada-uno
+    es: "Cada uno lo {suyo}."
+    en: "Each person pays for their own."
+    speaker: customer
+
+  - id: bl-tarjeta
+    es: "¿Puedo pagar con {tarjeta}?"
+    en: "Can I pay by card?"
+    speaker: customer
+    priority: 1
+
+  - id: bl-efectivo
+    es: "¿Con tarjeta o en {efectivo}?"
+    en: "Card or cash?"
+    speaker: you
+    priority: 1
+
+  - id: bl-acerca
+    es: "{Acerca} la tarjeta aquí."
+    en: "Tap your card here."
+    speaker: you
+    priority: 1
+
+  - id: bl-pin
+    es: "Pon el {PIN}, por favor."
+    en: "Enter your PIN, please."
+    speaker: you
+
+  - id: bl-movil
+    es: "¿Puedo pagar con el {móvil}?"
+    en: "Can I pay with my phone?"
+    speaker: customer
+
+  - id: bl-cambio-cincuenta
+    es: "¿Tienes {cambio} de cincuenta?"
+    en: "Do you have change for fifty?"
+    speaker: customer
+
+  - id: bl-aqui-cambio
+    es: "Aquí tienes el {cambio}."
+    en: "Here's your change."
+    speaker: you
+
+  - id: bl-quedate
+    es: "{Quédate} con el cambio."
+    en: "Keep the change."
+    speaker: customer
+
+  - id: bl-ticket
+    es: "¿Quieres el {ticket}?"
+    en: "Do you want the receipt?"
+    speaker: you
+
+  - id: bl-factura
+    es: "¿Me haces una {factura}?"
+    en: "Can you make me an invoice?"
+    speaker: customer
+    priority: 3
+
+  - id: bl-servicio
+    es: "¿Está incluido el {servicio}?"
+    en: "Is service included?"
+    speaker: customer
+
+  - id: bl-bote
+    es: "Para el {bote}."
+    en: "For the tip jar."
+    speaker: customer
+    note: "El bote = the shared tip jar at the bar."
+
+  - id: bl-invita-casa
+    es: "Invita la {casa}."
+    en: "It's on the house."
+    speaker: you
+
+  - id: bl-algo-mal
+    es: "Creo que hay un {error} en la cuenta."
+    en: "I think there's a mistake in the bill."
+    speaker: customer
+
+  # Prices, as people say them
+  - id: bl-p-3
+    es: "Son tres {euros}."
+    en: "That's 3 euros."
+    speaker: you
+    priority: 1
+
+  - id: bl-p-4-20
+    es: "Son cuatro con {veinte}."
+    en: "That's 4.20."
+    speaker: you
+    priority: 1
+    note: "Prices are said as 'four with twenty'."
+
+  - id: bl-p-12-80
+    es: "Son doce con {ochenta}."
+    en: "That's 12.80."
+    speaker: you
+
+  - id: bl-p-15-50
+    es: "Quince con {cincuenta}."
+    en: "15.50."
+    speaker: you
+
+  - id: bl-p-23
+    es: "Son {veintitrés} euros."
+    en: "That's 23 euros."
+    speaker: you
+
+  - id: bl-p-37-40
+    es: "Treinta y siete con {cuarenta}."
+    en: "37.40."
+    speaker: you
+
+  - id: bl-p-68-90
+    es: "Sesenta y ocho con {noventa}."
+    en: "68.90."
+    speaker: you
+    priority: 3
+
+  - id: bl-p-cuanto
+    es: "¿{Cuánto} es?"
+    en: "How much is it?"
+    speaker: customer
+    priority: 1

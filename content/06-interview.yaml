@@ -1,0 +1,201 @@
+id: interview
+title: Job hunting
+description: Dropping off a CV, interview questions, trial shifts and contracts.
+order: 6
+items:
+  # Walking in
+  - id: jb-buscais
+    es: "Hola, ¿{buscáis} personal?"
+    en: "Hi, are you looking for staff?"
+    speaker: you
+    priority: 1
+
+  - id: jb-dejar-cv
+    es: "Vengo a dejar mi {currículum}."
+    en: "I've come to drop off my CV."
+    speaker: you
+    priority: 1
+
+  - id: jb-encargado
+    es: "¿Está el {encargado}?"
+    en: "Is the manager here?"
+    speaker: you
+    priority: 1
+    note: "La encargada if the manager is a woman."
+
+  - id: jb-dejanos
+    es: "{Déjanos} tu currículum y te llamamos."
+    en: "Leave us your CV and we'll call you."
+    speaker: interviewer
+    priority: 1
+
+  - id: jb-vuelve
+    es: "{Vuelve} mañana por la mañana."
+    en: "Come back tomorrow morning."
+    speaker: interviewer
+
+  # Questions
+  - id: jb-experiencia
+    es: "¿Tienes {experiencia} en hostelería?"
+    en: "Do you have experience in hospitality?"
+    speaker: interviewer
+    priority: 1
+    note: "La hostelería = the hospitality industry."
+
+  - id: jb-sala
+    es: "¿Tienes experiencia en {sala}?"
+    en: "Do you have front-of-house experience?"
+    speaker: interviewer
+    priority: 1
+    note: "Sala = the dining room / serving tables. Cocina = kitchen."
+
+  - id: jb-camarera
+    es: "¿Has trabajado de {camarera} antes?"
+    en: "Have you worked as a waitress before?"
+    speaker: interviewer
+    priority: 1
+
+  - id: jb-bandeja
+    es: "¿Sabes llevar {bandeja}?"
+    en: "Can you carry a tray?"
+    speaker: interviewer
+
+  - id: jb-cafetera
+    es: "¿Sabes usar la {cafetera}?"
+    en: "Can you use the coffee machine?"
+    speaker: interviewer
+
+  - id: jb-disponibilidad
+    es: "¿Qué {disponibilidad} tienes?"
+    en: "What's your availability?"
+    speaker: interviewer
+    priority: 1
+
+  - id: jb-findes
+    es: "¿Puedes trabajar los {fines de semana}?"
+    en: "Can you work weekends?"
+    speaker: interviewer
+    priority: 1
+
+  - id: jb-partido
+    es: "¿Puedes hacer turno {partido}?"
+    en: "Can you do split shifts?"
+    speaker: interviewer
+    note: "Turno partido = a shift with a long break in the middle (e.g. 12–16 and 20–24)."
+
+  - id: jb-empezar
+    es: "¿Cuándo puedes {empezar}?"
+    en: "When can you start?"
+    speaker: interviewer
+    priority: 1
+
+  - id: jb-idiomas
+    es: "¿Qué {idiomas} hablas?"
+    en: "What languages do you speak?"
+    speaker: interviewer
+    priority: 1
+
+  - id: jb-sobre-ti
+    es: "{Cuéntame} un poco sobre ti."
+    en: "Tell me a bit about yourself."
+    speaker: interviewer
+
+  - id: jb-por-que
+    es: "¿Por qué quieres {trabajar} aquí?"
+    en: "Why do you want to work here?"
+    speaker: interviewer
+
+  - id: jb-cuanto-tiempo
+    es: "¿Cuánto tiempo te vas a {quedar} en Barcelona?"
+    en: "How long are you going to stay in Barcelona?"
+    speaker: interviewer
+
+  - id: jb-nie
+    es: "¿Tienes {NIE}?"
+    en: "Do you have an NIE (foreigner's ID number)?"
+    speaker: interviewer
+
+  - id: jb-seguridad-social
+    es: "¿Tienes número de la {Seguridad Social}?"
+    en: "Do you have a Social Security number?"
+    speaker: interviewer
+    priority: 3
+
+  # Answers
+  - id: jb-hablo
+    es: "Hablo japonés, inglés y un poco de {español}."
+    en: "I speak Japanese, English and a little Spanish."
+    speaker: you
+    priority: 1
+
+  - id: jb-mejorando
+    es: "Estoy aprendiendo español y {mejoro} cada día."
+    en: "I'm learning Spanish and getting better every day."
+    speaker: you
+    priority: 1
+
+  - id: jb-manana-mismo
+    es: "Puedo empezar mañana {mismo}."
+    en: "I can start as soon as tomorrow."
+    speaker: you
+
+  - id: jb-completa
+    es: "Tengo disponibilidad {completa}."
+    en: "I'm available at any time."
+    speaker: you
+
+  - id: jb-rapido
+    es: "Aprendo {rápido}."
+    en: "I learn fast."
+    speaker: you
+
+  - id: jb-trabaje-de
+    es: "{Trabajé} de camarera en Japón."
+    en: "I worked as a waitress in Japan."
+    speaker: you
+    note: "Trabajé de + job = I worked as a ..."
+
+  - id: jb-gusta-gente
+    es: "Me gusta {trabajar} con gente."
+    en: "I like working with people."
+    speaker: you
+
+  # Offer and conditions
+  - id: jb-prueba
+    es: "Te hacemos una {prueba} el viernes."
+    en: "We'll give you a trial shift on Friday."
+    speaker: interviewer
+    priority: 1
+    note: "La prueba = trial shift."
+
+  - id: jb-contrato
+    es: "El {contrato} es de veinte horas a la semana."
+    en: "The contract is for twenty hours a week."
+    speaker: interviewer
+    priority: 1
+
+  - id: jb-jornada
+    es: "¿Es media {jornada} o jornada completa?"
+    en: "Is it part-time or full-time?"
+    speaker: you
+
+  - id: jb-sueldo
+    es: "¿Cuál es el {sueldo}?"
+    en: "What's the pay?"
+    speaker: you
+
+  - id: jb-propinas
+    es: "Las {propinas} se reparten entre todos."
+    en: "Tips are shared among everyone."
+    speaker: interviewer
+
+  - id: jb-uniforme
+    es: "Te damos el {uniforme}."
+    en: "We'll give you the uniform."
+    speaker: interviewer
+
+  - id: jb-te-llamamos
+    es: "Te {llamamos} esta semana."
+    en: "We'll call you this week."
+    speaker: interviewer
+    priority: 1

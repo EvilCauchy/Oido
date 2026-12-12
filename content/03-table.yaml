@@ -1,0 +1,311 @@
+id: table
+title: Table service
+description: Seating, taking orders, the set menu, allergies, problems.
+order: 3
+items:
+  # Arriving
+  - id: ts-cuantos
+    es: "¿{Cuántos} sois?"
+    en: "How many of you are there?"
+    speaker: you
+    priority: 1
+
+  - id: ts-somos
+    es: "Somos {cuatro}."
+    en: "There are four of us."
+    speaker: customer
+    priority: 1
+
+  - id: ts-reserva
+    es: "¿Tenéis {reserva}?"
+    en: "Do you have a reservation?"
+    speaker: you
+    priority: 1
+
+  - id: ts-nombre
+    es: "¿A {nombre} de quién?"
+    en: "Under what name?"
+    speaker: you
+
+  - id: ts-dentro-terraza
+    es: "¿Dentro o en la {terraza}?"
+    en: "Inside or on the terrace?"
+    speaker: you
+    priority: 1
+
+  - id: ts-mesa-libre
+    es: "¿Tenéis una mesa {libre}?"
+    en: "Do you have a free table?"
+    speaker: customer
+
+  - id: ts-esperar
+    es: "Hay que {esperar} unos diez minutos."
+    en: "There's a wait of about ten minutes."
+    speaker: you
+
+  - id: ts-preparo-mesa
+    es: "Ahora os {preparo} la mesa."
+    en: "I'll get the table ready for you now."
+    speaker: you
+
+  # Ordering
+  - id: ts-carta
+    es: "Aquí tenéis la {carta}."
+    en: "Here's the menu."
+    speaker: you
+    priority: 1
+    note: "La carta = the menu. El menú usually means the set menu."
+
+  - id: ts-sabeis
+    es: "¿Ya sabéis qué vais a {tomar}?"
+    en: "Do you know what you'd like?"
+    speaker: you
+    priority: 1
+
+  - id: ts-beber
+    es: "¿Qué vais a tomar de {beber}?"
+    en: "What would you like to drink?"
+    speaker: you
+    priority: 1
+
+  - id: ts-traigo-beber
+    es: "¿Os {traigo} algo de beber mientras?"
+    en: "Shall I bring you something to drink in the meantime?"
+    speaker: you
+
+  - id: ts-recomiendas
+    es: "¿Qué me {recomiendas}?"
+    en: "What do you recommend?"
+    speaker: customer
+    priority: 1
+
+  - id: ts-recomiendo
+    es: "Te {recomiendo} el pulpo, está buenísimo."
+    en: "I recommend the octopus, it's really good."
+    speaker: you
+
+  - id: ts-menu-dia
+    es: "El {menú del día} incluye primero, segundo, postre y bebida."
+    en: "The set lunch menu includes a starter, a main, dessert and a drink."
+    speaker: you
+    priority: 1
+
+  - id: ts-primero
+    es: "De {primero}, la ensalada."
+    en: "For the first course, the salad."
+    speaker: customer
+    priority: 1
+
+  - id: ts-segundo
+    es: "Y de {segundo}, el pollo."
+    en: "And for the main course, the chicken."
+    speaker: customer
+    priority: 1
+
+  - id: ts-postre
+    es: "¿Y de {postre}?"
+    en: "And for dessert?"
+    speaker: you
+
+  - id: ts-cafe-incluido
+    es: "¿El café está {incluido}?"
+    en: "Is coffee included?"
+    speaker: customer
+
+  - id: ts-compartir
+    es: "Es para {compartir}."
+    en: "It's to share."
+    speaker: customer
+
+  - id: ts-como-carne
+    es: "¿Cómo quieres la {carne}?"
+    en: "How would you like the meat?"
+    speaker: you
+    priority: 1
+
+  - id: ts-poco-hecha
+    es: "{Poco hecha}, por favor."
+    en: "Rare, please."
+    speaker: customer
+
+  - id: ts-al-punto
+    es: "Al {punto}."
+    en: "Medium."
+    speaker: customer
+
+  - id: ts-muy-hecha
+    es: "{Muy hecha}."
+    en: "Well done."
+    speaker: customer
+
+  - id: ts-sin-cebolla
+    es: "Sin {cebolla}, por favor."
+    en: "Without onion, please."
+    speaker: customer
+    priority: 1
+
+  - id: ts-sin-queso
+    es: "¿Me lo puedes poner sin {queso}?"
+    en: "Can you make it without cheese?"
+    speaker: customer
+
+  - id: ts-aparte
+    es: "La salsa {aparte}, por favor."
+    en: "The sauce on the side, please."
+    speaker: customer
+
+  - id: ts-pan
+    es: "¿Os traigo más {pan}?"
+    en: "Shall I bring more bread?"
+    speaker: you
+
+  - id: ts-tenedor
+    es: "¿Me traes otro {tenedor}?"
+    en: "Can you bring me another fork?"
+    speaker: customer
+
+  - id: ts-cuchillo
+    es: "Falta un {cuchillo}."
+    en: "We're missing a knife."
+    speaker: customer
+
+  # During and after
+  - id: ts-todo-bien
+    es: "¿Está todo {bien}?"
+    en: "Is everything OK?"
+    speaker: you
+    priority: 1
+
+  - id: ts-buenisimo
+    es: "Está todo {buenísimo}."
+    en: "Everything is delicious."
+    speaker: customer
+
+  - id: ts-retirar
+    es: "¿Puedo {retirar}?"
+    en: "May I take this away?"
+    speaker: you
+    priority: 1
+
+  - id: ts-terminado
+    es: "¿Habéis {terminado}?"
+    en: "Have you finished?"
+    speaker: you
+
+  - id: ts-gustado
+    es: "¿Os ha {gustado}?"
+    en: "Did you enjoy it?"
+    speaker: you
+
+  - id: ts-frio
+    es: "Esto está {frío}."
+    en: "This is cold."
+    speaker: customer
+
+  - id: ts-no-pedido
+    es: "Esto no es lo que he {pedido}."
+    en: "This isn't what I ordered."
+    speaker: customer
+    priority: 1
+
+  - id: ts-soluciono
+    es: "Perdona, ahora mismo lo {soluciono}."
+    en: "Sorry, I'll sort it out right away."
+    speaker: you
+
+  - id: ts-tarda
+    es: "¿{Tarda} mucho lo nuestro?"
+    en: "Will ours take much longer?"
+    speaker: customer
+
+  - id: ts-ya-sale
+    es: "Ya {sale}, un minuto."
+    en: "It's coming out now, one minute."
+    speaker: you
+
+  # Allergies and diets
+  - id: ts-gluten
+    es: "¿Tiene {gluten}?"
+    en: "Does it have gluten?"
+    speaker: customer
+    priority: 1
+
+  - id: ts-celiaco
+    es: "Soy {celíaca}."
+    en: "I'm coeliac."
+    speaker: customer
+    note: "Celíaco for a man."
+
+  - id: ts-alergia-frutos
+    es: "Tengo {alergia} a los frutos secos."
+    en: "I'm allergic to nuts."
+    speaker: customer
+    priority: 1
+
+  - id: ts-lleva-lactosa
+    es: "¿{Lleva} lactosa?"
+    en: "Does it contain lactose?"
+    speaker: customer
+    priority: 1
+    note: "Llevar = to contain, when talking about food."
+
+  - id: ts-lleva-huevo
+    es: "¿Lleva {huevo}?"
+    en: "Does it have egg in it?"
+    speaker: customer
+
+  - id: ts-marisco
+    es: "No puedo comer {marisco}."
+    en: "I can't eat shellfish."
+    speaker: customer
+
+  - id: ts-carta-alergenos
+    es: "Tenemos una carta de {alérgenos}."
+    en: "We have an allergen menu."
+    speaker: you
+    priority: 1
+    note: "Restaurants must be able to tell customers about 14 main allergens."
+
+  - id: ts-consulto
+    es: "Lo {consulto} con cocina."
+    en: "I'll check with the kitchen."
+    speaker: you
+    priority: 1
+
+  - id: ts-vegetariano
+    es: "¿Es {vegetariano}?"
+    en: "Is it vegetarian?"
+    speaker: customer
+
+  - id: ts-vegano
+    es: "¿Tenéis algo {vegano}?"
+    en: "Do you have anything vegan?"
+    speaker: customer
+
+  - id: ts-picante
+    es: "¿Pica mucho?"
+    en: "Is it very spicy?"
+    speaker: customer
+    note: "Picar here = to be spicy (not to nibble)."
+
+  - id: ts-frutos-secos
+    es: "los frutos {secos}"
+    en: "nuts"
+
+  - id: ts-cacahuete
+    es: "el {cacahuete}"
+    en: "peanut"
+
+  - id: ts-pescado
+    es: "el {pescado}"
+    en: "fish (as food)"
+
+  - id: ts-soja
+    es: "la {soja}"
+    en: "soy"
+    priority: 3
+
+  - id: ts-mostaza
+    es: "la {mostaza}"
+    en: "mustard"
+    priority: 3

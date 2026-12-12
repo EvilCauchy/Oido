@@ -1,0 +1,389 @@
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { allItems, items, packById, packOrder, parts, plain, speakerLabel } from '../lib/content';
+import { go } from '../lib/router';
+import { buildQueue, newCountToday, pickVariant, requeueAt, type QueueEntry, type Variant } from '../lib/session';
+import {
+  applyCheck,
+  applyGrade,
+  cardKey,
+  isNew,
+  markMastered,
+  previewDue,
+  Rating,
+  type Grade,
+} from '../lib/srs';
+import { say, stopSpeech, unlockSpeech } from '../lib/speech';
+import { addEvent, cards, events, putCards, settings } from '../lib/store';
+import { syncNow } from '../lib/sync';
+import { shortInterval, uuid } from '../lib/time';
+import type { Item, Skill } from '../lib/types';
+import { Close, Speaker } from '../components/icons';
+
+const GRADES: { g: Grade; label: string; cls: string }[] = [
+  { g: Rating.Again, label: 'Missed', cls: 'again' },
+  { g: Rating.Hard, label: 'Hard', cls: 'hard' },
+  { g: Rating.Good, label: 'Got it', cls: 'good' },
+  { g: Rating.Easy, label: 'Easy', cls: 'easy' },
+];
+
+function Spanish({ es, gap = false }: { es: string; gap?: boolean }) {
+  return (
+    <p class="es" lang="es">
+      {parts(es).map((p) =>
+        p.key ? (
+          gap ? (
+            <span class="gap" aria-label="blank" />
+          ) : (
+            <span class="key">{p.text}</span>
+          )
+        ) : (
+          p.text
+        ),
+      )}
+    </p>
+  );
+}
+
+function SpeakInline({ item }: { item: Item }) {
+  return (
+    <button
+      class="icon-btn speak-inline"
+      aria-label="Play the Spanish"
+      onClick={() => void say(item.say ?? plain(item.es), { id: item.id })}
+    >
+      <Speaker />
+    </button>
+  );
+}
+
+interface Props {
+  skill: Skill;
+  packId?: string;
+}
+
+export function Study({ skill, packId }: Props) {
+  const session = useRef(uuid());
+  const appearances = useRef(new Map<string, number>());
+  const [extraNew, setExtraNew] = useState(0);
+  const makeQueue = (extra: number) =>
+    buildQueue({
+      skill,
+      items: allItems,
+      cards: cards.value,
+      settings: settings.value,
+      now: new Date(),
+      newDoneToday: newCountToday(events.value, skill),
+      extraNew: extra,
+      packId,
+      packOrder,
+    });
+  const [queue, setQueue] = useState<QueueEntry[]>(() => makeQueue(0));
+  const [pos, setPos] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const shownAt = useRef(Date.now());
+  const revealMs = useRef(0);
+  const [tally, setTally] = useState({ done: 0, pass: 0, fresh: 0, mastered: 0 });
+
+  const entry = queue[pos] as QueueEntry | undefined;
+  const item = entry ? items[entry.itemId] : undefined;
+  const rec = entry ? cards.value.get(cardKey(entry.itemId, skill)) : undefined;
+  // Fix the presentation when the card appears, so grading can't change it mid-card.
+  const variant: Variant | undefined = useMemo(
+    () => (item && entry ? pickVariant(item, skill, rec, entry.kind) : undefined),
+    [pos, queue],
+  );
+
+  const play = async (slow = false) => {
+    if (!item) return;
+    setSpeaking(true);
+    await say(item.say ?? plain(item.es), { id: item.id, slow });
+    setSpeaking(false);
+  };
+
+  useEffect(() => {
+    shownAt.current = Date.now();
+    if (skill === 'listen' && item && !revealed) void play();
+    return () => stopSpeech();
+  }, [pos, queue.length === 0]);
+
+  useEffect(() => {
+    if (entry) return;
+    void syncNow();
+  }, [entry]);
+
+  const reveal = () => {
+    revealMs.current = Date.now() - shownAt.current;
+    setRevealed(true);
+  };
+
+  const advance = (q: QueueEntry[]) => {
+    stopSpeech();
+    setQueue(q);
+    setPos((p) => p + 1);
+    setRevealed(false);
+  };
+
+  const grade = async (g: Grade) => {
+    if (!entry || !item) return;
+    const now = new Date();
+    const prev = cards.value.get(cardKey(item.id, skill));
+    const wasNew = isNew(prev);
+    const next = entry.kind === 'check' && prev ? applyCheck(prev, g, now) : applyGrade(prev, item.id, skill, g, now);
+    const ms = revealed ? revealMs.current : Date.now() - shownAt.current;
+    await putCards([next]);
+    await addEvent('review', {
+      itemId: item.id,
+      skill,
+      data: { rating: g, wasNew, variant, kind: entry.kind, ms, session: session.current },
+    });
+    setTally((t) => ({
+      ...t,
+      done: t.done + 1,
+      pass: t.pass + (g > Rating.Again && !wasNew ? 1 : 0),
+      fresh: t.fresh + (wasNew ? 1 : 0),
+    }));
+
+    let q = queue;
+    const seen = (appearances.current.get(item.id) ?? 0) + 1;
+    appearances.current.set(item.id, seen);
+    if (next.fsrs && !next.mastered && seen < 4) {
+      const at = requeueAt(next.fsrs.due, now, queue.length - pos - 1);
+      if (at !== null) {
+        q = [...queue];
+        q.splice(pos + 1 + at, 0, { itemId: item.id, skill, kind: 'review' });
+      }
+    }
+    advance(q);
+  };
+
+  const markKnown = async () => {
+    if (!item) return;
+    const now = new Date();
+    const prev = cards.value.get(cardKey(item.id, 'read'));
+    await putCards([markMastered(prev, item.id, 'read', now)]);
+    await addEvent('mastered', { itemId: item.id, skill: 'read', data: { variant, session: session.current } });
+    setTally((t) => ({ ...t, mastered: t.mastered + 1 }));
+    advance(queue);
+  };
+
+  // Keyboard: space shows the answer, 1–4 grade. Handy on a laptop.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!entry) return;
+      if ((e.key === ' ' || e.key === 'Enter') && !revealed && variant !== 'intro') {
+        e.preventDefault();
+        reveal();
+      } else if ((revealed || variant === 'intro') && ['1', '2', '3', '4'].includes(e.key)) {
+        const g = Number(e.key) as Grade;
+        if (variant === 'intro' && g !== Rating.Good) return;
+        void grade(g);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  const total = queue.length;
+  const title = packId ? packById(packId)?.title : undefined;
+
+  if (!entry || !item || !variant) {
+    const empty = tally.done === 0 && tally.mastered === 0;
+    const reviewed = tally.done - tally.fresh;
+    return (
+      <main class="page focus">
+        <div class="done-panel">
+          <h1>{empty ? 'Nothing due right now' : '¡Muy bien!'}</h1>
+          {empty ? (
+            <p class="muted" style={{ marginTop: '12px' }}>
+              {title ? `${title}: ` : ''}every card is scheduled for later. You can learn a few new ones now.
+            </p>
+          ) : (
+            <div class="done-stats">
+              <div class="tile">
+                <b>{tally.done}</b>
+                <span>cards</span>
+              </div>
+              <div class="tile">
+                <b>{reviewed ? `${Math.round((tally.pass / reviewed) * 100)}%` : 'n/a'}</b>
+                <span>remembered</span>
+              </div>
+              <div class="tile">
+                <b>{tally.fresh}</b>
+                <span>new</span>
+              </div>
+            </div>
+          )}
+          <div class="stack" style={{ marginTop: '24px' }}>
+            <button
+              class="btn block"
+              onClick={() => {
+                if (skill === 'listen') unlockSpeech();
+                const extra = extraNew + 5;
+                setExtraNew(extra);
+                setQueue(makeQueue(extra));
+                setPos(0);
+                setRevealed(false);
+              }}
+            >
+              Learn 5 more new
+            </button>
+            <button class="btn quiet block" onClick={() => go('')}>
+              Back to today
+            </button>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  const isCheck = entry.kind === 'check';
+  const isFresh = isNew(rec) && entry.kind !== 'check';
+  const previews = previewDue(rec, new Date());
+  const showAnswer = revealed || variant === 'intro';
+
+  return (
+    <main class="page focus">
+      <div class="study-top">
+        <button class="icon-btn" aria-label="End session" onClick={() => go('')}>
+          <Close />
+        </button>
+        <div class="bar" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={pos}>
+          <span style={{ width: `${(pos / total) * 100}%` }} />
+        </div>
+        <span class="study-count">
+          {pos + 1} / {total}
+        </span>
+      </div>
+
+      <div class="card">
+        <div class="chips">
+          {item.speaker && <span class="chip">{speakerLabel[item.speaker]}</span>}
+          {isFresh && <span class="chip new">New</span>}
+          {isCheck && <span class="chip check">Spot check</span>}
+        </div>
+
+        {/* Prompt */}
+        {variant === 'listen' && (
+          <div class="listen-stage">
+            <button
+              class={`play${speaking ? ' speaking' : ''}`}
+              aria-label="Play again"
+              onClick={() => void play()}
+            >
+              <Speaker />
+            </button>
+            <div class="listen-tools">
+              <button class="btn quiet small" onClick={() => void play(true)}>
+                Slower
+              </button>
+            </div>
+            {!revealed && <p class="ask">What did you hear? Think, then check.</p>}
+          </div>
+        )}
+
+        {variant === 'intro' && (
+          <div class="prompt">
+            <Spanish es={item.es} />
+            <SpeakInline item={item} />
+          </div>
+        )}
+
+        {variant === 'es-en' && (
+          <div class="prompt">
+            <Spanish es={item.es} />
+            <SpeakInline item={item} />
+            {!revealed && <p class="ask">What does it mean?</p>}
+          </div>
+        )}
+
+        {variant === 'en-es' && (
+          <div class="prompt">
+            <p class="prompt-en">{item.en}</p>
+            {!revealed && <p class="ask">How do you say it in Spanish?</p>}
+          </div>
+        )}
+
+        {variant === 'cloze' && (
+          <div class="prompt">
+            <Spanish es={item.es} gap />
+            <p class="ask">{item.en}</p>
+          </div>
+        )}
+
+        {variant === 'ca' && (
+          <div class="prompt">
+            <p class="ca-word" lang="ca">
+              {item.ca}
+            </p>
+            {!revealed && <p class="ask">Catalan. What does it mean?</p>}
+          </div>
+        )}
+
+        {/* Answer */}
+        {showAnswer && (
+          <div class="answer">
+            {(variant === 'listen' || variant === 'en-es' || variant === 'cloze') && (
+              <div>
+                <Spanish es={item.es} />
+                {variant !== 'listen' && <SpeakInline item={item} />}
+              </div>
+            )}
+            {variant === 'ca' && (
+              <p class="es" lang="es" style={{ fontSize: '24px' }}>
+                {item.es}
+              </p>
+            )}
+            {variant !== 'en-es' && variant !== 'cloze' && <p class="en">{item.en}</p>}
+            {item.note && <p class="note">{item.note}</p>}
+          </div>
+        )}
+
+        {/* Actions */}
+        <div class="actions">
+          {variant === 'intro' ? (
+            <div class="stack">
+              <button class="btn block" onClick={() => void grade(Rating.Good)}>
+                Got it, practise it
+              </button>
+              <button class="btn quiet block" onClick={() => void markKnown()}>
+                I already know this
+              </button>
+            </div>
+          ) : !revealed ? (
+            <button class="btn block" style={{ minHeight: '56px' }} onClick={reveal}>
+              Show answer
+            </button>
+          ) : isCheck ? (
+            <div class="grades" style={{ gridTemplateColumns: '1fr 1fr' }}>
+              <button class="grade again" onClick={() => void grade(Rating.Again)}>
+                Forgot
+                <small>back to practice</small>
+              </button>
+              <button class="grade good" onClick={() => void grade(Rating.Good)}>
+                Still know it
+                <small>check again later</small>
+              </button>
+            </div>
+          ) : (
+            <>
+              <div class="grades">
+                {GRADES.map(({ g, label, cls }) => (
+                  <button class={`grade ${cls}`} onClick={() => void grade(g)}>
+                    {label}
+                    <small>{shortInterval(new Date(), previews[g])}</small>
+                  </button>
+                ))}
+              </div>
+              {skill === 'read' && (
+                <button class="link know-link" onClick={() => void markKnown()}>
+                  I know this well, stop showing it
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}

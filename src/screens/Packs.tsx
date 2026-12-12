@@ -1,0 +1,178 @@
+import { useState } from 'preact/hooks';
+import { items, packById, packs, plain, speakerLabel } from '../lib/content';
+import { go } from '../lib/router';
+import { cardKey, isLearned, markMastered, State, unmaster } from '../lib/srs';
+import { say, unlockSpeech } from '../lib/speech';
+import { packProgress } from '../lib/stats';
+import { addEvent, cards, putCards, saveSettings, settings } from '../lib/store';
+import type { CardRec, Item } from '../lib/types';
+import { PackBar, PackLegend } from '../components/Progress';
+import { Back, Speaker } from '../components/icons';
+import { unsortedIds } from './Sort';
+
+export function PackList() {
+  const inactive = settings.value.inactivePacks;
+  return (
+    <main class="page">
+      <h1>Packs</h1>
+      <p class="muted" style={{ marginTop: '6px' }}>
+        Practice draws from every pack that's switched on.
+      </p>
+      <ul class="list" style={{ marginTop: '20px' }}>
+        {packs.map((pk) => {
+          const p = packProgress(pk, cards.value);
+          const off = inactive.includes(pk.id);
+          return (
+            <li>
+              <a class="list-row" href={`#/packs/${pk.id}`}>
+                <span class="grow">
+                  <span style={{ fontWeight: 650 }}>{pk.title}</span>
+                  {off && <span class="status" style={{ marginLeft: '8px' }}>Off</span>}
+                  <span class="sub">{pk.description}</span>
+                  <PackBar p={p} />
+                  <span class="sub">
+                    {p.mastered + p.learned} of {p.total} known
+                  </span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <PackLegend />
+    </main>
+  );
+}
+
+function statusOf(rec: CardRec | undefined): { cls: string; label: string } {
+  if (rec?.mastered) return { cls: 'mastered', label: 'Mastered' };
+  if (isLearned(rec)) return { cls: 'learned', label: 'Learned' };
+  if (rec?.fsrs && rec.fsrs.state !== State.New) return { cls: 'learning', label: 'Learning' };
+  return { cls: '', label: 'New' };
+}
+
+function ItemRow({ item }: { item: Item }) {
+  const [open, setOpen] = useState(false);
+  const rec = cards.value.get(cardKey(item.id, 'read'));
+  const st = statusOf(rec);
+  const toggleMastered = async () => {
+    const now = new Date();
+    if (rec?.mastered) {
+      await putCards([unmaster(rec, item.id, 'read', now)]);
+      await addEvent('unmastered', { itemId: item.id, skill: 'read' });
+    } else {
+      await putCards([markMastered(rec, item.id, 'read', now)]);
+      await addEvent('mastered', { itemId: item.id, skill: 'read', data: { from: 'pack' } });
+    }
+  };
+  return (
+    <li>
+      <button class="list-row" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span class="grow">
+          <span lang={item.ca ? 'ca' : 'es'}>{item.ca ?? plain(item.es)}</span>
+          <span class="sub">{item.ca ? `${item.es}: ${item.en}` : item.en}</span>
+        </span>
+        <span class={`status ${st.cls}`}>{st.label}</span>
+      </button>
+      {open && (
+        <div style={{ padding: '0 2px 16px' }} class="stack">
+          {item.speaker && <p class="small muted">{speakerLabel[item.speaker]}</p>}
+          {item.note && <p class="note">{item.note}</p>}
+          <div class="row">
+            {!item.ca && (
+              <button
+                class="btn quiet small"
+                onClick={() => {
+                  unlockSpeech();
+                  void say(item.say ?? plain(item.es), { id: item.id });
+                }}
+              >
+                <Speaker width={18} height={18} />
+                Listen
+              </button>
+            )}
+            <button class="btn quiet small" onClick={() => void toggleMastered()}>
+              {rec?.mastered ? 'Back into practice' : 'Mark as mastered'}
+            </button>
+          </div>
+        </div>
+      )}
+    </li>
+  );
+}
+
+export function PackDetail({ packId }: { packId: string }) {
+  const pack = packById(packId);
+  if (!pack) {
+    return (
+      <main class="page">
+        <p>That pack doesn't exist any more.</p>
+        <button class="btn" onClick={() => go('packs')}>
+          All packs
+        </button>
+      </main>
+    );
+  }
+  const p = packProgress(pack, cards.value);
+  const unsorted = unsortedIds(pack.id).length;
+  const off = settings.value.inactivePacks.includes(pack.id);
+  const listenable = pack.items.some((id) => items[id].listen);
+  const toggle = () => {
+    const list = settings.value.inactivePacks.filter((x) => x !== pack.id);
+    saveSettings({ inactivePacks: off ? list : [...list, pack.id] });
+  };
+  return (
+    <main class="page">
+      <button class="link" onClick={() => go('packs')} style={{ display: 'inline-flex', gap: '4px', alignItems: 'center' }}>
+        <Back width={18} height={18} />
+        Packs
+      </button>
+      <h1 style={{ marginTop: '8px' }}>{pack.title}</h1>
+      <p class="muted" style={{ marginTop: '6px' }}>
+        {pack.description}
+      </p>
+      <PackBar p={p} />
+      <p class="small muted" style={{ marginTop: '6px' }}>
+        {p.mastered} mastered, {p.learned} learned, {p.learning} learning, {p.fresh} new
+      </p>
+
+      <div class="stack" style={{ marginTop: '20px' }}>
+        {unsorted > 0 && (
+          <button class="btn block" onClick={() => go(`sort/${pack.id}`)}>
+            Sort what you already know ({unsorted})
+          </button>
+        )}
+        <div class="row">
+          <button class="btn quiet" style={{ flex: 1 }} onClick={() => go(`study/read?pack=${pack.id}`)}>
+            Read this pack
+          </button>
+          {listenable && (
+            <button
+              class="btn quiet"
+              style={{ flex: 1 }}
+              onClick={() => {
+                unlockSpeech();
+                go(`study/listen?pack=${pack.id}`);
+              }}
+            >
+              Listen to it
+            </button>
+          )}
+        </div>
+        <label class="toggle">
+          <input type="checkbox" checked={!off} onChange={toggle} />
+          <span>Include in daily practice</span>
+        </label>
+      </div>
+
+      <section class="section">
+        <h2>{pack.items.length} items</h2>
+        <ul class="list">
+          {pack.items.map((id) => (
+            <ItemRow item={items[id]} key={id} />
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
+}

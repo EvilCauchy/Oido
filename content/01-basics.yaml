@@ -1,0 +1,206 @@
+# Survival phrases: buying time, asking again, being polite.
+#
+# How items work (same in every pack):
+#   id:       never change it once published; progress is saved against it
+#   es:       Spanish. Put the key word in {braces} for fill-the-gap cards
+#   en:       English meaning
+#   speaker:  who says it: you, customer, manager, kitchen, colleague, interviewer, sign, menu
+#   note:     optional short tip shown after the answer
+#   priority: 1 (learn first), 2 (default) or 3 (later)
+#   listen:   false to keep an item out of listening practice
+#   say:      optional text for the voice if it should differ from es
+
+id: basics
+title: Survival phrases
+description: Buy time, ask again, stay polite.
+order: 1
+items:
+  - id: sv-repite
+    es: "Perdona, ¿me lo {repites}?"
+    en: "Sorry, can you say that again?"
+    speaker: you
+    priority: 1
+    note: "Perdona is for tú. With an older customer: Perdone, ¿me lo repite?"
+
+  - id: sv-despacio
+    es: "¿Me lo puedes repetir más {despacio}?"
+    en: "Can you say it again more slowly?"
+    speaker: you
+    priority: 1
+
+  - id: sv-como
+    es: "Perdona, ¿{cómo}?"
+    en: "Sorry, what? / Pardon?"
+    speaker: you
+    priority: 1
+
+  - id: sv-apunto
+    es: "Un momento, que te lo {apunto}."
+    en: "One moment, let me write it down."
+    speaker: you
+    priority: 1
+
+  - id: sv-atiendo
+    es: "Ahora mismo te {atiendo}."
+    en: "I'll be right with you."
+    speaker: you
+    priority: 1
+
+  - id: sv-vuelvo
+    es: "Enseguida {vuelvo}."
+    en: "I'll be right back."
+    speaker: you
+    priority: 1
+
+  - id: sv-no-entendido
+    es: "Perdona, no lo he {entendido}."
+    en: "Sorry, I didn't understand."
+    speaker: you
+    priority: 1
+
+  - id: sv-senalar
+    es: "¿Me lo puedes {señalar} en la carta?"
+    en: "Can you point to it on the menu?"
+    speaker: you
+    priority: 1
+
+  - id: sv-aprendiendo
+    es: "Todavía estoy {aprendiendo} español."
+    en: "I'm still learning Spanish."
+    speaker: you
+
+  - id: sv-pregunto-cocina
+    es: "Lo pregunto en {cocina}."
+    en: "I'll ask in the kitchen."
+    speaker: you
+
+  - id: sv-companero
+    es: "Le pregunto a mi {compañero}."
+    en: "I'll ask my colleague."
+    speaker: you
+    note: "Compañera if the colleague is a woman."
+
+  - id: sv-refieres
+    es: "¿Te {refieres} a esto?"
+    en: "Do you mean this?"
+    speaker: you
+
+  - id: sv-vale
+    es: "{Vale}, perfecto."
+    en: "OK, perfect."
+    speaker: you
+    priority: 1
+    note: "Vale is the everyday Spanish 'OK'. You'll hear it constantly."
+
+  - id: sv-claro
+    es: "¡{Claro}!"
+    en: "Of course! / Sure!"
+    speaker: you
+
+  - id: sv-sin-problema
+    es: "Sin {problema}."
+    en: "No problem."
+    speaker: you
+
+  - id: sv-de-nada
+    es: "De {nada}."
+    en: "You're welcome."
+    speaker: you
+
+  - id: sv-buenas
+    es: "¡{Buenas}!"
+    en: "Hi! (casual, any time of day)"
+    speaker: customer
+    priority: 1
+    note: "Short for buenos días / buenas tardes. Very common at the bar."
+
+  - id: sv-buenos-dias
+    es: "Hola, buenos {días}."
+    en: "Hello, good morning."
+    speaker: you
+    note: "Used until lunch, roughly 2pm."
+
+  - id: sv-buenas-tardes
+    es: "Buenas {tardes}."
+    en: "Good afternoon / good evening."
+    speaker: you
+    note: "From lunch until it gets dark."
+
+  - id: sv-buenas-noches
+    es: "Buenas {noches}."
+    en: "Good evening / good night."
+    speaker: you
+
+  - id: sv-hasta-luego
+    es: "¡Hasta {luego}!"
+    en: "Bye! / See you!"
+    speaker: you
+    note: "The normal goodbye, even if you won't see them later."
+
+  - id: sv-aproveche
+    es: "¡Que {aproveche}!"
+    en: "Enjoy your meal!"
+    speaker: you
+    priority: 1
+
+  - id: sv-vaya-bien
+    es: "¡Que vaya {bien}!"
+    en: "Have a good one!"
+    speaker: you
+
+  - id: sv-disculpa
+    es: "{Disculpa}, ¿me ayudas un momento?"
+    en: "Excuse me, can you help me a moment?"
+    speaker: customer
+    note: "Disculpa (tú) / disculpe (usted). Customers say this to get your attention."
+
+  - id: sv-oye
+    es: "¡{Oye}, perdona!"
+    en: "Hey, excuse me!"
+    speaker: customer
+    note: "How customers call a waiter over. Not rude in Spain."
+
+  - id: sv-lo-siento
+    es: "Lo {siento} mucho."
+    en: "I'm very sorry."
+    speaker: you
+
+  - id: sv-cambio-ahora
+    es: "Ahora te lo {cambio}."
+    en: "I'll change it for you right now."
+    speaker: you
+
+  - id: sv-algo-mas
+    es: "¿Algo {más}?"
+    en: "Anything else?"
+    speaker: you
+    priority: 1
+
+  - id: sv-ya-esta
+    es: "No, ya {está}, gracias."
+    en: "No, that's all, thanks."
+    speaker: customer
+    priority: 1
+
+  - id: sv-ayudar
+    es: "¿En qué te puedo {ayudar}?"
+    en: "How can I help you?"
+    speaker: you
+
+  - id: sv-no-queda
+    es: "Lo siento, no {queda}."
+    en: "Sorry, we've run out of it."
+    speaker: you
+    note: "Also: se nos ha acabado."
+
+  - id: sv-se-acabado
+    es: "Se nos ha {acabado} la tortilla."
+    en: "We've run out of tortilla."
+    speaker: kitchen
+
+  - id: sv-tu-usted
+    es: "¿Le puedo {ayudar} en algo?"
+    en: "Can I help you with anything? (polite usted)"
+    speaker: you
+    priority: 3
+    note: "Usted form. Use it with older customers or in formal places; tú is normal otherwise."

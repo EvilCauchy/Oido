@@ -1,0 +1,77 @@
+# Catalan for reading only: signs, menus and what customers may say.
+# Each item shows the Catalan (ca) and asks for the meaning; the answer
+# gives the Spanish (es) and English (en). These never appear in listening.
+
+id: catalan
+title: Catalan you'll see
+description: Signs, menus and greetings in Barcelona. Reading only.
+order: 7
+items:
+  # Signs
+  - { id: ca-obert, ca: "Obert", es: "Abierto", en: "Open", speaker: sign, priority: 1 }
+  - { id: ca-tancat, ca: "Tancat", es: "Cerrado", en: "Closed", speaker: sign, priority: 1 }
+  - { id: ca-sortida, ca: "Sortida", es: "Salida", en: "Exit", speaker: sign, priority: 1 }
+  - { id: ca-sortida-emergencia, ca: "Sortida d'emergència", es: "Salida de emergencia", en: "Emergency exit", speaker: sign }
+  - { id: ca-lavabos, ca: "Lavabos", es: "Aseos", en: "Toilets", speaker: sign, priority: 1 }
+  - { id: ca-homes-dones, ca: "Homes / Dones", es: "Hombres / Mujeres", en: "Men / Women", speaker: sign }
+  - { id: ca-empenyeu, ca: "Empenyeu", es: "Empujad", en: "Push", speaker: sign, priority: 1 }
+  - { id: ca-estireu, ca: "Estireu", es: "Tirad", en: "Pull", speaker: sign, priority: 1 }
+  - { id: ca-prohibit-fumar, ca: "Prohibit fumar", es: "Prohibido fumar", en: "No smoking", speaker: sign }
+  - { id: ca-horari, ca: "Horari", es: "Horario", en: "Opening hours", speaker: sign }
+  - { id: ca-tanquem-vacances, ca: "Tanquem per vacances", es: "Cerramos por vacaciones", en: "Closed for holidays", speaker: sign }
+  - { id: ca-es-lloga, ca: "Es lloga", es: "Se alquila", en: "For rent", speaker: sign }
+  - { id: ca-es-ven, ca: "Es ven", es: "Se vende", en: "For sale", speaker: sign }
+  - { id: ca-preu, ca: "Preu", es: "Precio", en: "Price", speaker: sign }
+  - { id: ca-rebaixes, ca: "Rebaixes", es: "Rebajas", en: "Sales (discounts)", speaker: sign }
+  - { id: ca-caixa, ca: "Caixa", es: "Caja", en: "Till / checkout", speaker: sign }
+  - { id: ca-carrer, ca: "Carrer", es: "Calle", en: "Street", speaker: sign, priority: 1 }
+  - { id: ca-placa, ca: "Plaça", es: "Plaza", en: "Square", speaker: sign }
+  - { id: ca-platja, ca: "Platja", es: "Playa", en: "Beach", speaker: sign }
+  - { id: ca-ajuntament, ca: "Ajuntament", es: "Ayuntamiento", en: "Town hall", speaker: sign }
+
+  # Days (opening hours, rotas)
+  - { id: ca-dilluns, ca: "Dilluns", es: "Lunes", en: "Monday", speaker: sign }
+  - { id: ca-dimarts, ca: "Dimarts", es: "Martes", en: "Tuesday", speaker: sign }
+  - { id: ca-dimecres, ca: "Dimecres", es: "Miércoles", en: "Wednesday", speaker: sign }
+  - { id: ca-dijous, ca: "Dijous", es: "Jueves", en: "Thursday", speaker: sign }
+  - { id: ca-divendres, ca: "Divendres", es: "Viernes", en: "Friday", speaker: sign }
+  - { id: ca-dissabte, ca: "Dissabte", es: "Sábado", en: "Saturday", speaker: sign }
+  - { id: ca-diumenge, ca: "Diumenge", es: "Domingo", en: "Sunday", speaker: sign }
+
+  # Menus
+  - { id: ca-pa-tomaquet, ca: "Pa amb tomàquet", es: "Pan con tomate", en: "Bread rubbed with tomato and olive oil", speaker: menu, priority: 1 }
+  - { id: ca-embotits, ca: "Embotits", es: "Embutidos", en: "Cured meats, cold cuts", speaker: menu }
+  - { id: ca-formatges, ca: "Formatges", es: "Quesos", en: "Cheeses", speaker: menu }
+  - { id: ca-amanida, ca: "Amanida", es: "Ensalada", en: "Salad", speaker: menu, priority: 1 }
+  - { id: ca-botifarra, ca: "Botifarra", es: "Butifarra", en: "Catalan pork sausage", speaker: menu }
+  - { id: ca-escalivada, ca: "Escalivada", es: "Escalivada", en: "Roasted peppers, aubergine and onion", speaker: menu, priority: 3 }
+  - { id: ca-crema-catalana, ca: "Crema catalana", es: "Crema catalana", en: "Custard with a burnt sugar top", speaker: menu }
+  - { id: ca-peix, ca: "Peix", es: "Pescado", en: "Fish", speaker: menu, priority: 1 }
+  - { id: ca-carn, ca: "Carn", es: "Carne", en: "Meat", speaker: menu, priority: 1 }
+  - { id: ca-pollastre, ca: "Pollastre", es: "Pollo", en: "Chicken", speaker: menu, priority: 1 }
+  - { id: ca-vedella, ca: "Vedella", es: "Ternera", en: "Beef (veal)", speaker: menu }
+  - { id: ca-porc, ca: "Porc", es: "Cerdo", en: "Pork", speaker: menu }
+  - { id: ca-bolets, ca: "Bolets", es: "Setas", en: "Mushrooms", speaker: menu }
+  - { id: ca-ou, ca: "Ou", es: "Huevo", en: "Egg", speaker: menu }
+  - { id: ca-aigua, ca: "Aigua", es: "Agua", en: "Water", speaker: menu, priority: 1 }
+  - { id: ca-cervesa, ca: "Cervesa", es: "Cerveza", en: "Beer", speaker: menu, priority: 1 }
+  - { id: ca-vi-negre, ca: "Vi negre", es: "Vino tinto", en: "Red wine (lit. black wine)", speaker: menu }
+  - { id: ca-menu-dia, ca: "Menú del dia", es: "Menú del día", en: "Set lunch menu", speaker: menu, priority: 1 }
+  - { id: ca-esmorzar, ca: "Esmorzar", es: "Desayuno / almuerzo", en: "Breakfast, mid-morning snack", speaker: menu }
+  - { id: ca-dinar, ca: "Dinar", es: "Comida", en: "Lunch", speaker: menu }
+  - { id: ca-sopar, ca: "Sopar", es: "Cena", en: "Dinner", speaker: menu }
+
+  # What customers may say
+  - { id: ca-bon-dia, ca: "Bon dia!", es: "¡Buenos días!", en: "Good morning!", speaker: customer, priority: 1 }
+  - { id: ca-bona-tarda, ca: "Bona tarda!", es: "¡Buenas tardes!", en: "Good afternoon!", speaker: customer }
+  - { id: ca-bona-nit, ca: "Bona nit!", es: "¡Buenas noches!", en: "Good night!", speaker: customer }
+  - { id: ca-si-us-plau, ca: "Si us plau", es: "Por favor", en: "Please", speaker: customer, priority: 1 }
+  - { id: ca-gracies, ca: "Gràcies / Merci", es: "Gracias", en: "Thank you", speaker: customer, priority: 1 }
+  - { id: ca-adeu, ca: "Adéu!", es: "¡Adiós!", en: "Goodbye!", speaker: customer }
+  - { id: ca-fins-despres, ca: "Fins després!", es: "¡Hasta luego!", en: "See you later!", speaker: customer }
+  - { id: ca-quant-val, ca: "Quant val?", es: "¿Cuánto cuesta?", en: "How much is it?", speaker: customer }
+  - { id: ca-el-compte, ca: "El compte, si us plau.", es: "La cuenta, por favor.", en: "The bill, please.", speaker: customer, priority: 1 }
+  - { id: ca-tallat, ca: "Un tallat", es: "Un cortado", en: "An espresso with a splash of milk", speaker: customer, priority: 1 }
+  - { id: ca-cafe-llet, ca: "Un cafè amb llet", es: "Un café con leche", en: "A coffee with milk", speaker: customer, priority: 1 }
+  - { id: ca-canya, ca: "Una canya", es: "Una caña", en: "A small draught beer", speaker: customer }
+  - { id: ca-bon-profit, ca: "Bon profit!", es: "¡Que aproveche!", en: "Enjoy your meal!", speaker: customer }

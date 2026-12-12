@@ -1,0 +1,146 @@
+import { useEffect, useState } from 'preact/hooks';
+import { fetchLearners, fetchSnapshot, updateCaptureStatus, type LearnerRow, type Snapshot } from '../lib/remote';
+import { profile } from '../lib/store';
+import { relativeTime } from '../lib/time';
+import type { CaptureRec, CaptureStatus } from '../lib/types';
+import { ProgressView } from '../components/Progress';
+
+function CaptureRow({ c, onChange }: { c: CaptureRec; onChange: (status: CaptureStatus, note?: string) => Promise<void> }) {
+  const [note, setNote] = useState(c.adminNote ?? '');
+  const [busy, setBusy] = useState(false);
+  const act = async (status: CaptureStatus) => {
+    setBusy(true);
+    try {
+      await onChange(status, note.trim() || undefined);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <li style={{ padding: '14px 2px' }} class="stack">
+      <div class="row" style={{ alignItems: 'flex-start' }}>
+        <span class="grow" style={{ flex: 1 }}>
+          <span lang="es" style={{ fontWeight: 650 }}>
+            {c.text}
+          </span>
+          <span class="sub small muted" style={{ display: 'block' }}>
+            {c.context}, {relativeTime(c.createdAt)}
+            {c.guess ? `. She thought: ${c.guess}` : ''}
+          </span>
+        </span>
+        <span class="status">{c.status === 'new' ? 'New' : c.status === 'added' ? 'Added' : 'Done'}</span>
+      </div>
+      <input
+        class="input"
+        placeholder="Reply she will see (optional)"
+        value={note}
+        onInput={(e) => setNote(e.currentTarget.value)}
+      />
+      <div class="row">
+        <button class="btn small" disabled={busy} onClick={() => void act('added')}>
+          Added to the app
+        </button>
+        <button class="btn quiet small" disabled={busy} onClick={() => void act('dismissed')}>
+          Covered in a lesson
+        </button>
+      </div>
+    </li>
+  );
+}
+
+export function Teacher() {
+  const me = profile.value;
+  const [learners, setLearners] = useState<LearnerRow[] | null>(null);
+  const [who, setWho] = useState<string | null>(null);
+  const [snap, setSnap] = useState<Snapshot | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    fetchLearners()
+      .then((list) => {
+        const others = list.filter((l) => l.id !== me?.id && l.role !== 'admin');
+        setLearners(others);
+        if (others[0]) setWho(others[0].id);
+      })
+      .catch((e: Error) => setError(e.message));
+  }, []);
+
+  const load = (id: string) => {
+    setLoading(true);
+    setError(null);
+    fetchSnapshot(id)
+      .then(setSnap)
+      .catch((e: Error) => setError(e.message))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    if (who) load(who);
+  }, [who]);
+
+  const newNotes = snap?.captures.filter((c) => c.status === 'new') ?? [];
+  const oldNotes = snap?.captures.filter((c) => c.status !== 'new') ?? [];
+  const name = learners?.find((l) => l.id === who)?.display_name ?? 'Learner';
+
+  return (
+    <main class="page">
+      <h1>Teacher</h1>
+      {error && (
+        <p class="error" style={{ marginTop: '12px' }}>
+          Couldn't load: {error}. Check the connection and try again.
+        </p>
+      )}
+      {learners && learners.length === 0 && (
+        <p class="muted" style={{ marginTop: '12px' }}>
+          No learner accounts yet. Create her user in Supabase (see the README).
+        </p>
+      )}
+      {learners && learners.length > 1 && (
+        <div class="segmented" style={{ marginTop: '16px' }}>
+          {learners.map((l) => (
+            <button aria-pressed={who === l.id} onClick={() => setWho(l.id)}>
+              {l.display_name ?? l.id.slice(0, 6)}
+            </button>
+          ))}
+        </div>
+      )}
+      {who && (
+        <div class="row" style={{ marginTop: '8px' }}>
+          <p class="muted">{loading ? 'Loading…' : `Showing ${name}'s progress, as of her last sync.`}</p>
+          <span class="spacer" />
+          <button class="btn quiet small" onClick={() => load(who)} disabled={loading}>
+            Refresh
+          </button>
+        </div>
+      )}
+
+      {snap && (
+        <>
+          <section class="section">
+            <h2>Her notes{newNotes.length ? ` (${newNotes.length} new)` : ''}</h2>
+            {snap.captures.length === 0 ? (
+              <p class="muted small">Nothing yet. Notes she writes under "Heard something?" show up here.</p>
+            ) : (
+              <ul class="list">
+                {[...newNotes, ...oldNotes].map((c) => (
+                  <CaptureRow
+                    key={c.id}
+                    c={c}
+                    onChange={async (status, note) => {
+                      await updateCaptureStatus(c.id, status, note);
+                      load(who!);
+                    }}
+                  />
+                ))}
+              </ul>
+            )}
+          </section>
+          <section class="section">
+            <ProgressView cards={snap.cards} events={snap.events} />
+          </section>
+        </>
+      )}
+    </main>
+  );
+}

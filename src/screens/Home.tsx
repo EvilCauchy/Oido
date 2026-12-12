@@ -1,0 +1,111 @@
+import { allItems, packOrder } from '../lib/content';
+import { go } from '../lib/router';
+import { dueCounts, newCountToday } from '../lib/session';
+import { minutesToday, reviewsToday, streak } from '../lib/stats';
+import { cards, events, profile, settings, syncState } from '../lib/store';
+import { relativeTime } from '../lib/time';
+import type { Skill } from '../lib/types';
+import { Book, Headphones, Note } from '../components/icons';
+import { unlockSpeech } from '../lib/speech';
+
+function countsFor(skill: Skill) {
+  return dueCounts({
+    skill,
+    items: allItems,
+    cards: cards.value,
+    settings: settings.value,
+    now: new Date(),
+    newDoneToday: newCountToday(events.value, skill),
+    packOrder,
+  });
+}
+
+function countText(c: ReturnType<typeof countsFor>) {
+  if (c.review === 0 && c.newToday === 0) return 'All done for now';
+  const parts: string[] = [];
+  if (c.review) parts.push(`${c.review} to review`);
+  if (c.newToday) parts.push(`${c.newToday} new`);
+  return parts.join(', ');
+}
+
+export function Home() {
+  const name = profile.value?.displayName ?? '';
+  const listen = countsFor('listen');
+  const read = countsFor('read');
+  const today = reviewsToday(events.value);
+  const mins = minutesToday(events.value);
+  const st = streak(events.value);
+  const sync = syncState.value;
+  const raw = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+  const date = raw.charAt(0).toUpperCase() + raw.slice(1);
+
+  return (
+    <main class="page">
+      <p class="today-date">{date}</p>
+      <h1>Hola{name ? `, ${name}` : ''}</h1>
+
+      <div class="modes">
+        <button
+          class={`mode${listen.review + listen.newToday === 0 ? ' done' : ''}`}
+          onClick={() => {
+            unlockSpeech();
+            go('study/listen');
+          }}
+        >
+          <Headphones />
+          <span class="mode-name">Listen</span>
+          <span class="mode-when">Headphones or sound on. Hear it, then check.</span>
+          <span class="mode-count">{countText(listen)}</span>
+        </button>
+        <button class={`mode${read.review + read.newToday === 0 ? ' done' : ''}`} onClick={() => go('study/read')}>
+          <Book />
+          <span class="mode-name">Read</span>
+          <span class="mode-when">Silent. Words, phrases and Catalan signs.</span>
+          <span class="mode-count">{countText(read)}</span>
+        </button>
+      </div>
+
+      <button
+        class="pad pad-teaser"
+        onClick={() => {
+          unlockSpeech();
+          go('comanda');
+        }}
+      >
+        <span class="pad-head">
+          <span>Mesa 4</span>
+          <span>Pers. 2</span>
+          <span class="pad-no">Nº 0412</span>
+        </span>
+        <span class="hand">2 cañas, 1 clara, bravas…</span>
+        <span class="pad-cta">Take an order: hear it, write the ticket</span>
+      </button>
+
+      <button class="capture-link" onClick={() => go('capture')}>
+        <Note />
+        <span>
+          <b>Heard something you didn't get?</b>
+          <span class="sub small muted" style={{ display: 'block' }}>
+            Write it down and it goes to your lessons.
+          </span>
+        </span>
+      </button>
+
+      <div class="home-foot">
+        <span>{st === 1 ? '1 day streak' : `${st} day streak`}</span>
+        <span>
+          {today} cards today{mins ? `, about ${mins} min` : ''}
+        </span>
+        <span>
+          {sync.status === 'local'
+            ? 'Demo mode: not saved online'
+            : sync.status === 'offline'
+              ? `Offline, ${sync.pending} waiting to sync`
+              : sync.status === 'error'
+                ? 'Sync problem, see Settings'
+                : `Synced ${relativeTime(sync.last)}`}
+        </span>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,236 @@
+# The order-pad drill: hear an order, write the ticket.
+#
+# menu:   what can go on the ticket (group: coffee, drink or food)
+# mods:   extras a line can have, and which groups they apply to
+# orders: level 1 (one or two things), 2 (extras, two people), 3 (fast, changes of mind)
+#         ticket lines: item, qty (default 1), mods (default none)
+
+comanda:
+  menu:
+    - { id: cafe-solo, label: "Café solo", en: "Espresso", group: coffee }
+    - { id: cortado, label: "Cortado", en: "Espresso with a splash of milk", group: coffee }
+    - { id: cafe-con-leche, label: "Café con leche", en: "Coffee with milk", group: coffee }
+    - { id: americano, label: "Americano", en: "Americano", group: coffee }
+    - { id: te, label: "Té", en: "Tea", group: coffee }
+    - { id: manzanilla, label: "Manzanilla", en: "Chamomile tea", group: coffee }
+    - { id: cana, label: "Caña", en: "Small draught beer", group: drink }
+    - { id: tercio, label: "Tercio", en: "Bottle of beer (33 cl)", group: drink }
+    - { id: clara, label: "Clara", en: "Beer with lemon soda", group: drink }
+    - { id: tinto-verano, label: "Tinto de verano", en: "Red wine with lemon soda", group: drink }
+    - { id: copa-tinto, label: "Copa de tinto", en: "Glass of red wine", group: drink }
+    - { id: copa-blanco, label: "Copa de blanco", en: "Glass of white wine", group: drink }
+    - { id: vermut, label: "Vermut", en: "Vermouth", group: drink }
+    - { id: zumo, label: "Zumo de naranja", en: "Orange juice", group: drink }
+    - { id: agua, label: "Agua", en: "Still water", group: drink }
+    - { id: agua-gas, label: "Agua con gas", en: "Sparkling water", group: drink }
+    - { id: coca-cola, label: "Coca-Cola", en: "Coca-Cola", group: drink }
+    - { id: cruasan, label: "Cruasán", en: "Croissant", group: food }
+    - { id: napolitana, label: "Napolitana", en: "Chocolate pastry", group: food }
+    - { id: tostada, label: "Tostada con tomate", en: "Toast with tomato", group: food }
+    - { id: pincho-tortilla, label: "Pincho de tortilla", en: "Slice of Spanish omelette", group: food }
+    - { id: bocadillo-jamon, label: "Bocadillo de jamón", en: "Ham baguette", group: food }
+    - { id: bocadillo-tortilla, label: "Bocadillo de tortilla", en: "Omelette baguette", group: food }
+    - { id: bravas, label: "Bravas", en: "Spicy potatoes", group: food }
+    - { id: croquetas, label: "Croquetas", en: "Croquettes", group: food }
+    - { id: calamares, label: "Calamares", en: "Fried squid", group: food }
+    - { id: pan-tomate, label: "Pan con tomate", en: "Bread with tomato", group: food }
+    - { id: aceitunas, label: "Aceitunas", en: "Olives", group: food }
+
+  mods:
+    - { id: descafeinado, label: "descafeinado", en: "decaf", groups: [coffee] }
+    - { id: avena, label: "leche de avena", en: "oat milk", groups: [coffee] }
+    - { id: sin-lactosa, label: "sin lactosa", en: "lactose-free milk", groups: [coffee] }
+    - { id: templado, label: "templado", en: "lukewarm", groups: [coffee] }
+    - { id: en-vaso, label: "en vaso", en: "in a glass", groups: [coffee] }
+    - { id: con-hielo, label: "con hielo", en: "with ice", groups: [coffee, drink] }
+    - { id: sin-hielo, label: "sin hielo", en: "no ice", groups: [drink] }
+    - { id: del-tiempo, label: "del tiempo", en: "room temperature", groups: [drink] }
+    - { id: fria, label: "fría", en: "cold", groups: [drink] }
+    - { id: zero, label: "Zero", en: "sugar-free", groups: [drink] }
+    - { id: media, label: "media ración", en: "half portion", groups: [food] }
+    - { id: sin-cebolla, label: "sin cebolla", en: "no onion", groups: [food] }
+    - { id: para-llevar, label: "para llevar", en: "to take away", groups: [coffee, drink, food] }
+
+  orders:
+    # Level 1
+    - id: o1-cafe-leche
+      level: 1
+      es: "Un café con leche, por favor."
+      en: "A coffee with milk, please."
+      ticket: [{ item: cafe-con-leche }]
+
+    - id: o1-cana
+      level: 1
+      es: "Ponme una caña."
+      en: "Give me a small beer."
+      ticket: [{ item: cana }]
+
+    - id: o1-dos-cortados
+      level: 1
+      es: "Dos cortados, por favor."
+      en: "Two cortados, please."
+      ticket: [{ item: cortado, qty: 2 }]
+
+    - id: o1-solo-zumo
+      level: 1
+      es: "Un café solo y un zumo de naranja."
+      en: "An espresso and an orange juice."
+      ticket: [{ item: cafe-solo }, { item: zumo }]
+
+    - id: o1-clara-aceitunas
+      level: 1
+      es: "Una clara y unas aceitunas."
+      en: "A shandy and some olives."
+      ticket: [{ item: clara }, { item: aceitunas }]
+
+    - id: o1-agua-gas
+      level: 1
+      es: "¿Me pones un agua con gas?"
+      en: "Can I get a sparkling water?"
+      ticket: [{ item: agua-gas }]
+
+    - id: o1-tres-canas
+      level: 1
+      es: "Tres cañas, porfa."
+      en: "Three small beers, please."
+      ticket: [{ item: cana, qty: 3 }]
+
+    - id: o1-tinto-cola
+      level: 1
+      es: "Un tinto de verano y una Coca-Cola."
+      en: "A tinto de verano and a Coca-Cola."
+      ticket: [{ item: tinto-verano }, { item: coca-cola }]
+
+    - id: o1-te-cruasan
+      level: 1
+      es: "Un té y un cruasán."
+      en: "A tea and a croissant."
+      ticket: [{ item: te }, { item: cruasan }]
+
+    - id: o1-bravas
+      level: 1
+      es: "Una de bravas, por favor."
+      en: "A portion of bravas, please."
+      ticket: [{ item: bravas }]
+
+    # Level 2
+    - id: o2-canas-clara-bravas
+      level: 2
+      es: "Ponme dos cañas y una clara, y para picar unas bravas."
+      en: "Two small beers and a shandy, and some bravas to nibble."
+      ticket: [{ item: cana, qty: 2 }, { item: clara }, { item: bravas }]
+
+    - id: o2-avena-descafeinado
+      level: 2
+      es: "Un café con leche de avena y un cortado descafeinado."
+      en: "A coffee with oat milk and a decaf cortado."
+      ticket: [{ item: cafe-con-leche, mods: [avena] }, { item: cortado, mods: [descafeinado] }]
+
+    - id: o2-agua-tiempo-tinto
+      level: 2
+      es: "Una botella de agua del tiempo y una copa de tinto."
+      en: "A bottle of room-temperature water and a glass of red."
+      ticket: [{ item: agua, mods: [del-tiempo] }, { item: copa-tinto }]
+
+    - id: o2-zero-sin-hielo
+      level: 2
+      es: "Una Coca-Cola Zero sin hielo, por favor."
+      en: "A Coke Zero with no ice, please."
+      ticket: [{ item: coca-cola, mods: [zero, sin-hielo] }]
+
+    - id: o2-para-ella
+      level: 2
+      es: "Para mí un americano, y para ella un café con leche sin lactosa."
+      en: "An americano for me, and a lactose-free coffee with milk for her."
+      ticket: [{ item: americano }, { item: cafe-con-leche, mods: [sin-lactosa] }]
+
+    - id: o2-tortilla-cebolla
+      level: 2
+      es: "Dos pinchos de tortilla, uno de ellos sin cebolla."
+      en: "Two slices of tortilla, one of them without onion."
+      ticket: [{ item: pincho-tortilla }, { item: pincho-tortilla, mods: [sin-cebolla] }]
+
+    - id: o2-media-croquetas
+      level: 2
+      es: "Media de croquetas y una de calamares."
+      en: "A half portion of croquettes and a portion of squid."
+      ticket: [{ item: croquetas, mods: [media] }, { item: calamares }]
+
+    - id: o2-cortado-llevar
+      level: 2
+      es: "Un cortado para llevar y una napolitana."
+      en: "A cortado to take away and a chocolate pastry."
+      ticket: [{ item: cortado, mods: [para-llevar] }, { item: napolitana }]
+
+    - id: o2-vermuts
+      level: 2
+      es: "Tres vermuts y unas aceitunas, por favor."
+      en: "Three vermouths and some olives, please."
+      ticket: [{ item: vermut, qty: 3 }, { item: aceitunas }]
+
+    - id: o2-tostada-vaso
+      level: 2
+      es: "Una tostada con tomate y un café con leche en vaso."
+      en: "Toast with tomato and a coffee with milk in a glass."
+      ticket: [{ item: tostada }, { item: cafe-con-leche, mods: [en-vaso] }]
+
+    # Level 3
+    - id: o3-uno-descafeinado
+      level: 3
+      es: "A ver... dos cafés con leche, uno de ellos descafeinado, y un zumo de naranja."
+      en: "Let's see... two coffees with milk, one of them decaf, and an orange juice."
+      ticket: [{ item: cafe-con-leche }, { item: cafe-con-leche, mods: [descafeinado] }, { item: zumo }]
+
+    - id: o3-cambio-tercios
+      level: 3
+      es: "Ponme un tercio y una copa de blanco... no, mejor dos tercios y ya está."
+      en: "A bottle of beer and a glass of white... no, actually two bottles and that's it."
+      ticket: [{ item: tercio, qty: 2 }]
+
+    - id: o3-somos-cuatro
+      level: 3
+      es: "Somos cuatro: dos cañas, un tinto de verano y un agua con gas. Ah, y unas bravas para compartir."
+      en: "There are four of us: two beers, a tinto de verano and a sparkling water. Oh, and bravas to share."
+      ticket: [{ item: cana, qty: 2 }, { item: tinto-verano }, { item: agua-gas }, { item: bravas }]
+
+    - id: o3-bocadillos
+      level: 3
+      es: "Para mí un bocadillo de jamón, y para él uno de tortilla. Y de beber, dos cañas."
+      en: "A ham baguette for me and an omelette one for him. And two beers to drink."
+      ticket: [{ item: bocadillo-jamon }, { item: bocadillo-tortilla }, { item: cana, qty: 2 }]
+
+    - id: o3-otra-ronda
+      level: 3
+      es: "¿Nos pones otra ronda? Lo mismo: tres cañas y un vermut."
+      en: "Another round, please? The same: three beers and a vermouth."
+      ticket: [{ item: cana, qty: 3 }, { item: vermut }]
+
+    - id: o3-americano-hielo
+      level: 3
+      es: "Un americano con hielo, pero en vaso, y un té."
+      en: "An iced americano, in a glass, and a tea."
+      ticket: [{ item: americano, mods: [con-hielo, en-vaso] }, { item: te }]
+
+    - id: o3-calamares-pan
+      level: 3
+      es: "Una de calamares, media de croquetas y un pan con tomate."
+      en: "A portion of squid, a half portion of croquettes and bread with tomato."
+      ticket: [{ item: calamares }, { item: croquetas, mods: [media] }, { item: pan-tomate }]
+
+    - id: o3-cortados-mix
+      level: 3
+      es: "Un cortado templado, un café solo y otro cortado, pero descafeinado."
+      en: "A lukewarm cortado, an espresso and another cortado, but decaf."
+      ticket: [{ item: cortado, mods: [templado] }, { item: cafe-solo }, { item: cortado, mods: [descafeinado] }]
+
+    - id: o3-copas-agua-fria
+      level: 3
+      es: "Dos copas de tinto y una de blanco. Y una botella de agua fría, por favor."
+      en: "Two glasses of red and one of white. And a bottle of cold water, please."
+      ticket: [{ item: copa-tinto, qty: 2 }, { item: copa-blanco }, { item: agua, mods: [fria] }]
+
+    - id: o3-napolitanas
+      level: 3
+      es: "Un zumo de naranja, dos cruasanes y... ¿tenéis napolitanas de chocolate? Vale, pues una también."
+      en: "An orange juice, two croissants and... do you have chocolate pastries? OK, one of those too."
+      ticket: [{ item: zumo }, { item: cruasan, qty: 2 }, { item: napolitana }]

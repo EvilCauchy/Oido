@@ -1,0 +1,75 @@
+# Oído
+
+Hospitality Spanish for Barcelona: a phone web app with listening and reading practice, an order-pad drill, and shared progress between learner and teacher.
+
+Live at **https://evilcauchy.github.io/Oido/** once GitHub Pages is switched on (setup step 4 below).
+
+## What's in it
+
+- **Listen** and **Read** sessions with spaced repetition (FSRS). Each item is tracked separately for reading and listening, so a word she can read but doesn't catch by ear stays visible.
+- **Sort a pack**: a quick know / not sure / new pass, so she isn't drilled on what she already knows.
+- **Mastered**: hides an item from reading practice. It still appears in listening, and gets a spot check after 60 days (then 120, 240…). A miss puts it back into practice.
+- **Take the order**: hear a customer order and write the ticket. Three levels, graded line by line. It also has a read-only mode for when she can't use sound.
+- **Heard something?** She writes down what she didn't understand at work. It appears on the teacher page, where you can reply.
+- **Progress**: streak, daily activity, how much she's remembering, pack progress, most-missed items, and "known on paper, missed by ear". She sees her own page, and the **Teacher** tab shows you hers.
+- **Works offline.** Progress is saved on the phone first and synced to Supabase when there's a connection.
+
+## Setup (once)
+
+1. **Supabase database.** Open your project, go to **SQL Editor > New query**, paste all of [`supabase/setup.sql`](supabase/setup.sql) and press **Run**.
+2. **Users.** Go to **Authentication > Users > Add user > Create new user**. Create one user for you and one for her, each with an email and a password, and tick **Auto Confirm User**.
+3. **Make yourself the teacher.** Back in the SQL Editor, run the two `update` lines at the bottom of `setup.sql` with the real emails and names filled in. The name you set is the one the app greets her with.
+4. **Turn off public sign-ups**, so nobody else can register. In Supabase, open **Authentication > Sign In / Providers** and switch off **Allow new users to sign up**. Menu names in Supabase change from time to time; look for the sign-up setting under Authentication.
+5. **GitHub Pages.** In the repo, open **Settings > Pages** and set **Source** to **GitHub Actions**. Then open the **Actions** tab and re-run the latest **Deploy** run, or push any change.
+6. **On her iPhone,** open the site in Safari, tap **Share > Add to Home Screen**, and open it from there. Home-screen apps keep their data. A site that's only opened in Safari can lose stored data after a week of not being used.
+
+## Editing content
+
+All content is in [`content/`](content/), one YAML file per pack. You can edit it in GitHub's web editor (press `.` on the repo page, or the pencil icon on a file). Every commit rebuilds the site within a couple of minutes, and her phone shows **Update** the next time she opens the app.
+
+```yaml
+  - id: cb-cortado              # never change an id once it's live: progress is saved against it
+    es: "Un {cortado}, por favor."   # {braces} mark the key word for fill-the-gap cards
+    en: "An espresso with a splash of milk, please."
+    speaker: customer           # you, customer, manager, kitchen, colleague, interviewer, sign, menu
+    priority: 1                 # 1 = learn first, 2 = normal (default), 3 = later
+    note: "Optional tip shown after the answer."
+```
+
+- **Fixing text** (spelling, a better translation): just edit `es` / `en`. Progress is kept.
+- **Removing an item**: delete it. Old progress for it is ignored.
+- **A new pack**: copy a file, change its `id`, `title`, `description` and `order`. Lesson packs work the same way, for example `content/10-lesson-dec-20.yaml`.
+- **Catalan reading items** use `ca:` for the Catalan, plus `es:` and `en:` for the answer. They never appear in listening.
+- **Order-pad drill**: `content/comanda.yaml` has the menu, the extras, and the orders.
+- If you make a mistake (a duplicate id, a missing field, an unclosed brace), the **Deploy** run fails with a message naming the file and item, and the live app stays on the last good version.
+
+## Audio
+
+For now the app uses the iPhone's built-in Spanish (Spain) voice. Settings has a voice picker and speed control, plus a tip for downloading a better "Enhanced" voice.
+
+To use recorded or generated audio instead, put a file named after the item's id into `public/audio/` (for example `public/audio/cb-cortado.mp3`, or `o2-vermuts.mp3` for an order). The app uses a file whenever one exists and falls back to the phone's voice otherwise. Files are cached for offline use after the first play.
+
+## Running locally
+
+```sh
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # content check + type check + tests + production build
+```
+
+Add `?demo` to the address (for example `http://localhost:5173/?demo`) to try the app without an account. Nothing is saved online in demo mode. Open Settings > Sign out to leave it.
+
+## Keeping the free database awake
+
+Supabase pauses free projects after about a week of low activity. Daily use prevents that, and the **Keep database awake** workflow also pings it every three days. GitHub stops scheduled workflows in a repo that has had no commits for 60 days. If that happens, the Actions tab shows a button to turn it back on. If the project does get paused, open the Supabase dashboard and press **Resume project**. Nothing is lost, and the app keeps working offline until it's back.
+
+## Structure
+
+```
+content/          the Spanish: one YAML file per pack, plus comanda.yaml
+scripts/          build-content.mjs checks and compiles content
+src/lib/          scheduling, sessions, sync, speech, stats (no UI)
+src/screens/      one file per screen
+supabase/         setup.sql: tables and access rules
+tests/            unit tests for scheduling, grading and stats
+```

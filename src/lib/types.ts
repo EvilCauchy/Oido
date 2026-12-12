@@ -1,0 +1,139 @@
+export type Speaker = 'you' | 'customer' | 'manager' | 'kitchen' | 'colleague' | 'interviewer' | 'sign' | 'menu';
+
+export interface Item {
+  id: string;
+  pack: string;
+  /** Spanish. Words in {braces} are the key words used for fill-the-gap cards. */
+  es: string;
+  en: string;
+  /** Catalan, for reading-only items. */
+  ca?: string;
+  note?: string;
+  speaker?: Speaker;
+  /** Text for the voice, if it should differ from `es`. */
+  say?: string;
+  priority: 1 | 2 | 3;
+  listen: boolean;
+  cloze: boolean;
+  idx: number;
+}
+
+export interface Pack {
+  id: string;
+  title: string;
+  description: string;
+  order: number;
+  items: string[];
+}
+
+export type MenuGroup = 'coffee' | 'drink' | 'food';
+
+export interface MenuItem {
+  id: string;
+  label: string;
+  en: string;
+  group: MenuGroup;
+}
+
+export interface Modifier {
+  id: string;
+  label: string;
+  en: string;
+  groups: MenuGroup[];
+}
+
+export interface TicketLine {
+  item: string;
+  qty: number;
+  mods: string[];
+}
+
+export interface Order {
+  id: string;
+  level: 1 | 2 | 3;
+  es: string;
+  en: string;
+  ticket: TicketLine[];
+}
+
+export interface Content {
+  version: string;
+  packs: Pack[];
+  items: Record<string, Item>;
+  comanda: { menu: MenuItem[]; mods: Modifier[]; orders: Order[] };
+}
+
+export type Skill = 'read' | 'listen';
+
+/** A ts-fsrs Card with dates stored as ISO strings. */
+export interface StoredFsrs {
+  due: string;
+  stability: number;
+  difficulty: number;
+  elapsed_days: number;
+  scheduled_days: number;
+  learning_steps: number;
+  reps: number;
+  lapses: number;
+  state: number;
+  last_review?: string;
+}
+
+export interface CardState {
+  fsrs?: StoredFsrs;
+  /** Marked as already known: hidden from reading practice, checked again later. */
+  mastered?: boolean;
+  masteredAt?: string;
+  checkDue?: string;
+  checkGapDays?: number;
+  triage?: 'know' | 'unsure' | 'new';
+}
+
+export interface CardRec extends CardState {
+  key: string;
+  itemId: string;
+  skill: Skill;
+  updatedAt: string;
+  dirty: 0 | 1;
+}
+
+export type EventKind = 'review' | 'triage' | 'mastered' | 'unmastered' | 'comanda';
+
+export interface EventRec {
+  id: string;
+  ts: string;
+  kind: EventKind;
+  itemId?: string;
+  skill?: string;
+  data: Record<string, unknown>;
+  synced: 0 | 1;
+}
+
+export type CaptureStatus = 'new' | 'added' | 'dismissed';
+
+export interface CaptureRec {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  text: string;
+  context: string;
+  guess?: string;
+  status: CaptureStatus;
+  adminNote?: string;
+  synced: 0 | 1;
+}
+
+export interface Settings {
+  voiceURI?: string;
+  rate: number;
+  newPerDay: number;
+  sessionSize: number;
+  inactivePacks: string[];
+}
+
+export interface Profile {
+  id: string;
+  email: string;
+  displayName: string;
+  role: 'learner' | 'admin';
+}

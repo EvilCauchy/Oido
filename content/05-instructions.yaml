@@ -1,0 +1,233 @@
+id: instructions
+title: Manager and kitchen
+description: Instructions, kitchen calls and shift talk. Mostly commands.
+order: 5
+items:
+  # Tasks
+  - id: in-limpia-mesa
+    es: "{Limpia} la mesa cuatro."
+    en: "Clean table four."
+    speaker: manager
+    priority: 1
+
+  - id: in-monta-mesa
+    es: "{Monta} la mesa seis para cuatro personas."
+    en: "Set table six for four people."
+    speaker: manager
+    priority: 1
+    note: "Montar una mesa = to set a table."
+
+  - id: in-recoge-terraza
+    es: "{Recoge} la terraza."
+    en: "Clear the terrace."
+    speaker: manager
+    priority: 1
+
+  - id: in-repon
+    es: "{Repón} las servilletas."
+    en: "Restock the napkins."
+    speaker: manager
+    priority: 1
+    note: "From reponer, to restock."
+
+  - id: in-saca-vasos
+    es: "{Saca} los vasos del lavavajillas."
+    en: "Take the glasses out of the dishwasher."
+    speaker: manager
+
+  - id: in-friega-vasos
+    es: "{Friega} los vasos."
+    en: "Wash the glasses."
+    speaker: manager
+
+  - id: in-barre-friega
+    es: "{Barre} y luego friega el suelo."
+    en: "Sweep and then mop the floor."
+    speaker: manager
+    note: "Fregar el suelo = to mop. Fregar los platos = to wash up."
+
+  - id: in-lleva-mesa
+    es: "{Lleva} esto a la mesa tres."
+    en: "Take this to table three."
+    speaker: manager
+    priority: 1
+
+  - id: in-llevaselo
+    es: "{Llévaselo} a la mesa dos."
+    en: "Take it to (them at) table two."
+    speaker: manager
+    priority: 1
+    note: "Lleva + se (to them) + lo (it), all in one word."
+
+  - id: in-pasame
+    es: "{Pásame} la bandeja."
+    en: "Pass me the tray."
+    speaker: colleague
+
+  - id: in-traeme-hielo
+    es: "{Tráeme} más hielo."
+    en: "Bring me more ice."
+    speaker: colleague
+
+  - id: in-toma-nota
+    es: "{Toma} nota a la mesa cinco."
+    en: "Take table five's order."
+    speaker: manager
+    priority: 1
+    note: "Tomar nota = to take an order."
+
+  - id: in-atiende-barra
+    es: "{Atiende} la barra un momento."
+    en: "Cover the bar for a moment."
+    speaker: manager
+
+  - id: in-cambia-barril
+    es: "Hay que cambiar el {barril}."
+    en: "The keg needs changing."
+    speaker: colleague
+    note: "Hay que + verb = it's necessary to..."
+
+  - id: in-cobra-ocho
+    es: "{Cóbrale} a la mesa ocho."
+    en: "Take payment from table eight."
+    speaker: manager
+
+  - id: in-no-olvides
+    es: "No te olvides de {fichar}."
+    en: "Don't forget to clock in."
+    speaker: manager
+
+  - id: in-cierras
+    es: "Hoy {cierras} tú."
+    en: "You're closing today."
+    speaker: manager
+
+  - id: in-caja
+    es: "Hay que {cuadrar} la caja."
+    en: "We need to balance the till."
+    speaker: manager
+
+  - id: in-delantal
+    es: "{Ponte} el delantal."
+    en: "Put your apron on."
+    speaker: manager
+
+  - id: in-prisa
+    es: "¡Date {prisa}!"
+    en: "Hurry up!"
+    speaker: manager
+    priority: 1
+
+  - id: in-tranquila
+    es: "{Tranquila}, no pasa nada."
+    en: "Don't worry, it's fine."
+    speaker: manager
+
+  - id: in-no-toques
+    es: "No {toques} eso, quema."
+    en: "Don't touch that, it's hot."
+    speaker: colleague
+
+  - id: in-cuando-acabes
+    es: "Cuando {acabes}, ven a la barra."
+    en: "When you finish, come to the bar."
+    speaker: manager
+
+  # Kitchen calls
+  - id: in-marchando
+    es: "¡{Marchando}!"
+    en: "Coming right up! / Order going in!"
+    speaker: kitchen
+    priority: 1
+
+  - id: in-marchando-bravas
+    es: "¡Marchando dos de {bravas}!"
+    en: "Two bravas, coming up!"
+    speaker: kitchen
+    priority: 1
+
+  - id: in-oido
+    es: "¡{Oído}!"
+    en: "Heard! / Got it!"
+    speaker: kitchen
+    priority: 1
+    note: "Say it back when the kitchen calls an order to you."
+
+  - id: in-sale-cuatro
+    es: "¡{Sale} la de la cuatro!"
+    en: "Table four's food is ready!"
+    speaker: kitchen
+    priority: 1
+    note: "Sale = it's going out. Go and take it to the table."
+
+  - id: in-ojo-quema
+    es: "¡{Ojo}, que quema!"
+    en: "Careful, it's hot!"
+    speaker: kitchen
+    priority: 1
+    note: "¡Ojo! = watch out!"
+
+  - id: in-detras
+    es: "¡Cuidado, voy {detrás}!"
+    en: "Careful, behind you!"
+    speaker: colleague
+
+  - id: in-marcha-segundos
+    es: "{Marcha} los segundos de la cinco."
+    en: "Fire the mains for table five."
+    speaker: you
+    note: "Tells the kitchen the table is ready for the next course."
+
+  - id: in-ha-salido
+    es: "¿Ha {salido} ya lo de la ocho?"
+    en: "Has table eight's food gone out yet?"
+    speaker: kitchen
+
+  - id: in-falta-pan
+    es: "{Falta} el pan de la dos."
+    en: "Table two is missing their bread."
+    speaker: colleague
+
+  - id: in-espera-segundo
+    es: "La siete está {esperando} el segundo."
+    en: "Table seven is waiting for their main course."
+    speaker: you
+
+  - id: in-para-que-mesa
+    es: "¿Para qué {mesa} es?"
+    en: "Which table is it for?"
+    speaker: you
+    priority: 1
+
+  # Shifts
+  - id: in-entras-ocho
+    es: "Mañana {entras} a las ocho."
+    en: "Tomorrow you start at eight."
+    speaker: manager
+    priority: 1
+
+  - id: in-turno-tarde
+    es: "Hoy tienes turno de {tarde}."
+    en: "Today you're on the afternoon-evening shift."
+    speaker: manager
+
+  - id: in-cubrir
+    es: "¿Puedes {cubrir} el turno del sábado?"
+    en: "Can you cover Saturday's shift?"
+    speaker: manager
+
+  - id: in-descanso
+    es: "Tienes media hora de {descanso}."
+    en: "You have a half-hour break."
+    speaker: manager
+
+  - id: in-dia-libre
+    es: "Tu día {libre} es el lunes."
+    en: "Your day off is Monday."
+    speaker: manager
+
+  - id: in-cuadrante
+    es: "Mira el {cuadrante} de la semana."
+    en: "Check the weekly rota."
+    speaker: manager
+    note: "El cuadrante = the shift schedule."

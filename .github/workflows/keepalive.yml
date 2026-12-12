@@ -1,0 +1,25 @@
+# Supabase pauses free projects after about a week with little database
+# activity. This pings the database every three days so a quiet week (or a
+# holiday) doesn't pause it. The URL and key are the same public ones the
+# app itself uses.
+name: Keep database awake
+
+on:
+  schedule:
+    - cron: '23 7 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl --fail --silent --show-error -X POST \
+            "https://uwmlrapfohrxpxpmkvjg.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_kJSEkEK5zln-u7XOBkq68A_7oi3TUu-" \
+            -H "Content-Type: application/json" \
+            -d '{}'
