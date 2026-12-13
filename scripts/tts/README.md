@@ -33,6 +33,7 @@ Saved voices go to `voices/` and `voices.yaml`, which is exactly what the batch 
 - **Encoding in the background.** mp3 files are made while the GPU works on the next batch.
 - **Laptop power.** Keep it plugged in and on the best-performance power mode. On battery, the GPU runs much slower.
 - **Don't run the Voice Lab during a batch.** Both use the same GPU.
+- **Fast path.** For every audio frame, the model fills in the rest of the frame with about 15 tiny steps, each run through Hugging Face's general-purpose `generate()`, which adds bookkeeping and makes the CPU wait for the GPU every step. The fast path does the same steps, with the same sampling, in a plain loop. Option 7 in `run.bat` (`diagnose.py`) checks on your GPU that it picks exactly the same codes, times both, and switches it on if it's faster (it saves `fast-path-ok.txt`; delete that file to switch it off). It also logs the power state and decoder time to `diagnose-log.txt`.
 - `--size 0.6B` is faster again, with somewhat lower quality.
 
 Each run prints its speed (how many times faster than real time) and the peak GPU memory, so you can compare settings.

@@ -32,6 +32,7 @@ import generate_audio as ga  # noqa: E402
 
 FAKE = os.environ.get("OIDO_LAB_FAKE") == "1"
 VOICES_YAML = HERE / "voices.yaml"
+LAB_LOG = HERE / "lab.log"
 MAX_CLONE_SECONDS = 15
 SPEAKER_ROLES = ["you", "customer", "manager", "interviewer", "kitchen", "colleague", "default"]
 ROLE_LABELS = {
@@ -159,19 +160,11 @@ def speak_many(names: list[str], text: str):
     return [(sr, np.asarray(w, dtype=np.float32)) for w in wavs]
 
 
-_whisper = None
+_whisper = ga.Whisper()
 
 
 def transcribe(path: str) -> str:
-    global _whisper
-    if FAKE:
-        return "Hola, esto es una prueba de grabación para clonar una voz."
-    if _whisper is None:
-        from faster_whisper import WhisperModel
-
-        _whisper = WhisperModel("large-v3", device="cuda", compute_type="float16")
-    segments, _ = _whisper.transcribe(path, language="es", beam_size=5)
-    return " ".join(s.text.strip() for s in segments).strip()
+    return _whisper.transcribe(path)
 
 
 # ---------------------------------------------------------------------------
@@ -331,13 +324,21 @@ def build():
     import gradio as gr
 
     def safe(fn):
-        """Show problems as a message on the page instead of a stack trace."""
+        """Shows problems as a message on the page, and logs unexpected ones to lab.log."""
 
         def wrapped(*a):
             try:
                 return fn(*a)
             except ValueError as e:
                 raise gr.Error(str(e))
+            except Exception as e:  # noqa: BLE001
+                import datetime
+                import traceback
+
+                with LAB_LOG.open("a", encoding="utf-8") as fh:
+                    fh.write(f"\n--- {datetime.datetime.now():%Y-%m-%d %H:%M:%S} {fn.__name__}\n")
+                    fh.write(traceback.format_exc())
+                raise gr.Error(f"{type(e).__name__}: {e} (details in scripts/tts/lab.log)")
 
         return wrapped
 

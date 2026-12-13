@@ -6,5 +6,10 @@ src/generated/
 scripts/tts/check-report.txt
 scripts/tts/setup-log.txt
 scripts/tts/last-run.log
+scripts/tts/lab.log
+scripts/tts/diagnose-log.txt
+scripts/tts/diagnose-*.wav
+scripts/tts/fast-path-ok.txt
+scripts/tts/batch-size.txt
 __pycache__/
 .DS_Store

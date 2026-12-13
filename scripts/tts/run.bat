@@ -37,7 +37,9 @@ echo   3. Try 10 lines
 echo   4. Generate all new or changed lines, then check them with Whisper
 echo   5. Find the fastest batch size for this GPU (takes a few minutes)
 echo   6. Show what would be generated, without generating
-choice /c 123456 /n /m "Choose 1 to 6: "
+echo   7. Check why generation is slow, and switch on the fast path if it's safe
+choice /c 1234567 /n /m "Choose 1 to 7: "
+if errorlevel 7 python scripts\tts\diagnose.py & goto :end
 if errorlevel 6 python scripts\tts\generate_audio.py --dry-run & goto :end
 if errorlevel 5 python scripts\tts\generate_audio.py --benchmark & goto :end
 if errorlevel 4 python scripts\tts\generate_audio.py --check & goto :end

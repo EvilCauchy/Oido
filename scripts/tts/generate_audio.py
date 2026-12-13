@@ -46,6 +46,7 @@ STATE_FILE = HERE / "generated.json"
 REPORT_FILE = HERE / "check-report.txt"
 LOG_FILE = HERE / "last-run.log"
 BATCH_FILE = HERE / "batch-size.txt"  # written by --benchmark
+FAST_FILE = HERE / "fast-path-ok.txt"  # written by diagnose.py once the fast path is verified
 
 FAKE = os.environ.get("OIDO_LAB_FAKE") == "1"  # beeps instead of a model, for testing without a GPU
 
@@ -157,7 +158,15 @@ class FakeModel:
         return [self._beep(t, max_new_tokens) for t in texts], self.sr
 
 
-def load_model(name: str, attn: str):
+def fast_path_enabled() -> bool:
+    """The fast path is used once diagnose.py has checked it on this machine (or OIDO_FAST=1)."""
+    flag = os.environ.get("OIDO_FAST")
+    if flag is not None:
+        return flag == "1"
+    return FAST_FILE.exists()
+
+
+def load_model(name: str, attn: str, fast: bool | None = None):
     if FAKE:
         print(f"Loading {name} (fake) …", flush=True)
         return FakeModel()
@@ -168,7 +177,78 @@ def load_model(name: str, attn: str):
     if attn != "auto":
         kwargs["attn_implementation"] = attn
     print(f"Loading {name} …", flush=True)
-    return Qwen3TTSModel.from_pretrained(name, **kwargs)
+    model = Qwen3TTSModel.from_pretrained(name, **kwargs)
+    if fast if fast is not None else fast_path_enabled():
+        set_fast_path(model, True)
+        print("Fast path on.", flush=True)
+    return model
+
+
+# ---------------------------------------------------------------------------
+# Fast path
+#
+# For every audio frame, Qwen3-TTS fills in the frame's remaining codebooks by
+# calling Hugging Face generate() on a small "code predictor": about 15 tiny
+# steps, each with generate()'s bookkeeping and a GPU-to-CPU sync. That
+# overhead, not the GPU maths, is most of the time. The loop below does the
+# same steps with the same sampling, without the bookkeeping or syncs.
+# ---------------------------------------------------------------------------
+
+
+def _pick_tokens(logits, do_sample, top_k, top_p, temperature):
+    import torch
+
+    logits = logits.float()
+    if not do_sample:
+        return logits.argmax(dim=-1)
+    if temperature and temperature != 1.0:
+        logits = logits / temperature
+    if top_k and top_k > 0:
+        kth = torch.topk(logits, min(int(top_k), logits.shape[-1]), dim=-1).values[..., -1:]
+        logits = logits.masked_fill(logits < kth, float("-inf"))
+    if top_p is not None and top_p < 1.0:
+        sorted_logits, order = torch.sort(logits, descending=True)
+        cumulative = sorted_logits.softmax(dim=-1).cumsum(dim=-1)
+        drop = cumulative > top_p
+        drop[..., 1:] = drop[..., :-1].clone()
+        drop[..., 0] = False
+        logits = logits.scatter(-1, order, sorted_logits.masked_fill(drop, float("-inf")))
+    return torch.multinomial(logits.softmax(dim=-1), 1).squeeze(-1)
+
+
+def set_fast_path(model, on: bool) -> None:
+    """Swaps the code predictor's generate() for a lean loop (on) or back (off)."""
+    from types import SimpleNamespace
+
+    import torch
+    from transformers import DynamicCache
+
+    cp = model.model.talker.code_predictor
+    if not hasattr(cp, "_oido_original_generate"):
+        cp._oido_original_generate = cp.generate
+    original = cp._oido_original_generate
+    if not on:
+        cp.generate = original
+        return
+
+    @torch.no_grad()
+    def fast_generate(inputs_embeds=None, max_new_tokens=None, do_sample=True, top_k=50, top_p=1.0,
+                      temperature=0.9, **kwargs):
+        if inputs_embeds is None or not max_new_tokens or kwargs.get("input_ids") is not None:
+            return original(inputs_embeds=inputs_embeds, max_new_tokens=max_new_tokens, do_sample=do_sample,
+                            top_k=top_k, top_p=top_p, temperature=temperature, **kwargs)
+        out = cp(inputs_embeds=inputs_embeds, past_key_values=DynamicCache(), use_cache=True)
+        tokens = []
+        for i in range(max_new_tokens):
+            tok = _pick_tokens(out.logits[:, -1, :], do_sample, top_k, top_p, temperature)
+            tokens.append(tok)
+            if i + 1 == max_new_tokens:
+                break
+            out = cp(input_ids=tok[:, None], past_key_values=out.past_key_values, use_cache=True,
+                     generation_steps=out.generation_steps)
+        return SimpleNamespace(sequences=torch.stack(tokens, dim=1))
+
+    cp.generate = fast_generate
 
 
 def free(model) -> None:
@@ -264,20 +344,69 @@ def normalize(text: str) -> list[str]:
     return text.split()
 
 
+class Whisper:
+    """faster-whisper on the GPU, falling back to the CPU if the GPU libraries won't load.
+
+    On Windows, faster-whisper needs NVIDIA's cuBLAS and cuDNN DLLs. PyTorch
+    ships them in its own lib folder, so that folder is added to the DLL path.
+    """
+
+    def __init__(self):
+        self.model = None
+        self.device = None
+
+    def _load(self, device: str):
+        from faster_whisper import WhisperModel
+
+        if device == "cuda" and os.name == "nt":
+            try:
+                import torch
+
+                lib = Path(torch.__file__).parent / "lib"
+                os.add_dll_directory(str(lib))
+                os.environ["PATH"] = str(lib) + os.pathsep + os.environ.get("PATH", "")
+            except Exception as e:  # noqa: BLE001
+                print(f"Could not add PyTorch's DLL folder: {e}", flush=True)
+        if device == "cuda":
+            self.model = WhisperModel("large-v3", device="cuda", compute_type="float16")
+        else:
+            self.model = WhisperModel("medium", device="cpu", compute_type="int8")
+        self.device = device
+
+    def transcribe(self, path: str) -> str:
+        if FAKE:
+            return "Hola, esto es una prueba de grabación para clonar una voz."
+        if self.model is None:
+            try:
+                self._load("cuda")
+            except Exception as e:  # noqa: BLE001
+                print(f"Whisper could not use the GPU ({e}). Using the CPU instead; it's slower.", flush=True)
+                self._load("cpu")
+        try:
+            segments, _ = self.model.transcribe(path, language="es", beam_size=5)
+            return " ".join(s.text.strip() for s in segments).strip()
+        except Exception as e:  # noqa: BLE001
+            if self.device != "cuda":
+                raise
+            print(f"Whisper failed on the GPU ({e}). Retrying on the CPU; it's slower.", flush=True)
+            self._load("cpu")
+            segments, _ = self.model.transcribe(path, language="es", beam_size=5)
+            return " ".join(s.text.strip() for s in segments).strip()
+
+
 def run_check(lines: list[dict], threshold: float) -> None:
     try:
-        from faster_whisper import WhisperModel
+        import faster_whisper  # noqa: F401
     except ImportError:
         sys.exit("--check needs faster-whisper:  pip install faster-whisper")
-    print("Checking with Whisper (large-v3) …", flush=True)
-    model = WhisperModel("large-v3", device="cuda", compute_type="float16")
+    print("Checking with Whisper …", flush=True)
+    whisper = Whisper()
     flagged = []
     for line in lines:
         path = AUDIO / f"{line['id']}.mp3"
         if not path.exists():
             continue
-        segments, _ = model.transcribe(str(path), language="es", beam_size=5)
-        heard = " ".join(s.text for s in segments).strip()
+        heard = whisper.transcribe(str(path))
         score = difflib.SequenceMatcher(None, normalize(line["text"]), normalize(heard)).ratio()
         if score < threshold:
             flagged.append((score, line, heard))
@@ -437,7 +566,6 @@ def main() -> None:
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg not found. Install it and make sure it's on your PATH.")
 
-    import numpy as np  # noqa: F401  (soundfile needs it)
     import soundfile as sf
 
     # 1. Design any voices that don't exist yet. A cloned voice needs its recording.
