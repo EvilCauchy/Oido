@@ -1,0 +1,2672 @@
+{
+ "bl-acerca.f": {
+  "hash": "88b7a9e4449f0da9",
+  "text": "Acerca la tarjeta aquí.",
+  "voice": "lucia"
+ },
+ "bl-acerca.m": {
+  "hash": "409857342a2379f5",
+  "text": "Acerca la tarjeta aquí.",
+  "voice": "javier"
+ },
+ "bl-algo-mal.f": {
+  "hash": "b95c1c8bae981947",
+  "text": "Creo que hay un error en la cuenta.",
+  "voice": "carmen"
+ },
+ "bl-algo-mal.m": {
+  "hash": "632acc0bf63e7b1c",
+  "text": "Creo que hay un error en la cuenta.",
+  "voice": "dani"
+ },
+ "bl-aqui-cambio.f": {
+  "hash": "e42a67914a7a7312",
+  "text": "Aquí tienes el cambio.",
+  "voice": "marta"
+ },
+ "bl-aqui-cambio.m": {
+  "hash": "95da771d5d86f3b2",
+  "text": "Aquí tienes el cambio.",
+  "voice": "javier"
+ },
+ "bl-bote.f": {
+  "hash": "67e574d3f176bc26",
+  "text": "Para el bote.",
+  "voice": "carmen"
+ },
+ "bl-bote.m": {
+  "hash": "550159a3f26f4acc",
+  "text": "Para el bote.",
+  "voice": "javier"
+ },
+ "bl-cada-uno.f": {
+  "hash": "d3098b40f4457db4",
+  "text": "Cada uno lo suyo.",
+  "voice": "lucia"
+ },
+ "bl-cada-uno.m": {
+  "hash": "0be9b02e41206b0d",
+  "text": "Cada uno lo suyo.",
+  "voice": "javier"
+ },
+ "bl-cambio-cincuenta.f": {
+  "hash": "b1fb83527dc4ef21",
+  "text": "¿Tienes cambio de cincuenta?",
+  "voice": "carmen"
+ },
+ "bl-cambio-cincuenta.m": {
+  "hash": "edb7ba5dafbce0b7",
+  "text": "¿Tienes cambio de cincuenta?",
+  "voice": "javier"
+ },
+ "bl-cobras.f": {
+  "hash": "f5fd616a9aa15c2e",
+  "text": "¿Me cobras?",
+  "voice": "marta"
+ },
+ "bl-cobras.m": {
+  "hash": "f26aac1687b49315",
+  "text": "¿Me cobras?",
+  "voice": "dani"
+ },
+ "bl-cuando-puedas.f": {
+  "hash": "893cfb29df931116",
+  "text": "La cuenta, cuando puedas.",
+  "voice": "carmen"
+ },
+ "bl-cuando-puedas.m": {
+  "hash": "2c6efc7bca2681c7",
+  "text": "La cuenta, cuando puedas.",
+  "voice": "javier"
+ },
+ "bl-cuenta.f": {
+  "hash": "7e02e504c1a54123",
+  "text": "¿Me traes la cuenta, por favor?",
+  "voice": "marta"
+ },
+ "bl-cuenta.m": {
+  "hash": "ce7aeb01958d2135",
+  "text": "¿Me traes la cuenta, por favor?",
+  "voice": "dani"
+ },
+ "bl-efectivo.f": {
+  "hash": "6604f22f6a37274a",
+  "text": "¿Con tarjeta o en efectivo?",
+  "voice": "marta"
+ },
+ "bl-efectivo.m": {
+  "hash": "6834a308f4d8b06a",
+  "text": "¿Con tarjeta o en efectivo?",
+  "voice": "dani"
+ },
+ "bl-factura.f": {
+  "hash": "d801ad4f98e49596",
+  "text": "¿Me haces una factura?",
+  "voice": "carmen"
+ },
+ "bl-factura.m": {
+  "hash": "dffe5105af31abc5",
+  "text": "¿Me haces una factura?",
+  "voice": "javier"
+ },
+ "bl-invita-casa.f": {
+  "hash": "b094643f0f14236f",
+  "text": "Invita la casa.",
+  "voice": "lucia"
+ },
+ "bl-invita-casa.m": {
+  "hash": "b73bc367fd437f93",
+  "text": "Invita la casa.",
+  "voice": "dani"
+ },
+ "bl-juntos.f": {
+  "hash": "7f6dd090110a486d",
+  "text": "¿Juntos o por separado?",
+  "voice": "marta"
+ },
+ "bl-juntos.m": {
+  "hash": "0cda6c2d6e9ebcfd",
+  "text": "¿Juntos o por separado?",
+  "voice": "javier"
+ },
+ "bl-medias.f": {
+  "hash": "6fdf72d290b1bcdf",
+  "text": "Lo pagamos a medias.",
+  "voice": "carmen"
+ },
+ "bl-medias.m": {
+  "hash": "53ef558dbee9edc8",
+  "text": "Lo pagamos a medias.",
+  "voice": "dani"
+ },
+ "bl-movil.f": {
+  "hash": "711cf842737df4d4",
+  "text": "¿Puedo pagar con el móvil?",
+  "voice": "carmen"
+ },
+ "bl-movil.m": {
+  "hash": "5cad1c45831fd3b0",
+  "text": "¿Puedo pagar con el móvil?",
+  "voice": "javier"
+ },
+ "bl-p-12-80.f": {
+  "hash": "244b4034eadc0525",
+  "text": "Son doce con ochenta.",
+  "voice": "marta"
+ },
+ "bl-p-12-80.m": {
+  "hash": "0f2e25382153da09",
+  "text": "Son doce con ochenta.",
+  "voice": "dani"
+ },
+ "bl-p-15-50.f": {
+  "hash": "87d079e54de2c247",
+  "text": "Quince con cincuenta.",
+  "voice": "carmen"
+ },
+ "bl-p-15-50.m": {
+  "hash": "2a9f2a0b3c515041",
+  "text": "Quince con cincuenta.",
+  "voice": "dani"
+ },
+ "bl-p-23.f": {
+  "hash": "2e573793b7667e2e",
+  "text": "Son veintitrés euros.",
+  "voice": "lucia"
+ },
+ "bl-p-23.m": {
+  "hash": "fc8e7571419c7d9b",
+  "text": "Son veintitrés euros.",
+  "voice": "dani"
+ },
+ "bl-p-3.f": {
+  "hash": "fe6d7d5d96f72f5b",
+  "text": "Son tres euros.",
+  "voice": "marta"
+ },
+ "bl-p-3.m": {
+  "hash": "6fd9a0cf1a0dba9d",
+  "text": "Son tres euros.",
+  "voice": "javier"
+ },
+ "bl-p-37-40.f": {
+  "hash": "dfeeb4ffcdb93ebd",
+  "text": "Treinta y siete con cuarenta.",
+  "voice": "carmen"
+ },
+ "bl-p-37-40.m": {
+  "hash": "ea2985d85dcde46f",
+  "text": "Treinta y siete con cuarenta.",
+  "voice": "javier"
+ },
+ "bl-p-4-20.f": {
+  "hash": "04d6204596db5469",
+  "text": "Son cuatro con veinte.",
+  "voice": "carmen"
+ },
+ "bl-p-4-20.m": {
+  "hash": "04e480d9b9ece7b9",
+  "text": "Son cuatro con veinte.",
+  "voice": "dani"
+ },
+ "bl-p-68-90.f": {
+  "hash": "a56f91011bf1ea46",
+  "text": "Sesenta y ocho con noventa.",
+  "voice": "marta"
+ },
+ "bl-p-68-90.m": {
+  "hash": "63af38e12bf29afc",
+  "text": "Sesenta y ocho con noventa.",
+  "voice": "javier"
+ },
+ "bl-p-cuanto.f": {
+  "hash": "281b6d9bdc779bd7",
+  "text": "¿Cuánto es?",
+  "voice": "carmen"
+ },
+ "bl-p-cuanto.m": {
+  "hash": "b114b0ff3489cb05",
+  "text": "¿Cuánto es?",
+  "voice": "javier"
+ },
+ "bl-pin.f": {
+  "hash": "121a5fad5d15522b",
+  "text": "Pon el PIN, por favor.",
+  "voice": "marta"
+ },
+ "bl-pin.m": {
+  "hash": "91ef4d74bc1296e2",
+  "text": "Pon el PIN, por favor.",
+  "voice": "javier"
+ },
+ "bl-quedate.f": {
+  "hash": "853225b5384830e8",
+  "text": "Quédate con el cambio.",
+  "voice": "carmen"
+ },
+ "bl-quedate.m": {
+  "hash": "ab05ba55f408ec7b",
+  "text": "Quédate con el cambio.",
+  "voice": "javier"
+ },
+ "bl-servicio.f": {
+  "hash": "a689f4df815f0c84",
+  "text": "¿Está incluido el servicio?",
+  "voice": "marta"
+ },
+ "bl-servicio.m": {
+  "hash": "ccffa7f2c8b34878",
+  "text": "¿Está incluido el servicio?",
+  "voice": "dani"
+ },
+ "bl-tarjeta.f": {
+  "hash": "2ba5effa582ca2be",
+  "text": "¿Puedo pagar con tarjeta?",
+  "voice": "lucia"
+ },
+ "bl-tarjeta.m": {
+  "hash": "f3073457591cd557",
+  "text": "¿Puedo pagar con tarjeta?",
+  "voice": "javier"
+ },
+ "bl-ticket.f": {
+  "hash": "f6a0cf13ab4a54e7",
+  "text": "¿Quieres el ticket?",
+  "voice": "lucia"
+ },
+ "bl-ticket.m": {
+  "hash": "f39705a81c932b8b",
+  "text": "¿Quieres el ticket?",
+  "voice": "dani"
+ },
+ "cb-agua-gas.f": {
+  "hash": "c61921029f794bcf",
+  "text": "Un agua con gas.",
+  "voice": "lucia"
+ },
+ "cb-agua-gas.m": {
+  "hash": "07a4009bb193672d",
+  "text": "Un agua con gas.",
+  "voice": "javier"
+ },
+ "cb-algo-picar-cliente.f": {
+  "hash": "8806293142a0532d",
+  "text": "¿Tenéis algo para picar?",
+  "voice": "carmen"
+ },
+ "cb-algo-picar-cliente.m": {
+  "hash": "f6c30950fc396333",
+  "text": "¿Tenéis algo para picar?",
+  "voice": "dani"
+ },
+ "cb-algo-picar.f": {
+  "hash": "00254febe69a5359",
+  "text": "¿Queréis algo para picar?",
+  "voice": "lucia"
+ },
+ "cb-algo-picar.m": {
+  "hash": "cbf35bdbf7bd385f",
+  "text": "¿Queréis algo para picar?",
+  "voice": "dani"
+ },
+ "cb-americano.f": {
+  "hash": "578d775f560a4fbd",
+  "text": "Un americano con la leche fría aparte.",
+  "voice": "marta"
+ },
+ "cb-americano.m": {
+  "hash": "59b109f2c0add879",
+  "text": "Un americano con la leche fría aparte.",
+  "voice": "dani"
+ },
+ "cb-aqui-o-llevar.f": {
+  "hash": "52e18cb07ae150da",
+  "text": "¿Para tomar aquí o para llevar?",
+  "voice": "lucia"
+ },
+ "cb-aqui-o-llevar.m": {
+  "hash": "6324f464e0269568",
+  "text": "¿Para tomar aquí o para llevar?",
+  "voice": "dani"
+ },
+ "cb-avena.f": {
+  "hash": "9cfc5b79a5f4965c",
+  "text": "Un café con leche, con leche de avena.",
+  "voice": "lucia"
+ },
+ "cb-avena.m": {
+  "hash": "cd5c5f413aada14f",
+  "text": "Un café con leche, con leche de avena.",
+  "voice": "dani"
+ },
+ "cb-barra.f": {
+  "hash": "7b14aa48ccce3741",
+  "text": "la barra",
+  "voice": "lucia"
+ },
+ "cb-barra.m": {
+  "hash": "c15e60c81643285e",
+  "text": "la barra",
+  "voice": "javier"
+ },
+ "cb-bocadillo.f": {
+  "hash": "98415942c0dd85a3",
+  "text": "Un bocadillo de jamón.",
+  "voice": "lucia"
+ },
+ "cb-bocadillo.m": {
+  "hash": "0dfed1f565a4e015",
+  "text": "Un bocadillo de jamón.",
+  "voice": "dani"
+ },
+ "cb-bolleria.f": {
+  "hash": "8c636a26bd2187f6",
+  "text": "¿Qué tenéis de bollería?",
+  "voice": "carmen"
+ },
+ "cb-bolleria.m": {
+  "hash": "919df298e8f4ed88",
+  "text": "¿Qué tenéis de bollería?",
+  "voice": "javier"
+ },
+ "cb-cana.f": {
+  "hash": "e3bbd585feebd301",
+  "text": "Una caña.",
+  "voice": "carmen"
+ },
+ "cb-cana.m": {
+  "hash": "141ae0b9565af3f1",
+  "text": "Una caña.",
+  "voice": "javier"
+ },
+ "cb-carajillo.f": {
+  "hash": "50f9325999ba9e03",
+  "text": "Un carajillo.",
+  "voice": "marta"
+ },
+ "cb-carajillo.m": {
+  "hash": "5dfed38245b34df7",
+  "text": "Un carajillo.",
+  "voice": "javier"
+ },
+ "cb-clara.f": {
+  "hash": "6c79ad66fccbae0e",
+  "text": "Una clara.",
+  "voice": "marta"
+ },
+ "cb-clara.m": {
+  "hash": "36cf57c3bdded500",
+  "text": "Una clara.",
+  "voice": "javier"
+ },
+ "cb-con-hielo.f": {
+  "hash": "ca7993a3d06a854c",
+  "text": "¿Con hielo?",
+  "voice": "marta"
+ },
+ "cb-con-hielo.m": {
+  "hash": "3045f0000563b460",
+  "text": "¿Con hielo?",
+  "voice": "javier"
+ },
+ "cb-copa-tinto.f": {
+  "hash": "7f617136eb46bc1d",
+  "text": "Una copa de vino tinto.",
+  "voice": "marta"
+ },
+ "cb-copa-tinto.m": {
+  "hash": "79a297dd5246bcb8",
+  "text": "Una copa de vino tinto.",
+  "voice": "javier"
+ },
+ "cb-cortado.f": {
+  "hash": "97bb08a453546cc3",
+  "text": "Un cortado, por favor.",
+  "voice": "marta"
+ },
+ "cb-cortado.m": {
+  "hash": "905814288bd796f9",
+  "text": "Un cortado, por favor.",
+  "voice": "javier"
+ },
+ "cb-corto-cafe.f": {
+  "hash": "f538bdaae19b6891",
+  "text": "Un café con leche, corto de café.",
+  "voice": "carmen"
+ },
+ "cb-corto-cafe.m": {
+  "hash": "156f57ba1e924875",
+  "text": "Un café con leche, corto de café.",
+  "voice": "dani"
+ },
+ "cb-cucharilla.f": {
+  "hash": "afc21285ac90095e",
+  "text": "la cucharilla",
+  "voice": "carmen"
+ },
+ "cb-cucharilla.m": {
+  "hash": "2a3b8a78e925ae36",
+  "text": "la cucharilla",
+  "voice": "dani"
+ },
+ "cb-descafeinado.f": {
+  "hash": "dd620deb96b0c60b",
+  "text": "Un descafeinado de máquina.",
+  "voice": "carmen"
+ },
+ "cb-descafeinado.m": {
+  "hash": "be16912d42e36e23",
+  "text": "Un descafeinado de máquina.",
+  "voice": "javier"
+ },
+ "cb-doble.f": {
+  "hash": "3fe3a04ab1dd99b9",
+  "text": "Una doble, por favor.",
+  "voice": "carmen"
+ },
+ "cb-doble.m": {
+  "hash": "d9757a8ebc419b6c",
+  "text": "Una doble, por favor.",
+  "voice": "javier"
+ },
+ "cb-fria-tiempo.f": {
+  "hash": "60c2c514b2a5409e",
+  "text": "¿Fría o del tiempo?",
+  "voice": "lucia"
+ },
+ "cb-fria-tiempo.m": {
+  "hash": "01039029a8571472",
+  "text": "¿Fría o del tiempo?",
+  "voice": "javier"
+ },
+ "cb-lo-mismo.f": {
+  "hash": "c6374fecc5eb8639",
+  "text": "Lo mismo, por favor.",
+  "voice": "marta"
+ },
+ "cb-lo-mismo.m": {
+  "hash": "276e5b7615e62faa",
+  "text": "Lo mismo, por favor.",
+  "voice": "javier"
+ },
+ "cb-manzanilla.f": {
+  "hash": "2eab27483411f285",
+  "text": "Una manzanilla, por favor.",
+  "voice": "marta"
+ },
+ "cb-manzanilla.m": {
+  "hash": "9a81b79ab472897a",
+  "text": "Una manzanilla, por favor.",
+  "voice": "dani"
+ },
+ "cb-me-pones-cafe.f": {
+  "hash": "3d83a13211a3723e",
+  "text": "¿Me pones un café con leche?",
+  "voice": "marta"
+ },
+ "cb-me-pones-cafe.m": {
+  "hash": "2d1aad9ecbb28dc7",
+  "text": "¿Me pones un café con leche?",
+  "voice": "dani"
+ },
+ "cb-media-croquetas.f": {
+  "hash": "0c97f33e720e03b4",
+  "text": "Media de croquetas.",
+  "voice": "lucia"
+ },
+ "cb-media-croquetas.m": {
+  "hash": "dc7da7af47530861",
+  "text": "Media de croquetas.",
+  "voice": "dani"
+ },
+ "cb-napolitana.f": {
+  "hash": "d125c143806271e8",
+  "text": "Una napolitana de chocolate.",
+  "voice": "carmen"
+ },
+ "cb-napolitana.m": {
+  "hash": "245f9489b85bc446",
+  "text": "Una napolitana de chocolate.",
+  "voice": "javier"
+ },
+ "cb-otra-ronda.f": {
+  "hash": "9d46a239211e6682",
+  "text": "Otra ronda, por favor.",
+  "voice": "lucia"
+ },
+ "cb-otra-ronda.m": {
+  "hash": "32914b02fab90665",
+  "text": "Otra ronda, por favor.",
+  "voice": "javier"
+ },
+ "cb-pajita.f": {
+  "hash": "98a91e7421cb06e0",
+  "text": "la pajita",
+  "voice": "lucia"
+ },
+ "cb-pajita.m": {
+  "hash": "84fcc906a8d043c6",
+  "text": "la pajita",
+  "voice": "dani"
+ },
+ "cb-pincho-tortilla.f": {
+  "hash": "bae6077981358b32",
+  "text": "Un pincho de tortilla.",
+  "voice": "lucia"
+ },
+ "cb-pincho-tortilla.m": {
+  "hash": "ef91b4683e7faef7",
+  "text": "Un pincho de tortilla.",
+  "voice": "dani"
+ },
+ "cb-ponme-cana.f": {
+  "hash": "bafa4bcee53b0371",
+  "text": "Ponme una caña, porfa.",
+  "voice": "carmen"
+ },
+ "cb-ponme-cana.m": {
+  "hash": "53a3a36898967fe8",
+  "text": "Ponme una caña, porfa.",
+  "voice": "dani"
+ },
+ "cb-que-os-pongo.f": {
+  "hash": "6da016833f9c4af6",
+  "text": "¿Qué os pongo?",
+  "voice": "lucia"
+ },
+ "cb-que-os-pongo.m": {
+  "hash": "165dcb261f3c1a94",
+  "text": "¿Qué os pongo?",
+  "voice": "dani"
+ },
+ "cb-que-te-pongo.f": {
+  "hash": "03702b56fc4ba785",
+  "text": "¿Qué te pongo?",
+  "voice": "carmen"
+ },
+ "cb-que-te-pongo.m": {
+  "hash": "7c6239c22fa3c6c6",
+  "text": "¿Qué te pongo?",
+  "voice": "dani"
+ },
+ "cb-que-vinos.f": {
+  "hash": "c2b8f8115c4f2b0a",
+  "text": "¿Qué vinos tenéis?",
+  "voice": "carmen"
+ },
+ "cb-que-vinos.m": {
+  "hash": "81559efe0702d059",
+  "text": "¿Qué vinos tenéis?",
+  "voice": "javier"
+ },
+ "cb-racion-bravas.f": {
+  "hash": "013212e78dd44b34",
+  "text": "Una ración de bravas.",
+  "voice": "marta"
+ },
+ "cb-racion-bravas.m": {
+  "hash": "5d89552c4f8403fa",
+  "text": "Una ración de bravas.",
+  "voice": "javier"
+ },
+ "cb-sacarina.f": {
+  "hash": "65c1723f6969e633",
+  "text": "¿Me das una sacarina?",
+  "voice": "lucia"
+ },
+ "cb-sacarina.m": {
+  "hash": "669c0f040102652c",
+  "text": "¿Me das una sacarina?",
+  "voice": "dani"
+ },
+ "cb-servilleta.f": {
+  "hash": "12745ca50f049c25",
+  "text": "la servilleta",
+  "voice": "marta"
+ },
+ "cb-servilleta.m": {
+  "hash": "6eb991cf1cddbd27",
+  "text": "la servilleta",
+  "voice": "javier"
+ },
+ "cb-sin-lactosa.f": {
+  "hash": "1ab3fb30d5725775",
+  "text": "¿Tenéis leche sin lactosa?",
+  "voice": "marta"
+ },
+ "cb-sin-lactosa.m": {
+  "hash": "a1ac49b806bc23a4",
+  "text": "¿Tenéis leche sin lactosa?",
+  "voice": "dani"
+ },
+ "cb-sirvo-mesa.f": {
+  "hash": "19316f77a84b7bd6",
+  "text": "¿Te lo sirvo en la mesa?",
+  "voice": "carmen"
+ },
+ "cb-sirvo-mesa.m": {
+  "hash": "29b9679f2bab35e7",
+  "text": "¿Te lo sirvo en la mesa?",
+  "voice": "javier"
+ },
+ "cb-solo.f": {
+  "hash": "433ebc293fb72074",
+  "text": "Para mí, un café solo.",
+  "voice": "marta"
+ },
+ "cb-solo.m": {
+  "hash": "9e2e2002f294a89f",
+  "text": "Para mí, un café solo.",
+  "voice": "dani"
+ },
+ "cb-templado.f": {
+  "hash": "f5aca2d6bf3c85bd",
+  "text": "Con la leche templada, por favor.",
+  "voice": "marta"
+ },
+ "cb-templado.m": {
+  "hash": "2a173d01bf41354b",
+  "text": "Con la leche templada, por favor.",
+  "voice": "dani"
+ },
+ "cb-tercio.f": {
+  "hash": "c7eca277645ff4be",
+  "text": "Un tercio.",
+  "voice": "lucia"
+ },
+ "cb-tercio.m": {
+  "hash": "bdf28a505ba08a41",
+  "text": "Un tercio.",
+  "voice": "javier"
+ },
+ "cb-terraza.f": {
+  "hash": "d20e2342a7ab716f",
+  "text": "la terraza",
+  "voice": "lucia"
+ },
+ "cb-terraza.m": {
+  "hash": "1a1efdeba694e603",
+  "text": "la terraza",
+  "voice": "dani"
+ },
+ "cb-tinto-verano.f": {
+  "hash": "b8479382c4c7fc83",
+  "text": "Un tinto de verano.",
+  "voice": "marta"
+ },
+ "cb-tinto-verano.m": {
+  "hash": "75a4bcaf3226862a",
+  "text": "Un tinto de verano.",
+  "voice": "dani"
+ },
+ "cb-tostada.f": {
+  "hash": "7c4438961974a47f",
+  "text": "Una tostada con tomate.",
+  "voice": "lucia"
+ },
+ "cb-tostada.m": {
+  "hash": "68a4dbd890fbaf9e",
+  "text": "Una tostada con tomate.",
+  "voice": "javier"
+ },
+ "cb-vaso-taza.f": {
+  "hash": "bfda0eca121c9dcb",
+  "text": "¿En vaso o en taza?",
+  "voice": "carmen"
+ },
+ "cb-vaso-taza.m": {
+  "hash": "fdcdfde7a6a4dc45",
+  "text": "¿En vaso o en taza?",
+  "voice": "javier"
+ },
+ "cb-vermut.f": {
+  "hash": "158f52f8edea035f",
+  "text": "Un vermut, por favor.",
+  "voice": "carmen"
+ },
+ "cb-vermut.m": {
+  "hash": "39d602076d5f6345",
+  "text": "Un vermut, por favor.",
+  "voice": "javier"
+ },
+ "cb-zumo.f": {
+  "hash": "1cecdf329bd93301",
+  "text": "Un zumo de naranja natural.",
+  "voice": "carmen"
+ },
+ "cb-zumo.m": {
+  "hash": "4a9657d52f8be12f",
+  "text": "Un zumo de naranja natural.",
+  "voice": "javier"
+ },
+ "in-atiende-barra.f": {
+  "hash": "f6b830e06f72d808",
+  "text": "Atiende la barra un momento.",
+  "voice": "lucia"
+ },
+ "in-atiende-barra.m": {
+  "hash": "48ca072b1bb3133f",
+  "text": "Atiende la barra un momento.",
+  "voice": "javier"
+ },
+ "in-barre-friega.f": {
+  "hash": "b2ba0836f4e91ffb",
+  "text": "Barre y luego friega el suelo.",
+  "voice": "lucia"
+ },
+ "in-barre-friega.m": {
+  "hash": "3e11005cc2feed10",
+  "text": "Barre y luego friega el suelo.",
+  "voice": "dani"
+ },
+ "in-caja.f": {
+  "hash": "b45194ec47955497",
+  "text": "Hay que cuadrar la caja.",
+  "voice": "marta"
+ },
+ "in-caja.m": {
+  "hash": "45923eef1e2730a0",
+  "text": "Hay que cuadrar la caja.",
+  "voice": "javier"
+ },
+ "in-cambia-barril.f": {
+  "hash": "941ba683b4c9e5e0",
+  "text": "Hay que cambiar el barril.",
+  "voice": "marta"
+ },
+ "in-cambia-barril.m": {
+  "hash": "ea536068e8329ca2",
+  "text": "Hay que cambiar el barril.",
+  "voice": "javier"
+ },
+ "in-cierras.f": {
+  "hash": "1ead0c09105c2908",
+  "text": "Hoy cierras tú.",
+  "voice": "marta"
+ },
+ "in-cierras.m": {
+  "hash": "81d101f9044a4ef3",
+  "text": "Hoy cierras tú.",
+  "voice": "dani"
+ },
+ "in-cobra-ocho.f": {
+  "hash": "069a77df2cc486ec",
+  "text": "Cóbrale a la mesa ocho.",
+  "voice": "carmen"
+ },
+ "in-cobra-ocho.m": {
+  "hash": "b2b5e1abedc8bfd3",
+  "text": "Cóbrale a la mesa ocho.",
+  "voice": "javier"
+ },
+ "in-cuadrante.f": {
+  "hash": "0e7cc54542b2bc1d",
+  "text": "Mira el cuadrante de la semana.",
+  "voice": "lucia"
+ },
+ "in-cuadrante.m": {
+  "hash": "48d7dd1b65daf60c",
+  "text": "Mira el cuadrante de la semana.",
+  "voice": "dani"
+ },
+ "in-cuando-acabes.f": {
+  "hash": "b6fc926e34d03354",
+  "text": "Cuando acabes, ven a la barra.",
+  "voice": "marta"
+ },
+ "in-cuando-acabes.m": {
+  "hash": "f08e0b2aed8f62de",
+  "text": "Cuando acabes, ven a la barra.",
+  "voice": "dani"
+ },
+ "in-cubrir.f": {
+  "hash": "9598227cbd36c09c",
+  "text": "¿Puedes cubrir el turno del sábado?",
+  "voice": "carmen"
+ },
+ "in-cubrir.m": {
+  "hash": "f3d189e7a17f2043",
+  "text": "¿Puedes cubrir el turno del sábado?",
+  "voice": "dani"
+ },
+ "in-delantal.f": {
+  "hash": "8300705e9a6b2d04",
+  "text": "Ponte el delantal.",
+  "voice": "marta"
+ },
+ "in-delantal.m": {
+  "hash": "31ddef61f1057229",
+  "text": "Ponte el delantal.",
+  "voice": "javier"
+ },
+ "in-descanso.f": {
+  "hash": "94983031c4179c16",
+  "text": "Tienes media hora de descanso.",
+  "voice": "lucia"
+ },
+ "in-descanso.m": {
+  "hash": "6cb174ef647518e3",
+  "text": "Tienes media hora de descanso.",
+  "voice": "dani"
+ },
+ "in-detras.f": {
+  "hash": "669b6a20283aabdc",
+  "text": "¡Cuidado, voy detrás!",
+  "voice": "lucia"
+ },
+ "in-detras.m": {
+  "hash": "490fde473b2b6978",
+  "text": "¡Cuidado, voy detrás!",
+  "voice": "dani"
+ },
+ "in-dia-libre.f": {
+  "hash": "8f641dbff1028dac",
+  "text": "Tu día libre es el lunes.",
+  "voice": "marta"
+ },
+ "in-dia-libre.m": {
+  "hash": "3f6f7edba47ce989",
+  "text": "Tu día libre es el lunes.",
+  "voice": "dani"
+ },
+ "in-entras-ocho.f": {
+  "hash": "8e98de62abc19f10",
+  "text": "Mañana entras a las ocho.",
+  "voice": "carmen"
+ },
+ "in-entras-ocho.m": {
+  "hash": "824f8d17fb7841b1",
+  "text": "Mañana entras a las ocho.",
+  "voice": "javier"
+ },
+ "in-espera-segundo.f": {
+  "hash": "878e7b2e79612587",
+  "text": "La siete está esperando el segundo.",
+  "voice": "carmen"
+ },
+ "in-espera-segundo.m": {
+  "hash": "a3348302e830bc0d",
+  "text": "La siete está esperando el segundo.",
+  "voice": "dani"
+ },
+ "in-falta-pan.f": {
+  "hash": "54dca38143c47462",
+  "text": "Falta el pan de la dos.",
+  "voice": "marta"
+ },
+ "in-falta-pan.m": {
+  "hash": "30672a28e440ac74",
+  "text": "Falta el pan de la dos.",
+  "voice": "javier"
+ },
+ "in-friega-vasos.f": {
+  "hash": "8deffeb211affa5f",
+  "text": "Friega los vasos.",
+  "voice": "lucia"
+ },
+ "in-friega-vasos.m": {
+  "hash": "25014e789b1bf06c",
+  "text": "Friega los vasos.",
+  "voice": "dani"
+ },
+ "in-ha-salido.f": {
+  "hash": "cab8d28e3af90669",
+  "text": "¿Ha salido ya lo de la ocho?",
+  "voice": "marta"
+ },
+ "in-ha-salido.m": {
+  "hash": "33242917b8ff38af",
+  "text": "¿Ha salido ya lo de la ocho?",
+  "voice": "dani"
+ },
+ "in-limpia-mesa.f": {
+  "hash": "a42915aa984c1ba5",
+  "text": "Limpia la mesa cuatro.",
+  "voice": "lucia"
+ },
+ "in-limpia-mesa.m": {
+  "hash": "eb90881fbfc314a3",
+  "text": "Limpia la mesa cuatro.",
+  "voice": "javier"
+ },
+ "in-lleva-mesa.f": {
+  "hash": "7a8fe69c5b05fc00",
+  "text": "Lleva esto a la mesa tres.",
+  "voice": "lucia"
+ },
+ "in-lleva-mesa.m": {
+  "hash": "07c5f9974279aefb",
+  "text": "Lleva esto a la mesa tres.",
+  "voice": "javier"
+ },
+ "in-llevaselo.f": {
+  "hash": "7c2deb2f87df1ebc",
+  "text": "Llévaselo a la mesa dos.",
+  "voice": "lucia"
+ },
+ "in-llevaselo.m": {
+  "hash": "5f9adc06f8627a03",
+  "text": "Llévaselo a la mesa dos.",
+  "voice": "javier"
+ },
+ "in-marcha-segundos.f": {
+  "hash": "0dda7d6da7c6abd8",
+  "text": "Marcha los segundos de la cinco.",
+  "voice": "carmen"
+ },
+ "in-marcha-segundos.m": {
+  "hash": "c007ed2d63c1cad8",
+  "text": "Marcha los segundos de la cinco.",
+  "voice": "javier"
+ },
+ "in-marchando-bravas.f": {
+  "hash": "32172b50c86addda",
+  "text": "¡Marchando dos de bravas!",
+  "voice": "marta"
+ },
+ "in-marchando-bravas.m": {
+  "hash": "95a3e592ca3f521c",
+  "text": "¡Marchando dos de bravas!",
+  "voice": "dani"
+ },
+ "in-marchando.f": {
+  "hash": "3181a74f16ccff62",
+  "text": "¡Marchando!",
+  "voice": "marta"
+ },
+ "in-marchando.m": {
+  "hash": "b82d0b1421189306",
+  "text": "¡Marchando!",
+  "voice": "dani"
+ },
+ "in-monta-mesa.f": {
+  "hash": "0030cc3100530ddc",
+  "text": "Monta la mesa seis para cuatro personas.",
+  "voice": "carmen"
+ },
+ "in-monta-mesa.m": {
+  "hash": "cf86d5af4d0974ee",
+  "text": "Monta la mesa seis para cuatro personas.",
+  "voice": "dani"
+ },
+ "in-no-olvides.f": {
+  "hash": "0867616aa7e76624",
+  "text": "No te olvides de fichar.",
+  "voice": "lucia"
+ },
+ "in-no-olvides.m": {
+  "hash": "d0be8898274afb73",
+  "text": "No te olvides de fichar.",
+  "voice": "dani"
+ },
+ "in-no-toques.f": {
+  "hash": "00856cefdfb6cfca",
+  "text": "No toques eso, quema.",
+  "voice": "carmen"
+ },
+ "in-no-toques.m": {
+  "hash": "0008643a1dc3d461",
+  "text": "No toques eso, quema.",
+  "voice": "dani"
+ },
+ "in-oido.f": {
+  "hash": "7d0cb36d3555e40b",
+  "text": "¡Oído!",
+  "voice": "carmen"
+ },
+ "in-oido.m": {
+  "hash": "b843f94c933478bd",
+  "text": "¡Oído!",
+  "voice": "javier"
+ },
+ "in-ojo-quema.f": {
+  "hash": "dbe47cd06c713cf4",
+  "text": "¡Ojo, que quema!",
+  "voice": "carmen"
+ },
+ "in-ojo-quema.m": {
+  "hash": "a03ce0588a58dbc7",
+  "text": "¡Ojo, que quema!",
+  "voice": "javier"
+ },
+ "in-para-que-mesa.f": {
+  "hash": "2b502e3142e2a331",
+  "text": "¿Para qué mesa es?",
+  "voice": "carmen"
+ },
+ "in-para-que-mesa.m": {
+  "hash": "da94f5b0523bd9d1",
+  "text": "¿Para qué mesa es?",
+  "voice": "javier"
+ },
+ "in-pasame.f": {
+  "hash": "9b840959cf1df1c3",
+  "text": "Pásame la bandeja.",
+  "voice": "carmen"
+ },
+ "in-pasame.m": {
+  "hash": "73d3551b49683195",
+  "text": "Pásame la bandeja.",
+  "voice": "javier"
+ },
+ "in-prisa.f": {
+  "hash": "3c474f531c6bb97f",
+  "text": "¡Date prisa!",
+  "voice": "lucia"
+ },
+ "in-prisa.m": {
+  "hash": "2f75093bf25f97cf",
+  "text": "¡Date prisa!",
+  "voice": "dani"
+ },
+ "in-recoge-terraza.f": {
+  "hash": "521d925ee84ea1c4",
+  "text": "Recoge la terraza.",
+  "voice": "marta"
+ },
+ "in-recoge-terraza.m": {
+  "hash": "c2e6c3ff403196e8",
+  "text": "Recoge la terraza.",
+  "voice": "dani"
+ },
+ "in-repon.f": {
+  "hash": "3a04eb3153c7eb5e",
+  "text": "Repón las servilletas.",
+  "voice": "marta"
+ },
+ "in-repon.m": {
+  "hash": "68c779946fe4ecb6",
+  "text": "Repón las servilletas.",
+  "voice": "javier"
+ },
+ "in-saca-vasos.f": {
+  "hash": "9b66fab4195905ee",
+  "text": "Saca los vasos del lavavajillas.",
+  "voice": "carmen"
+ },
+ "in-saca-vasos.m": {
+  "hash": "bae4d0837fac7cb8",
+  "text": "Saca los vasos del lavavajillas.",
+  "voice": "dani"
+ },
+ "in-sale-cuatro.f": {
+  "hash": "5e6b0f5ea5ebb0ae",
+  "text": "¡Sale la de la cuatro!",
+  "voice": "carmen"
+ },
+ "in-sale-cuatro.m": {
+  "hash": "19d5c27f798a6245",
+  "text": "¡Sale la de la cuatro!",
+  "voice": "javier"
+ },
+ "in-toma-nota.f": {
+  "hash": "0907daff6db4e9ba",
+  "text": "Toma nota a la mesa cinco.",
+  "voice": "carmen"
+ },
+ "in-toma-nota.m": {
+  "hash": "0b7272b673e7699a",
+  "text": "Toma nota a la mesa cinco.",
+  "voice": "dani"
+ },
+ "in-traeme-hielo.f": {
+  "hash": "ba6a37e01cb3d47c",
+  "text": "Tráeme más hielo.",
+  "voice": "carmen"
+ },
+ "in-traeme-hielo.m": {
+  "hash": "c603bea5b6f61324",
+  "text": "Tráeme más hielo.",
+  "voice": "javier"
+ },
+ "in-tranquila.f": {
+  "hash": "f449a47ff8281228",
+  "text": "Tranquila, no pasa nada.",
+  "voice": "lucia"
+ },
+ "in-tranquila.m": {
+  "hash": "f353b90d6c7fca37",
+  "text": "Tranquila, no pasa nada.",
+  "voice": "javier"
+ },
+ "in-turno-tarde.f": {
+  "hash": "682f4eaac3326f71",
+  "text": "Hoy tienes turno de tarde.",
+  "voice": "marta"
+ },
+ "in-turno-tarde.m": {
+  "hash": "66bc22dfc5da9403",
+  "text": "Hoy tienes turno de tarde.",
+  "voice": "dani"
+ },
+ "jb-bandeja.f": {
+  "hash": "11bea0e43daf2bc3",
+  "text": "¿Sabes llevar bandeja?",
+  "voice": "marta"
+ },
+ "jb-bandeja.m": {
+  "hash": "96c051cb75e17d5e",
+  "text": "¿Sabes llevar bandeja?",
+  "voice": "javier"
+ },
+ "jb-buscais.f": {
+  "hash": "c3d8479140886156",
+  "text": "Hola, ¿buscáis personal?",
+  "voice": "marta"
+ },
+ "jb-buscais.m": {
+  "hash": "5073618e6cb6a007",
+  "text": "Hola, ¿buscáis personal?",
+  "voice": "javier"
+ },
+ "jb-cafetera.f": {
+  "hash": "3908e4aa27219437",
+  "text": "¿Sabes usar la cafetera?",
+  "voice": "lucia"
+ },
+ "jb-cafetera.m": {
+  "hash": "c7d29a8b09f99a97",
+  "text": "¿Sabes usar la cafetera?",
+  "voice": "dani"
+ },
+ "jb-camarera.f": {
+  "hash": "ff033b46876631c8",
+  "text": "¿Has trabajado de camarera antes?",
+  "voice": "carmen"
+ },
+ "jb-camarera.m": {
+  "hash": "8146628cc1b03770",
+  "text": "¿Has trabajado de camarera antes?",
+  "voice": "javier"
+ },
+ "jb-completa.f": {
+  "hash": "d9b3317dcacd3057",
+  "text": "Tengo disponibilidad completa.",
+  "voice": "marta"
+ },
+ "jb-completa.m": {
+  "hash": "84455da9c4ed0211",
+  "text": "Tengo disponibilidad completa.",
+  "voice": "javier"
+ },
+ "jb-contrato.f": {
+  "hash": "7f84b45cc4009a5a",
+  "text": "El contrato es de veinte horas a la semana.",
+  "voice": "marta"
+ },
+ "jb-contrato.m": {
+  "hash": "b76bcd4421833f06",
+  "text": "El contrato es de veinte horas a la semana.",
+  "voice": "javier"
+ },
+ "jb-cuanto-tiempo.f": {
+  "hash": "72fb16eb0c4b8f40",
+  "text": "¿Cuánto tiempo te vas a quedar en Barcelona?",
+  "voice": "lucia"
+ },
+ "jb-cuanto-tiempo.m": {
+  "hash": "316db24aafab6039",
+  "text": "¿Cuánto tiempo te vas a quedar en Barcelona?",
+  "voice": "javier"
+ },
+ "jb-dejanos.f": {
+  "hash": "25a3bd24cb219262",
+  "text": "Déjanos tu currículum y te llamamos.",
+  "voice": "marta"
+ },
+ "jb-dejanos.m": {
+  "hash": "337cb21707c4efac",
+  "text": "Déjanos tu currículum y te llamamos.",
+  "voice": "javier"
+ },
+ "jb-dejar-cv.f": {
+  "hash": "dd35beb0e765739e",
+  "text": "Vengo a dejar mi currículum.",
+  "voice": "lucia"
+ },
+ "jb-dejar-cv.m": {
+  "hash": "7b1c31584548bbe5",
+  "text": "Vengo a dejar mi currículum.",
+  "voice": "javier"
+ },
+ "jb-disponibilidad.f": {
+  "hash": "0393a75c5aa7554a",
+  "text": "¿Qué disponibilidad tienes?",
+  "voice": "carmen"
+ },
+ "jb-disponibilidad.m": {
+  "hash": "eec9cc320690a328",
+  "text": "¿Qué disponibilidad tienes?",
+  "voice": "dani"
+ },
+ "jb-empezar.f": {
+  "hash": "01f74ef86444ecb5",
+  "text": "¿Cuándo puedes empezar?",
+  "voice": "lucia"
+ },
+ "jb-empezar.m": {
+  "hash": "14e2d1e3d163ac3b",
+  "text": "¿Cuándo puedes empezar?",
+  "voice": "dani"
+ },
+ "jb-encargado.f": {
+  "hash": "836f0908336b14a3",
+  "text": "¿Está el encargado?",
+  "voice": "lucia"
+ },
+ "jb-encargado.m": {
+  "hash": "412f01b14bec5e41",
+  "text": "¿Está el encargado?",
+  "voice": "dani"
+ },
+ "jb-experiencia.f": {
+  "hash": "195d0ddd79407beb",
+  "text": "¿Tienes experiencia en hostelería?",
+  "voice": "marta"
+ },
+ "jb-experiencia.m": {
+  "hash": "d51569e464f520a4",
+  "text": "¿Tienes experiencia en hostelería?",
+  "voice": "javier"
+ },
+ "jb-findes.f": {
+  "hash": "3d7892aab5805e48",
+  "text": "¿Puedes trabajar los fines de semana?",
+  "voice": "carmen"
+ },
+ "jb-findes.m": {
+  "hash": "1a7b76164582bda0",
+  "text": "¿Puedes trabajar los fines de semana?",
+  "voice": "javier"
+ },
+ "jb-gusta-gente.f": {
+  "hash": "88038f7df11f997f",
+  "text": "Me gusta trabajar con gente.",
+  "voice": "carmen"
+ },
+ "jb-gusta-gente.m": {
+  "hash": "53856e1f332b8069",
+  "text": "Me gusta trabajar con gente.",
+  "voice": "javier"
+ },
+ "jb-hablo.f": {
+  "hash": "134d46d446475f11",
+  "text": "Hablo japonés, inglés y un poco de español.",
+  "voice": "carmen"
+ },
+ "jb-hablo.m": {
+  "hash": "d7812e1e5713c520",
+  "text": "Hablo japonés, inglés y un poco de español.",
+  "voice": "javier"
+ },
+ "jb-idiomas.f": {
+  "hash": "c4ae9e6a6ccfbfa7",
+  "text": "¿Qué idiomas hablas?",
+  "voice": "marta"
+ },
+ "jb-idiomas.m": {
+  "hash": "9d6b8da585450a1d",
+  "text": "¿Qué idiomas hablas?",
+  "voice": "javier"
+ },
+ "jb-jornada.f": {
+  "hash": "f7606317c5334a5e",
+  "text": "¿Es media jornada o jornada completa?",
+  "voice": "marta"
+ },
+ "jb-jornada.m": {
+  "hash": "181d82a8074a6938",
+  "text": "¿Es media jornada o jornada completa?",
+  "voice": "javier"
+ },
+ "jb-manana-mismo.f": {
+  "hash": "0debbd2ee32f32a6",
+  "text": "Puedo empezar mañana mismo.",
+  "voice": "marta"
+ },
+ "jb-manana-mismo.m": {
+  "hash": "7137967248da339b",
+  "text": "Puedo empezar mañana mismo.",
+  "voice": "dani"
+ },
+ "jb-mejorando.f": {
+  "hash": "e863c842008eb298",
+  "text": "Estoy aprendiendo español y mejoro cada día.",
+  "voice": "lucia"
+ },
+ "jb-mejorando.m": {
+  "hash": "b5ad676520cc0bb8",
+  "text": "Estoy aprendiendo español y mejoro cada día.",
+  "voice": "dani"
+ },
+ "jb-nie.f": {
+  "hash": "1e47aeff8105794a",
+  "text": "¿Tienes NIE?",
+  "voice": "carmen"
+ },
+ "jb-nie.m": {
+  "hash": "40ab4117b293273e",
+  "text": "¿Tienes NIE?",
+  "voice": "javier"
+ },
+ "jb-partido.f": {
+  "hash": "42a19c05b10363a9",
+  "text": "¿Puedes hacer turno partido?",
+  "voice": "lucia"
+ },
+ "jb-partido.m": {
+  "hash": "571b9ce71327f869",
+  "text": "¿Puedes hacer turno partido?",
+  "voice": "dani"
+ },
+ "jb-por-que.f": {
+  "hash": "0c360dff3bccf448",
+  "text": "¿Por qué quieres trabajar aquí?",
+  "voice": "lucia"
+ },
+ "jb-por-que.m": {
+  "hash": "ca80d4dd0fb72ec0",
+  "text": "¿Por qué quieres trabajar aquí?",
+  "voice": "javier"
+ },
+ "jb-propinas.f": {
+  "hash": "aa4dbb0af4b2be54",
+  "text": "Las propinas se reparten entre todos.",
+  "voice": "lucia"
+ },
+ "jb-propinas.m": {
+  "hash": "800d0c461f2f94ff",
+  "text": "Las propinas se reparten entre todos.",
+  "voice": "javier"
+ },
+ "jb-prueba.f": {
+  "hash": "68f48fe71b289faa",
+  "text": "Te hacemos una prueba el viernes.",
+  "voice": "marta"
+ },
+ "jb-prueba.m": {
+  "hash": "7b22525c7a7aeba2",
+  "text": "Te hacemos una prueba el viernes.",
+  "voice": "dani"
+ },
+ "jb-rapido.f": {
+  "hash": "ee9f2ee8021f7666",
+  "text": "Aprendo rápido.",
+  "voice": "marta"
+ },
+ "jb-rapido.m": {
+  "hash": "b02cde6e28974904",
+  "text": "Aprendo rápido.",
+  "voice": "dani"
+ },
+ "jb-sala.f": {
+  "hash": "d88728103754f72a",
+  "text": "¿Tienes experiencia en sala?",
+  "voice": "marta"
+ },
+ "jb-sala.m": {
+  "hash": "8063fdd3d9b2f5d6",
+  "text": "¿Tienes experiencia en sala?",
+  "voice": "javier"
+ },
+ "jb-seguridad-social.f": {
+  "hash": "4e4ccb917fc534a3",
+  "text": "¿Tienes número de la Seguridad Social?",
+  "voice": "marta"
+ },
+ "jb-seguridad-social.m": {
+  "hash": "dbf74a0a44a8ecbc",
+  "text": "¿Tienes número de la Seguridad Social?",
+  "voice": "dani"
+ },
+ "jb-sobre-ti.f": {
+  "hash": "3b516dc6edeef640",
+  "text": "Cuéntame un poco sobre ti.",
+  "voice": "carmen"
+ },
+ "jb-sobre-ti.m": {
+  "hash": "b45ca2d3ccc4b29e",
+  "text": "Cuéntame un poco sobre ti.",
+  "voice": "javier"
+ },
+ "jb-sueldo.f": {
+  "hash": "ba656035bfae466e",
+  "text": "¿Cuál es el sueldo?",
+  "voice": "marta"
+ },
+ "jb-sueldo.m": {
+  "hash": "5abdec4e3f85908c",
+  "text": "¿Cuál es el sueldo?",
+  "voice": "javier"
+ },
+ "jb-te-llamamos.f": {
+  "hash": "5e7b16aba950a507",
+  "text": "Te llamamos esta semana.",
+  "voice": "carmen"
+ },
+ "jb-te-llamamos.m": {
+  "hash": "da0510eedb4302ac",
+  "text": "Te llamamos esta semana.",
+  "voice": "javier"
+ },
+ "jb-trabaje-de.f": {
+  "hash": "6662d8b83c7a00b1",
+  "text": "Trabajé de camarera en Japón.",
+  "voice": "marta"
+ },
+ "jb-trabaje-de.m": {
+  "hash": "ae18f30672d67f90",
+  "text": "Trabajé de camarera en Japón.",
+  "voice": "dani"
+ },
+ "jb-uniforme.f": {
+  "hash": "08b1378b0b6eaf79",
+  "text": "Te damos el uniforme.",
+  "voice": "carmen"
+ },
+ "jb-uniforme.m": {
+  "hash": "ef16867391d7c6fd",
+  "text": "Te damos el uniforme.",
+  "voice": "dani"
+ },
+ "jb-vuelve.f": {
+  "hash": "2d88d742acaff3f6",
+  "text": "Vuelve mañana por la mañana.",
+  "voice": "carmen"
+ },
+ "jb-vuelve.m": {
+  "hash": "1424625ad65fc211",
+  "text": "Vuelve mañana por la mañana.",
+  "voice": "dani"
+ },
+ "o1-agua-gas.f": {
+  "hash": "379a831937e185b5",
+  "text": "¿Me pones un agua con gas?",
+  "voice": "lucia"
+ },
+ "o1-agua-gas.m": {
+  "hash": "0616f91335cb4298",
+  "text": "¿Me pones un agua con gas?",
+  "voice": "javier"
+ },
+ "o1-bravas.f": {
+  "hash": "ec17866e913ffe58",
+  "text": "Una de bravas, por favor.",
+  "voice": "lucia"
+ },
+ "o1-bravas.m": {
+  "hash": "eb7e19ea1d3c069c",
+  "text": "Una de bravas, por favor.",
+  "voice": "javier"
+ },
+ "o1-cafe-leche.f": {
+  "hash": "47c33fefdac5a50d",
+  "text": "Un café con leche, por favor.",
+  "voice": "lucia"
+ },
+ "o1-cafe-leche.m": {
+  "hash": "d19911892769e611",
+  "text": "Un café con leche, por favor.",
+  "voice": "dani"
+ },
+ "o1-cana.f": {
+  "hash": "01d6de461d0b45c2",
+  "text": "Ponme una caña.",
+  "voice": "carmen"
+ },
+ "o1-cana.m": {
+  "hash": "10b5db9031630d49",
+  "text": "Ponme una caña.",
+  "voice": "javier"
+ },
+ "o1-clara-aceitunas.f": {
+  "hash": "6b4f2f3b25b773a7",
+  "text": "Una clara y unas aceitunas.",
+  "voice": "lucia"
+ },
+ "o1-clara-aceitunas.m": {
+  "hash": "be8ddcd8511e50df",
+  "text": "Una clara y unas aceitunas.",
+  "voice": "dani"
+ },
+ "o1-dos-cortados.f": {
+  "hash": "a142a2492057bed0",
+  "text": "Dos cortados, por favor.",
+  "voice": "marta"
+ },
+ "o1-dos-cortados.m": {
+  "hash": "4bf35b54bb6374ee",
+  "text": "Dos cortados, por favor.",
+  "voice": "dani"
+ },
+ "o1-solo-zumo.f": {
+  "hash": "5f1181999c34813e",
+  "text": "Un café solo y un zumo de naranja.",
+  "voice": "carmen"
+ },
+ "o1-solo-zumo.m": {
+  "hash": "2a1a29db3efa65a5",
+  "text": "Un café solo y un zumo de naranja.",
+  "voice": "dani"
+ },
+ "o1-te-cruasan.f": {
+  "hash": "6288792bc1041b6d",
+  "text": "Un té y un cruasán.",
+  "voice": "carmen"
+ },
+ "o1-te-cruasan.m": {
+  "hash": "8ca6c49962fdf1f9",
+  "text": "Un té y un cruasán.",
+  "voice": "javier"
+ },
+ "o1-tinto-cola.f": {
+  "hash": "9a35995352d7ae75",
+  "text": "Un tinto de verano y una Coca-Cola.",
+  "voice": "lucia"
+ },
+ "o1-tinto-cola.m": {
+  "hash": "25ab4925885e8fc3",
+  "text": "Un tinto de verano y una Coca-Cola.",
+  "voice": "javier"
+ },
+ "o1-tres-canas.f": {
+  "hash": "18633722464e7a02",
+  "text": "Tres cañas, porfa.",
+  "voice": "lucia"
+ },
+ "o1-tres-canas.m": {
+  "hash": "817731c319948b84",
+  "text": "Tres cañas, porfa.",
+  "voice": "dani"
+ },
+ "o2-agua-tiempo-tinto.f": {
+  "hash": "f45642e41ccbb5bf",
+  "text": "Una botella de agua del tiempo y una copa de tinto.",
+  "voice": "marta"
+ },
+ "o2-agua-tiempo-tinto.m": {
+  "hash": "7bb7685d737f5b78",
+  "text": "Una botella de agua del tiempo y una copa de tinto.",
+  "voice": "dani"
+ },
+ "o2-avena-descafeinado.f": {
+  "hash": "15801d896dff7180",
+  "text": "Un café con leche de avena y un cortado descafeinado.",
+  "voice": "lucia"
+ },
+ "o2-avena-descafeinado.m": {
+  "hash": "0a4cd2878d50493b",
+  "text": "Un café con leche de avena y un cortado descafeinado.",
+  "voice": "javier"
+ },
+ "o2-canas-clara-bravas.f": {
+  "hash": "7a8c2e29bd9c69e0",
+  "text": "Ponme dos cañas y una clara, y para picar unas bravas.",
+  "voice": "marta"
+ },
+ "o2-canas-clara-bravas.m": {
+  "hash": "693885c2982644d1",
+  "text": "Ponme dos cañas y una clara, y para picar unas bravas.",
+  "voice": "dani"
+ },
+ "o2-cortado-llevar.f": {
+  "hash": "96bb75993d807972",
+  "text": "Un cortado para llevar y una napolitana.",
+  "voice": "marta"
+ },
+ "o2-cortado-llevar.m": {
+  "hash": "49d0c2e48c111ccc",
+  "text": "Un cortado para llevar y una napolitana.",
+  "voice": "javier"
+ },
+ "o2-media-croquetas.f": {
+  "hash": "8e6c326e523eed9c",
+  "text": "Media de croquetas y una de calamares.",
+  "voice": "carmen"
+ },
+ "o2-media-croquetas.m": {
+  "hash": "7048ea71632ed49b",
+  "text": "Media de croquetas y una de calamares.",
+  "voice": "dani"
+ },
+ "o2-para-ella.f": {
+  "hash": "e855a6be49a92f27",
+  "text": "Para mí un americano, y para ella un café con leche sin lactosa.",
+  "voice": "carmen"
+ },
+ "o2-para-ella.m": {
+  "hash": "f06078b7231b6075",
+  "text": "Para mí un americano, y para ella un café con leche sin lactosa.",
+  "voice": "javier"
+ },
+ "o2-tortilla-cebolla.f": {
+  "hash": "0b4f96fe258abb74",
+  "text": "Dos pinchos de tortilla, uno de ellos sin cebolla.",
+  "voice": "carmen"
+ },
+ "o2-tortilla-cebolla.m": {
+  "hash": "4e2995f9a85c8848",
+  "text": "Dos pinchos de tortilla, uno de ellos sin cebolla.",
+  "voice": "javier"
+ },
+ "o2-tostada-vaso.f": {
+  "hash": "35664c58fe47fee2",
+  "text": "Una tostada con tomate y un café con leche en vaso.",
+  "voice": "lucia"
+ },
+ "o2-tostada-vaso.m": {
+  "hash": "2b709fb465ee42be",
+  "text": "Una tostada con tomate y un café con leche en vaso.",
+  "voice": "javier"
+ },
+ "o2-vermuts.f": {
+  "hash": "7f489d6e10887cf7",
+  "text": "Tres vermuts y unas aceitunas, por favor.",
+  "voice": "lucia"
+ },
+ "o2-vermuts.m": {
+  "hash": "3ad468e75f88f71f",
+  "text": "Tres vermuts y unas aceitunas, por favor.",
+  "voice": "javier"
+ },
+ "o2-zero-sin-hielo.f": {
+  "hash": "09797a8ac2141634",
+  "text": "Una Coca-Cola Zero sin hielo, por favor.",
+  "voice": "carmen"
+ },
+ "o2-zero-sin-hielo.m": {
+  "hash": "b238504584029386",
+  "text": "Una Coca-Cola Zero sin hielo, por favor.",
+  "voice": "dani"
+ },
+ "o3-americano-hielo.f": {
+  "hash": "2e9bf7c9707cdbac",
+  "text": "Un americano con hielo, pero en vaso, y un té.",
+  "voice": "marta"
+ },
+ "o3-americano-hielo.m": {
+  "hash": "48e1cd5f8a646225",
+  "text": "Un americano con hielo, pero en vaso, y un té.",
+  "voice": "dani"
+ },
+ "o3-bocadillos.f": {
+  "hash": "8dcb1f128e42fc35",
+  "text": "Para mí un bocadillo de jamón, y para él uno de tortilla. Y de beber, dos cañas.",
+  "voice": "lucia"
+ },
+ "o3-bocadillos.m": {
+  "hash": "e2ee7c44da83f78b",
+  "text": "Para mí un bocadillo de jamón, y para él uno de tortilla. Y de beber, dos cañas.",
+  "voice": "javier"
+ },
+ "o3-calamares-pan.f": {
+  "hash": "64b5155cf692e59e",
+  "text": "Una de calamares, media de croquetas y un pan con tomate.",
+  "voice": "marta"
+ },
+ "o3-calamares-pan.m": {
+  "hash": "f2700c8810b732e1",
+  "text": "Una de calamares, media de croquetas y un pan con tomate.",
+  "voice": "javier"
+ },
+ "o3-cambio-tercios.f": {
+  "hash": "7c5b128d6170421f",
+  "text": "Ponme un tercio y una copa de blanco... no, mejor dos tercios y ya está.",
+  "voice": "carmen"
+ },
+ "o3-cambio-tercios.m": {
+  "hash": "200568a3d82ec6a5",
+  "text": "Ponme un tercio y una copa de blanco... no, mejor dos tercios y ya está.",
+  "voice": "dani"
+ },
+ "o3-copas-agua-fria.f": {
+  "hash": "8a8d73e3e1899db5",
+  "text": "Dos copas de tinto y una de blanco. Y una botella de agua fría, por favor.",
+  "voice": "carmen"
+ },
+ "o3-copas-agua-fria.m": {
+  "hash": "1643cc7a8711581c",
+  "text": "Dos copas de tinto y una de blanco. Y una botella de agua fría, por favor.",
+  "voice": "dani"
+ },
+ "o3-cortados-mix.f": {
+  "hash": "1be88874979b500d",
+  "text": "Un cortado templado, un café solo y otro cortado, pero descafeinado.",
+  "voice": "carmen"
+ },
+ "o3-cortados-mix.m": {
+  "hash": "416e3245b7400ac6",
+  "text": "Un cortado templado, un café solo y otro cortado, pero descafeinado.",
+  "voice": "javier"
+ },
+ "o3-napolitanas.f": {
+  "hash": "4cc2f6990138aaba",
+  "text": "Un zumo de naranja, dos cruasanes y... ¿tenéis napolitanas de chocolate? Vale, pues una también.",
+  "voice": "lucia"
+ },
+ "o3-napolitanas.m": {
+  "hash": "5cec6a4914c7e694",
+  "text": "Un zumo de naranja, dos cruasanes y... ¿tenéis napolitanas de chocolate? Vale, pues una también.",
+  "voice": "javier"
+ },
+ "o3-otra-ronda.f": {
+  "hash": "a5d488853a2c215c",
+  "text": "¿Nos pones otra ronda? Lo mismo: tres cañas y un vermut.",
+  "voice": "lucia"
+ },
+ "o3-otra-ronda.m": {
+  "hash": "59f513b005b83d5b",
+  "text": "¿Nos pones otra ronda? Lo mismo: tres cañas y un vermut.",
+  "voice": "dani"
+ },
+ "o3-somos-cuatro.f": {
+  "hash": "76fab8534882c77c",
+  "text": "Somos cuatro: dos cañas, un tinto de verano y un agua con gas. Ah, y unas bravas para compartir.",
+  "voice": "marta"
+ },
+ "o3-somos-cuatro.m": {
+  "hash": "0a0f95653a6ca8c9",
+  "text": "Somos cuatro: dos cañas, un tinto de verano y un agua con gas. Ah, y unas bravas para compartir.",
+  "voice": "javier"
+ },
+ "o3-uno-descafeinado.f": {
+  "hash": "96ca847cc91a792b",
+  "text": "A ver... dos cafés con leche, uno de ellos descafeinado, y un zumo de naranja.",
+  "voice": "carmen"
+ },
+ "o3-uno-descafeinado.m": {
+  "hash": "50fea16de31cff4a",
+  "text": "A ver... dos cafés con leche, uno de ellos descafeinado, y un zumo de naranja.",
+  "voice": "javier"
+ },
+ "sv-algo-mas.f": {
+  "hash": "c5057bfa7f1f80f6",
+  "text": "¿Algo más?",
+  "voice": "lucia"
+ },
+ "sv-algo-mas.m": {
+  "hash": "e1eb13caff842188",
+  "text": "¿Algo más?",
+  "voice": "dani"
+ },
+ "sv-aprendiendo.f": {
+  "hash": "d70d5f9969a2dccd",
+  "text": "Todavía estoy aprendiendo español.",
+  "voice": "carmen"
+ },
+ "sv-aprendiendo.m": {
+  "hash": "5c4186635a4e0e25",
+  "text": "Todavía estoy aprendiendo español.",
+  "voice": "javier"
+ },
+ "sv-aproveche.f": {
+  "hash": "89b2c5d0349da98f",
+  "text": "¡Que aproveche!",
+  "voice": "carmen"
+ },
+ "sv-aproveche.m": {
+  "hash": "b13d1b1a8343a526",
+  "text": "¡Que aproveche!",
+  "voice": "javier"
+ },
+ "sv-apunto.f": {
+  "hash": "847030db3c016f46",
+  "text": "Un momento, que te lo apunto.",
+  "voice": "carmen"
+ },
+ "sv-apunto.m": {
+  "hash": "55860ff89fd82ccc",
+  "text": "Un momento, que te lo apunto.",
+  "voice": "dani"
+ },
+ "sv-atiendo.f": {
+  "hash": "d33ecb9f3a0250fb",
+  "text": "Ahora mismo te atiendo.",
+  "voice": "carmen"
+ },
+ "sv-atiendo.m": {
+  "hash": "5a7c961d788bc562",
+  "text": "Ahora mismo te atiendo.",
+  "voice": "dani"
+ },
+ "sv-ayudar.f": {
+  "hash": "197769be35f69793",
+  "text": "¿En qué te puedo ayudar?",
+  "voice": "marta"
+ },
+ "sv-ayudar.m": {
+  "hash": "e22ae88e411dc7f7",
+  "text": "¿En qué te puedo ayudar?",
+  "voice": "dani"
+ },
+ "sv-buenas-noches.f": {
+  "hash": "5db7ac483e2c4564",
+  "text": "Buenas noches.",
+  "voice": "lucia"
+ },
+ "sv-buenas-noches.m": {
+  "hash": "79f83b2ed476fe2c",
+  "text": "Buenas noches.",
+  "voice": "dani"
+ },
+ "sv-buenas-tardes.f": {
+  "hash": "d101ec09e1f469c3",
+  "text": "Buenas tardes.",
+  "voice": "carmen"
+ },
+ "sv-buenas-tardes.m": {
+  "hash": "2919999987c11f50",
+  "text": "Buenas tardes.",
+  "voice": "dani"
+ },
+ "sv-buenas.f": {
+  "hash": "7206929e6d77d1c1",
+  "text": "¡Buenas!",
+  "voice": "marta"
+ },
+ "sv-buenas.m": {
+  "hash": "c4519dafd58b9485",
+  "text": "¡Buenas!",
+  "voice": "dani"
+ },
+ "sv-buenos-dias.f": {
+  "hash": "8ced61246ffb124c",
+  "text": "Hola, buenos días.",
+  "voice": "lucia"
+ },
+ "sv-buenos-dias.m": {
+  "hash": "5582b423d710e0a2",
+  "text": "Hola, buenos días.",
+  "voice": "dani"
+ },
+ "sv-cambio-ahora.f": {
+  "hash": "4ebfa6d36c9585ce",
+  "text": "Ahora te lo cambio.",
+  "voice": "carmen"
+ },
+ "sv-cambio-ahora.m": {
+  "hash": "256a214d0c447b8b",
+  "text": "Ahora te lo cambio.",
+  "voice": "dani"
+ },
+ "sv-claro.f": {
+  "hash": "0d3151faa8e02163",
+  "text": "¡Claro!",
+  "voice": "lucia"
+ },
+ "sv-claro.m": {
+  "hash": "76563a7768436db9",
+  "text": "¡Claro!",
+  "voice": "javier"
+ },
+ "sv-como.f": {
+  "hash": "fdbe5d1d834536eb",
+  "text": "Perdona, ¿cómo?",
+  "voice": "lucia"
+ },
+ "sv-como.m": {
+  "hash": "29840297830c8907",
+  "text": "Perdona, ¿cómo?",
+  "voice": "dani"
+ },
+ "sv-companero.f": {
+  "hash": "0221641e930fa461",
+  "text": "Le pregunto a mi compañero.",
+  "voice": "lucia"
+ },
+ "sv-companero.m": {
+  "hash": "b2e458ac43af3ccf",
+  "text": "Le pregunto a mi compañero.",
+  "voice": "dani"
+ },
+ "sv-de-nada.f": {
+  "hash": "2c65e68a89ee1167",
+  "text": "De nada.",
+  "voice": "marta"
+ },
+ "sv-de-nada.m": {
+  "hash": "f3a6693bd0d3d7bc",
+  "text": "De nada.",
+  "voice": "javier"
+ },
+ "sv-despacio.f": {
+  "hash": "ed4897c5636fcc4b",
+  "text": "¿Me lo puedes repetir más despacio?",
+  "voice": "carmen"
+ },
+ "sv-despacio.m": {
+  "hash": "3a77e9e2ba9efacb",
+  "text": "¿Me lo puedes repetir más despacio?",
+  "voice": "dani"
+ },
+ "sv-disculpa.f": {
+  "hash": "e9f0cc4aaca985ce",
+  "text": "Disculpa, ¿me ayudas un momento?",
+  "voice": "carmen"
+ },
+ "sv-disculpa.m": {
+  "hash": "bcbfb1b65b0da993",
+  "text": "Disculpa, ¿me ayudas un momento?",
+  "voice": "javier"
+ },
+ "sv-hasta-luego.f": {
+  "hash": "4a2afc29ecddf11d",
+  "text": "¡Hasta luego!",
+  "voice": "carmen"
+ },
+ "sv-hasta-luego.m": {
+  "hash": "d35b4ca989055f81",
+  "text": "¡Hasta luego!",
+  "voice": "dani"
+ },
+ "sv-lo-siento.f": {
+  "hash": "409eade9c7a84839",
+  "text": "Lo siento mucho.",
+  "voice": "lucia"
+ },
+ "sv-lo-siento.m": {
+  "hash": "ff1997d6a48ca9b3",
+  "text": "Lo siento mucho.",
+  "voice": "dani"
+ },
+ "sv-no-entendido.f": {
+  "hash": "c6b46f5488160ef3",
+  "text": "Perdona, no lo he entendido.",
+  "voice": "marta"
+ },
+ "sv-no-entendido.m": {
+  "hash": "8cdf6bc03a883baf",
+  "text": "Perdona, no lo he entendido.",
+  "voice": "dani"
+ },
+ "sv-no-queda.f": {
+  "hash": "6bd942155557bf44",
+  "text": "Lo siento, no queda.",
+  "voice": "lucia"
+ },
+ "sv-no-queda.m": {
+  "hash": "2c3907a6e5ef2253",
+  "text": "Lo siento, no queda.",
+  "voice": "javier"
+ },
+ "sv-oye.f": {
+  "hash": "18e87d837d5e0cd5",
+  "text": "¡Oye, perdona!",
+  "voice": "marta"
+ },
+ "sv-oye.m": {
+  "hash": "a7ff40b18dfda963",
+  "text": "¡Oye, perdona!",
+  "voice": "javier"
+ },
+ "sv-pregunto-cocina.f": {
+  "hash": "5e89434e31a19762",
+  "text": "Lo pregunto en cocina.",
+  "voice": "lucia"
+ },
+ "sv-pregunto-cocina.m": {
+  "hash": "63f8446e39dd5707",
+  "text": "Lo pregunto en cocina.",
+  "voice": "javier"
+ },
+ "sv-refieres.f": {
+  "hash": "07514652669e4bd0",
+  "text": "¿Te refieres a esto?",
+  "voice": "marta"
+ },
+ "sv-refieres.m": {
+  "hash": "a20b88f731ed4326",
+  "text": "¿Te refieres a esto?",
+  "voice": "dani"
+ },
+ "sv-repite.f": {
+  "hash": "639e28bb8ed52351",
+  "text": "Perdona, ¿me lo repites?",
+  "voice": "lucia"
+ },
+ "sv-repite.m": {
+  "hash": "5f4a146f9c378194",
+  "text": "Perdona, ¿me lo repites?",
+  "voice": "dani"
+ },
+ "sv-se-acabado.f": {
+  "hash": "97d212ff9dfa222b",
+  "text": "Se nos ha acabado la tortilla.",
+  "voice": "lucia"
+ },
+ "sv-se-acabado.m": {
+  "hash": "26287ea181abd95a",
+  "text": "Se nos ha acabado la tortilla.",
+  "voice": "dani"
+ },
+ "sv-senalar.f": {
+  "hash": "8b813a664e342036",
+  "text": "¿Me lo puedes señalar en la carta?",
+  "voice": "lucia"
+ },
+ "sv-senalar.m": {
+  "hash": "9547e319f844d669",
+  "text": "¿Me lo puedes señalar en la carta?",
+  "voice": "javier"
+ },
+ "sv-sin-problema.f": {
+  "hash": "e275325e876a00da",
+  "text": "Sin problema.",
+  "voice": "marta"
+ },
+ "sv-sin-problema.m": {
+  "hash": "accce2986b9d1dad",
+  "text": "Sin problema.",
+  "voice": "dani"
+ },
+ "sv-tu-usted.f": {
+  "hash": "4a523defc82c06b2",
+  "text": "¿Le puedo ayudar en algo?",
+  "voice": "lucia"
+ },
+ "sv-tu-usted.m": {
+  "hash": "44f8d85c5a390097",
+  "text": "¿Le puedo ayudar en algo?",
+  "voice": "dani"
+ },
+ "sv-vale.f": {
+  "hash": "395642233ba436e7",
+  "text": "Vale, perfecto.",
+  "voice": "marta"
+ },
+ "sv-vale.m": {
+  "hash": "52b992cbc7719872",
+  "text": "Vale, perfecto.",
+  "voice": "javier"
+ },
+ "sv-vaya-bien.f": {
+  "hash": "1bdea929ece01245",
+  "text": "¡Que vaya bien!",
+  "voice": "lucia"
+ },
+ "sv-vaya-bien.m": {
+  "hash": "aec0b62a63b4159e",
+  "text": "¡Que vaya bien!",
+  "voice": "dani"
+ },
+ "sv-vuelvo.f": {
+  "hash": "723e8bc0e7505e02",
+  "text": "Enseguida vuelvo.",
+  "voice": "marta"
+ },
+ "sv-vuelvo.m": {
+  "hash": "c277f2247362eafb",
+  "text": "Enseguida vuelvo.",
+  "voice": "dani"
+ },
+ "sv-ya-esta.f": {
+  "hash": "efc56d54579fb7e1",
+  "text": "No, ya está, gracias.",
+  "voice": "marta"
+ },
+ "sv-ya-esta.m": {
+  "hash": "60c884198d5f2fa1",
+  "text": "No, ya está, gracias.",
+  "voice": "javier"
+ },
+ "ts-al-punto.f": {
+  "hash": "364ffb83f594342b",
+  "text": "Al punto.",
+  "voice": "marta"
+ },
+ "ts-al-punto.m": {
+  "hash": "08abcb902563b87f",
+  "text": "Al punto.",
+  "voice": "javier"
+ },
+ "ts-alergia-frutos.f": {
+  "hash": "ffc1bf784030b6f5",
+  "text": "Tengo alergia a los frutos secos.",
+  "voice": "carmen"
+ },
+ "ts-alergia-frutos.m": {
+  "hash": "6cb8d71ef4595840",
+  "text": "Tengo alergia a los frutos secos.",
+  "voice": "javier"
+ },
+ "ts-aparte.f": {
+  "hash": "f864b6b35f6c7c6f",
+  "text": "La salsa aparte, por favor.",
+  "voice": "carmen"
+ },
+ "ts-aparte.m": {
+  "hash": "58f56a0a8c68040f",
+  "text": "La salsa aparte, por favor.",
+  "voice": "dani"
+ },
+ "ts-beber.f": {
+  "hash": "6febc3e0eb246a02",
+  "text": "¿Qué vais a tomar de beber?",
+  "voice": "marta"
+ },
+ "ts-beber.m": {
+  "hash": "1cdb6d6106ab21fd",
+  "text": "¿Qué vais a tomar de beber?",
+  "voice": "javier"
+ },
+ "ts-buenisimo.f": {
+  "hash": "ad7e0b0958313358",
+  "text": "Está todo buenísimo.",
+  "voice": "lucia"
+ },
+ "ts-buenisimo.m": {
+  "hash": "4604a21dfed97c0f",
+  "text": "Está todo buenísimo.",
+  "voice": "javier"
+ },
+ "ts-cacahuete.f": {
+  "hash": "a1b67808da9ebe85",
+  "text": "el cacahuete",
+  "voice": "lucia"
+ },
+ "ts-cacahuete.m": {
+  "hash": "5709bcde046d8960",
+  "text": "el cacahuete",
+  "voice": "javier"
+ },
+ "ts-cafe-incluido.f": {
+  "hash": "f05463803860b9e1",
+  "text": "¿El café está incluido?",
+  "voice": "carmen"
+ },
+ "ts-cafe-incluido.m": {
+  "hash": "062925226090715d",
+  "text": "¿El café está incluido?",
+  "voice": "javier"
+ },
+ "ts-carta-alergenos.f": {
+  "hash": "a21d952cd7682574",
+  "text": "Tenemos una carta de alérgenos.",
+  "voice": "carmen"
+ },
+ "ts-carta-alergenos.m": {
+  "hash": "ecf992823cd338a0",
+  "text": "Tenemos una carta de alérgenos.",
+  "voice": "dani"
+ },
+ "ts-carta.f": {
+  "hash": "40557d9fffc615e3",
+  "text": "Aquí tenéis la carta.",
+  "voice": "marta"
+ },
+ "ts-carta.m": {
+  "hash": "ad955b5210d6bb11",
+  "text": "Aquí tenéis la carta.",
+  "voice": "javier"
+ },
+ "ts-celiaco.f": {
+  "hash": "57b1d35eebc1dfa2",
+  "text": "Soy celíaca.",
+  "voice": "carmen"
+ },
+ "ts-celiaco.m": {
+  "hash": "39e592cedb978913",
+  "text": "Soy celíaca.",
+  "voice": "javier"
+ },
+ "ts-como-carne.f": {
+  "hash": "35b734014d54e6af",
+  "text": "¿Cómo quieres la carne?",
+  "voice": "carmen"
+ },
+ "ts-como-carne.m": {
+  "hash": "cc63a4072d43f1de",
+  "text": "¿Cómo quieres la carne?",
+  "voice": "dani"
+ },
+ "ts-compartir.f": {
+  "hash": "166a067afa5a310b",
+  "text": "Es para compartir.",
+  "voice": "marta"
+ },
+ "ts-compartir.m": {
+  "hash": "a156d24360cf43c4",
+  "text": "Es para compartir.",
+  "voice": "javier"
+ },
+ "ts-consulto.f": {
+  "hash": "8320e0b575e4e7eb",
+  "text": "Lo consulto con cocina.",
+  "voice": "marta"
+ },
+ "ts-consulto.m": {
+  "hash": "6242022ec3c4e243",
+  "text": "Lo consulto con cocina.",
+  "voice": "javier"
+ },
+ "ts-cuantos.f": {
+  "hash": "1db6f74e11c76abb",
+  "text": "¿Cuántos sois?",
+  "voice": "lucia"
+ },
+ "ts-cuantos.m": {
+  "hash": "890e6f4a5089882c",
+  "text": "¿Cuántos sois?",
+  "voice": "javier"
+ },
+ "ts-cuchillo.f": {
+  "hash": "abc46c4fc89e3eb1",
+  "text": "Falta un cuchillo.",
+  "voice": "carmen"
+ },
+ "ts-cuchillo.m": {
+  "hash": "25c0371e972b9c70",
+  "text": "Falta un cuchillo.",
+  "voice": "javier"
+ },
+ "ts-dentro-terraza.f": {
+  "hash": "75f51a5a0ec70963",
+  "text": "¿Dentro o en la terraza?",
+  "voice": "carmen"
+ },
+ "ts-dentro-terraza.m": {
+  "hash": "069312fda70cb553",
+  "text": "¿Dentro o en la terraza?",
+  "voice": "dani"
+ },
+ "ts-esperar.f": {
+  "hash": "c03cb576a4a79292",
+  "text": "Hay que esperar unos diez minutos.",
+  "voice": "carmen"
+ },
+ "ts-esperar.m": {
+  "hash": "df1cb98b935ce8b6",
+  "text": "Hay que esperar unos diez minutos.",
+  "voice": "javier"
+ },
+ "ts-frio.f": {
+  "hash": "cf0a83f20661f785",
+  "text": "Esto está frío.",
+  "voice": "lucia"
+ },
+ "ts-frio.m": {
+  "hash": "edce49f938dcb3a2",
+  "text": "Esto está frío.",
+  "voice": "dani"
+ },
+ "ts-frutos-secos.f": {
+  "hash": "63ed421a7383c447",
+  "text": "los frutos secos",
+  "voice": "carmen"
+ },
+ "ts-frutos-secos.m": {
+  "hash": "6980559f1aacb05e",
+  "text": "los frutos secos",
+  "voice": "dani"
+ },
+ "ts-gluten.f": {
+  "hash": "71990def3721b321",
+  "text": "¿Tiene gluten?",
+  "voice": "marta"
+ },
+ "ts-gluten.m": {
+  "hash": "a70d3869c26af046",
+  "text": "¿Tiene gluten?",
+  "voice": "dani"
+ },
+ "ts-gustado.f": {
+  "hash": "861a0cc6e6812568",
+  "text": "¿Os ha gustado?",
+  "voice": "marta"
+ },
+ "ts-gustado.m": {
+  "hash": "5f2ee69b8b657ceb",
+  "text": "¿Os ha gustado?",
+  "voice": "dani"
+ },
+ "ts-lleva-huevo.f": {
+  "hash": "1e22a7dbb5c65396",
+  "text": "¿Lleva huevo?",
+  "voice": "lucia"
+ },
+ "ts-lleva-huevo.m": {
+  "hash": "7d97e7b0cef8af48",
+  "text": "¿Lleva huevo?",
+  "voice": "dani"
+ },
+ "ts-lleva-lactosa.f": {
+  "hash": "5d727dc7cf6a67a9",
+  "text": "¿Lleva lactosa?",
+  "voice": "lucia"
+ },
+ "ts-lleva-lactosa.m": {
+  "hash": "0dad839e64a93e41",
+  "text": "¿Lleva lactosa?",
+  "voice": "dani"
+ },
+ "ts-marisco.f": {
+  "hash": "eec1376d88ab8f35",
+  "text": "No puedo comer marisco.",
+  "voice": "carmen"
+ },
+ "ts-marisco.m": {
+  "hash": "7404a6c8acd07931",
+  "text": "No puedo comer marisco.",
+  "voice": "dani"
+ },
+ "ts-menu-dia.f": {
+  "hash": "26a893af78c5e315",
+  "text": "El menú del día incluye primero, segundo, postre y bebida.",
+  "voice": "marta"
+ },
+ "ts-menu-dia.m": {
+  "hash": "9ee56d5e6dd6d6d9",
+  "text": "El menú del día incluye primero, segundo, postre y bebida.",
+  "voice": "dani"
+ },
+ "ts-mesa-libre.f": {
+  "hash": "6c7585228cda93bd",
+  "text": "¿Tenéis una mesa libre?",
+  "voice": "carmen"
+ },
+ "ts-mesa-libre.m": {
+  "hash": "f5ce27b61a872fca",
+  "text": "¿Tenéis una mesa libre?",
+  "voice": "javier"
+ },
+ "ts-mostaza.f": {
+  "hash": "027f579a7044dffe",
+  "text": "la mostaza",
+  "voice": "marta"
+ },
+ "ts-mostaza.m": {
+  "hash": "0edcc59486a81075",
+  "text": "la mostaza",
+  "voice": "dani"
+ },
+ "ts-muy-hecha.f": {
+  "hash": "047c3599790cd656",
+  "text": "Muy hecha.",
+  "voice": "carmen"
+ },
+ "ts-muy-hecha.m": {
+  "hash": "05ae237ea1e3338e",
+  "text": "Muy hecha.",
+  "voice": "dani"
+ },
+ "ts-no-pedido.f": {
+  "hash": "3c6dc2fa67aee142",
+  "text": "Esto no es lo que he pedido.",
+  "voice": "lucia"
+ },
+ "ts-no-pedido.m": {
+  "hash": "f3db2837deeb5d6e",
+  "text": "Esto no es lo que he pedido.",
+  "voice": "dani"
+ },
+ "ts-nombre.f": {
+  "hash": "42c7183150ac0997",
+  "text": "¿A nombre de quién?",
+  "voice": "lucia"
+ },
+ "ts-nombre.m": {
+  "hash": "0cf3e8f9dd5106fc",
+  "text": "¿A nombre de quién?",
+  "voice": "dani"
+ },
+ "ts-pan.f": {
+  "hash": "efdd577ffde9b7db",
+  "text": "¿Os traigo más pan?",
+  "voice": "carmen"
+ },
+ "ts-pan.m": {
+  "hash": "cd4538c2be6ef5f1",
+  "text": "¿Os traigo más pan?",
+  "voice": "dani"
+ },
+ "ts-pescado.f": {
+  "hash": "088a911b538a9f12",
+  "text": "el pescado",
+  "voice": "carmen"
+ },
+ "ts-pescado.m": {
+  "hash": "124d19ed391ba877",
+  "text": "el pescado",
+  "voice": "javier"
+ },
+ "ts-picante.f": {
+  "hash": "11f0f7cf0cca1081",
+  "text": "¿Pica mucho?",
+  "voice": "carmen"
+ },
+ "ts-picante.m": {
+  "hash": "6f35b1f31b2dddbb",
+  "text": "¿Pica mucho?",
+  "voice": "javier"
+ },
+ "ts-poco-hecha.f": {
+  "hash": "1da32e0bc2dee5de",
+  "text": "Poco hecha, por favor.",
+  "voice": "marta"
+ },
+ "ts-poco-hecha.m": {
+  "hash": "c44dc9dd7f5b57cc",
+  "text": "Poco hecha, por favor.",
+  "voice": "javier"
+ },
+ "ts-postre.f": {
+  "hash": "4698f4f1cdba7658",
+  "text": "¿Y de postre?",
+  "voice": "lucia"
+ },
+ "ts-postre.m": {
+  "hash": "e4a1da39d21f7d18",
+  "text": "¿Y de postre?",
+  "voice": "dani"
+ },
+ "ts-preparo-mesa.f": {
+  "hash": "9b27da7e17a5563b",
+  "text": "Ahora os preparo la mesa.",
+  "voice": "marta"
+ },
+ "ts-preparo-mesa.m": {
+  "hash": "df2248c2ba9eb5c6",
+  "text": "Ahora os preparo la mesa.",
+  "voice": "dani"
+ },
+ "ts-primero.f": {
+  "hash": "008c0c5a56dad5ce",
+  "text": "De primero, la ensalada.",
+  "voice": "carmen"
+ },
+ "ts-primero.m": {
+  "hash": "6061e72573bb6f53",
+  "text": "De primero, la ensalada.",
+  "voice": "dani"
+ },
+ "ts-recomiendas.f": {
+  "hash": "ff279e57d9b0da67",
+  "text": "¿Qué me recomiendas?",
+  "voice": "marta"
+ },
+ "ts-recomiendas.m": {
+  "hash": "e59f40644ac3b76b",
+  "text": "¿Qué me recomiendas?",
+  "voice": "dani"
+ },
+ "ts-recomiendo.f": {
+  "hash": "e904b287491e141f",
+  "text": "Te recomiendo el pulpo, está buenísimo.",
+  "voice": "marta"
+ },
+ "ts-recomiendo.m": {
+  "hash": "660f05f382a6bdf4",
+  "text": "Te recomiendo el pulpo, está buenísimo.",
+  "voice": "javier"
+ },
+ "ts-reserva.f": {
+  "hash": "1cfedc6c91473123",
+  "text": "¿Tenéis reserva?",
+  "voice": "carmen"
+ },
+ "ts-reserva.m": {
+  "hash": "e0c4f63b3c4fc5ec",
+  "text": "¿Tenéis reserva?",
+  "voice": "dani"
+ },
+ "ts-retirar.f": {
+  "hash": "463d3c2aba9501cd",
+  "text": "¿Puedo retirar?",
+  "voice": "lucia"
+ },
+ "ts-retirar.m": {
+  "hash": "5200f56982fdc73c",
+  "text": "¿Puedo retirar?",
+  "voice": "dani"
+ },
+ "ts-sabeis.f": {
+  "hash": "287c542b53122fec",
+  "text": "¿Ya sabéis qué vais a tomar?",
+  "voice": "marta"
+ },
+ "ts-sabeis.m": {
+  "hash": "5a1448dbb22fd8ca",
+  "text": "¿Ya sabéis qué vais a tomar?",
+  "voice": "javier"
+ },
+ "ts-segundo.f": {
+  "hash": "01cc57f0ed1211eb",
+  "text": "Y de segundo, el pollo.",
+  "voice": "lucia"
+ },
+ "ts-segundo.m": {
+  "hash": "524fafe036ed6870",
+  "text": "Y de segundo, el pollo.",
+  "voice": "javier"
+ },
+ "ts-sin-cebolla.f": {
+  "hash": "53c1ad14f2a1d00c",
+  "text": "Sin cebolla, por favor.",
+  "voice": "marta"
+ },
+ "ts-sin-cebolla.m": {
+  "hash": "61a18e2a75ef3a36",
+  "text": "Sin cebolla, por favor.",
+  "voice": "dani"
+ },
+ "ts-sin-queso.f": {
+  "hash": "97baca5b5b789e88",
+  "text": "¿Me lo puedes poner sin queso?",
+  "voice": "carmen"
+ },
+ "ts-sin-queso.m": {
+  "hash": "1a20257e5066f30b",
+  "text": "¿Me lo puedes poner sin queso?",
+  "voice": "javier"
+ },
+ "ts-soja.f": {
+  "hash": "5d99bdf35a7ccd5a",
+  "text": "la soja",
+  "voice": "carmen"
+ },
+ "ts-soja.m": {
+  "hash": "27b78f047d9ba75f",
+  "text": "la soja",
+  "voice": "javier"
+ },
+ "ts-soluciono.f": {
+  "hash": "491df395b0ea045b",
+  "text": "Perdona, ahora mismo lo soluciono.",
+  "voice": "carmen"
+ },
+ "ts-soluciono.m": {
+  "hash": "d03c436035465658",
+  "text": "Perdona, ahora mismo lo soluciono.",
+  "voice": "javier"
+ },
+ "ts-somos.f": {
+  "hash": "3d6ad3ef1a8d2a31",
+  "text": "Somos cuatro.",
+  "voice": "marta"
+ },
+ "ts-somos.m": {
+  "hash": "d75d39e0789becd4",
+  "text": "Somos cuatro.",
+  "voice": "javier"
+ },
+ "ts-tarda.f": {
+  "hash": "ef64d62434bb8f6b",
+  "text": "¿Tarda mucho lo nuestro?",
+  "voice": "lucia"
+ },
+ "ts-tarda.m": {
+  "hash": "3a40f55c89ed52ef",
+  "text": "¿Tarda mucho lo nuestro?",
+  "voice": "javier"
+ },
+ "ts-tenedor.f": {
+  "hash": "a39849b1f1c79033",
+  "text": "¿Me traes otro tenedor?",
+  "voice": "carmen"
+ },
+ "ts-tenedor.m": {
+  "hash": "924d6f6cb04abe49",
+  "text": "¿Me traes otro tenedor?",
+  "voice": "dani"
+ },
+ "ts-terminado.f": {
+  "hash": "04ae9418134e45fb",
+  "text": "¿Habéis terminado?",
+  "voice": "lucia"
+ },
+ "ts-terminado.m": {
+  "hash": "e250d85410d533af",
+  "text": "¿Habéis terminado?",
+  "voice": "javier"
+ },
+ "ts-todo-bien.f": {
+  "hash": "9d69879e10a5eaa8",
+  "text": "¿Está todo bien?",
+  "voice": "marta"
+ },
+ "ts-todo-bien.m": {
+  "hash": "238bb4d273578327",
+  "text": "¿Está todo bien?",
+  "voice": "javier"
+ },
+ "ts-traigo-beber.f": {
+  "hash": "b1eb62b442551bee",
+  "text": "¿Os traigo algo de beber mientras?",
+  "voice": "marta"
+ },
+ "ts-traigo-beber.m": {
+  "hash": "75f5027dd61f672e",
+  "text": "¿Os traigo algo de beber mientras?",
+  "voice": "javier"
+ },
+ "ts-vegano.f": {
+  "hash": "0585c685ef5cc69b",
+  "text": "¿Tenéis algo vegano?",
+  "voice": "lucia"
+ },
+ "ts-vegano.m": {
+  "hash": "33b0a4442ee2d4a2",
+  "text": "¿Tenéis algo vegano?",
+  "voice": "javier"
+ },
+ "ts-vegetariano.f": {
+  "hash": "1188a6822883a210",
+  "text": "¿Es vegetariano?",
+  "voice": "lucia"
+ },
+ "ts-vegetariano.m": {
+  "hash": "fb224ccdf4297c12",
+  "text": "¿Es vegetariano?",
+  "voice": "dani"
+ },
+ "ts-ya-sale.f": {
+  "hash": "47bed66eb3fb0279",
+  "text": "Ya sale, un minuto.",
+  "voice": "lucia"
+ },
+ "ts-ya-sale.m": {
+  "hash": "567544ab3482d34f",
+  "text": "Ya sale, un minuto.",
+  "voice": "javier"
+ }
+}
