@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase';
 import { syncNow } from '../lib/sync';
 import { relativeTime } from '../lib/time';
 
-function Choice<T extends number>({
+function Choice<T extends number | string>({
   label,
   value,
   options,
@@ -60,7 +60,7 @@ export function Settings() {
           <p class="muted">No Spanish voice found on this device yet.</p>
         ) : (
           <label class="field">
-            <span>Spanish voice</span>
+            <span>Phone voice (for lines without a recording)</span>
             <select
               class="input"
               value={s.voiceURI ?? voices[0]?.voiceURI}
@@ -74,6 +74,20 @@ export function Settings() {
             </select>
           </label>
         )}
+        <Choice
+          label="Recorded voice"
+          value={s.voicePref ?? 'mix'}
+          options={[
+            { v: 'f', label: 'Female' },
+            { v: 'm', label: 'Male' },
+            { v: 'mix', label: 'Mix' },
+          ]}
+          onPick={(voicePref) => saveSettings({ voicePref })}
+        />
+        <p class="small muted">
+          Mix switches between a female and a male speaker from card to card. On any card you can also replay the line
+          in the other voice.
+        </p>
         <Choice
           label="Speed"
           value={s.rate}

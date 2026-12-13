@@ -127,8 +127,12 @@ export interface CaptureRec {
   synced: 0 | 1;
 }
 
+/** Which recorded voice to play: female, male, or alternating card by card. */
+export type VoicePref = 'f' | 'm' | 'mix';
+
 export interface Settings {
   voiceURI?: string;
+  voicePref: VoicePref;
   rate: number;
   newPerDay: number;
   sessionSize: number;

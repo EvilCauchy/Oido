@@ -12,12 +12,13 @@ import {
   Rating,
   type Grade,
 } from '../lib/srs';
-import { say, stopSpeech, unlockSpeech } from '../lib/speech';
+import { hasBothVoices, nextGender, otherGender, say, stopSpeech, unlockSpeech, type Gender } from '../lib/speech';
 import { addEvent, cards, events, putCards, settings } from '../lib/store';
 import { syncNow } from '../lib/sync';
 import { shortInterval, uuid } from '../lib/time';
 import type { Item, Skill } from '../lib/types';
-import { Close, Speaker } from '../components/icons';
+import { Speaker } from '../components/icons';
+import { BackButton } from '../components/BackButton';
 
 const GRADES: { g: Grade; label: string; cls: string }[] = [
   { g: Rating.Again, label: 'Missed', cls: 'again' },
@@ -44,14 +45,27 @@ function Spanish({ es, gap = false }: { es: string; gap?: boolean }) {
   );
 }
 
-function SpeakInline({ item }: { item: Item }) {
+function SpeakInline({ item, gender, onSwitch }: { item: Item; gender: Gender; onSwitch: () => void }) {
   return (
-    <button
-      class="icon-btn speak-inline"
-      aria-label="Play the Spanish"
-      onClick={() => void say(item.say ?? plain(item.es), { id: item.id })}
-    >
-      <Speaker />
+    <>
+      <button
+        class="icon-btn speak-inline"
+        aria-label="Play the Spanish"
+        onClick={() => void say(item.say ?? plain(item.es), { id: item.id, gender })}
+      >
+        <Speaker />
+      </button>
+      <VoiceSwitch id={item.id} gender={gender} onSwitch={onSwitch} />
+    </>
+  );
+}
+
+/** Replays the line in the other recorded voice. Shown only when both voices exist. */
+function VoiceSwitch({ id, gender, onSwitch }: { id: string; gender: Gender; onSwitch: () => void }) {
+  if (!hasBothVoices(id)) return null;
+  return (
+    <button class="btn quiet small voice-switch" onClick={onSwitch}>
+      {gender === 'f' ? 'Male voice' : 'Female voice'}
     </button>
   );
 }
@@ -94,11 +108,21 @@ export function Study({ skill, packId }: Props) {
     [pos, queue],
   );
 
-  const play = async (slow = false) => {
+  // Each card gets a voice (following the setting); "Male/Female voice" switches it for this card.
+  const cardGender = useMemo(() => nextGender(), [pos, queue]);
+  const [switched, setSwitched] = useState(false);
+  const gender = switched ? otherGender(cardGender) : cardGender;
+
+  const play = async (slow = false, g = gender) => {
     if (!item) return;
     setSpeaking(true);
-    await say(item.say ?? plain(item.es), { id: item.id, slow });
+    await say(item.say ?? plain(item.es), { id: item.id, slow, gender: g });
     setSpeaking(false);
+  };
+
+  const switchVoice = () => {
+    setSwitched(!switched);
+    void play(false, otherGender(gender));
   };
 
   useEffect(() => {
@@ -122,6 +146,7 @@ export function Study({ skill, packId }: Props) {
     setQueue(q);
     setPos((p) => p + 1);
     setRevealed(false);
+    setSwitched(false);
   };
 
   const grade = async (g: Grade) => {
@@ -228,8 +253,8 @@ export function Study({ skill, packId }: Props) {
             >
               Learn 5 more new
             </button>
-            <button class="btn quiet block" onClick={() => go('')}>
-              Back to today
+            <button class="btn quiet block" onClick={() => go(packId ? `packs/${packId}` : '')}>
+              {packId ? 'Back to the pack' : 'Back to today'}
             </button>
           </div>
         </div>
@@ -245,9 +270,7 @@ export function Study({ skill, packId }: Props) {
   return (
     <main class="page focus">
       <div class="study-top">
-        <button class="icon-btn" aria-label="End session" onClick={() => go('')}>
-          <Close />
-        </button>
+        <BackButton to={packId ? `packs/${packId}` : ''} />
         <div class="bar" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={pos}>
           <span style={{ width: `${(pos / total) * 100}%` }} />
         </div>
@@ -277,6 +300,7 @@ export function Study({ skill, packId }: Props) {
               <button class="btn quiet small" onClick={() => void play(true)}>
                 Slower
               </button>
+              <VoiceSwitch id={item.id} gender={gender} onSwitch={switchVoice} />
             </div>
             {!revealed && <p class="ask">What did you hear? Think, then check.</p>}
           </div>
@@ -285,14 +309,14 @@ export function Study({ skill, packId }: Props) {
         {variant === 'intro' && (
           <div class="prompt">
             <Spanish es={item.es} />
-            <SpeakInline item={item} />
+            <SpeakInline item={item} gender={gender} onSwitch={switchVoice} />
           </div>
         )}
 
         {variant === 'es-en' && (
           <div class="prompt">
             <Spanish es={item.es} />
-            <SpeakInline item={item} />
+            <SpeakInline item={item} gender={gender} onSwitch={switchVoice} />
             {!revealed && <p class="ask">What does it mean?</p>}
           </div>
         )}
@@ -326,7 +350,7 @@ export function Study({ skill, packId }: Props) {
             {(variant === 'listen' || variant === 'en-es' || variant === 'cloze') && (
               <div>
                 <Spanish es={item.es} />
-                {variant !== 'listen' && <SpeakInline item={item} />}
+                {variant !== 'listen' && <SpeakInline item={item} gender={gender} onSwitch={switchVoice} />}
               </div>
             )}
             {variant === 'ca' && (

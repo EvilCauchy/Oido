@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { content } from '../lib/content';
 import { gradeTicket, orderStats, pickOrder, type TicketResult } from '../lib/comanda';
-import { go } from '../lib/router';
-import { say, stopSpeech } from '../lib/speech';
+import { hasBothVoices, nextGender, otherGender, say, stopSpeech, type Gender } from '../lib/speech';
 import { addEvent, events } from '../lib/store';
 import { syncNow } from '../lib/sync';
+import { BackButton } from '../components/BackButton';
 import type { MenuGroup, MenuItem, Order, TicketLine } from '../lib/types';
-import { Close, Minus, Plus, Speaker } from '../components/icons';
+import { Minus, Plus, Speaker } from '../components/icons';
 
 const { menu, mods, orders } = content.comanda;
 const menuById = new Map(menu.map((m) => [m.id, m]));
@@ -58,10 +58,15 @@ export function Comanda() {
   const plays = useRef({ normal: 0, slow: 0 });
   const startedAt = useRef(Date.now());
 
-  const play = async (slow = false) => {
+  // Each order gets a customer voice (following the setting); the switch button swaps it.
+  const orderGender = useMemo(() => nextGender(), [order.id, attempt]);
+  const [switched, setSwitched] = useState(false);
+  const gender: Gender = switched ? otherGender(orderGender) : orderGender;
+
+  const play = async (slow = false, g = gender) => {
     plays.current[slow ? 'slow' : 'normal']++;
     setSpeaking(true);
-    await say(order.es, { id: order.id, slow });
+    await say(order.es, { id: order.id, slow, gender: g });
     setSpeaking(false);
   };
 
@@ -79,6 +84,7 @@ export function Comanda() {
     setResult(null);
     setShowText(false);
     setEditing(null);
+    setSwitched(false);
   };
 
   const chooseLevel = (n: number) => {
@@ -146,9 +152,7 @@ export function Comanda() {
   return (
     <main class="page focus" style={{ paddingBottom: '32px' }}>
       <div class="study-top">
-        <button class="icon-btn" aria-label="Close the order pad" onClick={() => go('')}>
-          <Close />
-        </button>
+        <BackButton to="" />
         <h2 style={{ flex: 1 }}>Take the order</h2>
       </div>
 
@@ -168,6 +172,17 @@ export function Comanda() {
           <button class="btn quiet small" onClick={() => void play(true)}>
             Slower
           </button>
+          {hasBothVoices(order.id) && (
+            <button
+              class="btn quiet small"
+              onClick={() => {
+                setSwitched(!switched);
+                void play(false, otherGender(gender));
+              }}
+            >
+              {gender === 'f' ? 'Male voice' : 'Female voice'}
+            </button>
+          )}
           <span class="spacer" />
           {!result && !showText && (
             <button class="link" onClick={() => setShowText(true)}>

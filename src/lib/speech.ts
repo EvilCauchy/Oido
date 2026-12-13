@@ -54,18 +54,47 @@ export function unlockSpeech(): void {
   synth.speak(u);
 }
 
+export type Gender = 'f' | 'm';
+
+export const otherGender = (g: Gender): Gender => (g === 'f' ? 'm' : 'f');
+
+let mixTurn: Gender = 'm';
+
+/** The voice for the next card or order: the chosen one, or the other one each time in Mix. */
+export function nextGender(): Gender {
+  const pref = settings.value.voicePref ?? 'mix';
+  if (pref !== 'mix') return pref;
+  mixTurn = otherGender(mixTurn);
+  return mixTurn;
+}
+
+/** The recording to play for a line: the asked-for voice, else the other voice, else an unmarked file. */
+export function recordingFor(id: string | undefined, gender: Gender): string | undefined {
+  const r = id ? audioById.get(id) : undefined;
+  if (!r) return undefined;
+  return r[gender] ?? r[otherGender(gender)] ?? r.any;
+}
+
+/** Whether a line has recordings in both voices, so the voice can be switched. */
+export const hasBothVoices = (id: string | undefined): boolean => {
+  const r = id ? audioById.get(id) : undefined;
+  return !!(r?.f && r?.m);
+};
+
 export interface SayOptions {
   /** Item or order id, to use a recorded file if there is one. */
   id?: string;
   lang?: 'es' | 'ca';
   slow?: boolean;
+  /** Which recorded voice to use. Leave out to follow the setting. */
+  gender?: Gender;
 }
 
 /** Speaks Spanish text. Resolves when finished (or after a safety timeout). */
 export function say(text: string, opts: SayOptions = {}): Promise<void> {
   stopSpeech();
   const rate = settings.value.rate * (opts.slow ? 0.7 : 1);
-  const file = opts.id ? audioById.get(opts.id) : undefined;
+  const file = opts.id ? recordingFor(opts.id, opts.gender ?? nextGender()) : undefined;
   if (file) {
     const a = new Audio(`${import.meta.env.BASE_URL}audio/${file}`);
     a.playbackRate = rate;

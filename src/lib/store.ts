@@ -6,6 +6,7 @@ import type { CaptureKind, CaptureRec, CardRec, EventKind, EventRec, Profile, Se
 
 export const DEFAULT_SETTINGS: Settings = {
   rate: 1,
+  voicePref: 'mix',
   newPerDay: 10,
   sessionSize: 20,
   inactivePacks: [],

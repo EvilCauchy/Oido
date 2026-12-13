@@ -9,10 +9,29 @@ export const items: Record<string, Item> = content.items;
 export const allItems: Item[] = packs.flatMap((p) => p.items.map((id) => items[id]));
 export const packOrder = new Map(packs.map((p, i) => [p.id, i]));
 
+/** Recordings of one line: a female voice, a male voice, and/or one with no voice marked. */
+export interface Recordings {
+  f?: string;
+  m?: string;
+  any?: string;
+}
+
+/** Groups audio file names by item or order id: "<id>.f.mp3", "<id>.m.mp3" or "<id>.mp3". */
+export function groupAudio(files: string[]): Map<string, Recordings> {
+  const out = new Map<string, Recordings>();
+  for (const f of files) {
+    const name = f.replace(/\.[a-z0-9]+$/i, '');
+    const m = /^(.+)\.([fm])$/.exec(name);
+    const id = m ? m[1] : name;
+    const rec = out.get(id) ?? {};
+    rec[m ? (m[2] as 'f' | 'm') : 'any'] = f;
+    out.set(id, rec);
+  }
+  return out;
+}
+
 /** Audio files in public/audio, keyed by item or order id. */
-export const audioById = new Map<string, string>(
-  (audioFiles as string[]).map((f) => [f.replace(/\.[a-z0-9]+$/i, ''), f]),
-);
+export const audioById = groupAudio(audioFiles as string[]);
 
 export function packById(id: string): Pack | undefined {
   return packs.find((p) => p.id === id);

@@ -1,23 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Simplified arms of Barcelona: St George's cross quartered with the Catalan stripes. -->
+  <defs>
+    <clipPath id="shield">
+      <path d="M126 106H386V262C386 344 326 392 256 420C186 392 126 344 126 262Z"/>
+    </clipPath>
+  </defs>
   <rect width="512" height="512" fill="#1b2a5c"/>
-  <g transform="rotate(-5 256 266)">
-    <rect x="136" y="118" width="240" height="292" rx="12" fill="#fff3b8"/>
-    <g fill="#1b2a5c">
-      <circle cx="150" cy="118" r="7"/><circle cx="176" cy="118" r="7"/><circle cx="202" cy="118" r="7"/>
-      <circle cx="228" cy="118" r="7"/><circle cx="254" cy="118" r="7"/><circle cx="280" cy="118" r="7"/>
-      <circle cx="306" cy="118" r="7"/><circle cx="332" cy="118" r="7"/><circle cx="358" cy="118" r="7"/>
-    </g>
-    <path d="M158 172h196" stroke="#1b2a5c" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="334" cy="152" r="9" fill="#a3243b"/>
-    <g stroke="#a9bbe4" stroke-width="4">
-      <path d="M158 236h196"/><path d="M158 292h196"/><path d="M158 348h196"/>
-    </g>
-    <g fill="none" stroke="#1b2a5c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M172 222c8-14 14-14 18 0s10 14 18 0 12-12 18 2"/>
-      <path d="M244 222c10-10 22-12 32-2s20 6 32-4"/>
-      <path d="M172 278c6-12 14-14 20-2s14 10 22-2c8-10 16-8 24 4"/>
-      <path d="M256 278c12-8 22-6 30 0"/>
-      <path d="M172 334c10-10 18-10 26 0s18 8 28-2"/>
+  <g clip-path="url(#shield)">
+    <rect x="126" y="106" width="260" height="314" fill="#ffffff"/>
+    <!-- Cross quarters (top left, bottom right) -->
+    <rect x="126" y="163" width="130" height="28" fill="#c8102e"/>
+    <rect x="177" y="106" width="28" height="134" fill="#c8102e"/>
+    <rect x="256" y="291" width="130" height="28" fill="#c8102e"/>
+    <rect x="307" y="240" width="28" height="180" fill="#c8102e"/>
+    <!-- Stripe quarters (top right, bottom left): four red stripes on gold -->
+    <rect x="256" y="106" width="130" height="134" fill="#f6c400"/>
+    <rect x="126" y="240" width="130" height="180" fill="#f6c400"/>
+    <g fill="#c8102e">
+      <rect x="270.4" y="106" width="14.4" height="134"/><rect x="299.3" y="106" width="14.4" height="134"/>
+      <rect x="328.2" y="106" width="14.4" height="134"/><rect x="357.1" y="106" width="14.4" height="134"/>
+      <rect x="140.4" y="240" width="14.4" height="180"/><rect x="169.3" y="240" width="14.4" height="180"/>
+      <rect x="198.2" y="240" width="14.4" height="180"/><rect x="227.1" y="240" width="14.4" height="180"/>
     </g>
   </g>
+  <path d="M126 106H386V262C386 344 326 392 256 420C186 392 126 344 126 262Z" fill="none" stroke="#fff3b8" stroke-width="10" stroke-linejoin="round"/>
 </svg>

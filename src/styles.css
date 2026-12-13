@@ -250,6 +250,33 @@ p {
   cursor: pointer;
 }
 
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 14px 0 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+  flex: none;
+}
+
+.back-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.voice-switch {
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
 /* ---------- Tab bar ---------- */
 
 .tabbar {

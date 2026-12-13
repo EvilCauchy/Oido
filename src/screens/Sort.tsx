@@ -3,7 +3,7 @@ import { items, packById, plain, speakerLabel } from '../lib/content';
 import { go } from '../lib/router';
 import { cardKey, isNew, markMastered, setTriage } from '../lib/srs';
 import { addEvent, cards, putCards } from '../lib/store';
-import { Close } from '../components/icons';
+import { BackButton } from '../components/BackButton';
 
 /** Unsorted = never studied in reading, not mastered, not sorted before. */
 export function unsortedIds(packId: string): string[] {
@@ -41,9 +41,7 @@ export function Sort({ packId }: { packId: string }) {
   return (
     <main class="page focus">
       <div class="study-top">
-        <button class="icon-btn" aria-label="Stop sorting" onClick={() => go(`packs/${packId}`)}>
-          <Close />
-        </button>
+        <BackButton to={`packs/${packId}`} />
         <div class="bar">
           <span style={{ width: `${ids.length ? (pos / ids.length) * 100 : 100}%` }} />
         </div>

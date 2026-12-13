@@ -192,3 +192,38 @@ describe('notes', () => {
     expect(rowToCapture({ ...row, kind: null, status: 'new', admin_note: null }).kind).toBe('heard');
   });
 });
+
+describe('recorded voices', () => {
+  it('groups female, male and unmarked files by id', async () => {
+    const { groupAudio } = await import('../src/lib/content');
+    const g = groupAudio(['cb-cortado.f.mp3', 'cb-cortado.m.mp3', 'o2-vermuts.mp3', 'b-hola.m.mp3']);
+    expect(g.get('cb-cortado')).toEqual({ f: 'cb-cortado.f.mp3', m: 'cb-cortado.m.mp3' });
+    expect(g.get('o2-vermuts')).toEqual({ any: 'o2-vermuts.mp3' });
+    expect(g.get('b-hola')).toEqual({ m: 'b-hola.m.mp3' });
+  });
+
+  it('falls back to the other voice, then to an unmarked file', async () => {
+    const { audioById } = await import('../src/lib/content');
+    const { recordingFor, hasBothVoices } = await import('../src/lib/speech');
+    audioById.set('t-both', { f: 't-both.f.mp3', m: 't-both.m.mp3' });
+    audioById.set('t-male', { m: 't-male.m.mp3' });
+    audioById.set('t-old', { any: 't-old.mp3' });
+    expect(recordingFor('t-both', 'm')).toBe('t-both.m.mp3');
+    expect(recordingFor('t-male', 'f')).toBe('t-male.m.mp3');
+    expect(recordingFor('t-old', 'f')).toBe('t-old.mp3');
+    expect(recordingFor('t-none', 'f')).toBeUndefined();
+    expect(hasBothVoices('t-both')).toBe(true);
+    expect(hasBothVoices('t-male')).toBe(false);
+  });
+
+  it('alternates voices in Mix and keeps a chosen voice', async () => {
+    const { nextGender } = await import('../src/lib/speech');
+    const { settings } = await import('../src/lib/store');
+    settings.value = { ...DEFAULT_SETTINGS, voicePref: 'mix' };
+    const a = nextGender();
+    expect(nextGender()).not.toBe(a);
+    settings.value = { ...DEFAULT_SETTINGS, voicePref: 'f' };
+    expect([nextGender(), nextGender()]).toEqual(['f', 'f']);
+    settings.value = DEFAULT_SETTINGS;
+  });
+});
