@@ -230,6 +230,9 @@ grant execute on function public.ping() to anon, authenticated;
 grant execute on function public.is_admin() to authenticated;
 revoke execute on function public.handle_new_user() from public, anon, authenticated;
 
+-- Make the new tables visible to the app's API straight away.
+notify pgrst, 'reload schema';
+
 -- ---------------------------------------------------------------------------
 -- LAST STEP, after you've created both users under Authentication > Users:
 -- replace the emails below with the real ones, select these lines, and run them.
