@@ -1,0 +1,60 @@
+# Recorded audio with Qwen3-TTS
+
+`generate_audio.py` turns every listenable item and every order into an mp3 in `public/audio/`, using Qwen3-TTS on your own GPU. You run it once on your laptop and commit the files. The app then plays them everywhere, including offline, and nothing runs on your computer afterwards.
+
+It works in two stages:
+
+1. **Design the voices.** The VoiceDesign model creates five voices from the descriptions in `voices.yaml`: a waitress, two customers, a manager and a kitchen worker. Each voice is saved as a short clip in `voices/`. Listen to them and keep the ones you like.
+2. **Speak every line.** The Base model clones each saved voice and speaks all of that voice's lines, so a voice sounds the same across the app.
+
+Qwen3-TTS has no built-in Spanish voices; its ready-made voices are Chinese, English, Japanese and Korean. That's why the Spanish voices are designed from descriptions that ask for a Spain accent. Check that the accent really is from Spain (the "z" in *cerveza* sounds like English "th") before generating everything.
+
+## Setup (once)
+
+Needs an NVIDIA GPU (an RTX 5090 is plenty), [ffmpeg](https://ffmpeg.org/download.html) on your PATH, and about 10 GB of disk space for the models.
+
+```sh
+conda create -n qwen3-tts python=3.12 -y
+conda activate qwen3-tts
+
+# RTX 50-series cards need a PyTorch build for CUDA 12.8 or newer:
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+
+pip install -U qwen-tts pyyaml soundfile
+pip install faster-whisper        # optional, for --check
+```
+
+FlashAttention 2 is optional. It saves memory, but it can be hard to install on Windows. The script uses PyTorch's built-in attention by default. If you do install it, add `--attn flash_attention_2`.
+
+The models download automatically the first time you run the script: about 4.5 GB for each of the two 1.7B models.
+
+## Use
+
+From the repository folder:
+
+```sh
+python scripts/tts/generate_audio.py --design-only
+```
+
+Listen to `scripts/tts/voices/*.wav`. Delete any you don't like and run the same command again for a new one. To change what a voice is like, edit its description in `voices.yaml`, delete its wav, and run again.
+
+```sh
+python scripts/tts/generate_audio.py --limit 10      # try ten lines first
+python scripts/tts/generate_audio.py                 # then everything (about 270 lines)
+python scripts/tts/generate_audio.py --check         # optional: Whisper flags lines that sound wrong
+```
+
+`--check` writes `scripts/tts/check-report.txt` with the lines to listen to again. To redo one:
+
+```sh
+python scripts/tts/generate_audio.py --only in-oido,o3-cambio-tercios --force
+```
+
+Then commit and push `public/audio/`, `scripts/tts/voices/` and `scripts/tts/generated.json`. The site rebuilds, and her phone downloads the audio with the next update.
+
+## Later
+
+- **New or edited content:** run the script again. It only generates lines whose text or voice changed, and removes audio for deleted items.
+- **A real speaker's voice:** replace a file in `voices/` with a 5–15 second recording of someone from Spain reading that voice's `ref_text`, made with their permission. The repository is public, so the clip will be too.
+- **A line that sounds wrong:** add `say:` to the item in `content/` with a spelling that reads better, then run with `--only <id>`. The written text stays the same in the app.
+- `--size 0.6B` uses the smaller, faster model; `--dry-run` lists what would be generated without loading anything.

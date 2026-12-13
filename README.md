@@ -45,9 +45,11 @@ All content is in [`content/`](content/), one YAML file per pack. You can edit i
 
 ## Audio
 
-For now the app uses the iPhone's built-in Spanish (Spain) voice. Settings has a voice picker and speed control, plus a tip for downloading a better "Enhanced" voice.
+Without audio files, the app uses the iPhone's built-in Spanish (Spain) voice. Settings has a voice picker and speed control, plus a tip for downloading a better "Enhanced" voice.
 
-To use recorded or generated audio instead, put a file named after the item's id into `public/audio/` (for example `public/audio/cb-cortado.mp3`, or `o2-vermuts.mp3` for an order). The app uses a file whenever one exists and falls back to the phone's voice otherwise. Files are cached for offline use after the first play.
+Recorded lines go in `public/audio/`, named after the item or order id (for example `cb-cortado.mp3` or `o2-vermuts.mp3`). The app plays a file whenever one exists and falls back to the phone's voice otherwise. Every file is downloaded with the app, so it works offline.
+
+To generate them all with Qwen3-TTS on your own GPU, see [`scripts/tts/README.md`](scripts/tts/README.md).
 
 ## Running locally
 

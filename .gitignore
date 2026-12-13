@@ -3,4 +3,6 @@ dist/
 dev-dist/
 src/generated/
 *.log
+scripts/tts/check-report.txt
+__pycache__/
 .DS_Store

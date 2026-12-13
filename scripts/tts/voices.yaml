@@ -1,0 +1,70 @@
+# Voices for the recorded audio (Qwen3-TTS).
+#
+# Each voice is created once from its description and saved as
+# voices/<name>.wav. Listen to it; if you don't like it, delete the file
+# and run the generator again to get a new one. Every line is then spoken
+# by cloning that saved voice, so it sounds the same across all items.
+#
+# You can also replace a voice/<name>.wav with a real recording of a
+# Spanish speaker from Spain who has agreed to it (5 to 15 seconds,
+# reading ref_text below exactly). The repository is public, so only do
+# that if they're happy for the clip to be public too.
+
+language: Spanish
+
+voices:
+  marta:
+    # Lines she says herself ("you"), and single words.
+    instruct: >-
+      A woman in her mid twenties from Madrid, Spain, speaking Castilian Spanish
+      with a clear peninsular accent (the Spanish of Spain, not Latin America:
+      "z" and "ce/ci" pronounced like English "th"). Warm, friendly and
+      professional, like an experienced waitress. Natural conversational speed.
+    ref_text: "Hola, buenas tardes. ¿Ya sabéis qué vais a tomar? Os recomiendo el pulpo, está buenísimo."
+
+  lucia:
+    # Customers (alternates with javier).
+    instruct: >-
+      A woman around thirty from Madrid, Spain, speaking everyday Castilian
+      Spanish with a natural peninsular accent ("z" and "ce/ci" like English
+      "th"). Relaxed and casual, ordering at a busy bar. Normal, fairly quick
+      speaking speed, like a real customer.
+    ref_text: "Hola, ¿me pones un café con leche y una tostada con tomate? Y un zumo de naranja, porfa."
+
+  javier:
+    # Customers (alternates with lucia).
+    instruct: >-
+      A man in his mid forties from Spain, speaking Castilian Spanish with a
+      natural peninsular accent ("z" and "ce/ci" like English "th"). Easy-going
+      and friendly, slightly deep voice, ordering drinks for his friends.
+      Natural conversational speed.
+    ref_text: "Buenas. Ponnos dos cañas y una clara, y para picar unas bravas. Ah, y la cuenta cuando puedas."
+
+  carmen:
+    # Manager and job interviewer.
+    instruct: >-
+      A woman in her late forties from Spain who manages a busy restaurant,
+      speaking Castilian Spanish with a peninsular accent ("z" and "ce/ci" like
+      English "th"). Brisk, direct and confident but not unfriendly. Clear,
+      slightly fast delivery.
+    ref_text: "Vale, escucha. Monta la mesa seis para cuatro y luego repón las servilletas de la terraza, ¿de acuerdo?"
+
+  dani:
+    # Kitchen and colleagues.
+    instruct: >-
+      A man around thirty from Spain working in a restaurant kitchen, speaking
+      Castilian Spanish with a peninsular accent ("z" and "ce/ci" like English
+      "th"). Energetic, loud enough to be heard over a busy kitchen, quick and
+      clipped delivery.
+    ref_text: "¡Marchando dos de bravas! ¡Ojo, que quema! ¿Para qué mesa es esto? ¡Sale la de la cuatro!"
+
+# Which voice speaks which lines, by the item's "speaker" field.
+# With more than one voice, each line gets one of them (always the same one).
+speakers:
+  you: [marta]
+  customer: [lucia, javier]
+  manager: [carmen]
+  interviewer: [carmen]
+  kitchen: [dani]
+  colleague: [dani]
+  default: [marta]
