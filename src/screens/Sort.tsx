@@ -81,7 +81,7 @@ export function Sort({ packId }: { packId: string }) {
         </div>
       ) : (
         <div class="done-panel">
-          <h1>Sorted</h1>
+          <h1>All sorted!</h1>
           <p class="muted" style={{ marginTop: '12px' }}>
             {counts.know} skipped as known, {counts.unsure} to learn first, {counts.new} new.
             Known items still come up in listening, and get a spot check in about two months.

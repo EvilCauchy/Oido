@@ -7,6 +7,7 @@ import { relativeTime } from '../lib/time';
 import type { Skill } from '../lib/types';
 import { Book, Headphones, Note, Plus } from '../components/icons';
 import { unlockSpeech } from '../lib/speech';
+import { LEARNER_NAME, TEACHER_NAME } from '../config';
 
 function countsFor(skill: Skill) {
   return dueCounts({
@@ -21,7 +22,7 @@ function countsFor(skill: Skill) {
 }
 
 function countText(c: ReturnType<typeof countsFor>) {
-  if (c.review === 0 && c.newToday === 0) return 'All done for now';
+  if (c.review === 0 && c.newToday === 0) return 'All done for now. ¡Bien!';
   const parts: string[] = [];
   if (c.review) parts.push(`${c.review} to review`);
   if (c.newToday) parts.push(`${c.newToday} new`);
@@ -29,7 +30,8 @@ function countText(c: ReturnType<typeof countsFor>) {
 }
 
 export function Home() {
-  const name = profile.value?.displayName ?? '';
+  const p = profile.value;
+  const name = p?.role === 'admin' ? p.displayName : LEARNER_NAME;
   const listen = countsFor('listen');
   const read = countsFor('read');
   const today = reviewsToday(events.value);
@@ -57,13 +59,13 @@ export function Home() {
         >
           <Headphones />
           <span class="mode-name">Listen</span>
-          <span class="mode-when">Headphones or sound on. Hear it, then check.</span>
+          <span class="mode-when">Headphones in. Listen, make a guess, then check.</span>
           <span class="mode-count">{countText(listen)}</span>
         </button>
         <button class={`mode${read.review + read.newToday === 0 ? ' done' : ''}`} onClick={() => go('study/read')}>
           <Book />
           <span class="mode-name">Read</span>
-          <span class="mode-when">Silent. Words, phrases and Catalan signs.</span>
+          <span class="mode-when">No sound needed. Words, phrases and Catalan signs.</span>
           <span class="mode-count">{countText(read)}</span>
         </button>
       </div>
@@ -81,7 +83,7 @@ export function Home() {
           <span class="pad-no">Nº 0412</span>
         </span>
         <span class="hand">2 cañas, 1 clara, bravas…</span>
-        <span class="pad-cta">Take an order: hear it, write the ticket</span>
+        <span class="pad-cta">Take an order: listen, then write the ticket</span>
       </button>
 
       <button class="capture-link" onClick={() => go('notes?kind=heard')}>
@@ -89,7 +91,7 @@ export function Home() {
         <span>
           <b>Heard something you didn't get?</b>
           <span class="sub small muted" style={{ display: 'block' }}>
-            Write it down and it goes to your lessons.
+            Write it down and {TEACHER_NAME} will go over it with you.
           </span>
         </span>
       </button>
@@ -98,7 +100,7 @@ export function Home() {
         <span>
           <b>Want to learn a word or phrase?</b>
           <span class="sub small muted" style={{ display: 'block' }}>
-            Ask for it, and your teacher answers here.
+            Ask {TEACHER_NAME}, and the answer shows up here.
             {answeredNew > 0 ? ` ${answeredNew} new ${answeredNew === 1 ? 'answer' : 'answers'}.` : ''}
           </span>
         </span>

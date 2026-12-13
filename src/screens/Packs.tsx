@@ -16,7 +16,7 @@ export function PackList() {
     <main class="page">
       <h1>Packs</h1>
       <p class="muted" style={{ marginTop: '6px' }}>
-        Practice draws from every pack that's switched on.
+        Your daily practice mixes in every pack that's switched on.
       </p>
       <ul class="list" style={{ marginTop: '20px' }}>
         {packs.map((pk) => {

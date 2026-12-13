@@ -8,7 +8,7 @@ export function UpdateBanner() {
   if (!apply) return null;
   return (
     <div class="banner" role="status">
-      <span style={{ flex: 1 }}>A new version of the app is ready.</span>
+      <span style={{ flex: 1 }}>There's a new version of Oído.</span>
       <button class="btn small" onClick={apply}>
         Update
       </button>

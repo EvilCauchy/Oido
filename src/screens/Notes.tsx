@@ -4,6 +4,7 @@ import { addCapture, captures } from '../lib/store';
 import { syncNow } from '../lib/sync';
 import { relativeTime } from '../lib/time';
 import type { CaptureKind, CaptureRec } from '../lib/types';
+import { TEACHER_NAME } from '../config';
 
 const PLACES: Record<CaptureKind, string[]> = {
   heard: ['At work', 'Interview', 'Shop or café', 'Street', 'Other'],
@@ -72,12 +73,11 @@ function NoteForm({ kind }: { kind: CaptureKind }) {
         </label>
       )}
       <button class="btn block" type="submit" disabled={!text.trim()}>
-        {heard ? 'Send to my lessons' : 'Ask for it'}
+        {heard ? `Send to ${TEACHER_NAME}` : `Ask ${TEACHER_NAME}`}
       </button>
       {saved && (
         <p class="notice">
-          {heard ? 'Saved.' : 'Request saved.'} It reaches your teacher as soon as you're online, and the answer shows
-          up below.
+          Got it! {TEACHER_NAME} gets this as soon as you're online, and the answer will show up below.
         </p>
       )}
     </form>
@@ -113,9 +113,9 @@ export function Notes() {
 
   return (
     <main class="page">
-      <h1>Notes for your lessons</h1>
+      <h1>Notes for {TEACHER_NAME}</h1>
       <p class="muted" style={{ marginTop: '6px' }}>
-        Your teacher sees these, answers them, and adds the useful ones to the app.
+        {TEACHER_NAME} reads these, answers them, and adds the useful ones to the app.
       </p>
 
       <div class="levels" role="group" aria-label="Kind of note" style={{ marginTop: '20px', gridTemplateColumns: '1fr 1fr' }}>
@@ -142,7 +142,7 @@ export function Notes() {
 
       {waiting.length > 0 && (
         <section class="section">
-          <h2>Waiting for your teacher</h2>
+          <h2>Waiting for {TEACHER_NAME}</h2>
           <ul class="list">
             {waiting.map((c) => (
               <NoteItem c={c} key={c.id} />

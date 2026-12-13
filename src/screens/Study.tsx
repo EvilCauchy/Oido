@@ -19,6 +19,7 @@ import { shortInterval, uuid } from '../lib/time';
 import type { Item, Skill } from '../lib/types';
 import { Speaker } from '../components/icons';
 import { BackButton } from '../components/BackButton';
+import { LEARNER_NAME } from '../config';
 
 const GRADES: { g: Grade; label: string; cls: string }[] = [
   { g: Rating.Again, label: 'Missed', cls: 'again' },
@@ -218,10 +219,10 @@ export function Study({ skill, packId }: Props) {
     return (
       <main class="page focus">
         <div class="done-panel">
-          <h1>{empty ? 'Nothing due right now' : '¡Muy bien!'}</h1>
+          <h1>{empty ? "You're all caught up" : `¡Muy bien, ${LEARNER_NAME}!`}</h1>
           {empty ? (
             <p class="muted" style={{ marginTop: '12px' }}>
-              {title ? `${title}: ` : ''}every card is scheduled for later. You can learn a few new ones now.
+              {title ? `Nothing to review in ${title} right now.` : 'Nothing to review right now.'} Want to learn a few new ones?
             </p>
           ) : (
             <div class="done-stats">
@@ -302,7 +303,7 @@ export function Study({ skill, packId }: Props) {
               </button>
               <VoiceSwitch id={item.id} gender={gender} onSwitch={switchVoice} />
             </div>
-            {!revealed && <p class="ask">What did you hear? Think, then check.</p>}
+            {!revealed && <p class="ask">What did you hear? Make a guess, then check.</p>}
           </div>
         )}
 
@@ -340,7 +341,7 @@ export function Study({ skill, packId }: Props) {
             <p class="ca-word" lang="ca">
               {item.ca}
             </p>
-            {!revealed && <p class="ask">Catalan. What does it mean?</p>}
+            {!revealed && <p class="ask">This one's Catalan. What does it mean?</p>}
           </div>
         )}
 

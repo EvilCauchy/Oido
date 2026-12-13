@@ -18,7 +18,7 @@ Live at **https://evilcauchy.github.io/Oido/** once GitHub Pages is switched on 
 
 1. **Supabase database.** Open your project, go to **SQL Editor > New query**, paste all of [`supabase/setup.sql`](supabase/setup.sql) and press **Run**.
 2. **Users.** Go to **Authentication > Users > Add user > Create new user**. Create one user for you and one for her, each with an email and a password, and tick **Auto Confirm User**.
-3. **Make yourself the teacher.** Back in the SQL Editor, run the two `update` lines at the bottom of `setup.sql` with the real emails and names filled in. The name you set is the one the app greets her with.
+3. **Make yourself the teacher.** Back in the SQL Editor, run the two `update` lines at the bottom of `setup.sql` with the real emails and names filled in. The names the app uses for her and for you ("Hola, Karen", "Ask Jorge") are set in `src/config.ts`.
 4. **Turn off public sign-ups**, so nobody else can register. In Supabase, open **Authentication > Sign In / Providers** and switch off **Allow new users to sign up**. Menu names in Supabase change from time to time; look for the sign-up setting under Authentication.
 5. **GitHub Pages.** In the repo, open **Settings > Pages** and set **Source** to **GitHub Actions**. Then open the **Actions** tab and re-run the latest **Deploy** run, or push any change.
 6. **On her iPhone,** follow the install guide (Safari, then Add to Home Screen, then sign in from the icon). In short: open the site in Safari, tap **Share > Add to Home Screen**, and open it from there. Home-screen apps keep their data. A site that's only opened in Safari can lose stored data after a week of not being used.
