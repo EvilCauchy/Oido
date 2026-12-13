@@ -4,5 +4,7 @@ dev-dist/
 src/generated/
 *.log
 scripts/tts/check-report.txt
+scripts/tts/setup-log.txt
+scripts/tts/last-run.log
 __pycache__/
 .DS_Store

@@ -40,6 +40,7 @@ AUDIO = ROOT / "public" / "audio"
 VOICES_DIR = HERE / "voices"
 STATE_FILE = HERE / "generated.json"
 REPORT_FILE = HERE / "check-report.txt"
+LOG_FILE = HERE / "last-run.log"
 
 # Bump to regenerate everything (e.g. after changing the mp3 settings below).
 PIPELINE_VERSION = 1
@@ -189,6 +190,24 @@ def run_check(lines: list[dict], threshold: float) -> None:
 # ---------------------------------------------------------------------------
 
 
+class Tee:
+    """Writes output to the screen and to last-run.log, so a run can be reviewed later."""
+
+    def __init__(self, stream, log):
+        self.stream, self.log = stream, log
+
+    def write(self, data):
+        self.stream.write(data)
+        self.log.write(data)
+        self.log.flush()
+
+    def flush(self):
+        self.stream.flush()
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--design-only", action="store_true", help="only create missing voices, then stop")
@@ -203,6 +222,11 @@ def main() -> None:
     ap.add_argument("--attn", default="sdpa", help="sdpa (default), flash_attention_2, or auto")
     ap.add_argument("--bitrate", default="64k")
     args = ap.parse_args()
+
+    log = LOG_FILE.open("w", encoding="utf-8")
+    sys.stdout = Tee(sys.stdout, log)
+    sys.stderr = Tee(sys.stderr, log)
+    print(f"generate_audio.py {' '.join(sys.argv[1:])}")
 
     cfg = yaml.safe_load((HERE / "voices.yaml").read_text(encoding="utf-8"))
     voices: dict = cfg["voices"]

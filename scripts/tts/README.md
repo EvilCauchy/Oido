@@ -9,6 +9,13 @@ It works in two stages:
 
 Qwen3-TTS has no built-in Spanish voices; its ready-made voices are Chinese, English, Japanese and Korean. That's why the Spanish voices are designed from descriptions that ask for a Spain accent. Check that the accent really is from Spain (the "z" in *cerveza* sounds like English "th") before generating everything.
 
+## Quick start on Windows
+
+1. Double-click `scripts\tts\setup_windows.bat`. It finds Miniconda, creates a `qwen3-tts` environment, and installs PyTorch (CUDA 12.8), Qwen3-TTS, ffmpeg and Whisper. It takes a while because of the downloads. If something fails, `scripts\tts\setup-log.txt` has the details.
+2. Double-click `scripts\tts\run.bat` and choose from the menu: design the voices, try 10 lines, or generate everything. The output of each run is also saved to `scripts\tts\last-run.log`.
+
+The rest of this page explains the same steps by hand, for any system.
+
 ## Setup (once)
 
 Needs an NVIDIA GPU (an RTX 5090 is plenty), [ffmpeg](https://ffmpeg.org/download.html) on your PATH, and about 10 GB of disk space for the models.
