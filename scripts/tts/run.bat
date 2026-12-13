@@ -31,15 +31,17 @@ if not "%~1"=="" (
 )
 
 echo What do you want to do?
-echo   1. Design the voices (then listen to scripts\tts\voices\*.wav)
-echo   2. Try 10 lines
-echo   3. Generate all new or changed lines, then check them with Whisper
-echo   4. Show what would be generated, without generating
-choice /c 1234 /n /m "Choose 1, 2, 3 or 4: "
-if errorlevel 4 python scripts\tts\generate_audio.py --dry-run & goto :end
-if errorlevel 3 python scripts\tts\generate_audio.py --check & goto :end
-if errorlevel 2 python scripts\tts\generate_audio.py --limit 10 & goto :end
-if errorlevel 1 python scripts\tts\generate_audio.py --design-only & goto :end
+echo   1. Open the Voice Lab (design, clone and compare voices in your browser)
+echo   2. Design any voices that don't have a voice file yet
+echo   3. Try 10 lines
+echo   4. Generate all new or changed lines, then check them with Whisper
+echo   5. Show what would be generated, without generating
+choice /c 12345 /n /m "Choose 1 to 5: "
+if errorlevel 5 python scripts\tts\generate_audio.py --dry-run & goto :end
+if errorlevel 4 python scripts\tts\generate_audio.py --check & goto :end
+if errorlevel 3 python scripts\tts\generate_audio.py --limit 10 & goto :end
+if errorlevel 2 python scripts\tts\generate_audio.py --design-only & goto :end
+if errorlevel 1 python scripts\tts\voice_lab.py & goto :end
 
 :end
 echo.

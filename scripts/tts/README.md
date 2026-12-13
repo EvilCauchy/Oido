@@ -12,7 +12,22 @@ Qwen3-TTS has no built-in Spanish voices; its ready-made voices are Chinese, Eng
 ## Quick start on Windows
 
 1. Double-click `scripts\tts\setup_windows.bat`. It finds Miniconda, creates a `qwen3-tts` environment, and installs PyTorch (CUDA 12.8), Qwen3-TTS, ffmpeg and Whisper. It takes a while because of the downloads. If something fails, `scripts\tts\setup-log.txt` has the details.
-2. Double-click `scripts\tts\run.bat` and choose from the menu: design the voices, try 10 lines, or generate everything. The output of each run is also saved to `scripts\tts\last-run.log`.
+2. Double-click `scripts\tts\run.bat` and choose from the menu. **1. Open the Voice Lab** is the place to experiment (below). The other options design missing voices, try 10 lines, or generate everything. The output of each run is also saved to `scripts\tts\last-run.log`.
+
+## Voice Lab
+
+A page that opens in your browser, running on your own GPU (`python scripts/tts/voice_lab.py`, or option 1 in `run.bat`). The first action in each tab takes a minute while the model loads.
+
+- **Design a voice:** pick an accent (Madrid, Barcelona with a light Catalan accent, Seville, Bilbao, or Latin American for contrast), edit the description, and press **Generate** until you like a result. Then save it under a name.
+- **Clone a recording:** upload or record 5–15 seconds of someone speaking Spanish. **Transcribe it** fills in the transcript with Whisper; correct it if needed. Try the cloned voice on a test line, then save it. Only use voices whose owners agreed; the recording goes into the public repository.
+- **Compare voices:** play any line from the app, or your own, in several saved voices side by side.
+- **Who speaks what:** choose the voices for customers, the manager, the kitchen, her own lines, and so on.
+
+Saved voices go to `voices/` and `voices.yaml`, which is exactly what the batch uses. After changing voices, run the batch: only lines whose voice changed are regenerated.
+
+## For an agent
+
+Everything the batch needs is in files, so an agent (for example Claude Code on this laptop) can run it unattended: `scripts\tts\run.bat --check` (or `python scripts/tts/generate_audio.py --check` inside the `qwen3-tts` environment) generates new and changed lines, then writes `last-run.log` and `check-report.txt` for review.
 
 The rest of this page explains the same steps by hand, for any system.
 

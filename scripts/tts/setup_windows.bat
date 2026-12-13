@@ -47,7 +47,7 @@ python -m pip install --upgrade pip >> "%LOG%" 2>&1
 python -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128 >> "%LOG%" 2>&1 || goto :fail
 
 call :say Installing Qwen3-TTS and helpers...
-python -m pip install -U qwen-tts pyyaml soundfile faster-whisper >> "%LOG%" 2>&1 || goto :fail
+python -m pip install -U qwen-tts pyyaml soundfile faster-whisper gradio ruamel.yaml >> "%LOG%" 2>&1 || goto :fail
 
 call :say Checking that PyTorch can use the GPU...
 python -c "import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)" >> "%LOG%" 2>&1
@@ -59,10 +59,10 @@ python -c "import torch; print('PyTorch', torch.__version__, '| CUDA', torch.ver
 for /f "usebackq delims=" %%L in ("%TEMP%\oido-check.txt") do call :say   %%L
 
 call :say Checking Qwen3-TTS loads...
-python -c "from qwen_tts import Qwen3TTSModel; import soundfile, yaml; print('ok')" >> "%LOG%" 2>&1 || goto :fail
+python -c "from qwen_tts import Qwen3TTSModel; import soundfile, yaml, gradio, ruamel.yaml; print('ok')" >> "%LOG%" 2>&1 || goto :fail
 
 call :say
-call :say Setup finished. Next, run scripts\tts\run.bat and choose "Design the voices".
+call :say Setup finished. Next, run scripts\tts\run.bat and choose "Open the Voice Lab".
 goto :end
 
 :say

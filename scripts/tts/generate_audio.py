@@ -275,7 +275,13 @@ def main() -> None:
     import numpy as np  # noqa: F401  (soundfile needs it)
     import soundfile as sf
 
-    # 1. Design any voices that don't exist yet.
+    # 1. Design any voices that don't exist yet. A cloned voice needs its recording.
+    no_source = [v for v in missing if not voices[v].get("instruct")]
+    if no_source:
+        sys.exit(
+            f"No voice file for {', '.join(no_source)} in {VOICES_DIR.relative_to(ROOT)}. "
+            "Cloned voices need their recording there; add it or use the Voice Lab."
+        )
     if missing:
         name = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
         model = load_model(name, args.attn)

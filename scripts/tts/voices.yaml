@@ -12,6 +12,18 @@
 
 language: Spanish
 
+# Which voice speaks which lines, by the item's "speaker" field.
+# With more than one voice, each line gets one of them (always the same one).
+speakers:
+  you: [marta]
+  customer: [lucia, javier]
+  manager: [carmen]
+  interviewer: [carmen]
+  kitchen: [dani]
+  colleague: [dani]
+  default: [marta]
+
+# The voices themselves. The Voice Lab adds new ones at the end.
 voices:
   marta:
     # Lines she says herself ("you"), and single words.
@@ -57,14 +69,3 @@ voices:
       "th"). Energetic, loud enough to be heard over a busy kitchen, quick and
       clipped delivery.
     ref_text: "¡Marchando dos de bravas! ¡Ojo, que quema! ¿Para qué mesa es esto? ¡Sale la de la cuatro!"
-
-# Which voice speaks which lines, by the item's "speaker" field.
-# With more than one voice, each line gets one of them (always the same one).
-speakers:
-  you: [marta]
-  customer: [lucia, javier]
-  manager: [carmen]
-  interviewer: [carmen]
-  kitchen: [dani]
-  colleague: [dani]
-  default: [marta]
