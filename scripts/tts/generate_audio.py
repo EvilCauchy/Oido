@@ -20,6 +20,7 @@ See scripts/tts/README.md for setup.
 from __future__ import annotations
 
 import argparse
+import os
 import difflib
 import hashlib
 import json
@@ -28,9 +29,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 import yaml
 
 HERE = Path(__file__).resolve().parent
@@ -41,20 +45,26 @@ VOICES_DIR = HERE / "voices"
 STATE_FILE = HERE / "generated.json"
 REPORT_FILE = HERE / "check-report.txt"
 LOG_FILE = HERE / "last-run.log"
+BATCH_FILE = HERE / "batch-size.txt"  # written by --benchmark
+
+FAKE = os.environ.get("OIDO_LAB_FAKE") == "1"  # beeps instead of a model, for testing without a GPU
+
+# The 12Hz codec makes 12.5 audio frames per second.
+FRAMES_PER_SECOND = 12.5
 
 # Bump to regenerate everything (e.g. after changing the mp3 settings below).
 PIPELINE_VERSION = 1
 
-# Trim silence at both ends, even out loudness, add a short lead-in so iOS
-# doesn't clip the first syllable, and encode as small mono mp3.
+# Trim silence at both ends, add a short lead-in so iOS doesn't clip the
+# first syllable, even out loudness, and encode as small mono mp3.
 FFMPEG_FILTER = (
     "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
     "areverse,"
     "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
     "areverse,"
-    "loudnorm=I=-16:TP=-1.5:LRA=11,"
     "adelay=120:all=1,"
-    "apad=pad_dur=0.2"
+    "apad=pad_dur=0.2,"
+    "loudnorm=I=-16:TP=-1.5:LRA=11"
 )
 
 
@@ -108,14 +118,49 @@ def to_mp3(wav, sr: int, out: Path, bitrate: str) -> None:
         raw = Path(tmp) / "raw.wav"
         sf.write(raw, wav, sr)
         out.parent.mkdir(parents=True, exist_ok=True)
+        # -nostdin: several ffmpeg processes run at once and must not wait on the keyboard.
         subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", FFMPEG_FILTER,
+            ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(raw), "-af", FFMPEG_FILTER,
              "-ac", "1", "-ar", "24000", "-b:a", bitrate, str(out)],
             check=True,
+            stdin=subprocess.DEVNULL,
         )
 
 
+class FakeModel:
+    """Beeps instead of speech, for testing the scripts without a GPU (OIDO_LAB_FAKE=1)."""
+
+    sr = 24000
+
+    def _beep(self, text, cap=None):
+        secs = 0.4 + 0.06 * len(text)
+        if cap:
+            secs = min(secs, cap / FRAMES_PER_SECOND)
+        t = np.linspace(0, secs, int(self.sr * secs), endpoint=False)
+        return (0.2 * np.sin(2 * np.pi * (300 + 5 * (len(text) % 60)) * t)).astype(np.float32)
+
+    def get_supported_languages(self):
+        return ["Spanish"]
+
+    def generate_voice_design(self, text, language, instruct, **kw):
+        texts = text if isinstance(text, list) else [text]
+        return [self._beep(t) for t in texts], self.sr
+
+    def create_voice_clone_prompt(self, ref_audio, ref_text, **kw):
+        return [{"ref": ref_text}]
+
+    def generate_voice_clone(self, text, language, voice_clone_prompt, max_new_tokens=2048, **kw):
+        texts = text if isinstance(text, list) else [text]
+        if len(texts) > 24:
+            raise RuntimeError("CUDA out of memory (simulated)")
+        time.sleep(0.3 + 0.02 * len(texts))
+        return [self._beep(t, max_new_tokens) for t in texts], self.sr
+
+
 def load_model(name: str, attn: str):
+    if FAKE:
+        print(f"Loading {name} (fake) …", flush=True)
+        return FakeModel()
     import torch
     from qwen_tts import Qwen3TTSModel
 
@@ -129,11 +174,71 @@ def load_model(name: str, attn: str):
 def free(model) -> None:
     import gc
 
-    import torch
-
     del model
     gc.collect()
-    torch.cuda.empty_cache()
+    if not FAKE:
+        import torch
+
+        torch.cuda.empty_cache()
+
+
+def gpu_info() -> str:
+    if FAKE:
+        return "fake model, no GPU"
+    import torch
+
+    return f"{torch.cuda.get_device_name(0)}, PyTorch {torch.__version__}"
+
+
+def peak_memory_gb() -> float:
+    if FAKE:
+        return 0.0
+    import torch
+
+    return torch.cuda.max_memory_allocated() / 1e9
+
+
+def is_out_of_memory(err: Exception) -> bool:
+    return "out of memory" in str(err).lower()
+
+
+def frame_cap(texts: list[str]) -> int:
+    """Upper limit on audio frames for a batch, from its longest text.
+
+    Generous (about 2.2 frames per character, roughly 3x normal speech), but it
+    stops a line that never ends from running the whole batch to 2048 frames.
+    """
+    return min(2048, int(40 + 2.2 * max(len(t) for t in texts)))
+
+
+def clone_batch(model, texts, lang, prompt, batch_size):
+    """Generates texts in batches. Returns (wavs, sr, batch_size actually used)."""
+    out = []
+    sr = 24000
+    i = 0
+    while i < len(texts):
+        chunk = texts[i : i + batch_size]
+        try:
+            wavs, sr = model.generate_voice_clone(
+                text=chunk, language=[lang] * len(chunk), voice_clone_prompt=prompt, max_new_tokens=frame_cap(chunk)
+            )
+        except Exception as e:  # noqa: BLE001
+            if is_out_of_memory(e) and batch_size > 1:
+                batch_size = max(1, batch_size // 2)
+                free_cache()
+                print(f"  Out of GPU memory; using batches of {batch_size}.", flush=True)
+                continue
+            raise
+        out.extend(np.asarray(w, dtype=np.float32) for w in wavs)
+        i += len(chunk)
+    return out, sr, batch_size
+
+
+def free_cache() -> None:
+    if not FAKE:
+        import torch
+
+        torch.cuda.empty_cache()
 
 
 def language_name(model, wanted: str) -> str:
@@ -190,6 +295,59 @@ def run_check(lines: list[dict], threshold: float) -> None:
 # ---------------------------------------------------------------------------
 
 
+def clone_prompt(model, name: str, voice: dict):
+    import soundfile as sf
+
+    wav, sr = sf.read(VOICES_DIR / f"{name}.wav", dtype="float32")
+    if wav.ndim > 1:
+        wav = wav.mean(axis=1)
+    return model.create_voice_clone_prompt(ref_audio=(wav, sr), ref_text=voice["ref_text"])
+
+
+def pick_benchmark_voice(lines: list[dict], voices: dict) -> str:
+    """The voice with the most lines (customers, usually)."""
+    counts: dict[str, int] = {}
+    for line in lines:
+        counts[line["voice"]] = counts.get(line["voice"], 0) + 1
+    return max(counts, key=counts.get)
+
+
+def run_benchmark(args, lines: list[dict], voices: dict, lang_wanted: str) -> None:
+    """Generates the same lines at several batch sizes and keeps the fastest."""
+    sizes = sorted({int(x) for x in args.benchmark_sizes.split(",") if x.strip().isdigit() and int(x) > 0})
+    v = pick_benchmark_voice(lines, voices)
+    pool = sorted((l for l in lines if l["voice"] == v), key=lambda l: len(l["text"]))
+    n = min(max(sizes), len(pool))
+    # Spread the sample across short and long lines, like a real run.
+    sample = [pool[round(k * (len(pool) - 1) / max(n - 1, 1))]["text"] for k in range(n)]
+    sample.sort(key=len, reverse=True)
+
+    model = load_model(f"Qwen/Qwen3-TTS-12Hz-{args.size}-Base", args.attn)
+    lang = language_name(model, lang_wanted)
+    prompt = clone_prompt(model, v, voices[v])
+    print(f"GPU: {gpu_info()}. Voice '{v}', {n} lines.", flush=True)
+    clone_batch(model, [sample[-1]], lang, prompt, 1)  # warm-up
+
+    results = []
+    for size in sizes:
+        texts = sample if size > 1 else sample[:4]  # one at a time is slow: time 4 lines and scale up
+        t0 = time.perf_counter()
+        wavs, sr, used = clone_batch(model, texts, lang, prompt, size)
+        dt = time.perf_counter() - t0
+        secs = sum(len(w) for w in wavs) / sr
+        per_min = len(texts) / dt * 60
+        results.append((size, used, per_min, secs / dt))
+        note = f" (fell back to {used})" if used != size else ""
+        print(f"  batch {size:>3}{note}: {per_min:6.1f} lines/min, {secs / dt:5.1f}x real time", flush=True)
+        if used != size:
+            break
+    best = max(results, key=lambda r: r[2])
+    BATCH_FILE.write_text(str(best[1]))
+    print(f"Peak GPU memory {peak_memory_gb():.1f} GB.")
+    print(f"Fastest: batches of {best[1]} ({best[2]:.0f} lines/min). Saved as the default for future runs.")
+    free(model)
+
+
 class Tee:
     """Writes output to the screen and to last-run.log, so a run can be reviewed later."""
 
@@ -217,7 +375,9 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="list what would be generated")
     ap.add_argument("--check", action="store_true", help="transcribe with Whisper and flag mismatches")
     ap.add_argument("--check-threshold", type=float, default=0.8)
-    ap.add_argument("--batch", type=int, default=8, help="lines per GPU batch")
+    ap.add_argument("--batch", type=int, help="lines per GPU batch (default: the --benchmark result, else 16)")
+    ap.add_argument("--benchmark", action="store_true", help="measure the fastest batch size on this GPU and save it")
+    ap.add_argument("--benchmark-sizes", default="1,8,16,24,32", help="batch sizes to try with --benchmark")
     ap.add_argument("--size", choices=["1.7B", "0.6B"], default="1.7B", help="model size")
     ap.add_argument("--attn", default="sdpa", help="sdpa (default), flash_attention_2, or auto")
     ap.add_argument("--bitrate", default="64k")
@@ -259,7 +419,12 @@ def main() -> None:
         return out[: args.limit] if args.limit else out
 
     todo = todo_lines()
+    if args.batch is None:
+        saved = BATCH_FILE.read_text().strip() if BATCH_FILE.exists() else ""
+        args.batch = int(saved) if saved.isdigit() else 16
     needed = set(voices) if args.design_only else {l["voice"] for l in todo}
+    if args.benchmark:
+        needed = {pick_benchmark_voice(lines, voices)}
     missing = sorted(v for v in needed if not (VOICES_DIR / f"{v}.wav").exists())
 
     if args.dry_run:
@@ -301,6 +466,10 @@ def main() -> None:
         print("Delete any voice you don't like and run --design-only again for a new one.")
         return
 
+    if args.benchmark:
+        run_benchmark(args, lines, voices, lang_wanted)
+        return
+
     if not todo:
         print("Nothing to generate: every line is up to date.")
         if args.check:
@@ -309,33 +478,68 @@ def main() -> None:
 
     # 2. Clone each voice and speak the lines.
     model = load_model(f"Qwen/Qwen3-TTS-12Hz-{args.size}-Base", args.attn)
+    print(f"GPU: {gpu_info()}. Batches of {args.batch}.", flush=True)
     lang = language_name(model, lang_wanted)
-    prompts = {}
-    for v in sorted({l["voice"] for l in todo}):
-        wav, sr = sf.read(VOICES_DIR / f"{v}.wav", dtype="float32")
-        if wav.ndim > 1:
-            wav = wav.mean(axis=1)
-        prompts[v] = model.create_voice_clone_prompt(ref_audio=(wav, sr), ref_text=voices[v]["ref_text"])
+    prompts = {v: clone_prompt(model, v, voices[v]) for v in sorted({l["voice"] for l in todo})}
 
     total = len(todo)
-    done = 0
+    sent = 0
+    saved_count = 0
+    audio_secs = 0.0
+    maybe_cut: list[str] = []
+    started = time.perf_counter()
+    pending: list = []
+    # mp3 encoding runs in the background while the GPU works on the next batch.
+    pool = ThreadPoolExecutor(max_workers=4)
+
+    def collect(wait: bool = False) -> None:
+        nonlocal saved_count
+        keep = []
+        for fut, line in pending:
+            if wait or fut.done():
+                fut.result()  # raises if ffmpeg failed
+                state[line["id"]] = {"hash": line["hash"], "voice": line["voice"], "text": line["text"]}
+                saved_count += 1
+            else:
+                keep.append((fut, line))
+        pending[:] = keep
+        STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+
     for v in sorted(prompts):
-        group = [l for l in todo if l["voice"] == v]
-        for i in range(0, len(group), args.batch):
+        # Similar lengths in a batch, so short lines don't wait for long ones.
+        group = sorted((l for l in todo if l["voice"] == v), key=lambda l: len(l["text"]), reverse=True)
+        i = 0
+        while i < len(group):
             chunk = group[i : i + args.batch]
-            wavs, sr = model.generate_voice_clone(
-                text=[l["text"] for l in chunk],
-                language=[lang] * len(chunk),
-                voice_clone_prompt=prompts[v],
-                max_new_tokens=2048,
-            )
+            t0 = time.perf_counter()
+            wavs, sr, args.batch = clone_batch(model, [l["text"] for l in chunk], lang, prompts[v], args.batch)
+            dt = time.perf_counter() - t0
+            cap = frame_cap([l["text"] for l in chunk])
+            secs = 0.0
             for line, wav in zip(chunk, wavs):
-                to_mp3(wav, sr, AUDIO / f"{line['id']}.mp3", args.bitrate)
-                state[line["id"]] = {"hash": line["hash"], "voice": v, "text": line["text"]}
-            done += len(chunk)
-            STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-            print(f"  {done}/{total}  ({v})", flush=True)
+                secs += len(wav) / sr
+                if len(wav) / sr >= 0.98 * cap / FRAMES_PER_SECOND:
+                    maybe_cut.append(line["id"])
+                pending.append((pool.submit(to_mp3, wav, sr, AUDIO / f"{line['id']}.mp3", args.bitrate), line))
+            audio_secs += secs
+            i += len(chunk)
+            sent += len(chunk)
+            collect()
+            print(
+                f"  {sent}/{total}  {v}: {len(chunk)} lines, {secs:.0f} s of audio in {dt:.1f} s "
+                f"({secs / max(dt, 1e-6):.1f}x real time)",
+                flush=True,
+            )
+    collect(wait=True)
+    pool.shutdown()
     free(model)
+    elapsed = time.perf_counter() - started
+    print(
+        f"Generated {saved_count} lines ({audio_secs / 60:.1f} min of audio) in {elapsed / 60:.1f} min, "
+        f"{audio_secs / max(elapsed, 1e-6):.1f}x real time. Peak GPU memory {peak_memory_gb():.1f} GB."
+    )
+    if maybe_cut:
+        print(f"These may be cut off at the length limit; listen to them: {', '.join(maybe_cut)}")
 
     # Remove audio for items that no longer exist.
     all_ids = {l["id"] for l in load_lines()}
@@ -345,7 +549,7 @@ def main() -> None:
             del state[old]
         STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
 
-    print(f"Done: {done} file(s) in public/audio/. Listen to a few, then commit and push.")
+    print(f"Done: {saved_count} file(s) in public/audio/. Listen to a few, then commit and push.")
     if args.check:
         run_check(todo, args.check_threshold)
 

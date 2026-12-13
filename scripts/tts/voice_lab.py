@@ -116,43 +116,17 @@ def voice_table() -> list[list[str]]:
 # ---------------------------------------------------------------------------
 
 
-class FakeModel:
-    """Beeps instead of speech, for testing the page without a GPU."""
-
-    sr = 24000
-
-    def _beep(self, text):
-        t = np.linspace(0, 0.4 + 0.03 * len(text), int(self.sr * (0.4 + 0.03 * len(text))), endpoint=False)
-        return (0.2 * np.sin(2 * np.pi * (300 + 5 * (len(text) % 60)) * t)).astype(np.float32)
-
-    def get_supported_languages(self):
-        return ["Spanish"]
-
-    def generate_voice_design(self, text, language, instruct):
-        return [self._beep(text)], self.sr
-
-    def create_voice_clone_prompt(self, ref_audio, ref_text):
-        return {"ref": ref_text}
-
-    def generate_voice_clone(self, text, language, voice_clone_prompt, **kw):
-        texts = text if isinstance(text, list) else [text]
-        return [self._beep(t) for t in texts], self.sr
-
-
 _models: dict = {}
 _prompts: dict = {}
 
 
 def model(kind: str):
     if kind not in _models:
-        if FAKE:
-            _models[kind] = FakeModel()
-        else:
-            name = {
-                "design": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-                "base": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-            }[kind]
-            _models[kind] = ga.load_model(name, os.environ.get("OIDO_ATTN", "sdpa"))
+        name = {
+            "design": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+            "base": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        }[kind]
+        _models[kind] = ga.load_model(name, os.environ.get("OIDO_ATTN", "sdpa"))
     return _models[kind]
 
 
@@ -172,11 +146,17 @@ def clone_prompt(name: str):
     return _prompts[key]
 
 
-def speak(name: str, text: str):
+def speak_many(names: list[str], text: str):
+    """One line in several voices, generated together in a single batch."""
+    items = []
+    for name in names:
+        items.extend(clone_prompt(name))
+    n = len(names)
     wavs, sr = model("base").generate_voice_clone(
-        text=[text], language=[language("base")], voice_clone_prompt=clone_prompt(name), max_new_tokens=2048
+        text=[text] * n, language=[language("base")] * n, voice_clone_prompt=items,
+        max_new_tokens=ga.frame_cap([text]),
     )
-    return sr, np.asarray(wavs[0], dtype=np.float32)
+    return [(sr, np.asarray(w, dtype=np.float32)) for w in wavs]
 
 
 _whisper = None
@@ -220,17 +200,26 @@ def as_mono(audio) -> tuple[int, np.ndarray]:
     return int(sr), data.astype(np.float32)
 
 
+DESIGN_OPTIONS = 3
+
+
 def design(description: str, sample: str):
+    """Three different voices for the same description, generated together."""
     if not description.strip() or not sample.strip():
         raise ValueError("Write a description and a sample sentence first.")
-    m = model("design")
-    wavs, sr = m.generate_voice_design(text=sample.strip(), language=language("design"), instruct=" ".join(description.split()))
-    return (sr, np.asarray(wavs[0], dtype=np.float32)), (sr, np.asarray(wavs[0], dtype=np.float32))
+    n = DESIGN_OPTIONS
+    wavs, sr = model("design").generate_voice_design(
+        text=[sample.strip()] * n, language=[language("design")] * n, instruct=[" ".join(description.split())] * n,
+        max_new_tokens=ga.frame_cap([sample.strip()]),
+    )
+    options = [(sr, np.asarray(w, dtype=np.float32)) for w in wavs]
+    return (*options, options)
 
 
-def save_designed(audio, description: str, sample: str, name: str, overwrite: bool):
-    if audio is None:
-        raise ValueError("Generate a voice first, then save the one you like.")
+def save_designed(options, choice: str, description: str, sample: str, name: str, overwrite: bool):
+    if not options:
+        raise ValueError("Generate voices first, then save the one you like.")
+    audio = options[int(choice) - 1]
     name = check_name(name, overwrite)
     sr, data = as_mono(audio)
     ga.VOICES_DIR.mkdir(parents=True, exist_ok=True)
@@ -272,7 +261,7 @@ def try_clone(audio, transcript: str, test_line: str):
     prompt = model("base").create_voice_clone_prompt(ref_audio=(data, sr), ref_text=transcript.strip())
     wavs, out_sr = model("base").generate_voice_clone(
         text=[test_line.strip() or DEFAULT_SAMPLE], language=[language("base")], voice_clone_prompt=prompt,
-        max_new_tokens=2048,
+        max_new_tokens=ga.frame_cap([test_line.strip() or DEFAULT_SAMPLE]),
     )
     return out_sr, np.asarray(wavs[0], dtype=np.float32)
 
@@ -310,12 +299,11 @@ def compare(selected: list[str], text: str, picked_line: str):
         raise ValueError("Type a line or pick one from the app.")
     if not selected:
         raise ValueError("Tick at least one voice.")
-    outs = []
-    for name in selected[:MAX_COMPARE]:
+    names = selected[:MAX_COMPARE]
+    for name in names:
         if not (ga.VOICES_DIR / f"{name}.wav").exists():
             raise ValueError(f"'{name}' has no voice file yet. Design it first (or run 'Design the voices').")
-        outs.append((name, speak(name, line)))
-    return outs
+    return list(zip(names, speak_many(names, line)))
 
 
 def save_roles(*chosen):
@@ -366,24 +354,28 @@ def build():
 
         with gr.Tab("Design a voice"):
             gr.Markdown(
-                "Describe the voice in English. Each press of **Generate** gives a different voice; "
-                "save the one you like. The sample sentence becomes the voice's reference, so make it "
+                f"Describe the voice in English. Each press of **Generate** gives {DESIGN_OPTIONS} different voices "
+                "at once; save the one you like. The sample sentence becomes the voice's reference, so make it "
                 "typical of what this voice will say."
             )
             accent = gr.Dropdown(list(ACCENTS), value=list(ACCENTS)[0], label="Start from an accent")
             description = gr.Textbox(value=accent_text(list(ACCENTS)[0]), lines=4, label="Description")
             sample = gr.Textbox(value=DEFAULT_SAMPLE, lines=2, label="Sample sentence (Spanish)")
             gen = gr.Button("Generate", variant="primary")
-            designed = gr.Audio(label="Result", type="numpy", interactive=False)
+            with gr.Row():
+                designed = [
+                    gr.Audio(label=f"Option {k + 1}", type="numpy", interactive=False) for k in range(DESIGN_OPTIONS)
+                ]
             last = gr.State(None)
+            choice = gr.Radio([str(k + 1) for k in range(DESIGN_OPTIONS)], value="1", label="Option to save")
             with gr.Row():
                 d_name = gr.Textbox(label="Save as (name)", placeholder="e.g. lucia")
                 d_over = gr.Checkbox(label="Replace it if the name exists")
             d_save = gr.Button("Save this voice")
             d_msg = gr.Markdown()
             accent.change(accent_text, accent, description)
-            gen.click(safe(design), [description, sample], [designed, last])
-            d_save.click(safe(save_designed), [last, description, sample, d_name, d_over], [d_msg, table])
+            gen.click(safe(design), [description, sample], [*designed, last])
+            d_save.click(safe(save_designed), [last, choice, description, sample, d_name, d_over], [d_msg, table])
 
         with gr.Tab("Clone a recording"):
             gr.Markdown(

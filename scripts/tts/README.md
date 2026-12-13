@@ -25,6 +25,18 @@ A page that opens in your browser, running on your own GPU (`python scripts/tts/
 
 Saved voices go to `voices/` and `voices.yaml`, which is exactly what the batch uses. After changing voices, run the batch: only lines whose voice changed are regenerated.
 
+## Speed
+
+- **Batches.** Each line is built one audio frame at a time, and every frame takes many small steps on the GPU. So one line at a time leaves most of the GPU idle, and generating many lines together is much faster. Run option 5 in `run.bat` (`--benchmark`) once: it tries several batch sizes on your GPU and saves the fastest as the default.
+- **Similar lengths together.** Lines are sorted by length, so a batch doesn't wait for one long line.
+- **A length limit per batch.** A batch stops at about three times the expected length of its longest line, instead of 2048 frames (almost three minutes), in case one line never ends. Lines that hit the limit are listed at the end of the run.
+- **Encoding in the background.** mp3 files are made while the GPU works on the next batch.
+- **Laptop power.** Keep it plugged in and on the best-performance power mode. On battery, the GPU runs much slower.
+- **Don't run the Voice Lab during a batch.** Both use the same GPU.
+- `--size 0.6B` is faster again, with somewhat lower quality.
+
+Each run prints its speed (how many times faster than real time) and the peak GPU memory, so you can compare settings.
+
 ## For an agent
 
 Everything the batch needs is in files, so an agent (for example Claude Code on this laptop) can run it unattended: `scripts\tts\run.bat --check` (or `python scripts/tts/generate_audio.py --check` inside the `qwen3-tts` environment) generates new and changed lines, then writes `last-run.log` and `check-report.txt` for review.
