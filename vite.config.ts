@@ -30,15 +30,22 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Audio is included, so every recorded line works offline after install.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3,m4a}'],
+        // Audio is NOT precached: 500+ files would make every update wait for ~9 MB of
+        // downloads (and iOS stops that when the app is closed). The app downloads the
+        // audio into the "oido-audio" cache in the background instead (src/lib/offline.ts).
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
             urlPattern: /\/audio\/.+\.(mp3|m4a|aac|ogg|wav)$/i,
             handler: 'CacheFirst',
-            options: { cacheName: 'oido-audio', expiration: { maxEntries: 3000 } },
+            options: {
+              cacheName: 'oido-audio',
+              expiration: { maxEntries: 3000 },
+              cacheableResponse: { statuses: [200] },
+              rangeRequests: true,
+            },
           },
         ],
       },

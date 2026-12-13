@@ -1,6 +1,7 @@
 import { signal } from '@preact/signals';
 import { audioById } from './content';
 import { settings } from './store';
+import { audioUrl } from './offline';
 
 /** Spanish voices this device offers. */
 export const spanishVoices = signal<SpeechSynthesisVoice[]>([]);
@@ -96,7 +97,7 @@ export function say(text: string, opts: SayOptions = {}): Promise<void> {
   const rate = settings.value.rate * (opts.slow ? 0.7 : 1);
   const file = opts.id ? recordingFor(opts.id, opts.gender ?? nextGender()) : undefined;
   if (file) {
-    const a = new Audio(`${import.meta.env.BASE_URL}audio/${file}`);
+    const a = new Audio(audioUrl(file));
     a.playbackRate = rate;
     current = a;
     return new Promise((resolve) => {

@@ -48,7 +48,7 @@ All content is in [`content/`](content/), one YAML file per pack. You can edit i
 
 Without audio files, the app uses the iPhone's built-in Spanish (Spain) voice. Settings has a voice picker and speed control, plus a tip for downloading a better "Enhanced" voice.
 
-Recorded lines go in `public/audio/`, two per item or order id: a female voice and a male voice (for example `cb-cortado.f.mp3` and `cb-cortado.m.mp3`). Settings > Recorded voice picks Female, Male or Mix (alternating card by card), and each card has a button to replay the line in the other voice. If a line has only one voice the app plays that one; a plain `<id>.mp3` also still works. Without any file it falls back to the phone's voice. Every file is downloaded with the app, so it works offline.
+Recorded lines go in `public/audio/`, two per item or order id: a female voice and a male voice (for example `cb-cortado.f.mp3` and `cb-cortado.m.mp3`). Settings > Recorded voice picks Female, Male or Mix (alternating card by card), and each card has a button to replay the line in the other voice. If a line has only one voice the app plays that one; a plain `<id>.mp3` also still works. Without any file it falls back to the phone's voice. The app downloads all the audio in the background after it starts (not as part of an update, so updates stay small), and then it plays offline.
 
 To generate them all with Qwen3-TTS on your own GPU, see [`scripts/tts/README.md`](scripts/tts/README.md).
 
