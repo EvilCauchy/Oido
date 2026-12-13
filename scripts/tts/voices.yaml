@@ -1,71 +1,33 @@
 # Voices for the recorded audio (Qwen3-TTS).
 #
-# Each voice is created once from its description and saved as
-# voices/<name>.wav. Listen to it; if you don't like it, delete the file
-# and run the generator again to get a new one. Every line is then spoken
-# by cloning that saved voice, so it sounds the same across all items.
+# Every line in the app is made twice: once in a female voice (<id>.f.mp3)
+# and once in a male voice (<id>.m.mp3), so she can switch between them.
+# With several voices in a group, the lines are shared out among them, and a
+# line always keeps the same voice.
 #
-# You can also replace a voice/<name>.wav with a real recording of a
-# Spanish speaker from Spain who has agreed to it (5 to 15 seconds,
-# reading ref_text below exactly). The repository is public, so only do
-# that if they're happy for the clip to be public too.
+# Each voice is a clip in voices/<name>.wav. Cloned voices keep the exact
+# transcript of their clip in voices/<name>.txt. The voices/ folder stays on
+# this laptop and is not committed (the repository is public). Back it up
+# somewhere private. The generated mp3s in public/audio are public.
+#
+# Designed voices (made from a description) keep their description and
+# sample sentence here, under instruct and ref_text.
 
 language: Spanish
 
-# Which voice speaks which lines, by the item's "speaker" field.
-# With more than one voice, each line gets one of them (always the same one).
-speakers:
-  you: [marta]
-  customer: [lucia, javier]
-  manager: [carmen]
-  interviewer: [carmen]
-  kitchen: [dani]
-  colleague: [dani]
-  default: [marta]
+genders:
+  f: [marta, lucia, carmen]
+  m: [javier, dani]
 
 # The voices themselves. The Voice Lab adds new ones at the end.
 voices:
   marta:
-    # Lines she says herself ("you"), and single words.
-    instruct: >-
-      A woman in her mid twenties from Madrid, Spain, speaking Castilian Spanish
-      with a clear peninsular accent (the Spanish of Spain, not Latin America:
-      "z" and "ce/ci" pronounced like English "th"). Warm, friendly and
-      professional, like an experienced waitress. Natural conversational speed.
-    ref_text: "Hola, buenas tardes. ¿Ya sabéis qué vais a tomar? Os recomiendo el pulpo, está buenísimo."
-
+    source: clone
   lucia:
-    # Customers (alternates with javier).
-    instruct: >-
-      A woman around thirty from Madrid, Spain, speaking everyday Castilian
-      Spanish with a natural peninsular accent ("z" and "ce/ci" like English
-      "th"). Relaxed and casual, ordering at a busy bar. Normal, fairly quick
-      speaking speed, like a real customer.
-    ref_text: "Hola, ¿me pones un café con leche y una tostada con tomate? Y un zumo de naranja, porfa."
-
+    source: clone
   javier:
-    # Customers (alternates with lucia).
-    instruct: >-
-      A man in his mid forties from Spain, speaking Castilian Spanish with a
-      natural peninsular accent ("z" and "ce/ci" like English "th"). Easy-going
-      and friendly, slightly deep voice, ordering drinks for his friends.
-      Natural conversational speed.
-    ref_text: "Buenas. Ponnos dos cañas y una clara, y para picar unas bravas. Ah, y la cuenta cuando puedas."
-
+    source: clone
   carmen:
-    # Manager and job interviewer.
-    instruct: >-
-      A woman in her late forties from Spain who manages a busy restaurant,
-      speaking Castilian Spanish with a peninsular accent ("z" and "ce/ci" like
-      English "th"). Brisk, direct and confident but not unfriendly. Clear,
-      slightly fast delivery.
-    ref_text: "Vale, escucha. Monta la mesa seis para cuatro y luego repón las servilletas de la terraza, ¿de acuerdo?"
-
+    source: clone
   dani:
-    # Kitchen and colleagues.
-    instruct: >-
-      A man around thirty from Spain working in a restaurant kitchen, speaking
-      Castilian Spanish with a peninsular accent ("z" and "ce/ci" like English
-      "th"). Energetic, loud enough to be heard over a busy kitchen, quick and
-      clipped delivery.
-    ref_text: "¡Marchando dos de bravas! ¡Ojo, que quema! ¿Para qué mesa es esto? ¡Sale la de la cuatro!"
+    source: clone

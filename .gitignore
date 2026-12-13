@@ -13,3 +13,6 @@ scripts/tts/fast-path-ok.txt
 scripts/tts/batch-size.txt
 __pycache__/
 .DS_Store
+# Voice recordings and their transcripts stay on the laptop (the repo is public).
+scripts/tts/voices/
+public/audio/*.part

@@ -19,11 +19,11 @@ Qwen3-TTS has no built-in Spanish voices; its ready-made voices are Chinese, Eng
 A page that opens in your browser, running on your own GPU (`python scripts/tts/voice_lab.py`, or option 1 in `run.bat`). The first action in each tab takes a minute while the model loads.
 
 - **Design a voice:** pick an accent (Madrid, Barcelona with a light Catalan accent, Seville, Bilbao, or Latin American for contrast), edit the description, and press **Generate** until you like a result. Then save it under a name.
-- **Clone a recording:** upload or record 5–15 seconds of someone speaking Spanish. **Transcribe it** fills in the transcript with Whisper; correct it if needed. Try the cloned voice on a test line, then save it. Only use voices whose owners agreed; the recording goes into the public repository.
+- **Clone a recording:** upload or record 5–15 seconds of someone speaking Spanish. **Transcribe it** fills in the transcript with Whisper; correct it if needed. **Try the cloned voice** gives three takes of a test line. Save the recording itself, or a take you like. Only use voices whose owners agreed: the generated mp3s are public.
 - **Compare voices:** play any line from the app, or your own, in several saved voices side by side.
-- **Who speaks what:** choose the voices for customers, the manager, the kitchen, her own lines, and so on.
+- **Female and male voices:** every line is made twice, as `<id>.f.mp3` (female) and `<id>.m.mp3` (male), so she can switch in the app. Choose which voices are in each group; the lines are shared out among them, and a line always keeps the same voice.
 
-Saved voices go to `voices/` and `voices.yaml`, which is exactly what the batch uses. After changing voices, run the batch: only lines whose voice changed are regenerated.
+Saved voices go to `voices/` (the clip, plus `<name>.txt` with the exact transcript for a cloned voice) and `voices.yaml`, which is exactly what the batch uses. `voices/` is not committed, because the repository is public: back it up somewhere private. After changing voices, run the batch: only lines whose voice changed are regenerated.
 
 ## Speed
 
@@ -46,7 +46,7 @@ The rest of this page explains the same steps by hand, for any system.
 
 ## Setup (once)
 
-Needs an NVIDIA GPU (an RTX 5090 is plenty), [ffmpeg](https://ffmpeg.org/download.html) on your PATH, and about 10 GB of disk space for the models.
+Needs an NVIDIA GPU (an RTX 5090 is plenty) and about 10 GB of disk space for the models. The mp3s are made in Python (soundfile), so ffmpeg is optional.
 
 ```sh
 conda create -n qwen3-tts python=3.12 -y
@@ -55,7 +55,7 @@ conda activate qwen3-tts
 # RTX 50-series cards need a PyTorch build for CUDA 12.8 or newer:
 pip install torch --index-url https://download.pytorch.org/whl/cu128
 
-pip install -U qwen-tts pyyaml soundfile
+pip install -U qwen-tts pyyaml soundfile soxr scipy
 pip install faster-whisper        # optional, for --check
 ```
 
@@ -85,7 +85,7 @@ python scripts/tts/generate_audio.py --check         # optional: Whisper flags l
 python scripts/tts/generate_audio.py --only in-oido,o3-cambio-tercios --force
 ```
 
-Then commit and push `public/audio/`, `scripts/tts/voices/` and `scripts/tts/generated.json`. The site rebuilds, and her phone downloads the audio with the next update.
+Then commit and push `public/audio/`, `scripts/tts/voices.yaml` and `scripts/tts/generated.json` (not `voices/`, which stays private). The site rebuilds, and her phone downloads the audio with the next update.
 
 ## Later
 

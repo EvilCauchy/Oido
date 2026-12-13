@@ -5,7 +5,7 @@ Opens a page in your browser where you can:
   * design a voice from a description (accent, age, mood),
   * clone a voice from a recording (upload or record it there),
   * hear any line in several saved voices side by side,
-  * choose which voice speaks for customers, the manager, the kitchen and so on.
+  * choose the female and the male voices (every line is made in one of each).
 
 Saved voices go to scripts/tts/voices/ and scripts/tts/voices.yaml, which is
 exactly what generate_audio.py uses for the full batch.
@@ -34,16 +34,8 @@ FAKE = os.environ.get("OIDO_LAB_FAKE") == "1"
 VOICES_YAML = HERE / "voices.yaml"
 LAB_LOG = HERE / "lab.log"
 MAX_CLONE_SECONDS = 15
-SPEAKER_ROLES = ["you", "customer", "manager", "interviewer", "kitchen", "colleague", "default"]
-ROLE_LABELS = {
-    "you": "Lines she says (you)",
-    "customer": "Customers",
-    "manager": "Manager",
-    "interviewer": "Job interviewer",
-    "kitchen": "Kitchen",
-    "colleague": "Colleagues",
-    "default": "Single words and anything else",
-}
+SPEAKER_ROLES = list(ga.GENDERS)
+ROLE_LABELS = {"f": "Female voices", "m": "Male voices"}
 
 ACCENTS = {
     "Madrid (standard Spain Spanish)": (
@@ -107,7 +99,7 @@ def voice_table() -> list[list[str]]:
     for name, v in cfg["voices"].items():
         kind = "cloned" if v.get("source") == "clone" else "designed"
         has_wav = "yes" if (ga.VOICES_DIR / f"{name}.wav").exists() else "not yet"
-        roles = [r for r, vs in cfg["speakers"].items() if name in (vs or [])]
+        roles = [ga.GENDER_NAMES.get(g, g) for g, vs in cfg["genders"].items() if name in (vs or [])]
         rows.append([name, kind, has_wav, ", ".join(roles) or "-"])
     return rows
 
@@ -142,7 +134,7 @@ def clone_prompt(name: str):
         wav, sr = sf.read(path, dtype="float32")
         if wav.ndim > 1:
             wav = wav.mean(axis=1)
-        ref_text = str(load_cfg()["voices"][name]["ref_text"])
+        ref_text = ga.ref_text(name, load_cfg()["voices"][name])
         _prompts[key] = model("base").create_voice_clone_prompt(ref_audio=(wav, sr), ref_text=ref_text)
     return _prompts[key]
 
@@ -247,34 +239,51 @@ def do_transcribe(audio):
     return text, ("Check the transcript matches the recording exactly. " + note).strip()
 
 
+CLONE_TAKES = 3
+
+
 def try_clone(audio, transcript: str, test_line: str):
+    """Three takes of the test line in the cloned voice, generated together in one batch."""
     if audio is None or not transcript.strip():
         raise ValueError("Add a recording and its exact transcript first.")
     sr, data, _ = trim(audio)
     prompt = model("base").create_voice_clone_prompt(ref_audio=(data, sr), ref_text=transcript.strip())
+    line = test_line.strip() or DEFAULT_SAMPLE
+    n = CLONE_TAKES
     wavs, out_sr = model("base").generate_voice_clone(
-        text=[test_line.strip() or DEFAULT_SAMPLE], language=[language("base")], voice_clone_prompt=prompt,
-        max_new_tokens=ga.frame_cap([test_line.strip() or DEFAULT_SAMPLE]),
+        text=[line] * n, language=[language("base")] * n, voice_clone_prompt=list(prompt) * n,
+        max_new_tokens=ga.frame_cap([line]),
     )
-    return out_sr, np.asarray(wavs[0], dtype=np.float32)
+    takes = [(out_sr, np.asarray(w, dtype=np.float32)) for w in wavs]
+    return (*takes, {"takes": takes, "line": line})
 
 
-def save_clone(audio, transcript: str, name: str, note: str, consent: bool, overwrite: bool):
+def save_clone(audio, transcript: str, name: str, note: str, consent: bool, overwrite: bool, what: str, tried):
+    """Saves the recording itself, or one of the takes (then the test line becomes the voice's reference text)."""
     if not consent:
         raise ValueError("Tick the box confirming the speaker agreed to their voice being used.")
-    if audio is None or not transcript.strip():
-        raise ValueError("Add a recording and its exact transcript first.")
+    if what.startswith("Take"):
+        if not tried:
+            raise ValueError("Press 'Try the cloned voice' first, then save the take you like.")
+        sr, data = as_mono(tried["takes"][int(what.split()[-1]) - 1])
+        ref_text = tried["line"]
+    else:
+        if audio is None or not transcript.strip():
+            raise ValueError("Add a recording and its exact transcript first.")
+        sr, data, _ = trim(audio)
+        ref_text = transcript.strip()
     name = check_name(name, overwrite)
-    sr, data, _ = trim(audio)
     ga.VOICES_DIR.mkdir(parents=True, exist_ok=True)
     sf.write(ga.VOICES_DIR / f"{name}.wav", data, sr)
     cfg = load_cfg()
-    entry = {"source": "clone", "ref_text": transcript.strip()}
+    # The transcript stays next to the recording, out of git; voices.yaml is public.
+    (ga.VOICES_DIR / f"{name}.txt").write_text(ref_text + "\n", encoding="utf-8")
+    entry = {"source": "clone"}
     if note.strip():
         entry["note"] = note.strip()
     cfg["voices"][name] = entry
     save_cfg(cfg)
-    return f"Saved '{name}'. The recording is in scripts/tts/voices/{name}.wav (the repository is public).", voice_table()
+    return f"Saved '{name}' ({what.lower()}) in scripts/tts/voices/{name}.wav (kept on this laptop, not committed).", voice_table()
 
 
 MAX_COMPARE = 6
@@ -304,13 +313,12 @@ def save_roles(*chosen):
     for role, voices in zip(SPEAKER_ROLES, chosen):
         if not voices:
             raise ValueError(f"Pick at least one voice for: {ROLE_LABELS[role]}.")
-        cfg["speakers"][role] = list(voices)
+        cfg["genders"][role] = list(voices)
     save_cfg(cfg)
     counts: dict[str, int] = {}
-    plain = {k: list(v) for k, v in cfg["speakers"].items()}
-    for line in ga.load_lines():
-        v = ga.pick_voice(line, plain)
-        counts[v] = counts.get(v, 0) + 1
+    plain = {k: list(v) for k, v in cfg["genders"].items()}
+    for line in ga.expand(ga.load_lines(), plain):
+        counts[line["voice"]] = counts.get(line["voice"], 0) + 1
     summary = ", ".join(f"{v}: {n} lines" for v, n in sorted(counts.items()))
     return f"Saved. {summary}. Run the batch to generate any lines whose voice changed.", voice_table()
 
@@ -389,7 +397,18 @@ def build():
             tr_note = gr.Markdown()
             test_line = gr.Textbox(value="¿Qué os pongo? ¿Para tomar aquí o para llevar?", label="Test line")
             c_try = gr.Button("Try the cloned voice", variant="primary")
-            c_out = gr.Audio(label="Cloned voice", type="numpy", interactive=False)
+            gr.Markdown(
+                f"Each press gives {CLONE_TAKES} takes of the test line. Save the recording itself, or the take "
+                "you like best: a saved take becomes the voice, with the test line as its reference text."
+            )
+            with gr.Row():
+                c_out = [
+                    gr.Audio(label=f"Take {k + 1}", type="numpy", interactive=False) for k in range(CLONE_TAKES)
+                ]
+            c_last = gr.State(None)
+            c_pick = gr.Radio(
+                ["Recording"] + [f"Take {k + 1}" for k in range(CLONE_TAKES)], value="Recording", label="What to save"
+            )
             with gr.Row():
                 c_name = gr.Textbox(label="Save as (name)", placeholder="e.g. ana")
                 c_note = gr.Textbox(label="Note (who it is, optional)")
@@ -399,8 +418,10 @@ def build():
             c_save = gr.Button("Save this voice")
             c_msg = gr.Markdown()
             tr_btn.click(safe(do_transcribe), rec, [transcript, tr_note])
-            c_try.click(safe(try_clone), [rec, transcript, test_line], c_out)
-            c_save.click(safe(save_clone), [rec, transcript, c_name, c_note, consent, c_over], [c_msg, table])
+            c_try.click(safe(try_clone), [rec, transcript, test_line], [*c_out, c_last])
+            c_save.click(
+                safe(save_clone), [rec, transcript, c_name, c_note, consent, c_over, c_pick, c_last], [c_msg, table]
+            )
 
         with gr.Tab("Compare voices"):
             gr.Markdown(
@@ -428,15 +449,16 @@ def build():
             cmp_btn.click(run_compare, [pick, own, from_app], players)
             refresh.click(lambda: gr.CheckboxGroup(choices=playable_voices()), None, pick)
 
-        with gr.Tab("Who speaks what"):
+        with gr.Tab("Female and male voices"):
             gr.Markdown(
-                "Choose the voices for each kind of line. With several voices, each line is given one of them, "
-                "always the same one."
+                "Every line is made twice, once in a female voice and once in a male voice, and she can switch "
+                "between them in the app. With several voices per group, the lines are shared out among them "
+                "(a line always keeps the same voice)."
             )
             cfg = load_cfg()
             pickers = [
                 gr.Dropdown(
-                    voice_names(), value=list(cfg["speakers"].get(role) or []), multiselect=True,
+                    voice_names(), value=list(cfg["genders"].get(role) or []), multiselect=True,
                     label=ROLE_LABELS[role],
                 )
                 for role in SPEAKER_ROLES

@@ -54,19 +54,25 @@ FAKE = os.environ.get("OIDO_LAB_FAKE") == "1"  # beeps instead of a model, for t
 FRAMES_PER_SECOND = 12.5
 
 # Bump to regenerate everything (e.g. after changing the mp3 settings below).
-PIPELINE_VERSION = 1
+PIPELINE_VERSION = 2
 
-# Trim silence at both ends, add a short lead-in so iOS doesn't clip the
-# first syllable, even out loudness, and encode as small mono mp3.
-FFMPEG_FILTER = (
-    "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
-    "areverse,"
-    "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,"
-    "areverse,"
-    "adelay=120:all=1,"
-    "apad=pad_dur=0.2,"
-    "loudnorm=I=-16:TP=-1.5:LRA=11"
-)
+# Every line is made twice: by a female voice (<id>.f.mp3) and a male voice
+# (<id>.m.mp3), so she can switch between them in the app.
+GENDERS = ("f", "m")
+GENDER_NAMES = {"f": "female", "m": "male"}
+
+# mp3 finishing, done in Python (soundfile) rather than ffmpeg, which crashes
+# on Windows when started from a process that has PyTorch loaded: trim silence
+# at both ends, add a short lead-in so iOS doesn't clip the first syllable,
+# even out loudness, and encode as small mono mp3.
+OUT_RATE = 24000
+SILENCE_DB = -50.0  # quieter than this at the ends is trimmed
+TARGET_LUFS = -16.0  # loudness (EBU R128 / BS.1770), like ffmpeg loudnorm I=-16
+PEAK_DB = -1.5  # peaks are kept below this
+LEAD_IN = 0.12  # seconds of silence before
+TAIL = 0.2  # and after
+# libsndfile sets mp3 bitrates by a "compression level"; these give constant bitrates at 24 kHz.
+MP3_LEVELS = {"160k": 0.0, "128k": 0.25, "80k": 0.5, "64k": 0.6, "56k": 0.7, "48k": 0.75, "40k": 0.8}
 
 
 # ---------------------------------------------------------------------------
@@ -91,11 +97,33 @@ def load_lines() -> list[dict]:
     return lines
 
 
-def pick_voice(line: dict, speakers: dict) -> str:
-    options = speakers.get(line["speaker"]) or speakers["default"]
-    # Stable choice: the same line always gets the same voice.
+def pick_voice(line: dict, genders: dict) -> str:
+    """One of the voices for the line's gender. Lines are spread across the voices,
+    so she hears several speakers, but a line always gets the same one."""
+    options = genders[line["gender"]]
     n = int(hashlib.sha1(line["id"].encode()).hexdigest(), 16)
     return options[n % len(options)]
+
+
+def expand(lines: list[dict], genders: dict) -> list[dict]:
+    """Each line once per gender, with its file key (<id>.f / <id>.m) and voice."""
+    out = []
+    for line in lines:
+        for g in GENDERS:
+            entry = dict(line, gender=g, key=f"{line['id']}.{g}")
+            entry["voice"] = pick_voice(entry, genders)
+            out.append(entry)
+    return out
+
+
+def ref_text(name: str, voice: dict) -> str:
+    """What the voice's recording says: voices/<name>.txt (kept out of git), else voices.yaml."""
+    side = VOICES_DIR / f"{name}.txt"
+    if side.exists():
+        return side.read_text(encoding="utf-8").strip()
+    if not voice.get("ref_text"):
+        raise ValueError(f"Voice '{name}' needs the exact transcript of its recording in voices/{name}.txt.")
+    return str(voice["ref_text"]).strip()
 
 
 def file_sha(path: Path) -> str:
@@ -112,20 +140,87 @@ def line_hash(line: dict, voice_sha: str) -> str:
 # ---------------------------------------------------------------------------
 
 
+def k_weighted_loudness(x: np.ndarray, sr: int) -> float | None:
+    """Integrated loudness in LUFS (ITU-R BS.1770: K-weighting, 400 ms blocks, gating)."""
+    from scipy.signal import lfilter
+
+    def biquad(kind: str, fc: float, q: float, gain_db: float = 0.0):
+        w0 = 2 * np.pi * fc / sr
+        cos, alpha = np.cos(w0), np.sin(w0) / (2 * q)
+        if kind == "shelf":
+            a = 10 ** (gain_db / 40)
+            r = 2 * np.sqrt(a) * alpha
+            b = [a * ((a + 1) + (a - 1) * cos + r), -2 * a * ((a - 1) + (a + 1) * cos), a * ((a + 1) + (a - 1) * cos - r)]
+            den = [(a + 1) - (a - 1) * cos + r, 2 * ((a - 1) - (a + 1) * cos), (a + 1) - (a - 1) * cos - r]
+        else:  # high-pass
+            b = [(1 + cos) / 2, -(1 + cos), (1 + cos) / 2]
+            den = [1 + alpha, -2 * cos, 1 - alpha]
+        return b, den
+
+    y = lfilter(*biquad("shelf", 1500.0, 1 / np.sqrt(2), 4.0), x)
+    y = lfilter(*biquad("highpass", 38.0, 0.5), y)
+    block, step = int(0.4 * sr), int(0.1 * sr)
+    if len(y) < block:
+        z = np.array([np.mean(y**2)])
+    else:
+        z = np.array([np.mean(y[i : i + block] ** 2) for i in range(0, len(y) - block + 1, step)])
+    to_lufs = lambda p: -0.691 + 10 * np.log10(np.maximum(p, 1e-12))  # noqa: E731
+    z = z[to_lufs(z) > -70]
+    if not len(z):
+        return None
+    z = z[to_lufs(z) > to_lufs(z.mean()) - 10]
+    return float(to_lufs(z.mean()))
+
+
+def limit_peaks(x: np.ndarray, sr: int, ceiling_db: float) -> np.ndarray:
+    """Turns down only the moments that would peak above the ceiling, smoothly (about 5 ms)."""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+
+    ceiling = 10 ** (ceiling_db / 20)
+    need = np.minimum(1.0, ceiling / np.maximum(np.abs(x), 1e-9))
+    if need.min() >= 1.0:
+        return x
+    w = max(1, int(0.005 * sr))
+    gain = uniform_filter1d(minimum_filter1d(need, size=2 * w + 1), size=w)
+    return np.clip(x * gain, -ceiling, ceiling)
+
+
+def polish(wav, sr: int) -> np.ndarray:
+    """Trimmed, level and padded mono audio at OUT_RATE."""
+    x = np.asarray(wav, dtype=np.float64)
+    if x.ndim > 1:
+        x = x.mean(axis=1)
+    if sr != OUT_RATE:
+        import soxr
+
+        x = soxr.resample(x, sr, OUT_RATE)
+    sr = OUT_RATE
+    # Trim: first and last 10 ms frame louder than SILENCE_DB, keeping 50 ms either side.
+    frame = sr // 100
+    n = len(x) // frame
+    if n:
+        peaks = np.abs(x[: n * frame]).reshape(n, frame).max(axis=1)
+        loud = np.nonzero(peaks > 10 ** (SILENCE_DB / 20))[0]
+        if len(loud):
+            x = x[max(0, (loud[0] - 5) * frame) : min(len(x), (loud[-1] + 6) * frame)]
+    level = k_weighted_loudness(x, sr) if len(x) else None
+    if level is not None:
+        x = x * 10 ** ((TARGET_LUFS - level) / 20)
+    x = limit_peaks(x, sr, PEAK_DB)
+    pad = lambda secs: np.zeros(int(secs * sr))  # noqa: E731
+    return np.concatenate([pad(LEAD_IN), x, pad(TAIL)]).astype(np.float32)
+
+
 def to_mp3(wav, sr: int, out: Path, bitrate: str) -> None:
     import soundfile as sf
 
-    with tempfile.TemporaryDirectory() as tmp:
-        raw = Path(tmp) / "raw.wav"
-        sf.write(raw, wav, sr)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        # -nostdin: several ffmpeg processes run at once and must not wait on the keyboard.
-        subprocess.run(
-            ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(raw), "-af", FFMPEG_FILTER,
-             "-ac", "1", "-ar", "24000", "-b:a", bitrate, str(out)],
-            check=True,
-            stdin=subprocess.DEVNULL,
-        )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".part")
+    sf.write(
+        tmp, polish(wav, sr), OUT_RATE, format="MP3", subtype="MPEG_LAYER_III",
+        bitrate_mode="CONSTANT", compression_level=MP3_LEVELS[bitrate],
+    )
+    tmp.replace(out)
 
 
 class FakeModel:
@@ -344,6 +439,40 @@ def normalize(text: str) -> list[str]:
     return text.split()
 
 
+WHISPER_RATE = 16000
+ORIGINAL_PATH = os.environ.get("PATH", "")  # before Whisper changes it
+
+
+def load_for_whisper(path: str) -> np.ndarray:
+    """Any audio file as 16 kHz mono float32, which faster-whisper accepts directly.
+
+    faster-whisper would otherwise decode the file itself with PyAV, and some
+    PyAV versions reject the arguments it passes ("unexpected keyword argument
+    'metadata_errors'"). Decoding here avoids that whatever versions are installed.
+    soundfile reads wav and mp3; ffmpeg is only a fallback, run with the PATH as
+    it was before Whisper put PyTorch's DLL folder first (ffmpeg crashes on
+    Windows if it picks up PyTorch's DLLs).
+    """
+    try:
+        import soundfile as sf
+        import soxr
+
+        data, sr = sf.read(str(path), dtype="float32", always_2d=True)
+        data = data.mean(axis=1)
+        if sr != WHISPER_RATE:
+            data = soxr.resample(data, sr, WHISPER_RATE)
+        return np.ascontiguousarray(data, dtype=np.float32)
+    except Exception as e:  # noqa: BLE001
+        print(f"soundfile could not read {path} ({e}); trying ffmpeg.", flush=True)
+    env = dict(os.environ, PATH=ORIGINAL_PATH)
+    out = subprocess.run(
+        ["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(path),
+         "-ac", "1", "-ar", str(WHISPER_RATE), "-f", "f32le", "-"],
+        capture_output=True, check=True, env=env,
+    )
+    return np.frombuffer(out.stdout, dtype=np.float32).copy()
+
+
 class Whisper:
     """faster-whisper on the GPU, falling back to the CPU if the GPU libraries won't load.
 
@@ -382,15 +511,16 @@ class Whisper:
             except Exception as e:  # noqa: BLE001
                 print(f"Whisper could not use the GPU ({e}). Using the CPU instead; it's slower.", flush=True)
                 self._load("cpu")
+        audio = load_for_whisper(path)
         try:
-            segments, _ = self.model.transcribe(path, language="es", beam_size=5)
+            segments, _ = self.model.transcribe(audio, language="es", beam_size=5)
             return " ".join(s.text.strip() for s in segments).strip()
         except Exception as e:  # noqa: BLE001
             if self.device != "cuda":
                 raise
             print(f"Whisper failed on the GPU ({e}). Retrying on the CPU; it's slower.", flush=True)
             self._load("cpu")
-            segments, _ = self.model.transcribe(path, language="es", beam_size=5)
+            segments, _ = self.model.transcribe(audio, language="es", beam_size=5)
             return " ".join(s.text.strip() for s in segments).strip()
 
 
@@ -403,7 +533,7 @@ def run_check(lines: list[dict], threshold: float) -> None:
     whisper = Whisper()
     flagged = []
     for line in lines:
-        path = AUDIO / f"{line['id']}.mp3"
+        path = AUDIO / f"{line['key']}.mp3"
         if not path.exists():
             continue
         heard = whisper.transcribe(str(path))
@@ -415,7 +545,7 @@ def run_check(lines: list[dict], threshold: float) -> None:
         fh.write("Lines Whisper heard differently. Listen to each; regenerate with --only <id> --force.\n")
         fh.write("Numbers written as digits (2 instead of dos) can cause false alarms.\n\n")
         for score, line, heard in flagged:
-            fh.write(f"{line['id']}  ({score:.2f})\n  text:  {line['text']}\n  heard: {heard}\n\n")
+            fh.write(f"{line['key']} ({line['voice']})  ({score:.2f})\n  text:  {line['text']}\n  heard: {heard}\n\n")
     print(f"{len(flagged)} line(s) to listen to. Details in {REPORT_FILE.relative_to(ROOT)}")
 
 
@@ -430,7 +560,7 @@ def clone_prompt(model, name: str, voice: dict):
     wav, sr = sf.read(VOICES_DIR / f"{name}.wav", dtype="float32")
     if wav.ndim > 1:
         wav = wav.mean(axis=1)
-    return model.create_voice_clone_prompt(ref_audio=(wav, sr), ref_text=voice["ref_text"])
+    return model.create_voice_clone_prompt(ref_audio=(wav, sr), ref_text=ref_text(name, voice))
 
 
 def pick_benchmark_voice(lines: list[dict], voices: dict) -> str:
@@ -498,7 +628,8 @@ class Tee:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--design-only", action="store_true", help="only create missing voices, then stop")
-    ap.add_argument("--only", help="comma-separated ids to generate")
+    ap.add_argument("--only", help="comma-separated ids to generate (both voices)")
+    ap.add_argument("--gender", choices=GENDERS, help="only the female (f) or male (m) version")
     ap.add_argument("--limit", type=int, help="generate at most N lines (for a first try)")
     ap.add_argument("--force", action="store_true", help="regenerate even if nothing changed")
     ap.add_argument("--dry-run", action="store_true", help="list what would be generated")
@@ -509,7 +640,7 @@ def main() -> None:
     ap.add_argument("--benchmark-sizes", default="1,8,16,24,32", help="batch sizes to try with --benchmark")
     ap.add_argument("--size", choices=["1.7B", "0.6B"], default="1.7B", help="model size")
     ap.add_argument("--attn", default="sdpa", help="sdpa (default), flash_attention_2, or auto")
-    ap.add_argument("--bitrate", default="64k")
+    ap.add_argument("--bitrate", default="64k", choices=list(MP3_LEVELS))
     args = ap.parse_args()
 
     log = LOG_FILE.open("w", encoding="utf-8")
@@ -519,14 +650,18 @@ def main() -> None:
 
     cfg = yaml.safe_load((HERE / "voices.yaml").read_text(encoding="utf-8"))
     voices: dict = cfg["voices"]
-    speakers: dict = cfg["speakers"]
+    genders: dict = cfg["genders"]
     lang_wanted: str = cfg.get("language", "Spanish")
+    for g in GENDERS:
+        if not genders.get(g):
+            sys.exit(f"voices.yaml: no {GENDER_NAMES[g]} voices under 'genders: {g}:'")
+        unknown_voices = [v for v in genders[g] if v not in voices]
+        if unknown_voices:
+            sys.exit(f"voices.yaml: 'genders' uses unknown voice(s) {', '.join(unknown_voices)}")
 
-    lines = load_lines()
-    for line in lines:
-        line["voice"] = pick_voice(line, speakers)
-        if line["voice"] not in voices:
-            sys.exit(f"voices.yaml: speaker list uses unknown voice {line['voice']!r}")
+    lines = expand(load_lines(), genders)
+    if args.gender:
+        lines = [l for l in lines if l["gender"] == args.gender]
 
     if args.only:
         wanted = {x.strip() for x in args.only.split(",") if x.strip()}
@@ -542,7 +677,7 @@ def main() -> None:
         for line in lines:
             h = line_hash(line, file_sha(VOICES_DIR / f"{line['voice']}.wav"))
             line["hash"] = h
-            done = state.get(line["id"], {}).get("hash") == h and (AUDIO / f"{line['id']}.mp3").exists()
+            done = state.get(line["key"], {}).get("hash") == h and (AUDIO / f"{line['key']}.mp3").exists()
             if args.force or not done:
                 out.append(line)
         return out[: args.limit] if args.limit else out
@@ -560,11 +695,8 @@ def main() -> None:
         print(f"Voices to design: {', '.join(missing) or 'none'}")
         print(f"Lines to generate: {len(todo)}")
         for line in todo:
-            print(f"  {line['id']:<28} {line['voice']:<8} {line['text']}")
+            print(f"  {line['key']:<30} {line['voice']:<8} {line['text']}")
         return
-
-    if not shutil.which("ffmpeg"):
-        sys.exit("ffmpeg not found. Install it and make sure it's on your PATH.")
 
     import soundfile as sf
 
@@ -583,7 +715,7 @@ def main() -> None:
         for v in missing:
             print(f"Designing voice '{v}' …", flush=True)
             wavs, sr = model.generate_voice_design(
-                text=voices[v]["ref_text"], language=lang, instruct=" ".join(voices[v]["instruct"].split())
+                text=ref_text(v, voices[v]), language=lang, instruct=" ".join(voices[v]["instruct"].split())
             )
             sf.write(VOICES_DIR / f"{v}.wav", wavs[0], sr)
         free(model)
@@ -625,8 +757,8 @@ def main() -> None:
         keep = []
         for fut, line in pending:
             if wait or fut.done():
-                fut.result()  # raises if ffmpeg failed
-                state[line["id"]] = {"hash": line["hash"], "voice": line["voice"], "text": line["text"]}
+                fut.result()  # raises if the mp3 could not be written
+                state[line["key"]] = {"hash": line["hash"], "voice": line["voice"], "text": line["text"]}
                 saved_count += 1
             else:
                 keep.append((fut, line))
@@ -647,8 +779,8 @@ def main() -> None:
             for line, wav in zip(chunk, wavs):
                 secs += len(wav) / sr
                 if len(wav) / sr >= 0.98 * cap / FRAMES_PER_SECOND:
-                    maybe_cut.append(line["id"])
-                pending.append((pool.submit(to_mp3, wav, sr, AUDIO / f"{line['id']}.mp3", args.bitrate), line))
+                    maybe_cut.append(line["key"])
+                pending.append((pool.submit(to_mp3, wav, sr, AUDIO / f"{line['key']}.mp3", args.bitrate), line))
             audio_secs += secs
             i += len(chunk)
             sent += len(chunk)
@@ -669,10 +801,10 @@ def main() -> None:
     if maybe_cut:
         print(f"These may be cut off at the length limit; listen to them: {', '.join(maybe_cut)}")
 
-    # Remove audio for items that no longer exist.
-    all_ids = {l["id"] for l in load_lines()}
+    # Remove audio for items that no longer exist (and entries from before the two voices).
+    all_keys = {f"{l['id']}.{g}" for l in load_lines() for g in GENDERS}
     if not args.only:
-        for old in sorted(set(state) - all_ids):
+        for old in sorted(set(state) - all_keys):
             (AUDIO / f"{old}.mp3").unlink(missing_ok=True)
             del state[old]
         STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
