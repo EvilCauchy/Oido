@@ -170,3 +170,25 @@ describe('stats', () => {
     expect(dailyCounts(events, 3, now).at(-1)?.read).toBe(3);
   });
 });
+
+describe('notes', () => {
+  it('keeps the kind of a note through sync', async () => {
+    const { captureToRow, rowToCapture } = await import('../src/lib/remote');
+    const rec = {
+      id: 'n1',
+      kind: 'request' as const,
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString(),
+      text: 'card machine not working',
+      context: 'At work',
+      status: 'new' as const,
+      synced: 0 as const,
+    };
+    const row = captureToRow(rec, 'u1');
+    expect(row.kind).toBe('request');
+    const back = rowToCapture({ ...row, status: 'dismissed', admin_note: 'El datáfono no funciona.' });
+    expect(back.kind).toBe('request');
+    expect(back.adminNote).toBe('El datáfono no funciona.');
+    expect(rowToCapture({ ...row, kind: null, status: 'new', admin_note: null }).kind).toBe('heard');
+  });
+});

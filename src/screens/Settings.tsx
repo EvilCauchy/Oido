@@ -95,8 +95,8 @@ export function Settings() {
           Test the voice
         </button>
         <p class="small muted">
-          For a more natural voice on iPhone: Settings, Accessibility, Spoken Content, Voices, Spanish (Spain), then
-          download an "Enhanced" or "Premium" voice and pick it here.
+          For a more natural voice on iPhone: open the Settings app, search for "Voices", choose Spanish (Spain) and
+          download an "Enhanced" or "Premium" voice. Then close and reopen this app and pick it here.
         </p>
       </section>
 

@@ -10,7 +10,7 @@ Live at **https://evilcauchy.github.io/Oido/** once GitHub Pages is switched on 
 - **Sort a pack**: a quick know / not sure / new pass, so she isn't drilled on what she already knows.
 - **Mastered**: hides an item from reading practice. It still appears in listening, and gets a spot check after 60 days (then 120, 240…). A miss puts it back into practice.
 - **Take the order**: hear a customer order and write the ticket. Three levels, graded line by line. It also has a read-only mode for when she can't use sound.
-- **Heard something?** She writes down what she didn't understand at work. It appears on the teacher page, where you can reply.
+- **Notes**: she writes down what she heard and didn't understand ("I heard something"), or asks for a word or phrase she wants to learn ("I want to learn…"). Both appear on the Teacher tab, where you write an answer she sees in her Notes and can mark it as added to the app.
 - **Progress**: streak, daily activity, how much she's remembering, pack progress, most-missed items, and "known on paper, missed by ear". She sees her own page, and the **Teacher** tab shows you hers.
 - **Works offline.** Progress is saved on the phone first and synced to Supabase when there's a connection.
 
@@ -21,7 +21,7 @@ Live at **https://evilcauchy.github.io/Oido/** once GitHub Pages is switched on 
 3. **Make yourself the teacher.** Back in the SQL Editor, run the two `update` lines at the bottom of `setup.sql` with the real emails and names filled in. The name you set is the one the app greets her with.
 4. **Turn off public sign-ups**, so nobody else can register. In Supabase, open **Authentication > Sign In / Providers** and switch off **Allow new users to sign up**. Menu names in Supabase change from time to time; look for the sign-up setting under Authentication.
 5. **GitHub Pages.** In the repo, open **Settings > Pages** and set **Source** to **GitHub Actions**. Then open the **Actions** tab and re-run the latest **Deploy** run, or push any change.
-6. **On her iPhone,** open the site in Safari, tap **Share > Add to Home Screen**, and open it from there. Home-screen apps keep their data. A site that's only opened in Safari can lose stored data after a week of not being used.
+6. **On her iPhone,** follow the install guide (Safari, then Add to Home Screen, then sign in from the icon). In short: open the site in Safari, tap **Share > Add to Home Screen**, and open it from there. Home-screen apps keep their data. A site that's only opened in Safari can lose stored data after a week of not being used.
 
 ## Editing content
 

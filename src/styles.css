@@ -598,6 +598,13 @@ p {
   }
 }
 
+.answer-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  color: var(--ink);
+}
+
 .note {
   font-size: 15px;
   color: var(--ink-2);

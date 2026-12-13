@@ -2,6 +2,13 @@ import { useState } from 'preact/hooks';
 import { APP_NAME } from '../config';
 import { supabase } from '../lib/supabase';
 
+const isIOS =
+  typeof navigator !== 'undefined' &&
+  (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+const standalone =
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true);
+
 export function Login({ onDone }: { onDone: () => void }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -33,6 +40,12 @@ export function Login({ onDone }: { onDone: () => void }) {
       <p class="muted" style={{ marginTop: '10px' }}>
         Spanish for working in Barcelona's bars, cafés and restaurants.
       </p>
+      {isIOS && !standalone && (
+        <p class="notice" style={{ marginTop: '24px' }}>
+          On iPhone, add this page to your Home Screen first (••• or Share, then Add to Home Screen). Then open
+          it from the new icon and sign in there.
+        </p>
+      )}
       <form class="pad stack" onSubmit={submit}>
         <div class="pad-head">
           <span>Sign in</span>

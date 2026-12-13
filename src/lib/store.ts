@@ -2,7 +2,7 @@ import { signal } from '@preact/signals';
 import { HISTORY_DAYS } from '../config';
 import { openUserDB, type OidoDB } from './db';
 import { addDays, uuid } from './time';
-import type { CaptureRec, CardRec, EventKind, EventRec, Profile, Settings } from './types';
+import type { CaptureKind, CaptureRec, CardRec, EventKind, EventRec, Profile, Settings } from './types';
 
 export const DEFAULT_SETTINGS: Settings = {
   rate: 1,
@@ -99,10 +99,16 @@ export async function addEvent(
   return ev;
 }
 
-export async function addCapture(fields: { text: string; context: string; guess?: string }): Promise<void> {
+export async function addCapture(fields: {
+  kind: CaptureKind;
+  text: string;
+  context: string;
+  guess?: string;
+}): Promise<void> {
   const now = new Date().toISOString();
   const rec: CaptureRec = {
     id: uuid(),
+    kind: fields.kind,
     createdAt: now,
     updatedAt: now,
     text: fields.text.trim(),

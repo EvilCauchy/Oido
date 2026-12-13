@@ -2,10 +2,10 @@ import { allItems, packOrder } from '../lib/content';
 import { go } from '../lib/router';
 import { dueCounts, newCountToday } from '../lib/session';
 import { minutesToday, reviewsToday, streak } from '../lib/stats';
-import { cards, events, profile, settings, syncState } from '../lib/store';
+import { captures, cards, events, profile, settings, syncState } from '../lib/store';
 import { relativeTime } from '../lib/time';
 import type { Skill } from '../lib/types';
-import { Book, Headphones, Note } from '../components/icons';
+import { Book, Headphones, Note, Plus } from '../components/icons';
 import { unlockSpeech } from '../lib/speech';
 
 function countsFor(skill: Skill) {
@@ -36,6 +36,9 @@ export function Home() {
   const mins = minutesToday(events.value);
   const st = streak(events.value);
   const sync = syncState.value;
+  // Replies from the last 7 days.
+  const weekAgo = new Date(Date.now() - 7 * 86_400_000).toISOString();
+  const answeredNew = captures.value.filter((c) => c.adminNote && c.updatedAt > weekAgo).length;
   const raw = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   const date = raw.charAt(0).toUpperCase() + raw.slice(1);
 
@@ -81,12 +84,22 @@ export function Home() {
         <span class="pad-cta">Take an order: hear it, write the ticket</span>
       </button>
 
-      <button class="capture-link" onClick={() => go('capture')}>
+      <button class="capture-link" onClick={() => go('notes?kind=heard')}>
         <Note />
         <span>
           <b>Heard something you didn't get?</b>
           <span class="sub small muted" style={{ display: 'block' }}>
             Write it down and it goes to your lessons.
+          </span>
+        </span>
+      </button>
+      <button class="capture-link" style={{ marginTop: '10px' }} onClick={() => go('notes?kind=request')}>
+        <Plus />
+        <span>
+          <b>Want to learn a word or phrase?</b>
+          <span class="sub small muted" style={{ display: 'block' }}>
+            Ask for it, and your teacher answers here.
+            {answeredNew > 0 ? ` ${answeredNew} new ${answeredNew === 1 ? 'answer' : 'answers'}.` : ''}
           </span>
         </span>
       </button>

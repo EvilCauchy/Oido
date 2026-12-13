@@ -111,8 +111,12 @@ export interface EventRec {
 
 export type CaptureStatus = 'new' | 'added' | 'dismissed';
 
+/** heard = something she didn't understand; request = something she wants to learn. */
+export type CaptureKind = 'heard' | 'request';
+
 export interface CaptureRec {
   id: string;
+  kind: CaptureKind;
   createdAt: string;
   updatedAt: string;
   text: string;

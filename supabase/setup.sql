@@ -114,11 +114,13 @@ create trigger events_received
   for each row execute function public.set_received_at();
 
 -- ---------------------------------------------------------------------------
--- Captures: "Heard something?" notes, with the teacher's reply.
+-- Notes: things she heard and didn't get (kind 'heard') and things she wants
+-- to learn (kind 'request'), with the teacher's reply.
 -- ---------------------------------------------------------------------------
 create table if not exists public.captures (
   id uuid primary key,
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  kind text not null default 'heard' check (kind in ('heard', 'request')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   text text not null check (length(text) between 1 and 2000),
@@ -127,6 +129,10 @@ create table if not exists public.captures (
   status text not null default 'new' check (status in ('new', 'added', 'dismissed')),
   admin_note text
 );
+
+-- For databases set up before notes had a kind.
+alter table public.captures add column if not exists kind text not null default 'heard'
+  check (kind in ('heard', 'request'));
 
 create index if not exists captures_user on public.captures (user_id, created_at desc);
 

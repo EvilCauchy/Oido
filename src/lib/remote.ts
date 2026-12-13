@@ -1,6 +1,6 @@
 import { addDays } from './time';
 import { fetchAll, supabase } from './supabase';
-import type { CaptureRec, CaptureStatus, CardRec, CardState, EventRec, Skill } from './types';
+import type { CaptureKind, CaptureRec, CaptureStatus, CardRec, CardState, EventRec, Skill } from './types';
 import { cardKey } from './srs';
 import { HISTORY_DAYS } from '../config';
 
@@ -27,6 +27,7 @@ export interface EventRow {
 export interface CaptureRow {
   id: string;
   user_id: string;
+  kind: CaptureKind | null;
   created_at: string;
   updated_at: string;
   text: string;
@@ -76,6 +77,7 @@ export function captureToRow(c: CaptureRec, userId: string): Omit<CaptureRow, 's
   return {
     id: c.id,
     user_id: userId,
+    kind: c.kind ?? 'heard',
     created_at: c.createdAt,
     updated_at: c.updatedAt,
     text: c.text,
@@ -87,6 +89,7 @@ export function captureToRow(c: CaptureRec, userId: string): Omit<CaptureRow, 's
 export function rowToCapture(r: CaptureRow): CaptureRec {
   return {
     id: r.id,
+    kind: r.kind === 'request' ? 'request' : 'heard',
     createdAt: r.created_at,
     updatedAt: r.updated_at,
     text: r.text,

@@ -16,7 +16,7 @@ import { PackDetail, PackList } from './screens/Packs';
 import { Comanda } from './screens/Comanda';
 import { ProgressScreen } from './screens/ProgressScreen';
 import { Teacher } from './screens/Teacher';
-import { Capture } from './screens/Capture';
+import { Notes } from './screens/Notes';
 import { Settings } from './screens/Settings';
 import { Login } from './screens/Login';
 
@@ -104,8 +104,9 @@ function Screen() {
       return <ProgressScreen />;
     case 'teacher':
       return <Teacher />;
+    case 'notes':
     case 'capture':
-      return <Capture />;
+      return <Notes />;
     case 'settings':
       return <Settings />;
     default:

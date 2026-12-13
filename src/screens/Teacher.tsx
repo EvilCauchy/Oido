@@ -20,28 +20,28 @@ function CaptureRow({ c, onChange }: { c: CaptureRec; onChange: (status: Capture
     <li style={{ padding: '14px 2px' }} class="stack">
       <div class="row" style={{ alignItems: 'flex-start' }}>
         <span class="grow" style={{ flex: 1 }}>
-          <span lang="es" style={{ fontWeight: 650 }}>
-            {c.text}
-          </span>
+          <span style={{ fontWeight: 650 }}>{c.text}</span>
           <span class="sub small muted" style={{ display: 'block' }}>
-            {c.context}, {relativeTime(c.createdAt)}
+            {c.kind === 'request' ? 'Wants to learn' : 'Heard'}, {c.context.toLowerCase()}, {relativeTime(c.createdAt)}
             {c.guess ? `. She thought: ${c.guess}` : ''}
           </span>
         </span>
-        <span class="status">{c.status === 'new' ? 'New' : c.status === 'added' ? 'Added' : 'Done'}</span>
+        <span class="status">{c.status === 'new' ? 'New' : c.status === 'added' ? 'In the app' : 'Answered'}</span>
       </div>
-      <input
+      <textarea
         class="input"
-        placeholder="Reply she will see (optional)"
+        style={{ minHeight: '64px' }}
+        lang="es"
+        placeholder={c.kind === 'request' ? 'Your answer, e.g. "El datáfono no funciona."' : 'What it meant, or a note for her'}
         value={note}
         onInput={(e) => setNote(e.currentTarget.value)}
       />
       <div class="row">
-        <button class="btn small" disabled={busy} onClick={() => void act('added')}>
-          Added to the app
+        <button class="btn small" disabled={busy} onClick={() => void act('dismissed')}>
+          Save answer
         </button>
-        <button class="btn quiet small" disabled={busy} onClick={() => void act('dismissed')}>
-          Covered in a lesson
+        <button class="btn quiet small" disabled={busy} onClick={() => void act('added')}>
+          Save, and it's in the app
         </button>
       </div>
     </li>
@@ -118,9 +118,9 @@ export function Teacher() {
       {snap && (
         <>
           <section class="section">
-            <h2>Her notes{newNotes.length ? ` (${newNotes.length} new)` : ''}</h2>
+            <h2>Notes and requests{newNotes.length ? ` (${newNotes.length} new)` : ''}</h2>
             {snap.captures.length === 0 ? (
-              <p class="muted small">Nothing yet. Notes she writes under "Heard something?" show up here.</p>
+              <p class="muted small">Nothing yet. What she writes in Notes shows up here.</p>
             ) : (
               <ul class="list">
                 {[...newNotes, ...oldNotes].map((c) => (
