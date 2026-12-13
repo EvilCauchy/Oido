@@ -4,6 +4,7 @@ import { go } from '../lib/router';
 import { cardKey, isNew, markMastered, setTriage } from '../lib/srs';
 import { addEvent, cards, putCards } from '../lib/store';
 import { BackButton } from '../components/BackButton';
+import { AskButton } from '../components/Ask';
 
 /** Unsorted = never studied in reading, not mastered, not sorted before. */
 export function unsortedIds(packId: string): string[] {
@@ -50,6 +51,7 @@ export function Sort({ packId }: { packId: string }) {
         </span>
       </div>
 
+      {item && <AskButton key={item.id} about={`card:${item.id}`} text={item.ca ?? plain(item.es)} bottom={190} />}
       {item ? (
         <div class="card">
           <div class="chips">

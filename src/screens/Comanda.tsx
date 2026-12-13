@@ -5,6 +5,7 @@ import { hasBothVoices, nextGender, otherGender, say, stopSpeech, type Gender } 
 import { addEvent, events } from '../lib/store';
 import { syncNow } from '../lib/sync';
 import { BackButton } from '../components/BackButton';
+import { AskButton } from '../components/Ask';
 import type { MenuGroup, MenuItem, Order, TicketLine } from '../lib/types';
 import { Minus, Plus, Speaker } from '../components/icons';
 
@@ -150,7 +151,14 @@ export function Comanda() {
   const editGroup = editLine ? menuById.get(editLine.item)?.group : undefined;
 
   return (
-    <main class="page focus" style={{ paddingBottom: '32px' }}>
+    <main class="page focus" style={{ paddingBottom: '96px' }}>
+      <AskButton
+        key={order.id}
+        about={`order:${order.id}`}
+        text={order.es}
+        hideText={!readMode && !showText && !result}
+        bottom={20}
+      />
       <div class="study-top">
         <BackButton to="" />
         <h2 style={{ flex: 1 }}>Take the order</h2>

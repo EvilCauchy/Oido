@@ -3,11 +3,13 @@ import { fetchLearners, fetchSnapshot, updateCaptureStatus, type LearnerRow, typ
 import { profile } from '../lib/store';
 import { relativeTime } from '../lib/time';
 import type { CaptureRec, CaptureStatus } from '../lib/types';
+import { aboutText } from '../lib/content';
 import { ProgressView } from '../components/Progress';
 
 function CaptureRow({ c, onChange }: { c: CaptureRec; onChange: (status: CaptureStatus, note?: string) => Promise<void> }) {
   const [note, setNote] = useState(c.adminNote ?? '');
   const [busy, setBusy] = useState(false);
+  const about = aboutText(c.context);
   const act = async (status: CaptureStatus) => {
     setBusy(true);
     try {
@@ -22,7 +24,8 @@ function CaptureRow({ c, onChange }: { c: CaptureRec; onChange: (status: Capture
         <span class="grow" style={{ flex: 1 }}>
           <span style={{ fontWeight: 650 }}>{c.text}</span>
           <span class="sub small muted" style={{ display: 'block' }}>
-            {c.kind === 'request' ? 'Wants to learn' : 'Heard'}, {c.context.toLowerCase()}, {relativeTime(c.createdAt)}
+            {about ? `Question about “${about}”` : `${c.kind === 'request' ? 'Wants to learn' : 'Heard'}, ${c.context.toLowerCase()}`},{' '}
+            {relativeTime(c.createdAt)}
             {c.guess ? `. She thought: ${c.guess}` : ''}
           </span>
         </span>

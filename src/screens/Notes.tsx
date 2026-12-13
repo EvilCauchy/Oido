@@ -4,6 +4,7 @@ import { addCapture, captures } from '../lib/store';
 import { syncNow } from '../lib/sync';
 import { relativeTime } from '../lib/time';
 import type { CaptureKind, CaptureRec } from '../lib/types';
+import { aboutText } from '../lib/content';
 import { TEACHER_NAME } from '../config';
 
 const PLACES: Record<CaptureKind, string[]> = {
@@ -73,11 +74,11 @@ function NoteForm({ kind }: { kind: CaptureKind }) {
         </label>
       )}
       <button class="btn block" type="submit" disabled={!text.trim()}>
-        {heard ? `Send to ${TEACHER_NAME}` : `Ask ${TEACHER_NAME}`}
+        {heard ? 'Send' : 'Ask'}
       </button>
       {saved && (
         <p class="notice">
-          Got it! {TEACHER_NAME} gets this as soon as you're online, and the answer will show up below.
+          Got it! It's sent as soon as you're online, and the answer will show up below.
         </p>
       )}
     </form>
@@ -85,12 +86,14 @@ function NoteForm({ kind }: { kind: CaptureKind }) {
 }
 
 function NoteItem({ c }: { c: CaptureRec }) {
+  const about = aboutText(c.context);
   return (
     <li class="list-row" style={{ alignItems: 'flex-start' }}>
       <span class="grow">
         <span lang={c.kind === 'heard' ? 'es' : undefined}>{c.text}</span>
         <span class="sub">
-          {c.kind === 'request' ? 'Request' : 'Heard'}, {c.context.toLowerCase()}, {relativeTime(c.createdAt)}
+          {about ? `Question about “${about}”` : `${c.kind === 'request' ? 'Request' : 'Heard'}, ${c.context.toLowerCase()}`},{' '}
+          {relativeTime(c.createdAt)}
           {c.guess ? `. You thought: ${c.guess}` : ''}
         </span>
         {c.adminNote && (
@@ -113,7 +116,7 @@ export function Notes() {
 
   return (
     <main class="page">
-      <h1>Notes for {TEACHER_NAME}</h1>
+      <h1>Notes</h1>
       <p class="muted" style={{ marginTop: '6px' }}>
         {TEACHER_NAME} reads these, answers them, and adds the useful ones to the app.
       </p>
@@ -142,7 +145,7 @@ export function Notes() {
 
       {waiting.length > 0 && (
         <section class="section">
-          <h2>Waiting for {TEACHER_NAME}</h2>
+          <h2>Waiting for an answer</h2>
           <ul class="list">
             {waiting.map((c) => (
               <NoteItem c={c} key={c.id} />

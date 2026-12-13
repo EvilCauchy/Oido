@@ -19,6 +19,7 @@ import { shortInterval, uuid } from '../lib/time';
 import type { Item, Skill } from '../lib/types';
 import { Speaker } from '../components/icons';
 import { BackButton } from '../components/BackButton';
+import { AskButton } from '../components/Ask';
 import { LEARNER_NAME } from '../config';
 
 const GRADES: { g: Grade; label: string; cls: string }[] = [
@@ -197,6 +198,8 @@ export function Study({ skill, packId }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!entry) return;
+      // Typing a question in the Ask sheet must not grade the card.
+      if ((e.target as HTMLElement | null)?.closest?.('input, textarea, select')) return;
       if ((e.key === ' ' || e.key === 'Enter') && !revealed && variant !== 'intro') {
         e.preventDefault();
         reveal();
@@ -279,6 +282,13 @@ export function Study({ skill, packId }: Props) {
           {pos + 1} / {total}
         </span>
       </div>
+
+      <AskButton
+        key={item.id}
+        about={`card:${item.id}`}
+        text={item.ca ?? plain(item.es)}
+        hideText={variant === 'listen' && !revealed}
+      />
 
       <div class="card">
         <div class="chips">

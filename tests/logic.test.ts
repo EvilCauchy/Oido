@@ -227,3 +227,15 @@ describe('recorded voices', () => {
     settings.value = DEFAULT_SETTINGS;
   });
 });
+
+describe('questions from practice screens', () => {
+  it('finds the Spanish a question is about', async () => {
+    const { aboutText } = await import('../src/lib/content');
+    const card = Object.values(C.items).find((i) => !i.ca)!;
+    const order = C.comanda.orders[0];
+    expect(aboutText(`card:${card.id}`)).toBe(card.es.replace(/[{}]/g, ''));
+    expect(aboutText(`order:${order.id}`)).toBe(order.es);
+    expect(aboutText('At work')).toBeUndefined();
+    expect(aboutText('card:no-such-item')).toBeUndefined();
+  });
+});

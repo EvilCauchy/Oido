@@ -11,6 +11,7 @@ Live at **https://evilcauchy.github.io/Oido/** once GitHub Pages is switched on 
 - **Mastered**: hides an item from reading practice. It still appears in listening, and gets a spot check after 60 days (then 120, 240…). A miss puts it back into practice.
 - **Take the order**: hear a customer order and write the ticket. Three levels, graded line by line. It also has a read-only mode for when she can't use sound.
 - **Notes**: she writes down what she heard and didn't understand ("I heard something"), or asks for a word or phrase she wants to learn ("I want to learn…"). Both appear on the Teacher tab, where you write an answer she sees in her Notes and can mark it as added to the app.
+- **Ask**: a floating Ask button on every practice screen (Listen, Read, Sort, Take the order). Her question is saved as a note with the card or order attached, shows on the Teacher tab as "Question about …", and your answer appears in her Notes.
 - **Progress**: streak, daily activity, how much she's remembering, pack progress, most-missed items, and "known on paper, missed by ear". She sees her own page, and the **Teacher** tab shows you hers.
 - **Works offline.** Progress is saved on the phone first and synced to Supabase when there's a connection.
 

@@ -33,6 +33,21 @@ export function groupAudio(files: string[]): Map<string, Recordings> {
 /** Audio files in public/audio, keyed by item or order id. */
 export const audioById = groupAudio(audioFiles as string[]);
 
+/**
+ * A question asked from a practice screen is saved as a note whose context names
+ * what it is about: "card:<item id>" or "order:<order id>". This gives the Spanish
+ * it refers to, or undefined for an ordinary note.
+ */
+export function aboutText(context: string): string | undefined {
+  const m = /^(card|order):(.+)$/.exec(context);
+  if (!m) return undefined;
+  if (m[1] === 'card') {
+    const it = items[m[2]];
+    return it ? (it.ca ?? plain(it.es)) : undefined;
+  }
+  return content.comanda.orders.find((o) => o.id === m[2])?.es;
+}
+
 export function packById(id: string): Pack | undefined {
   return packs.find((p) => p.id === id);
 }

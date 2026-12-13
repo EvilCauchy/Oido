@@ -7,7 +7,7 @@ import { relativeTime } from '../lib/time';
 import type { Skill } from '../lib/types';
 import { Book, Headphones, Note, Plus } from '../components/icons';
 import { unlockSpeech } from '../lib/speech';
-import { LEARNER_NAME, TEACHER_NAME } from '../config';
+import { LEARNER_NAME } from '../config';
 
 function countsFor(skill: Skill) {
   return dueCounts({
@@ -45,7 +45,8 @@ export function Home() {
   const date = raw.charAt(0).toUpperCase() + raw.slice(1);
 
   return (
-    <main class="page">
+    <main class="page home">
+      <div class="panot" aria-hidden="true" />
       <p class="today-date">{date}</p>
       <h1>Hola{name ? `, ${name}` : ''}</h1>
 
@@ -91,7 +92,7 @@ export function Home() {
         <span>
           <b>Heard something you didn't get?</b>
           <span class="sub small muted" style={{ display: 'block' }}>
-            Write it down and {TEACHER_NAME} will go over it with you.
+            Write it down and go over it in your next lesson.
           </span>
         </span>
       </button>
@@ -100,7 +101,7 @@ export function Home() {
         <span>
           <b>Want to learn a word or phrase?</b>
           <span class="sub small muted" style={{ display: 'block' }}>
-            Ask {TEACHER_NAME}, and the answer shows up here.
+            Ask for it, and the answer shows up in Notes.
             {answeredNew > 0 ? ` ${answeredNew} new ${answeredNew === 1 ? 'answer' : 'answers'}.` : ''}
           </span>
         </span>
