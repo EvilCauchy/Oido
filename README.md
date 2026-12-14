@@ -39,7 +39,7 @@ All content is in [`content/`](content/), one YAML file per pack. You can edit i
 
 - **Fixing text** (spelling, a better translation): just edit `es` / `en`. Progress is kept.
 - **Removing an item**: delete it. Old progress for it is ignored.
-- **A new pack**: copy a file, change its `id`, `title`, `description` and `order`. Lesson packs work the same way, for example `content/10-lesson-dec-20.yaml`.
+- **A new pack**: copy a file, change its `id`, `title`, `description` and `order`, and pick an `icon` (chat, coffee, plate, card, chef, briefcase, sign; new pictures go in `src/components/PackIcon.tsx`). Lesson packs work the same way, for example `content/10-lesson-dec-20.yaml`.
 - **Catalan reading items** use `ca:` for the Catalan, plus `es:` and `en:` for the answer. They never appear in listening.
 - **Order-pad drill**: `content/comanda.yaml` has the menu, the extras, and the orders.
 - If you make a mistake (a duplicate id, a missing field, an unclosed brace), the **Deploy** run fails with a message naming the file and item, and the live app stays on the last good version.
