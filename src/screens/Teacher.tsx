@@ -11,14 +11,12 @@ import { hasAnswers, type AboutMe } from '../lib/about';
 function AboutView({ a }: { a: AboutMe }) {
   const join = (list: string[], other = '') => [...list, other.trim()].filter(Boolean).join(', ');
   const rows: [string, string][] = [
-    ['Works at', join(a.work)],
     ['Does', join(a.role)],
     ['Hard at work', join(a.hard, a.hardOther)],
     ['Needs Spanish for', join(a.outside, a.outsideOther)],
     ['Coming up', a.soon.trim()],
     ['Wants to learn', a.learn.trim()],
     ['Practises', join(a.when)],
-    ['Can play sound', a.sound],
   ];
   return (
     <dl class="about-view">

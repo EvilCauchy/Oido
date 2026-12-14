@@ -7,20 +7,18 @@ import { relativeTime } from '../lib/time';
 import { Back } from '../components/icons';
 import { TEACHER_NAME } from '../config';
 
-type ListKey = 'work' | 'role' | 'hard' | 'outside' | 'when';
+type ListKey = 'role' | 'hard' | 'outside' | 'when';
 
-/** Buttons that can each be on or off (or only one on, for `single`). */
+/** Buttons that can each be on or off. */
 function Chips({
   label,
   options,
   value,
-  single = false,
   onChange,
 }: {
   label: string;
   options: readonly string[];
   value: string[];
-  single?: boolean;
   onChange: (v: string[]) => void;
 }) {
   return (
@@ -33,7 +31,7 @@ function Chips({
             <button
               type="button"
               aria-pressed={on}
-              onClick={() => onChange(single ? (on ? [] : [o]) : on ? value.filter((x) => x !== o) : [...value, o])}
+              onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
             >
               {o}
             </button>
@@ -53,12 +51,11 @@ export function About() {
     setA({ ...a, ...patch });
     setDone(false);
   };
-  const list = (k: ListKey, label: string, single = false) => (
+  const list = (k: ListKey, label: string) => (
     <Chips
       label={label}
       options={ABOUT_CHOICES[k]}
       value={a[k]}
-      single={single}
       onChange={(v) => set({ [k]: v } as Partial<AboutMe>)}
     />
   );
@@ -82,15 +79,14 @@ export function About() {
       </button>
       <h1 style={{ marginTop: '8px' }}>About me</h1>
       <p class="muted" style={{ marginTop: '6px' }}>
-        Tell {TEACHER_NAME} about your work and your life here, so new cards fit what you need. Answer only what you
-        want, and change it any time. Write in English, Japanese or Spanish.
+        Share a little about your work and your life here, so new cards fit what you need. Answer only what you want,
+        and change it any time. Write in English, Japanese or Spanish.
       </p>
 
       <form class="stack about-form" onSubmit={save}>
         <section class="section stack">
           <h2>Work</h2>
-          {list('work', 'Where do you work?')}
-          {list('role', 'What do you do there?')}
+          {list('role', 'What do you do at work?')}
           {list('hard', 'What is hard at work? Tap any.')}
           <label class="field">
             <span>Something else that's hard</span>
@@ -127,13 +123,6 @@ export function About() {
         <section class="section stack">
           <h2>How you practise</h2>
           {list('when', 'When do you practise?')}
-          <Chips
-            label="Can you usually play sound?"
-            options={ABOUT_CHOICES.sound}
-            value={a.sound ? [a.sound] : []}
-            single
-            onChange={(v) => set({ sound: v[0] ?? '' })}
-          />
         </section>
 
         <button class="btn block" type="submit" style={{ marginTop: '8px' }}>

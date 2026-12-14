@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals';
 import { HISTORY_DAYS } from '../config';
-import { about, latestAbout, type AboutMe, type AboutSaved } from './about';
+import { about, latestAbout, pickAnswers, type AboutMe, type AboutSaved } from './about';
 import { openUserDB, type OidoDB } from './db';
 import { addDays, uuid } from './time';
 import type { CaptureKind, CaptureRec, CardRec, EventKind, EventRec, Profile, Settings } from './types';
@@ -46,7 +46,7 @@ export async function openUserData(p: Profile): Promise<void> {
     db.get('meta', 'lastSync') as Promise<string | undefined>,
     db.get('meta', 'aboutMe') as Promise<AboutSaved | undefined>,
   ]);
-  about.value = aboutMe ?? latestAbout(recent);
+  about.value = aboutMe ? { ts: aboutMe.ts, answers: pickAnswers(aboutMe.answers) } : latestAbout(recent);
   cards.value = new Map(cardList.map((c) => [c.key, c]));
   events.value = recent.sort((a, b) => (a.ts < b.ts ? -1 : 1));
   captures.value = captureList.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));

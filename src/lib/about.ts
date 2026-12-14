@@ -7,9 +7,7 @@ import type { EventRec } from './types';
  * and needs no database change. A copy is kept in the local meta store under 'aboutMe'.
  */
 export interface AboutMe {
-  /** Where she works, or 'Looking for work'. */
-  work: string[];
-  /** What she does there. */
+  /** What she does at work. */
   role: string[];
   /** What's hard at work. */
   hard: string[];
@@ -23,8 +21,6 @@ export interface AboutMe {
   learn: string;
   /** When she practises. */
   when: string[];
-  /** Whether she can usually play sound. */
-  sound: string;
 }
 
 export interface AboutSaved {
@@ -33,7 +29,6 @@ export interface AboutSaved {
 }
 
 export const EMPTY_ABOUT: AboutMe = {
-  work: [],
   role: [],
   hard: [],
   hardOther: '',
@@ -42,12 +37,10 @@ export const EMPTY_ABOUT: AboutMe = {
   soon: '',
   learn: '',
   when: [],
-  sound: '',
 };
 
 /** The choices offered for each tap-to-choose question. */
 export const ABOUT_CHOICES = {
-  work: ['Café or bar', 'Restaurant', 'Hotel', 'Shop', 'Other', 'Looking for work'],
   role: ['Serving tables', 'Behind the bar', 'Kitchen', 'Reception', 'Cleaning', 'Other'],
   hard: [
     'Taking orders',
@@ -68,14 +61,23 @@ export const ABOUT_CHOICES = {
     'Making friends',
   ],
   when: ['On the way to work', 'In breaks', 'At home', 'Before bed'],
-  sound: ['Yes', 'Sometimes', 'Rarely'],
 } as const;
 
 /** The newest answers in a list of events, if there are any. */
 export function latestAbout(events: EventRec[]): AboutSaved | null {
   let best: EventRec | null = null;
   for (const e of events) if (e.kind === 'about' && (!best || e.ts > best.ts)) best = e;
-  return best ? { answers: { ...EMPTY_ABOUT, ...(best.data as Partial<AboutMe>) }, ts: best.ts } : null;
+  return best ? { answers: pickAnswers(best.data as Partial<AboutMe>), ts: best.ts } : null;
+}
+
+/** Only the questions the form asks now (older saves may hold questions that were dropped). */
+export function pickAnswers(data: Partial<AboutMe>): AboutMe {
+  const a = { ...EMPTY_ABOUT };
+  for (const k of Object.keys(EMPTY_ABOUT) as (keyof AboutMe)[]) {
+    const v = data[k];
+    if (Array.isArray(EMPTY_ABOUT[k]) ? Array.isArray(v) : typeof v === 'string') (a as Record<string, unknown>)[k] = v;
+  }
+  return a;
 }
 
 /** Whether she has answered anything at all. */
