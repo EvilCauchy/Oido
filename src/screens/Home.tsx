@@ -1,3 +1,4 @@
+import { useState } from 'preact/hooks';
 import { allItems, optionalPacks, packOrder } from '../lib/content';
 import { go } from '../lib/router';
 import { dueCounts, newCountToday } from '../lib/session';
@@ -8,6 +9,7 @@ import type { Skill } from '../lib/types';
 import { Book, Headphones, Note, Plus } from '../components/icons';
 import { unlockSpeech } from '../lib/speech';
 import { LEARNER_NAME } from '../config';
+import { Welcome, welcomeSeen } from '../components/Welcome';
 
 function countsFor(skill: Skill) {
   return dueCounts({
@@ -44,6 +46,9 @@ export function Home() {
   const answeredNew = captures.value.filter((c) => c.adminNote && c.updatedAt > weekAgo).length;
   const raw = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   const date = raw.charAt(0).toUpperCase() + raw.slice(1);
+  const [welcome, setWelcome] = useState(() => !welcomeSeen());
+
+  if (welcome) return <Welcome name={name} onDone={() => setWelcome(false)} />;
 
   return (
     <main class="page home">
@@ -64,7 +69,13 @@ export function Home() {
           <span class="mode-when">Headphones in. Listen, make a guess, then check.</span>
           <span class="mode-count">{countText(listen)}</span>
         </button>
-        <button class={`mode${read.review + read.newToday === 0 ? ' done' : ''}`} onClick={() => go('study/read')}>
+        <button
+          class={`mode${read.review + read.newToday === 0 ? ' done' : ''}`}
+          onClick={() => {
+            unlockSpeech();
+            go('study/read');
+          }}
+        >
           <Book />
           <span class="mode-name">Read</span>
           <span class="mode-when">No sound needed. Words, phrases and Catalan signs.</span>

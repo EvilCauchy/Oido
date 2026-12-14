@@ -1685,3 +1685,219 @@ table.conj .why {
   color: var(--ink-3);
   flex: none;
 }
+
+/* ---------- Welcome screens (first open) ---------- */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-y: auto;
+  background: var(--paper);
+}
+
+.welcome-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--safe-t) + 104px) 20px calc(var(--safe-b) + 20px);
+}
+
+.welcome-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+}
+
+.welcome-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.welcome-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.welcome-dots span.on {
+  width: 22px;
+  border-radius: 4px;
+  background: var(--terra);
+}
+
+.welcome-body {
+  flex: 1;
+  margin-top: 12px;
+}
+
+.welcome-body h1 {
+  margin-top: 4px;
+  font-size: 30px;
+}
+
+.welcome-lead {
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.welcome-note {
+  margin-top: 20px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.welcome-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.welcome-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+}
+
+.welcome-row b {
+  display: block;
+  font-size: 19px;
+}
+
+.welcome-row .sub {
+  display: block;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.welcome-icon svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  color: var(--terra);
+}
+
+.welcome-fab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.welcome-fab svg {
+  width: 20px;
+  height: 20px;
+}
+
+.welcome-word {
+  flex: none;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.welcome-word .tapped {
+  border-radius: 6px;
+  padding: 0 3px;
+  background: var(--terra-soft);
+  box-shadow: 0 0 0 2px var(--terra-soft);
+}
+
+.welcome-demo {
+  margin-top: 22px;
+}
+
+.welcome-demo .grade {
+  min-height: 60px;
+  cursor: default;
+  font-size: 15px;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.welcome-actions .btn {
+  flex: 1;
+  min-height: 52px;
+}
+
+/* ---------- Motion (none when the phone asks for less motion) ---------- */
+
+/* Keeps a card sliding in from showing a sideways scrollbar. */
+.page.focus {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page.focus .card {
+    animation: card-in 240ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .card .answer {
+    animation: fade-up 220ms ease-out;
+  }
+
+  .wpop {
+    animation: pop-in 140ms ease-out;
+  }
+
+  .done-panel,
+  .welcome-body {
+    animation: fade-up 260ms ease-out;
+  }
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

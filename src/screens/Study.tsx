@@ -117,9 +117,13 @@ export function Study({ skill, packId }: Props) {
     void play(false, otherGender(gender));
   };
 
+  // Read cards whose Spanish is on screen from the start: play it now if the setting is on.
+  const autoRead = skill === 'read' && settings.value.autoPlayRead && !item?.ca;
+
   useEffect(() => {
     shownAt.current = Date.now();
     if (skill === 'listen' && item && !revealed) void play();
+    if (autoRead && item && (variant === 'intro' || variant === 'es-en')) void play();
     return () => stopSpeech();
   }, [pos, queue.length === 0]);
 
@@ -131,6 +135,8 @@ export function Study({ skill, packId }: Props) {
   const reveal = () => {
     revealMs.current = Date.now() - shownAt.current;
     setRevealed(true);
+    // The other Read cards show the Spanish with the answer.
+    if (autoRead && (variant === 'en-es' || variant === 'cloze')) void play();
   };
 
   const advance = (q: QueueEntry[]) => {
@@ -319,7 +325,7 @@ export function Study({ skill, packId }: Props) {
         hideText={variant === 'listen' && !revealed}
       />
 
-      <div class="card">
+      <div class="card" key={pos}>
         <div class="chips">
           {item.speaker && <span class="chip">{speakerLabel[item.speaker]}</span>}
           {isFresh && <span class="chip new">New</span>}

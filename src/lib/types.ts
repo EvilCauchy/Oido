@@ -156,6 +156,8 @@ export interface Settings {
   inactivePacks: string[];
   /** Optional packs she switched on. */
   activePacks: string[];
+  /** On Read cards, play the recording as soon as the whole Spanish line is on screen. */
+  autoPlayRead: boolean;
 }
 
 export interface Profile {

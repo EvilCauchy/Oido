@@ -4,6 +4,8 @@ import { profile, saveSettings, settings, syncState } from '../lib/store';
 import { supabase } from '../lib/supabase';
 import { syncNow } from '../lib/sync';
 import { relativeTime } from '../lib/time';
+import { go } from '../lib/router';
+import { resetWelcome } from '../components/Welcome';
 
 function Choice<T extends number | string>({
   label,
@@ -128,6 +130,26 @@ export function Settings() {
           options={[10, 20, 30].map((v) => ({ v, label: String(v) }))}
           onPick={(sessionSize) => saveSettings({ sessionSize })}
         />
+        <label class="toggle">
+          <input
+            type="checkbox"
+            checked={s.autoPlayRead}
+            onChange={(e) => saveSettings({ autoPlayRead: e.currentTarget.checked })}
+          />
+          <span>Play the Spanish on Read cards</span>
+        </label>
+        <p class="small muted">
+          Plays the recording as soon as the whole Spanish line is on the screen, so you hear it while you read.
+        </p>
+        <button
+          class="btn quiet"
+          onClick={() => {
+            resetWelcome();
+            go('');
+          }}
+        >
+          Show the welcome screens again
+        </button>
       </section>
 
       <section class="section stack">
@@ -154,7 +176,10 @@ export function Settings() {
         <button
           class="btn quiet"
           onClick={async () => {
-            if (sync.pending > 0 && !confirm('Some progress has not synced yet and will stay on this phone. Sign out anyway?'))
+            if (
+              sync.pending > 0 &&
+              !confirm('Some progress has not synced yet and will stay on this phone. Sign out anyway?')
+            )
               return;
             await supabase.auth.signOut();
             localStorage.removeItem('oido-demo');

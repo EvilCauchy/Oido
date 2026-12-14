@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sessionSize: 20,
   inactivePacks: [],
   activePacks: [],
+  autoPlayRead: false,
 };
 
 export type SyncStatus = 'idle' | 'syncing' | 'offline' | 'error' | 'local';

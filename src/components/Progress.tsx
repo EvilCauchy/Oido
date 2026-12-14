@@ -11,11 +11,10 @@ import {
   troubleItems,
   type PackProgress,
 } from '../lib/stats';
-import type { CardRec, EventRec } from '../lib/types';
+import type { CardRec, EventRec, Pack } from '../lib/types';
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
-const weekday = (key: string) =>
-  new Date(key + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'narrow' });
+const weekday = (key: string) => new Date(key + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'narrow' });
 const longDay = (key: string) =>
   new Date(key + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
 
@@ -105,9 +104,12 @@ function ActivityChart({ events }: { events: EventRec[] }) {
 export function ProgressView({
   cards,
   events,
+  isOn = (pk) => !pk.optional,
 }: {
   cards: Map<string, CardRec>;
   events: EventRec[];
+  /** Whether a pack is switched on. Off packs she hasn't started are left out. */
+  isOn?: (pk: Pack) => boolean;
 }) {
   const read7 = passRate(events, 'read', 7);
   const listen7 = passRate(events, 'listen', 7);
@@ -166,6 +168,7 @@ export function ProgressView({
         <ul class="list">
           {packs.map((pk) => {
             const p = packProgress(pk, cards);
+            if (!isOn(pk) && p.fresh === p.total) return null;
             return (
               <li>
                 <a class="list-row" href={`#/packs/${pk.id}`}>
@@ -187,7 +190,9 @@ export function ProgressView({
       <section class="section">
         <h2>Known on paper, missed by ear</h2>
         {gap.length === 0 ? (
-          <p class="muted small">Nothing yet. Items show up here when something known by reading is missed in listening.</p>
+          <p class="muted small">
+            Nothing yet. Items show up here when something known by reading is missed in listening.
+          </p>
         ) : (
           <ul class="list">
             {gap.map((t) => (
