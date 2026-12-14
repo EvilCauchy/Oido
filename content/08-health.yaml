@@ -1,0 +1,196 @@
+# Life outside work. Optional packs start switched off; she turns them on
+# from the pack page ("Include in daily practice").
+
+id: health
+title: Pharmacy and doctor
+description: Buying medicine, saying what hurts, booking the doctor and getting a note for work.
+order: 8
+icon: cross
+optional: true
+items:
+  # At the pharmacy
+  - id: hl-algo-para
+    es: "¿Tienes algo para el dolor de {cabeza}?"
+    en: "Do you have something for a headache?"
+    speaker: you
+    priority: 1
+    note: "Algo para… = something for… Works for any problem: algo para la tos, algo para dormir."
+
+  - id: hl-tos
+    es: "Tengo {tos}."
+    en: "I have a cough."
+    speaker: you
+    priority: 1
+
+  - id: hl-garganta
+    es: "Me duele la {garganta}."
+    en: "My throat hurts."
+    speaker: you
+    priority: 1
+    note: "Me duele + the body part: me duele la cabeza, me duele el estómago."
+
+  - id: hl-estomago
+    es: "Me duele el {estómago}."
+    en: "My stomach hurts."
+    speaker: you
+
+  - id: hl-fiebre
+    es: "Creo que tengo {fiebre}."
+    en: "I think I have a fever."
+    speaker: you
+    priority: 1
+
+  - id: hl-resfriada
+    es: "Estoy {resfriada}."
+    en: "I have a cold."
+    speaker: you
+    note: "Resfriada, because you are a woman. A man says resfriado."
+
+  - id: hl-necesito-receta
+    es: "¿Necesito {receta}?"
+    en: "Do I need a prescription?"
+    speaker: you
+    priority: 1
+
+  - id: hl-sin-receta
+    es: "Esto se vende sin {receta}."
+    en: "You can buy this without a prescription."
+    speaker: pharmacist
+
+  - id: hl-tarjeta-sanitaria
+    es: "¿Me das la tarjeta {sanitaria}?"
+    en: "Can I have your health card?"
+    speaker: pharmacist
+    priority: 1
+    note: "In Catalonia prescriptions are electronic: the pharmacist reads them from your health card."
+
+  - id: hl-ibuprofeno
+    es: "Una caja de {ibuprofeno}, por favor."
+    en: "A box of ibuprofen, please."
+    speaker: you
+
+  - id: hl-cada-ocho
+    es: "Una pastilla cada ocho {horas}."
+    en: "One pill every eight hours."
+    speaker: pharmacist
+    priority: 1
+
+  - id: hl-despues-comer
+    es: "Tómatelo después de {comer}."
+    en: "Take it after eating."
+    speaker: pharmacist
+    note: "Tómatelo = take it (tómate + lo)."
+
+  - id: hl-alergica
+    es: "¿Eres {alérgica} a algún medicamento?"
+    en: "Are you allergic to any medicine?"
+    speaker: pharmacist
+    priority: 1
+    note: "Alérgica to a woman, alérgico to a man."
+
+  - id: hl-no-alergica
+    es: "No soy alérgica a {nada}."
+    en: "I'm not allergic to anything."
+    speaker: you
+
+  - id: hl-guardia
+    es: "¿Dónde hay una farmacia de {guardia}?"
+    en: "Where is there a pharmacy open now?"
+    speaker: you
+    note: "Farmacia de guardia = a pharmacy open at night or on holidays. Every pharmacy door shows which one is open."
+
+  - id: hl-tiritas
+    es: "¿Tienes {tiritas}?"
+    en: "Do you have plasters (band-aids)?"
+    speaker: you
+
+  # At the doctor
+  - id: hl-pedir-cita
+    es: "Quiero pedir {cita} con el médico."
+    en: "I'd like to make an appointment with the doctor."
+    speaker: you
+    priority: 1
+    note: "In Catalonia you can also book in the La Meva Salut app."
+
+  - id: hl-tengo-cita
+    es: "Tengo cita a las {diez}."
+    en: "I have an appointment at ten."
+    speaker: you
+    priority: 1
+
+  - id: hl-nombre-apellido
+    es: "¿Me dices tu nombre y {apellido}?"
+    en: "Can you tell me your first and last name?"
+    speaker: receptionist
+
+  - id: hl-ya-te-llamaran
+    es: "Espera aquí, ya te {llamarán}."
+    en: "Wait here, they'll call you."
+    speaker: receptionist
+
+  - id: hl-que-le-pasa
+    es: "¿Qué le {pasa}?"
+    en: "What's wrong?"
+    speaker: doctor
+    priority: 1
+    note: "Some doctors say ¿Qué te pasa? (tú) instead of ¿Qué le pasa? (usted). Both mean the same."
+
+  - id: hl-desde-cuando
+    es: "¿Desde {cuándo}?"
+    en: "Since when?"
+    speaker: doctor
+    priority: 1
+
+  - id: hl-desde-hace
+    es: "Desde hace tres {días}."
+    en: "For three days."
+    speaker: you
+    priority: 1
+    note: "Desde hace + time = for (time), until now."
+
+  - id: hl-aqui
+    es: "Me duele {aquí}."
+    en: "It hurts here."
+    speaker: you
+    priority: 1
+
+  - id: hl-mareada
+    es: "Estoy {mareada}."
+    en: "I feel dizzy."
+    speaker: you
+    note: "Mareada, because you are a woman. A man says mareado."
+
+  - id: hl-vomitado
+    es: "He {vomitado} dos veces."
+    en: "I've been sick twice."
+    speaker: you
+
+  - id: hl-respire
+    es: "Respire {hondo}."
+    en: "Take a deep breath."
+    speaker: doctor
+    note: "Respire is the usted form. With tú: respira."
+
+  - id: hl-antibiotico
+    es: "Le voy a recetar un {antibiótico}."
+    en: "I'm going to prescribe you an antibiotic."
+    speaker: doctor
+
+  - id: hl-justificante
+    es: "¿Me puede dar un {justificante} para el trabajo?"
+    en: "Can you give me a note for work?"
+    speaker: you
+    priority: 1
+    note: "Justificante = a paper that shows you went to the doctor."
+
+  - id: hl-baja
+    es: "Le doy la {baja} hasta el lunes."
+    en: "I'm signing you off work until Monday."
+    speaker: doctor
+    note: "Estar de baja = to be on sick leave."
+
+  - id: hl-urgencias
+    es: "¿Dónde está {urgencias}?"
+    en: "Where is the emergency department?"
+    speaker: you
+    note: "The emergency phone number in Spain is 112."

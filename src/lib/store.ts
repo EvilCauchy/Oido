@@ -10,6 +10,7 @@ export const DEFAULT_SETTINGS: Settings = {
   newPerDay: 10,
   sessionSize: 20,
   inactivePacks: [],
+  activePacks: [],
 };
 
 export type SyncStatus = 'idle' | 'syncing' | 'offline' | 'error' | 'local';

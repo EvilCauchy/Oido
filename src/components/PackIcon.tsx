@@ -54,6 +54,19 @@ const PICTURES: Record<string, JSX.Element> = {
       <path d="M3 12.5h18M10.5 12.5v2h3v-2" />
     </>
   ),
+  // Pharmacy and doctor: the pharmacy cross
+  cross: (
+    <>
+      <path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" />
+    </>
+  ),
+  // Shops: a shopping bag
+  bag: (
+    <>
+      <path d="M5 8h14l-1 12.5a1 1 0 0 1-1 .9H7a1 1 0 0 1-1-.9z" />
+      <path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" />
+    </>
+  ),
   // Catalan you'll see: a street sign
   sign: (
     <>

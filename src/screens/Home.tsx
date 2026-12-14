@@ -1,4 +1,4 @@
-import { allItems, packOrder } from '../lib/content';
+import { allItems, optionalPacks, packOrder } from '../lib/content';
 import { go } from '../lib/router';
 import { dueCounts, newCountToday } from '../lib/session';
 import { minutesToday, reviewsToday, streak } from '../lib/stats';
@@ -18,6 +18,7 @@ function countsFor(skill: Skill) {
     now: new Date(),
     newDoneToday: newCountToday(events.value, skill),
     packOrder,
+    optionalPacks,
   });
 }
 

@@ -24,6 +24,15 @@ export interface QueueInput {
   /** Restrict to one pack. */
   packId?: string;
   packOrder: Map<string, number>;
+  /** Packs that start switched off and only count once she turns them on. */
+  optionalPacks?: ReadonlySet<string>;
+}
+
+/** A normal pack is on unless she switched it off; an optional pack is off unless she switched it on. */
+export function packIsOn(packId: string, settings: Settings, optionalPacks: ReadonlySet<string> = new Set()): boolean {
+  return optionalPacks.has(packId)
+    ? (settings.activePacks ?? []).includes(packId)
+    : !settings.inactivePacks.includes(packId);
 }
 
 const MAX_CHECKS = 3;
@@ -38,9 +47,9 @@ export function newCountToday(events: EventRec[], skill: Skill, now = new Date()
 }
 
 function eligible(input: QueueInput): Item[] {
-  const { items, skill, settings, packId } = input;
+  const { items, skill, settings, packId, optionalPacks } = input;
   return items.filter((it) => {
-    if (packId ? it.pack !== packId : settings.inactivePacks.includes(it.pack)) return false;
+    if (packId ? it.pack !== packId : !packIsOn(it.pack, settings, optionalPacks)) return false;
     if (skill === 'listen' && !it.listen) return false;
     return true;
   });
@@ -116,7 +125,9 @@ export function buildQueue(input: QueueInput): QueueEntry[] {
 }
 
 /** What is still waiting, for the home screen. */
-export function dueCounts(input: Omit<QueueInput, 'newDoneToday' | 'settings'> & { settings: Settings; newDoneToday: number }) {
+export function dueCounts(
+  input: Omit<QueueInput, 'newDoneToday' | 'settings'> & { settings: Settings; newDoneToday: number },
+) {
   const pool = eligible(input);
   const nowIso = input.now.toISOString();
   let review = 0;

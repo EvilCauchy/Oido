@@ -1,6 +1,7 @@
 import raw from '../generated/content.json';
 import audioFiles from '../generated/audio.json';
-import type { Content, Item, Pack, Speaker } from './types';
+import type { Content, Item, Pack, Settings, Speaker } from './types';
+import { packIsOn } from './session';
 
 export const content = raw as unknown as Content;
 
@@ -8,6 +9,8 @@ export const packs: Pack[] = content.packs;
 export const items: Record<string, Item> = content.items;
 export const allItems: Item[] = packs.flatMap((p) => p.items.map((id) => items[id]));
 export const packOrder = new Map(packs.map((p, i) => [p.id, i]));
+/** Packs that start switched off (see `optional:` in the pack's YAML). */
+export const optionalPacks: ReadonlySet<string> = new Set(packs.filter((p) => p.optional).map((p) => p.id));
 
 /** Recordings of one line: a female voice, a male voice, and/or one with no voice marked. */
 export interface Recordings {
@@ -79,6 +82,13 @@ export const speakerLabel: Record<Speaker, string> = {
   kitchen: 'Kitchen',
   colleague: 'Colleague',
   interviewer: 'Interviewer',
+  pharmacist: 'Pharmacist',
+  doctor: 'Doctor',
+  receptionist: 'Receptionist',
+  shop: 'Shop assistant',
   sign: 'Sign',
   menu: 'Menu',
 };
+
+/** Whether a pack is part of daily practice with these settings. */
+export const isPackOn = (packId: string, s: Settings) => packIsOn(packId, s, optionalPacks);

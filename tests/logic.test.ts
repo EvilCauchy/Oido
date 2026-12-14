@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { gradeTicket, pickOrder } from '../src/lib/comanda';
-import { buildQueue, pickVariant, requeueAt } from '../src/lib/session';
+import { buildQueue, packIsOn, pickVariant, requeueAt } from '../src/lib/session';
 import { applyCheck, applyGrade, cardKey, isLearned, markMastered, Rating, State } from '../src/lib/srs';
 import { streak, dailyCounts, passRate } from '../src/lib/stats';
 import { dayKey } from '../src/lib/time';
@@ -20,7 +20,12 @@ const packOrder = new Map([
   ['q', 1],
 ]);
 
-function ev(kind: EventRec['kind'], ts: string, data: Record<string, unknown> = {}, extra: Partial<EventRec> = {}): EventRec {
+function ev(
+  kind: EventRec['kind'],
+  ts: string,
+  data: Record<string, unknown> = {},
+  extra: Partial<EventRec> = {},
+): EventRec {
   return { id: Math.random().toString(36), ts, kind, data, synced: 0, ...extra };
 }
 
@@ -42,7 +47,10 @@ describe('order pad grading', () => {
   });
 
   it('counts a wrong extra as one miss and one extra', () => {
-    const r = gradeTicket([{ item: 'cortado', qty: 1, mods: ['descafeinado'] }], [{ item: 'cortado', qty: 1, mods: [] }]);
+    const r = gradeTicket(
+      [{ item: 'cortado', qty: 1, mods: ['descafeinado'] }],
+      [{ item: 'cortado', qty: 1, mods: [] }],
+    );
     expect(r.perfect).toBe(false);
     expect(r.score).toBe(0);
     expect(r.lines).toHaveLength(2);
@@ -54,7 +62,10 @@ describe('order pad grading', () => {
   });
 
   it('modifier order does not matter', () => {
-    const r = gradeTicket([{ item: 'coca-cola', qty: 1, mods: ['zero', 'sin-hielo'] }], [{ item: 'coca-cola', qty: 1, mods: ['sin-hielo', 'zero'] }]);
+    const r = gradeTicket(
+      [{ item: 'coca-cola', qty: 1, mods: ['zero', 'sin-hielo'] }],
+      [{ item: 'coca-cola', qty: 1, mods: ['sin-hielo', 'zero'] }],
+    );
     expect(r.perfect).toBe(true);
   });
 
@@ -62,7 +73,12 @@ describe('order pad grading', () => {
     const orders = C.comanda.orders;
     const first = pickOrder(orders, 1, new Map());
     expect(first.level).toBe(1);
-    const second = pickOrder(orders, 1, new Map([[first.id, { attempts: 1, best: 1, last: 1, lastTs: now.toISOString() }]]), first.id);
+    const second = pickOrder(
+      orders,
+      1,
+      new Map([[first.id, { attempts: 1, best: 1, last: 1, lastTs: now.toISOString() }]]),
+      first.id,
+    );
     expect(second.id).not.toBe(first.id);
   });
 
@@ -93,7 +109,13 @@ describe('scheduling', () => {
 });
 
 describe('session queue', () => {
-  const items = [item('a'), item('b'), item('c'), item('d', 'q'), item('cat', 'q', { listen: false, ca: 'x', cloze: false })];
+  const items = [
+    item('a'),
+    item('b'),
+    item('c'),
+    item('d', 'q'),
+    item('cat', 'q', { listen: false, ca: 'x', cloze: false }),
+  ];
 
   it('respects the daily new-card limit', () => {
     const q = buildQueue({
@@ -126,13 +148,30 @@ describe('session queue', () => {
     const cards = new Map<string, CardRec>();
     const m = markMastered(undefined, 'd', 'read', now);
     cards.set(cardKey('d', 'read'), m);
-    const q = buildQueue({ skill: 'listen', items, cards, settings: DEFAULT_SETTINGS, now, newDoneToday: 0, packOrder });
+    const q = buildQueue({
+      skill: 'listen',
+      items,
+      cards,
+      settings: DEFAULT_SETTINGS,
+      now,
+      newDoneToday: 0,
+      packOrder,
+    });
     expect(q[0].itemId).toBe('d');
     expect(q.find((e) => e.itemId === 'cat')).toBeUndefined();
   });
 
   it('can be limited to one pack', () => {
-    const q = buildQueue({ skill: 'read', items, cards: new Map(), settings: DEFAULT_SETTINGS, now, newDoneToday: 0, packId: 'q', packOrder });
+    const q = buildQueue({
+      skill: 'read',
+      items,
+      cards: new Map(),
+      settings: DEFAULT_SETTINGS,
+      now,
+      newDoneToday: 0,
+      packId: 'q',
+      packOrder,
+    });
     expect(q.map((e) => e.itemId).sort()).toEqual(['cat', 'd']);
   });
 
@@ -237,5 +276,44 @@ describe('questions from practice screens', () => {
     expect(aboutText(`order:${order.id}`)).toBe(order.es);
     expect(aboutText('At work')).toBeUndefined();
     expect(aboutText('card:no-such-item')).toBeUndefined();
+  });
+});
+
+describe('optional packs', () => {
+  const optional = new Set(['health']);
+  it('start switched off and turn on only when listed in activePacks', () => {
+    expect(packIsOn('health', DEFAULT_SETTINGS, optional)).toBe(false);
+    expect(packIsOn('health', { ...DEFAULT_SETTINGS, activePacks: ['health'] }, optional)).toBe(true);
+    expect(packIsOn('cafe-bar', DEFAULT_SETTINGS, optional)).toBe(true);
+    expect(packIsOn('cafe-bar', { ...DEFAULT_SETTINGS, inactivePacks: ['cafe-bar'] }, optional)).toBe(false);
+  });
+  it('keep their cards out of daily practice until switched on', () => {
+    const c = content as unknown as Content;
+    const all = c.packs.flatMap((p) => p.items.map((id) => c.items[id]));
+    const opt = new Set(c.packs.filter((p) => p.optional).map((p) => p.id));
+    expect(opt.size).toBeGreaterThan(0);
+    const base = {
+      skill: 'read' as const,
+      items: all,
+      cards: new Map(),
+      now: new Date(),
+      newDoneToday: 0,
+      extraNew: 999,
+    };
+    const packOrder = new Map(c.packs.map((p, i) => [p.id, i]));
+    const off = buildQueue({
+      ...base,
+      settings: { ...DEFAULT_SETTINGS, sessionSize: 999 },
+      packOrder,
+      optionalPacks: opt,
+    });
+    expect(off.some((e) => opt.has(c.items[e.itemId]?.pack ?? ''))).toBe(false);
+    const on = buildQueue({
+      ...base,
+      settings: { ...DEFAULT_SETTINGS, sessionSize: 999, activePacks: [...opt] },
+      packOrder,
+      optionalPacks: opt,
+    });
+    expect(on.some((e) => opt.has(c.items[e.itemId]?.pack ?? ''))).toBe(true);
   });
 });

@@ -1,0 +1,178 @@
+# Life outside work. Optional packs start switched off; she turns them on
+# from the pack page ("Include in daily practice"). Paying (card, cash,
+# phone, receipt) is already in the Bill and payment pack.
+
+id: shops
+title: Shops
+description: Supermarket, the market stall, clothes sizes and returns.
+order: 9
+icon: bag
+optional: true
+items:
+  # Supermarket
+  - id: sh-donde-esta
+    es: "¿Dónde está la {leche}?"
+    en: "Where is the milk?"
+    speaker: you
+    priority: 1
+    note: "¿Dónde está…? for one thing, ¿Dónde están…? for more: ¿Dónde están los huevos?"
+
+  - id: sh-bolsa
+    es: "¿Quieres {bolsa}?"
+    en: "Do you want a bag?"
+    speaker: shop
+    priority: 1
+    note: "Bags cost a few cents in Spain."
+
+  - id: sh-la-mia
+    es: "No, gracias, traigo la {mía}."
+    en: "No thanks, I brought my own."
+    speaker: you
+    note: "La mía, because bolsa is feminine."
+
+  - id: sh-cola
+    es: "¿Estás en la {cola}?"
+    en: "Are you in the queue?"
+    speaker: you
+
+  - id: sh-a-que-hora
+    es: "¿A qué hora {cerráis}?"
+    en: "What time do you close?"
+    speaker: you
+    priority: 1
+    note: "Cerráis is vosotros: you are asking about the shop and everyone who works there."
+
+  - id: sh-domingo
+    es: "¿Abrís el {domingo}?"
+    en: "Are you open on Sunday?"
+    speaker: you
+    note: "Many shops in Barcelona close on Sundays."
+
+  # The market stall
+  - id: sh-ultimo
+    es: "¿Quién es el {último}?"
+    en: "Who's last in the queue?"
+    speaker: you
+    priority: 1
+    note: "At markets and small shops, ask this when you arrive, then go after that person. A woman answers: Yo soy la última."
+
+  - id: sh-medio-kilo
+    es: "Medio {kilo} de tomates, por favor."
+    en: "Half a kilo of tomatoes, please."
+    speaker: you
+    priority: 1
+
+  - id: sh-cuarto
+    es: "Un {cuarto} de jamón."
+    en: "A quarter kilo of ham."
+    speaker: you
+    note: "Un cuarto = 250 grams."
+
+  - id: sh-lonchas
+    es: "En {lonchas} finas, por favor."
+    en: "Thinly sliced, please."
+    speaker: you
+
+  - id: sh-poco-mas
+    es: "Es un poco {más}, ¿te lo dejo?"
+    en: "It's a bit over. Is that OK?"
+    speaker: shop
+    note: "When the weight is a little more than you asked for."
+
+  - id: sh-algo-mas
+    es: "¿Algo {más}?"
+    en: "Anything else?"
+    speaker: shop
+    priority: 1
+
+  - id: sh-nada-mas
+    es: "Nada más, {gracias}."
+    en: "That's all, thanks."
+    speaker: you
+    priority: 1
+
+  - id: sh-maduros
+    es: "¿Están {maduros}?"
+    en: "Are they ripe?"
+    speaker: you
+
+  - id: sh-cuanto-cuesta
+    es: "¿Cuánto {cuesta} el kilo?"
+    en: "How much is it per kilo?"
+    speaker: you
+    priority: 1
+
+  # Clothes shop
+  - id: sh-te-ayudo
+    es: "¿Te ayudo en {algo}?"
+    en: "Can I help you with anything?"
+    speaker: shop
+    priority: 1
+
+  - id: sh-mirando
+    es: "Solo estoy {mirando}, gracias."
+    en: "I'm just looking, thanks."
+    speaker: you
+    priority: 1
+
+  - id: sh-otra-talla
+    es: "¿Tienes esto en otra {talla}?"
+    en: "Do you have this in another size?"
+    speaker: you
+    priority: 1
+
+  - id: sh-que-talla
+    es: "¿Qué {talla} usas?"
+    en: "What size do you wear?"
+    speaker: shop
+
+  - id: sh-otro-color
+    es: "¿Lo tienes en otro {color}?"
+    en: "Do you have it in another colour?"
+    speaker: you
+
+  - id: sh-probadores
+    es: "¿Dónde están los {probadores}?"
+    en: "Where are the fitting rooms?"
+    speaker: you
+
+  - id: sh-me-queda
+    es: "Me queda {pequeño}."
+    en: "It's too small for me."
+    speaker: you
+    note: "Me queda grande / pequeño / bien = it's too big / too small / it fits. The word follows the item: la camiseta me queda pequeña."
+
+  - id: sh-me-lo-llevo
+    es: "Me lo {llevo}."
+    en: "I'll take it."
+    speaker: you
+    priority: 1
+
+  - id: sh-devolver
+    es: "Quiero {devolver} esto."
+    en: "I'd like to return this."
+    speaker: you
+    priority: 1
+
+  - id: sh-cambiar
+    es: "¿Lo puedo {cambiar} por otra talla?"
+    en: "Can I exchange it for another size?"
+    speaker: you
+
+  - id: sh-necesitas-ticket
+    es: "Para cambiarlo necesitas el {ticket}."
+    en: "You need the receipt to exchange it."
+    speaker: shop
+
+  # Signs
+  - id: sh-rebajas
+    es: "{Rebajas}"
+    en: "Sale (lower prices)"
+    speaker: sign
+    priority: 1
+
+  - id: sh-oferta
+    es: "{Oferta}: 2 x 1"
+    en: "Offer: two for the price of one"
+    speaker: sign
+    say: "Oferta: dos por uno"

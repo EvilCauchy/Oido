@@ -1,4 +1,16 @@
-export type Speaker = 'you' | 'customer' | 'manager' | 'kitchen' | 'colleague' | 'interviewer' | 'sign' | 'menu';
+export type Speaker =
+  | 'you'
+  | 'customer'
+  | 'manager'
+  | 'kitchen'
+  | 'colleague'
+  | 'interviewer'
+  | 'pharmacist'
+  | 'doctor'
+  | 'receptionist'
+  | 'shop'
+  | 'sign'
+  | 'menu';
 
 export interface Item {
   id: string;
@@ -25,6 +37,8 @@ export interface Pack {
   order: number;
   /** Name of the pack's picture in PackIcon (src/components/PackIcon.tsx). */
   icon: string;
+  /** Optional packs (life outside work) start switched off until she turns them on. */
+  optional?: boolean;
   items: string[];
 }
 
@@ -138,7 +152,10 @@ export interface Settings {
   rate: number;
   newPerDay: number;
   sessionSize: number;
+  /** Packs she switched off. */
   inactivePacks: string[];
+  /** Optional packs she switched on. */
+  activePacks: string[];
 }
 
 export interface Profile {

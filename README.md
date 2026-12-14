@@ -32,14 +32,15 @@ All content is in [`content/`](content/), one YAML file per pack. You can edit i
   - id: cb-cortado              # never change an id once it's live: progress is saved against it
     es: "Un {cortado}, por favor."   # {braces} mark the key word for fill-the-gap cards
     en: "An espresso with a splash of milk, please."
-    speaker: customer           # you, customer, manager, kitchen, colleague, interviewer, sign, menu
+    speaker: customer           # you, customer, manager, kitchen, colleague, interviewer,
+                                # pharmacist, doctor, receptionist, shop, sign, menu
     priority: 1                 # 1 = learn first, 2 = normal (default), 3 = later
     note: "Optional tip shown after the answer."
 ```
 
 - **Fixing text** (spelling, a better translation): just edit `es` / `en`. Progress is kept.
 - **Removing an item**: delete it. Old progress for it is ignored.
-- **A new pack**: copy a file, change its `id`, `title`, `description` and `order`, and pick an `icon` (chat, coffee, plate, card, chef, briefcase, sign; new pictures go in `src/components/PackIcon.tsx`). Lesson packs work the same way, for example `content/10-lesson-dec-20.yaml`.
+- **A new pack**: copy a file, change its `id`, `title`, `description` and `order`, and pick an `icon` (chat, coffee, plate, card, chef, briefcase, sign, cross, bag; new pictures go in `src/components/PackIcon.tsx`). Add `optional: true` for a pack about life outside work: it starts switched off and is listed under "Life outside work" until she turns it on. Lesson packs work the same way, for example `content/10-lesson-dec-20.yaml`.
 - **Catalan reading items** use `ca:` for the Catalan, plus `es:` and `en:` for the answer. They never appear in listening.
 - **Order-pad drill**: `content/comanda.yaml` has the menu, the extras, and the orders.
 - If you make a mistake (a duplicate id, a missing field, an unclosed brace), the **Deploy** run fails with a message naming the file and item, and the live app stays on the last good version.

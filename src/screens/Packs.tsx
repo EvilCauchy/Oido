@@ -1,50 +1,66 @@
 import { useState } from 'preact/hooks';
-import { items, packById, packs, plain, speakerLabel } from '../lib/content';
+import { isPackOn, items, packById, packs, plain, speakerLabel } from '../lib/content';
 import { go } from '../lib/router';
 import { cardKey, isLearned, markMastered, State, unmaster } from '../lib/srs';
 import { say, unlockSpeech } from '../lib/speech';
 import { packProgress } from '../lib/stats';
 import { addEvent, cards, putCards, saveSettings, settings } from '../lib/store';
-import type { CardRec, Item } from '../lib/types';
+import type { CardRec, Item, Pack } from '../lib/types';
 import { PackBar, PackLegend } from '../components/Progress';
 import { Back, Speaker } from '../components/icons';
 import { unsortedIds } from './Sort';
 import { PackIcon } from '../components/PackIcon';
 
 export function PackList() {
-  const inactive = settings.value.inactivePacks;
   return (
     <main class="page">
       <h1>Packs</h1>
       <p class="muted" style={{ marginTop: '6px' }}>
         Your daily practice mixes in every pack that's switched on.
       </p>
-      <ul class="list" style={{ marginTop: '20px' }}>
-        {packs.map((pk) => {
-          const p = packProgress(pk, cards.value);
-          const off = inactive.includes(pk.id);
-          return (
-            <li>
-              <a class="list-row" href={`#/packs/${pk.id}`}>
-                <span class="pack-badge">
-                  <PackIcon name={pk.icon} />
-                </span>
-                <span class="grow">
-                  <span style={{ fontWeight: 650 }}>{pk.title}</span>
-                  {off && <span class="status" style={{ marginLeft: '8px' }}>Off</span>}
-                  <span class="sub">{pk.description}</span>
-                  <PackBar p={p} />
-                  <span class="sub">
-                    {p.mastered + p.learned} of {p.total} known
-                  </span>
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <PackRows list={packs.filter((pk) => !pk.optional)} />
+      {packs.some((pk) => pk.optional) && (
+        <section class="section">
+          <h2>Life outside work</h2>
+          <p class="small muted">These start switched off. Open one to add it to your daily practice.</p>
+          <PackRows list={packs.filter((pk) => pk.optional)} />
+        </section>
+      )}
       <PackLegend />
     </main>
+  );
+}
+
+function PackRows({ list }: { list: Pack[] }) {
+  return (
+    <ul class="list" style={{ marginTop: '20px' }}>
+      {list.map((pk) => {
+        const p = packProgress(pk, cards.value);
+        const off = !isPackOn(pk.id, settings.value);
+        return (
+          <li>
+            <a class="list-row" href={`#/packs/${pk.id}`}>
+              <span class="pack-badge">
+                <PackIcon name={pk.icon} />
+              </span>
+              <span class="grow">
+                <span style={{ fontWeight: 650 }}>{pk.title}</span>
+                {off && (
+                  <span class="status" style={{ marginLeft: '8px' }}>
+                    Off
+                  </span>
+                )}
+                <span class="sub">{pk.description}</span>
+                <PackBar p={p} />
+                <span class="sub">
+                  {p.mastered + p.learned} of {p.total} known
+                </span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -119,15 +135,22 @@ export function PackDetail({ packId }: { packId: string }) {
   }
   const p = packProgress(pack, cards.value);
   const unsorted = unsortedIds(pack.id).length;
-  const off = settings.value.inactivePacks.includes(pack.id);
+  const off = !isPackOn(pack.id, settings.value);
   const listenable = pack.items.some((id) => items[id].listen);
   const toggle = () => {
-    const list = settings.value.inactivePacks.filter((x) => x !== pack.id);
-    saveSettings({ inactivePacks: off ? list : [...list, pack.id] });
+    // Optional packs are listed when switched on; the others when switched off.
+    const key = pack.optional ? 'activePacks' : 'inactivePacks';
+    const list = (settings.value[key] ?? []).filter((x) => x !== pack.id);
+    const add = pack.optional ? off : !off;
+    saveSettings({ [key]: add ? [...list, pack.id] : list });
   };
   return (
     <main class="page">
-      <button class="link" onClick={() => go('packs')} style={{ display: 'inline-flex', gap: '4px', alignItems: 'center' }}>
+      <button
+        class="link"
+        onClick={() => go('packs')}
+        style={{ display: 'inline-flex', gap: '4px', alignItems: 'center' }}
+      >
         <Back width={18} height={18} />
         Packs
       </button>
@@ -172,6 +195,11 @@ export function PackDetail({ packId }: { packId: string }) {
           <input type="checkbox" checked={!off} onChange={toggle} />
           <span>Include in daily practice</span>
         </label>
+        {pack.optional && off && (
+          <p class="small muted">
+            This pack is for life outside work, so it stays out of daily practice until you switch it on.
+          </p>
+        )}
       </div>
 
       <section class="section">

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { allItems, items, packById, packOrder, parts, plain, speakerLabel } from '../lib/content';
+import { allItems, items, optionalPacks, packById, packOrder, parts, plain, speakerLabel } from '../lib/content';
 import { go } from '../lib/router';
 import { buildQueue, newCountToday, pickVariant, requeueAt, type QueueEntry, type Variant } from '../lib/session';
 import {
@@ -92,6 +92,7 @@ export function Study({ skill, packId }: Props) {
       extraNew: extra,
       packId,
       packOrder,
+      optionalPacks,
     });
   const [queue, setQueue] = useState<QueueEntry[]>(() => makeQueue(0));
   const [pos, setPos] = useState(0);

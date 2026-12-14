@@ -12,7 +12,20 @@ const contentDir = join(root, 'content');
 const outDir = join(root, 'src', 'generated');
 const audioDir = join(root, 'public', 'audio');
 
-const SPEAKERS = ['you', 'customer', 'manager', 'kitchen', 'colleague', 'interviewer', 'sign', 'menu'];
+const SPEAKERS = [
+  'you',
+  'customer',
+  'manager',
+  'kitchen',
+  'colleague',
+  'interviewer',
+  'pharmacist',
+  'doctor',
+  'receptionist',
+  'shop',
+  'sign',
+  'menu',
+];
 const GROUPS = ['coffee', 'drink', 'food'];
 const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -33,7 +46,9 @@ const packs = [];
 const items = {};
 let comanda = null;
 
-const files = readdirSync(contentDir).filter((f) => f.endsWith('.yaml') || f.endsWith('.yml')).sort();
+const files = readdirSync(contentDir)
+  .filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'))
+  .sort();
 
 for (const file of files) {
   let doc;
@@ -54,9 +69,10 @@ for (const file of files) {
     continue;
   }
 
-  const { id, title, description = '', order = 99, icon = 'pack', items: list } = doc;
+  const { id, title, description = '', order = 99, icon = 'pack', optional = false, items: list } = doc;
   if (!id || !ID_RE.test(id)) err(file, `pack needs an "id" in lowercase-with-dashes (got "${id}")`);
   if (!title) err(file, 'pack needs a "title"');
+  if (typeof optional !== 'boolean') err(file, '"optional" must be true or false');
   if (!Array.isArray(list) || list.length === 0) {
     err(file, 'pack needs a list of "items"');
     continue;
@@ -73,7 +89,8 @@ for (const file of files) {
     if (items[raw.id]) return err(file, `${where}: id already used in pack "${items[raw.id].pack}"`);
     if (typeof raw.es !== 'string' || !raw.es.trim()) err(file, `${where}: missing "es"`);
     if (typeof raw.en !== 'string' || !raw.en.trim()) err(file, `${where}: missing "en"`);
-    if (raw.ca !== undefined && (typeof raw.ca !== 'string' || !raw.ca.trim())) err(file, `${where}: "ca" must be text`);
+    if (raw.ca !== undefined && (typeof raw.ca !== 'string' || !raw.ca.trim()))
+      err(file, `${where}: "ca" must be text`);
     if (raw.speaker !== undefined && !SPEAKERS.includes(raw.speaker))
       err(file, `${where}: speaker must be one of ${SPEAKERS.join(', ')}`);
     const priority = raw.priority ?? 2;
@@ -97,7 +114,15 @@ for (const file of files) {
     };
     ids.push(raw.id);
   });
-  packs.push({ id, title, description, order, icon: String(icon), items: ids });
+  packs.push({
+    id,
+    title,
+    description,
+    order,
+    icon: String(icon),
+    ...(optional ? { optional: true } : {}),
+    items: ids,
+  });
 }
 
 if (!comanda) err('content/', 'no file contains "comanda:" (the order-pad drill)');
@@ -166,4 +191,6 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'content.json'), JSON.stringify({ version, ...body }));
 writeFileSync(join(outDir, 'audio.json'), JSON.stringify(audio));
 const nItems = Object.keys(items).length;
-console.log(`Content OK: ${packs.length} packs, ${nItems} items, ${comanda.orders.length} orders, ${audio.length} audio files (v${version})`);
+console.log(
+  `Content OK: ${packs.length} packs, ${nItems} items, ${comanda.orders.length} orders, ${audio.length} audio files (v${version})`,
+);
