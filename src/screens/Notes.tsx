@@ -6,6 +6,8 @@ import { relativeTime } from '../lib/time';
 import type { CaptureKind, CaptureRec } from '../lib/types';
 import { aboutText } from '../lib/content';
 import { TEACHER_NAME } from '../config';
+import { about as aboutMe, hasAnswers } from '../lib/about';
+import { Next, Person } from '../components/icons';
 
 const PLACES: Record<CaptureKind, string[]> = {
   heard: ['At work', 'Interview', 'Shop or café', 'Street', 'Other'],
@@ -120,6 +122,19 @@ export function Notes() {
       <p class="muted" style={{ marginTop: '6px' }}>
         {TEACHER_NAME} reads these, answers them, and adds the useful ones to the app.
       </p>
+
+      <a class="about-link" href="#/about">
+        <Person />
+        <span class="grow">
+          <b>About me</b>
+          <span class="sub">
+            {aboutMe.value && hasAnswers(aboutMe.value.answers)
+              ? `Your work and life, for new cards that fit. Updated ${relativeTime(aboutMe.value.ts)}.`
+              : 'Your work and life here, so new cards fit what you need.'}
+          </span>
+        </span>
+        <Next />
+      </a>
 
       <div class="levels" role="group" aria-label="Kind of note" style={{ marginTop: '20px', gridTemplateColumns: '1fr 1fr' }}>
         <button aria-pressed={kind === 'heard'} onClick={() => setKind('heard')}>

@@ -1,6 +1,7 @@
 import { HISTORY_DAYS } from '../config';
 import { fetchAll, supabase } from './supabase';
-import { captures, cards, events, getDB, profile, refreshPending, syncState } from './store';
+import { captures, cards, events, getDB, profile, refreshPending, rememberAbout, syncState } from './store';
+import { about, latestAbout } from './about';
 import {
   captureToRow,
   cardToRow,
@@ -141,9 +142,25 @@ async function doSync(): Promise<void> {
         const tx = db.transaction('events', 'readwrite');
         await Promise.all([...fresh.map((e) => tx.store.put(e)), tx.done]);
         events.value = [...events.value, ...fresh].sort((a, b) => (a.ts < b.ts ? -1 : 1));
+        const a = latestAbout(fresh);
+        if (a) await rememberAbout(a);
       }
       const newest = remoteEvents[remoteEvents.length - 1].received_at;
       if (newest) await db.put('meta', newest, 'lastEventPull');
+    }
+
+    // On a new device, "About me" answers saved before the history window are fetched once.
+    if (!about.value && !(await db.get('meta', 'aboutChecked'))) {
+      const { data } = await supabase
+        .from('events')
+        .select('*')
+        .eq('user_id', p.id)
+        .eq('kind', 'about')
+        .order('ts', { ascending: false })
+        .limit(1);
+      const a = latestAbout(((data ?? []) as EventRow[]).map(rowToEvent));
+      if (a) await rememberAbout(a);
+      await db.put('meta', true, 'aboutChecked');
     }
 
     // 6. Pull: notes, with the teacher's replies.

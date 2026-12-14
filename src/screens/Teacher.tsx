@@ -5,6 +5,34 @@ import { relativeTime } from '../lib/time';
 import type { CaptureRec, CaptureStatus } from '../lib/types';
 import { aboutText } from '../lib/content';
 import { ProgressView } from '../components/Progress';
+import { hasAnswers, type AboutMe } from '../lib/about';
+
+/** Her "About me" answers, leaving out what she didn't answer. */
+function AboutView({ a }: { a: AboutMe }) {
+  const join = (list: string[], other = '') => [...list, other.trim()].filter(Boolean).join(', ');
+  const rows: [string, string][] = [
+    ['Works at', join(a.work)],
+    ['Does', join(a.role)],
+    ['Hard at work', join(a.hard, a.hardOther)],
+    ['Needs Spanish for', join(a.outside, a.outsideOther)],
+    ['Coming up', a.soon.trim()],
+    ['Wants to learn', a.learn.trim()],
+    ['Practises', join(a.when)],
+    ['Can play sound', a.sound],
+  ];
+  return (
+    <dl class="about-view">
+      {rows
+        .filter(([, v]) => v)
+        .map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+    </dl>
+  );
+}
 
 function CaptureRow({ c, onChange }: { c: CaptureRec; onChange: (status: CaptureStatus, note?: string) => Promise<void> }) {
   const [note, setNote] = useState(c.adminNote ?? '');
@@ -137,6 +165,14 @@ export function Teacher() {
                   />
                 ))}
               </ul>
+            )}
+          </section>
+          <section class="section">
+            <h2>About me{snap.about ? `, updated ${relativeTime(snap.about.ts)}` : ''}</h2>
+            {snap.about && hasAnswers(snap.about.answers) ? (
+              <AboutView a={snap.about.answers} />
+            ) : (
+              <p class="muted small">Not filled in yet. She can do it from Notes, About me.</p>
             )}
           </section>
           <section class="section">

@@ -16,7 +16,7 @@ const STEPS = 5;
 const TABS = [
   { Icon: Home, name: 'Today', what: 'Your practice for the day.' },
   { Icon: Layers, name: 'Packs', what: 'All the phrases by topic, and every verb with its forms.' },
-  { Icon: Note, name: 'Notes', what: 'What you wrote down or asked, and the answers.' },
+  { Icon: Note, name: 'Notes', what: 'What you wrote down or asked, the answers, and About me.' },
   { Icon: Chart, name: 'Progress', what: `How you're doing. ${TEACHER_NAME} sees it too.` },
   { Icon: Gear, name: 'Settings', what: 'Voice, speed, how many cards, and these screens again.' },
 ];

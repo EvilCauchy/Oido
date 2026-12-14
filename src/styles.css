@@ -1987,3 +1987,75 @@ table.conj .why {
   background: var(--terra);
   box-shadow: 0 0 0 3px var(--paper);
 }
+
+/* ---------- About me ---------- */
+
+.about-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.about-link .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.about-link .sub {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.about-link svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--terra);
+}
+
+.about-link svg:last-child {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-3);
+}
+
+.about-form .section {
+  margin-top: 24px;
+}
+
+.about-form .segmented button {
+  min-height: 38px;
+  font-size: 14px;
+  padding: 0 12px;
+}
+
+.about-view {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.about-view div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.about-view dt {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.about-view dd {
+  margin: 0;
+  white-space: pre-wrap;
+}

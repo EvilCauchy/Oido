@@ -8,7 +8,7 @@ export function TabBar() {
   const tabs = [
     { path: '', label: 'Today', Icon: Home, match: [''] },
     { path: 'packs', label: 'Packs', Icon: Layers, match: ['packs', 'verbs'] },
-    { path: 'notes', label: 'Notes', Icon: Note, match: ['notes', 'capture'] },
+    { path: 'notes', label: 'Notes', Icon: Note, match: ['notes', 'capture', 'about'] },
     { path: 'progress', label: 'Progress', Icon: Chart, match: ['progress'] },
     ...(isAdmin ? [{ path: 'teacher', label: 'Teacher', Icon: Person, match: ['teacher'] }] : []),
     { path: 'settings', label: 'Settings', Icon: Gear, match: ['settings'] },

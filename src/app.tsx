@@ -18,6 +18,7 @@ import { Comanda } from './screens/Comanda';
 import { ProgressScreen } from './screens/ProgressScreen';
 import { Teacher } from './screens/Teacher';
 import { Notes } from './screens/Notes';
+import { About } from './screens/About';
 import { Settings } from './screens/Settings';
 import { Login } from './screens/Login';
 
@@ -118,6 +119,8 @@ function Screen() {
     case 'notes':
     case 'capture':
       return <Notes />;
+    case 'about':
+      return <About />;
     case 'settings':
       return <Settings />;
     default:

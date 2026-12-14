@@ -1,5 +1,6 @@
 import { signal } from '@preact/signals';
 import { HISTORY_DAYS } from '../config';
+import { about, latestAbout, type AboutMe, type AboutSaved } from './about';
 import { openUserDB, type OidoDB } from './db';
 import { addDays, uuid } from './time';
 import type { CaptureKind, CaptureRec, CardRec, EventKind, EventRec, Profile, Settings } from './types';
@@ -38,12 +39,14 @@ const settingsKey = (userId: string) => `oido-settings-${userId}`;
 export async function openUserData(p: Profile): Promise<void> {
   db = await openUserDB(p.id);
   const since = addDays(new Date(), -HISTORY_DAYS).toISOString();
-  const [cardList, recent, captureList, last] = await Promise.all([
+  const [cardList, recent, captureList, last, aboutMe] = await Promise.all([
     db.getAll('cards'),
     db.getAllFromIndex('events', 'ts', IDBKeyRange.lowerBound(since)),
     db.getAll('captures'),
     db.get('meta', 'lastSync') as Promise<string | undefined>,
+    db.get('meta', 'aboutMe') as Promise<AboutSaved | undefined>,
   ]);
+  about.value = aboutMe ?? latestAbout(recent);
   cards.value = new Map(cardList.map((c) => [c.key, c]));
   events.value = recent.sort((a, b) => (a.ts < b.ts ? -1 : 1));
   captures.value = captureList.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
@@ -65,6 +68,20 @@ export function closeUserData(): void {
   cards.value = new Map();
   events.value = [];
   captures.value = [];
+  about.value = null;
+}
+
+/** Saves her "About me" answers; they reach the teacher with the next sync. */
+export async function saveAbout(answers: AboutMe): Promise<void> {
+  const ev = await addEvent('about', { data: { ...answers } });
+  await rememberAbout({ answers, ts: ev.ts });
+}
+
+/** Keeps the newest answers on this device (also used when they arrive from another device). */
+export async function rememberAbout(saved: AboutSaved): Promise<void> {
+  if (about.value && about.value.ts >= saved.ts) return;
+  await getDB().put('meta', saved, 'aboutMe');
+  about.value = saved;
 }
 
 export function saveSettings(patch: Partial<Settings>): void {

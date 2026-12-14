@@ -113,7 +113,7 @@ export interface CardRec extends CardState {
   dirty: 0 | 1;
 }
 
-export type EventKind = 'review' | 'triage' | 'mastered' | 'unmastered' | 'comanda';
+export type EventKind = 'review' | 'triage' | 'mastered' | 'unmastered' | 'comanda' | 'about';
 
 export interface EventRec {
   id: string;

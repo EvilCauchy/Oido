@@ -3,6 +3,7 @@ import { fetchAll, supabase } from './supabase';
 import type { CaptureKind, CaptureRec, CaptureStatus, CardRec, CardState, EventRec, Skill } from './types';
 import { cardKey } from './srs';
 import { HISTORY_DAYS } from '../config';
+import { latestAbout, type AboutSaved } from './about';
 
 export interface CardRow {
   user_id: string;
@@ -119,11 +120,12 @@ export interface Snapshot {
   cards: Map<string, CardRec>;
   events: EventRec[];
   captures: CaptureRec[];
+  about: AboutSaved | null;
 }
 
 export async function fetchSnapshot(userId: string): Promise<Snapshot> {
   const since = addDays(new Date(), -HISTORY_DAYS).toISOString();
-  const [cardRows, eventRows, captureRows] = await Promise.all([
+  const [cardRows, eventRows, captureRows, aboutRows] = await Promise.all([
     fetchAll<CardRow>((a, b) => supabase.from('card_states').select('*').eq('user_id', userId).range(a, b)),
     fetchAll<EventRow>((a, b) =>
       supabase.from('events').select('*').eq('user_id', userId).gte('ts', since).order('ts').range(a, b),
@@ -131,11 +133,21 @@ export async function fetchSnapshot(userId: string): Promise<Snapshot> {
     fetchAll<CaptureRow>((a, b) =>
       supabase.from('captures').select('*').eq('user_id', userId).order('created_at', { ascending: false }).range(a, b),
     ),
+    // "About me": only the newest answers count, however old.
+    supabase
+      .from('events')
+      .select('*')
+      .eq('user_id', userId)
+      .eq('kind', 'about')
+      .order('ts', { ascending: false })
+      .limit(1)
+      .then(({ data }) => (data ?? []) as EventRow[]),
   ]);
   return {
     cards: new Map(cardRows.map((r) => [cardKey(r.item_id, r.skill as Skill), rowToCard(r)])),
     events: eventRows.map(rowToEvent),
     captures: captureRows.map(rowToCapture),
+    about: latestAbout(aboutRows.map(rowToEvent)),
   };
 }
 
