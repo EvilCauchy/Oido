@@ -10,7 +10,7 @@ export const welcomeSeen = (): boolean => !!localStorage.getItem(KEY);
 /** Shows the welcome screens again next time Today opens (from Settings). */
 export const resetWelcome = (): void => localStorage.removeItem(KEY);
 
-const STEPS = 4;
+const STEPS = 5;
 
 /** The buttons along the bottom of the screen, as the last welcome screen explains them. */
 const TABS = [
@@ -87,26 +87,55 @@ export function Welcome({ name, onDone }: { name: string; onDone: () => void }) 
                 well you knew it.
               </p>
               <div class="grades welcome-demo" aria-hidden="true">
-                <span class="grade again">
-                  Missed<small>soon</small>
-                </span>
-                <span class="grade hard">
-                  Hard<small>tomorrow</small>
-                </span>
-                <span class="grade good">
-                  Got it<small>in 3 days</small>
-                </span>
-                <span class="grade easy">
-                  Easy<small>in a week</small>
-                </span>
+                <span class="grade again">Missed</span>
+                <span class="grade hard">Hard</span>
+                <span class="grade good">Got it</span>
+                <span class="grade easy">Easy</span>
               </div>
               <p class="welcome-note">
-                Be honest with yourself: cards you miss come back sooner, and cards you know well come back later.
+                Be honest with yourself: there's no score, and your answer only decides when you see the card again.
               </p>
             </>
           )}
 
           {step === 2 && (
+            <>
+              <h1>When cards come back</h1>
+              <p class="welcome-lead">The small time under each button is when you'll see that card again.</p>
+              <div class="grades welcome-demo" aria-hidden="true">
+                <span class="grade again">
+                  Missed<small>1 min</small>
+                </span>
+                <span class="grade hard">
+                  Hard<small>6 min</small>
+                </span>
+                <span class="grade good">
+                  Got it<small>2 d</small>
+                </span>
+                <span class="grade easy">
+                  Easy<small>4 d</small>
+                </span>
+              </div>
+              <p class="welcome-key">min = minutes · h = hours · d = days · mo = months</p>
+              <p class="welcome-note">
+                A card you miss comes back in a minute or two, later in the same session. Each time you know a card, the
+                wait gets longer:
+              </p>
+              <ol class="welcome-gaps" aria-label="Example: today, then 2 days, 1 week, 3 weeks, 2 months">
+                {['today', '2 days', '1 week', '3 weeks', '2 months'].map((t) => (
+                  <li>
+                    <span class="dot" />
+                    {t}
+                  </li>
+                ))}
+              </ol>
+              <p class="welcome-note">
+                So the cards you find hard come back often, and the ones you know stay out of the way.
+              </p>
+            </>
+          )}
+
+          {step === 3 && (
             <>
               <h1>Questions are welcome</h1>
               <div class="welcome-rows">
@@ -133,7 +162,7 @@ export function Welcome({ name, onDone }: { name: string; onDone: () => void }) 
             </>
           )}
 
-          {step === 3 && (
+          {step === 4 && (
             <>
               <h1>Finding your way</h1>
               <p class="welcome-lead">The menu at the bottom of the screen takes you everywhere:</p>
