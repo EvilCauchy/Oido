@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
-import { Ask, Book, Headphones } from './icons';
+import { TEACHER_NAME } from '../config';
+import { Ask, Book, Chart, Gear, Headphones, Home, Layers, Note } from './icons';
 
 const KEY = 'oido-welcome-seen';
 
@@ -9,9 +10,18 @@ export const welcomeSeen = (): boolean => !!localStorage.getItem(KEY);
 /** Shows the welcome screens again next time Today opens (from Settings). */
 export const resetWelcome = (): void => localStorage.removeItem(KEY);
 
-const STEPS = 3;
+const STEPS = 4;
 
-/** Three short screens the first time the app opens: the two kinds of practice, grading, Ask and word help. */
+/** The buttons along the bottom of the screen, as the last welcome screen explains them. */
+const TABS = [
+  { Icon: Home, name: 'Today', what: 'Your practice for the day.' },
+  { Icon: Layers, name: 'Packs', what: 'All the phrases by topic, and every verb with its forms.' },
+  { Icon: Note, name: 'Notes', what: 'What you wrote down or asked, and the answers.' },
+  { Icon: Chart, name: 'Progress', what: `How you're doing. ${TEACHER_NAME} sees it too.` },
+  { Icon: Gear, name: 'Settings', what: 'Voice, speed, how many cards, and these screens again.' },
+];
+
+/** Short screens the first time the app opens: practice, grading, Ask and word help, and the bottom menu. */
 export function Welcome({ name, onDone }: { name: string; onDone: () => void }) {
   const [step, setStep] = useState(0);
   const finish = () => {
@@ -120,6 +130,25 @@ export function Welcome({ name, onDone }: { name: string; onDone: () => void }) 
                 Heard something at work you didn't understand? Write it down on Today, and go over it in your next
                 lesson.
               </p>
+            </>
+          )}
+
+          {step === 3 && (
+            <>
+              <h1>Finding your way</h1>
+              <p class="welcome-lead">The menu at the bottom of the screen takes you everywhere:</p>
+              <ul class="welcome-tabs">
+                {TABS.map(({ Icon, name, what }) => (
+                  <li>
+                    <Icon />
+                    <span>
+                      <b>{name}</b>
+                      <span class="sub">{what}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p class="welcome-note">You can see these screens again any time in Settings, under Help.</p>
             </>
           )}
         </div>

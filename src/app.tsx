@@ -108,7 +108,7 @@ function Screen() {
     case 'packs':
       return second ? <PackDetail packId={second} /> : <PackList />;
     case 'verbs':
-      return second ? <VerbScreen base={second} /> : <VerbList />;
+      return second ? <VerbScreen base={second} query={query} /> : <VerbList />;
     case 'comanda':
       return <Comanda />;
     case 'progress':

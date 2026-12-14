@@ -8,7 +8,6 @@ import { relativeTime } from '../lib/time';
 import type { Skill } from '../lib/types';
 import { Book, Headphones, Note, Plus } from '../components/icons';
 import { unlockSpeech } from '../lib/speech';
-import { LEARNER_NAME } from '../config';
 import { Welcome, welcomeSeen } from '../components/Welcome';
 
 function countsFor(skill: Skill) {
@@ -34,7 +33,8 @@ function countText(c: ReturnType<typeof countsFor>) {
 
 export function Home() {
   const p = profile.value;
-  const name = p?.role === 'admin' ? p.displayName : LEARNER_NAME;
+  // The name she chose for her account.
+  const name = p?.displayName ?? '';
   const listen = countsFor('listen');
   const read = countsFor('read');
   const today = reviewsToday(events.value);

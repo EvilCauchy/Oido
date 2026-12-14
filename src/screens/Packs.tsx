@@ -11,6 +11,8 @@ import { Back, Speaker } from '../components/icons';
 import { unsortedIds } from './Sort';
 import { PackIcon } from '../components/PackIcon';
 import { PacksSwitch } from './Verbs';
+import { lookup } from '../lib/words';
+import { TapHint, TappableSpanish, WordPopup, rememberWordHelpUsed, type Tapped } from '../components/WordHelp';
 
 export function PackList() {
   return (
@@ -75,6 +77,7 @@ function statusOf(rec: CardRec | undefined): { cls: string; label: string } {
 
 function ItemRow({ item }: { item: Item }) {
   const [open, setOpen] = useState(false);
+  const [tapped, setTapped] = useState<Tapped | null>(null);
   const rec = cards.value.get(cardKey(item.id, 'read'));
   const st = statusOf(rec);
   const toggleMastered = async () => {
@@ -91,13 +94,44 @@ function ItemRow({ item }: { item: Item }) {
     <li>
       <button class="list-row" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span class="grow">
-          <span lang={item.ca ? 'ca' : 'es'}>{item.ca ?? plain(item.es)}</span>
-          <span class="sub">{item.ca ? `${item.es}: ${item.en}` : item.en}</span>
+          {/* Open, the Spanish moves below, where each word can be tapped. */}
+          {!(open && !item.ca) && <span lang={item.ca ? 'ca' : 'es'}>{item.ca ?? plain(item.es)}</span>}
+          <span class={open && !item.ca ? undefined : 'sub'}>{item.ca ? `${item.es}: ${item.en}` : item.en}</span>
         </span>
         <span class={`status ${st.cls}`}>{st.label}</span>
       </button>
       {open && (
         <div style={{ padding: '0 2px 16px' }} class="stack">
+          {!item.ca && (
+            <div>
+              <TappableSpanish
+                itemId={item.id}
+                es={item.es}
+                tapped={tapped}
+                onTap={(t) => {
+                  rememberWordHelpUsed();
+                  setTapped(t);
+                }}
+                style={{ fontSize: '22px' }}
+              />
+              <TapHint />
+            </div>
+          )}
+          {tapped && (
+            <WordPopup
+              tapped={tapped}
+              onClose={() => setTapped(null)}
+              onVerb={(base, tense, person) => {
+                const q = new URLSearchParams({ back: `packs/${item.pack}` });
+                if (tense) q.set('tense', tense);
+                if (person) q.set('person', person);
+                if (tapped.word.toLowerCase() !== base) q.set('word', tapped.word);
+                const parts = lookup(tapped.itemId, tapped.word, tapped.nth)?.form.parts;
+                if (parts) q.set('parts', parts);
+                go(`verbs/${encodeURIComponent(base)}?${q}`);
+              }}
+            />
+          )}
           {item.speaker && <p class="small muted">{speakerLabel[item.speaker]}</p>}
           {item.note && <p class="note">{item.note}</p>}
           <div class="row">

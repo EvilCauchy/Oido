@@ -4,14 +4,13 @@ import { go } from '../lib/router';
 import { buildQueue, newCountToday, pickVariant, requeueAt, type QueueEntry, type Variant } from '../lib/session';
 import { applyCheck, applyGrade, cardKey, isNew, markMastered, previewDue, Rating, type Grade } from '../lib/srs';
 import { hasBothVoices, nextGender, otherGender, say, stopSpeech, unlockSpeech, type Gender } from '../lib/speech';
-import { addEvent, cards, events, putCards, settings } from '../lib/store';
+import { addEvent, cards, events, profile, putCards, settings } from '../lib/store';
 import { syncNow } from '../lib/sync';
 import { shortInterval, uuid } from '../lib/time';
 import type { Item, Skill } from '../lib/types';
 import { Back, Speaker } from '../components/icons';
 import { BackButton } from '../components/BackButton';
 import { AskButton } from '../components/Ask';
-import { LEARNER_NAME } from '../config';
 import { rememberWordHelpUsed, TapHint, TappableSpanish, WordPopup, type Tapped } from '../components/WordHelp';
 import { VerbView, type FromWord } from '../components/VerbTable';
 import { lookup, tableTarget, type Person, type Tense } from '../lib/words';
@@ -217,12 +216,13 @@ export function Study({ skill, packId }: Props) {
   const title = packId ? packById(packId)?.title : undefined;
 
   if (!entry || !item || !variant) {
+    const name = profile.value?.displayName;
     const empty = tally.done === 0 && tally.mastered === 0;
     const reviewed = tally.done - tally.fresh;
     return (
       <main class="page focus">
         <div class="done-panel">
-          <h1>{empty ? "You're all caught up" : `¡Muy bien, ${LEARNER_NAME}!`}</h1>
+          <h1>{empty ? "You're all caught up" : `¡Muy bien${name ? `, ${name}` : ''}!`}</h1>
           {empty ? (
             <p class="muted" style={{ marginTop: '12px' }}>
               {title ? `Nothing to review in ${title} right now.` : 'Nothing to review right now.'} Want to learn a few
@@ -287,8 +287,8 @@ export function Study({ skill, packId }: Props) {
   const previews = previewDue(rec, new Date());
   const showAnswer = revealed || variant === 'intro';
 
-  // On Read cards, once the Spanish is shown in full, every word can be tapped.
-  const canTap = skill === 'read' && showAnswer;
+  // On Read cards every word can be tapped whenever the whole Spanish line is on screen.
+  const canTap = skill === 'read' && variant !== 'ca' && (showAnswer || variant === 'es-en');
   const spanishLine = () =>
     canTap ? (
       <>
@@ -323,6 +323,8 @@ export function Study({ skill, packId }: Props) {
         about={`card:${item.id}`}
         text={item.ca ?? plain(item.es)}
         hideText={variant === 'listen' && !revealed}
+        // Above the grade buttons, their caption and (on Read cards) the "I know this well" link.
+        bottom={revealed && !isCheck ? (skill === 'read' ? 200 : 160) : 150}
       />
 
       <div class="card" key={pos}>
@@ -453,6 +455,7 @@ export function Study({ skill, packId }: Props) {
                   </button>
                 ))}
               </div>
+              <p class="grade-help">The time under each button is when this card comes back.</p>
               {skill === 'read' && (
                 <button class="link know-link" onClick={() => void markKnown()}>
                   I know this well, stop showing it

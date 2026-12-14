@@ -1,9 +1,8 @@
 // The app's visible name. Change it here (and in index.html's <title>) to rename the app.
 export const APP_NAME = 'Oído';
 
-// Who the app talks to and about. Learner screens greet LEARNER_NAME and
-// mention TEACHER_NAME wherever a note or progress goes to the teacher.
-export const LEARNER_NAME = 'Karen';
+// Learner screens greet her by the name on her account (profiles.display_name)
+// and mention TEACHER_NAME wherever a note or progress goes to the teacher.
 export const TEACHER_NAME = 'Jorge';
 
 // Supabase project. The publishable key is designed to be public: access is

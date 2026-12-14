@@ -1,6 +1,6 @@
 import { go } from '../lib/router';
 import { settings } from '../lib/store';
-import { endingOf, verbsInUse, words, type Ending } from '../lib/words';
+import { endingOf, tableTarget, verbsInUse, words, type Ending, type Person, type Tense } from '../lib/words';
 import { Back, Next } from '../components/icons';
 import { VerbView } from '../components/VerbTable';
 
@@ -69,19 +69,31 @@ export function VerbList() {
   );
 }
 
-export function VerbScreen({ base }: { base: string }) {
+/** One verb's page. Opened from the Verbs list, or from a word tapped in a pack (?back=packs/<id>&tense=…). */
+export function VerbScreen({ base, query }: { base: string; query?: URLSearchParams }) {
+  const backTo = query?.get('back') ?? 'verbs';
+  const target = tableTarget(
+    (query?.get('tense') ?? undefined) as Tense | undefined,
+    (query?.get('person') ?? undefined) as Person | undefined,
+  );
+  const word = query?.get('word');
   return (
     <main class="page">
       <button
         class="link"
-        onClick={() => go('verbs')}
+        onClick={() => go(backTo)}
         style={{ display: 'inline-flex', gap: '4px', alignItems: 'center' }}
       >
         <Back width={18} height={18} />
-        Verbs
+        {backTo === 'verbs' ? 'Verbs' : 'Back to the pack'}
       </button>
       {words.verbs[base] ? (
-        <VerbView base={base} />
+        <VerbView
+          base={base}
+          tense={query?.get('tense') ? target.tense : undefined}
+          person={target.person}
+          from={word ? { word, parts: query?.get('parts') ?? undefined } : undefined}
+        />
       ) : (
         <p style={{ marginTop: '16px' }}>There's no table for that verb yet.</p>
       )}

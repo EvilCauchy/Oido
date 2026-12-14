@@ -141,6 +141,11 @@ export function Settings() {
         <p class="small muted">
           Plays the recording as soon as the whole Spanish line is on the screen, so you hear it while you read.
         </p>
+      </section>
+
+      <section class="section stack">
+        <h2>Help</h2>
+        <p class="small muted">A short tour of how the app works and what each part of the menu does.</p>
         <button
           class="btn quiet"
           onClick={() => {
