@@ -739,6 +739,316 @@
   "text": "Un zumo de naranja natural.",
   "voice": "javier"
  },
+ "hl-alergica.f": {
+  "hash": "72a1ff9160c37535",
+  "text": "¿Eres alérgica a algún medicamento?",
+  "voice": "marta"
+ },
+ "hl-alergica.m": {
+  "hash": "27b0e1204b4ad15f",
+  "text": "¿Eres alérgica a algún medicamento?",
+  "voice": "dani"
+ },
+ "hl-algo-para.f": {
+  "hash": "0f026887d2804b2e",
+  "text": "¿Tienes algo para el dolor de cabeza?",
+  "voice": "carmen"
+ },
+ "hl-algo-para.m": {
+  "hash": "b304d45f56252c86",
+  "text": "¿Tienes algo para el dolor de cabeza?",
+  "voice": "javier"
+ },
+ "hl-antibiotico.f": {
+  "hash": "9d7570701650fb97",
+  "text": "Le voy a recetar un antibiótico.",
+  "voice": "carmen"
+ },
+ "hl-antibiotico.m": {
+  "hash": "fa7d764eed7acb1f",
+  "text": "Le voy a recetar un antibiótico.",
+  "voice": "dani"
+ },
+ "hl-aqui.f": {
+  "hash": "55ef6c4ebc8ce71b",
+  "text": "Me duele aquí.",
+  "voice": "marta"
+ },
+ "hl-aqui.m": {
+  "hash": "dfac7fbbf012576b",
+  "text": "Me duele aquí.",
+  "voice": "javier"
+ },
+ "hl-baja.f": {
+  "hash": "96be3ef764675d8a",
+  "text": "Le doy la baja hasta el lunes.",
+  "voice": "marta"
+ },
+ "hl-baja.m": {
+  "hash": "faccb695fc1861d1",
+  "text": "Le doy la baja hasta el lunes.",
+  "voice": "javier"
+ },
+ "hl-cada-ocho.f": {
+  "hash": "9d5096594b91bea1",
+  "text": "Una pastilla cada ocho horas.",
+  "voice": "lucia"
+ },
+ "hl-cada-ocho.m": {
+  "hash": "5ac325dfebd1f732",
+  "text": "Una pastilla cada ocho horas.",
+  "voice": "javier"
+ },
+ "hl-desde-cuando.f": {
+  "hash": "1ae46ea4e650e053",
+  "text": "¿Desde cuándo?",
+  "voice": "carmen"
+ },
+ "hl-desde-cuando.m": {
+  "hash": "b33eee90abd9005a",
+  "text": "¿Desde cuándo?",
+  "voice": "javier"
+ },
+ "hl-desde-hace.f": {
+  "hash": "01698cabe0059644",
+  "text": "Desde hace tres días.",
+  "voice": "marta"
+ },
+ "hl-desde-hace.m": {
+  "hash": "83afc8e6bd095cd8",
+  "text": "Desde hace tres días.",
+  "voice": "javier"
+ },
+ "hl-despues-comer.f": {
+  "hash": "e08f9917afc431b6",
+  "text": "Tómatelo después de comer.",
+  "voice": "carmen"
+ },
+ "hl-despues-comer.m": {
+  "hash": "9e7e566de033f027",
+  "text": "Tómatelo después de comer.",
+  "voice": "javier"
+ },
+ "hl-estomago.f": {
+  "hash": "5c59aaad18e15544",
+  "text": "Me duele el estómago.",
+  "voice": "carmen"
+ },
+ "hl-estomago.m": {
+  "hash": "ef59448fbfe172fd",
+  "text": "Me duele el estómago.",
+  "voice": "javier"
+ },
+ "hl-fiebre.f": {
+  "hash": "4daad69e5c52a287",
+  "text": "Creo que tengo fiebre.",
+  "voice": "marta"
+ },
+ "hl-fiebre.m": {
+  "hash": "c357aa33109b9b22",
+  "text": "Creo que tengo fiebre.",
+  "voice": "dani"
+ },
+ "hl-garganta.f": {
+  "hash": "1f9db0bbfdcc6031",
+  "text": "Me duele la garganta.",
+  "voice": "carmen"
+ },
+ "hl-garganta.m": {
+  "hash": "6fc1cc7a25a2ee2d",
+  "text": "Me duele la garganta.",
+  "voice": "dani"
+ },
+ "hl-guardia.f": {
+  "hash": "8a648ebf39c640af",
+  "text": "¿Dónde hay una farmacia de guardia?",
+  "voice": "carmen"
+ },
+ "hl-guardia.m": {
+  "hash": "ccf874563efe8ccd",
+  "text": "¿Dónde hay una farmacia de guardia?",
+  "voice": "javier"
+ },
+ "hl-ibuprofeno.f": {
+  "hash": "703cac5d802eb952",
+  "text": "Una caja de ibuprofeno, por favor.",
+  "voice": "carmen"
+ },
+ "hl-ibuprofeno.m": {
+  "hash": "046eccfd8c82db0f",
+  "text": "Una caja de ibuprofeno, por favor.",
+  "voice": "javier"
+ },
+ "hl-justificante.f": {
+  "hash": "30f1fd6f551aca25",
+  "text": "¿Me puede dar un justificante para el trabajo?",
+  "voice": "lucia"
+ },
+ "hl-justificante.m": {
+  "hash": "45ecc39c4cf059bb",
+  "text": "¿Me puede dar un justificante para el trabajo?",
+  "voice": "javier"
+ },
+ "hl-mareada.f": {
+  "hash": "895e82b834f898f1",
+  "text": "Estoy mareada.",
+  "voice": "carmen"
+ },
+ "hl-mareada.m": {
+  "hash": "15ef9ab91d7600fc",
+  "text": "Estoy mareada.",
+  "voice": "javier"
+ },
+ "hl-necesito-receta.f": {
+  "hash": "3e8608def27a75ff",
+  "text": "¿Necesito receta?",
+  "voice": "lucia"
+ },
+ "hl-necesito-receta.m": {
+  "hash": "7f1a375782285ae6",
+  "text": "¿Necesito receta?",
+  "voice": "dani"
+ },
+ "hl-no-alergica.f": {
+  "hash": "fb1b87c27c062624",
+  "text": "No soy alérgica a nada.",
+  "voice": "lucia"
+ },
+ "hl-no-alergica.m": {
+  "hash": "d13d98695a2d5f50",
+  "text": "No soy alérgica a nada.",
+  "voice": "dani"
+ },
+ "hl-nombre-apellido.f": {
+  "hash": "ee8eb4c8320da3bb",
+  "text": "¿Me dices tu nombre y apellido?",
+  "voice": "marta"
+ },
+ "hl-nombre-apellido.m": {
+  "hash": "de05b17cf787b77e",
+  "text": "¿Me dices tu nombre y apellido?",
+  "voice": "dani"
+ },
+ "hl-pedir-cita.f": {
+  "hash": "2f037368e6fae6b5",
+  "text": "Quiero pedir cita con el médico.",
+  "voice": "lucia"
+ },
+ "hl-pedir-cita.m": {
+  "hash": "b41f0184cfb07ec1",
+  "text": "Quiero pedir cita con el médico.",
+  "voice": "javier"
+ },
+ "hl-que-le-pasa.f": {
+  "hash": "257c8b4b57a29e99",
+  "text": "¿Qué le pasa?",
+  "voice": "marta"
+ },
+ "hl-que-le-pasa.m": {
+  "hash": "eb1212f7ada4eff6",
+  "text": "¿Qué le pasa?",
+  "voice": "dani"
+ },
+ "hl-resfriada.f": {
+  "hash": "7eed4070de7fdb17",
+  "text": "Estoy resfriada.",
+  "voice": "carmen"
+ },
+ "hl-resfriada.m": {
+  "hash": "47385a0b62fcfa5c",
+  "text": "Estoy resfriada.",
+  "voice": "javier"
+ },
+ "hl-respire.f": {
+  "hash": "752d9d0b94b56b1c",
+  "text": "Respire hondo.",
+  "voice": "carmen"
+ },
+ "hl-respire.m": {
+  "hash": "b75fd24f01d0dbc7",
+  "text": "Respire hondo.",
+  "voice": "dani"
+ },
+ "hl-sin-receta.f": {
+  "hash": "f4fc08642fdb4164",
+  "text": "Esto se vende sin receta.",
+  "voice": "carmen"
+ },
+ "hl-sin-receta.m": {
+  "hash": "66693d8f3d6c1bde",
+  "text": "Esto se vende sin receta.",
+  "voice": "javier"
+ },
+ "hl-tarjeta-sanitaria.f": {
+  "hash": "90a09964508ecf50",
+  "text": "¿Me das la tarjeta sanitaria?",
+  "voice": "lucia"
+ },
+ "hl-tarjeta-sanitaria.m": {
+  "hash": "25b363e16885ab62",
+  "text": "¿Me das la tarjeta sanitaria?",
+  "voice": "javier"
+ },
+ "hl-tengo-cita.f": {
+  "hash": "800137197a1aa77e",
+  "text": "Tengo cita a las diez.",
+  "voice": "carmen"
+ },
+ "hl-tengo-cita.m": {
+  "hash": "41e87c7698bcafa6",
+  "text": "Tengo cita a las diez.",
+  "voice": "dani"
+ },
+ "hl-tiritas.f": {
+  "hash": "9effdb43cecdace3",
+  "text": "¿Tienes tiritas?",
+  "voice": "lucia"
+ },
+ "hl-tiritas.m": {
+  "hash": "9a4f4a08a8eb0924",
+  "text": "¿Tienes tiritas?",
+  "voice": "dani"
+ },
+ "hl-tos.f": {
+  "hash": "0ce3a5b0014eb83c",
+  "text": "Tengo tos.",
+  "voice": "marta"
+ },
+ "hl-tos.m": {
+  "hash": "f5e34a75c7c800d8",
+  "text": "Tengo tos.",
+  "voice": "javier"
+ },
+ "hl-urgencias.f": {
+  "hash": "0e4c2358186d9115",
+  "text": "¿Dónde está urgencias?",
+  "voice": "carmen"
+ },
+ "hl-urgencias.m": {
+  "hash": "1aa62f65c2458736",
+  "text": "¿Dónde está urgencias?",
+  "voice": "dani"
+ },
+ "hl-vomitado.f": {
+  "hash": "a941629435c02d38",
+  "text": "He vomitado dos veces.",
+  "voice": "marta"
+ },
+ "hl-vomitado.m": {
+  "hash": "ce7d1630dfff59c9",
+  "text": "He vomitado dos veces.",
+  "voice": "dani"
+ },
+ "hl-ya-te-llamaran.f": {
+  "hash": "34d29658b77956d0",
+  "text": "Espera aquí, ya te llamarán.",
+  "voice": "lucia"
+ },
+ "hl-ya-te-llamaran.m": {
+  "hash": "695f038d3ee4ded9",
+  "text": "Espera aquí, ya te llamarán.",
+  "voice": "dani"
+ },
  "in-atiende-barra.f": {
   "hash": "f6b830e06f72d808",
   "text": "Atiende la barra un momento.",
@@ -1778,6 +2088,286 @@
   "hash": "50fea16de31cff4a",
   "text": "A ver... dos cafés con leche, uno de ellos descafeinado, y un zumo de naranja.",
   "voice": "javier"
+ },
+ "sh-a-que-hora.f": {
+  "hash": "222cb05820726d86",
+  "text": "¿A qué hora cerráis?",
+  "voice": "carmen"
+ },
+ "sh-a-que-hora.m": {
+  "hash": "107b4cc0075b8ddd",
+  "text": "¿A qué hora cerráis?",
+  "voice": "dani"
+ },
+ "sh-bolsa.f": {
+  "hash": "3143363945c33aa3",
+  "text": "¿Quieres bolsa?",
+  "voice": "carmen"
+ },
+ "sh-bolsa.m": {
+  "hash": "a556e6600a26835b",
+  "text": "¿Quieres bolsa?",
+  "voice": "dani"
+ },
+ "sh-cambiar.f": {
+  "hash": "951b8fcb211cd63a",
+  "text": "¿Lo puedo cambiar por otra talla?",
+  "voice": "lucia"
+ },
+ "sh-cambiar.m": {
+  "hash": "09792efe4f396edc",
+  "text": "¿Lo puedo cambiar por otra talla?",
+  "voice": "dani"
+ },
+ "sh-cola.f": {
+  "hash": "830412be35a8960b",
+  "text": "¿Estás en la cola?",
+  "voice": "lucia"
+ },
+ "sh-cola.m": {
+  "hash": "5619217b6c271212",
+  "text": "¿Estás en la cola?",
+  "voice": "dani"
+ },
+ "sh-cuanto-cuesta.f": {
+  "hash": "432fd04f61b41834",
+  "text": "¿Cuánto cuesta el kilo?",
+  "voice": "carmen"
+ },
+ "sh-cuanto-cuesta.m": {
+  "hash": "321cbf0d581afb5f",
+  "text": "¿Cuánto cuesta el kilo?",
+  "voice": "javier"
+ },
+ "sh-cuarto.f": {
+  "hash": "352ffe5f1fddb2fa",
+  "text": "Un cuarto de jamón.",
+  "voice": "carmen"
+ },
+ "sh-cuarto.m": {
+  "hash": "69fd8cd48fee1c10",
+  "text": "Un cuarto de jamón.",
+  "voice": "dani"
+ },
+ "sh-devolver.f": {
+  "hash": "222249fd6eaa26f8",
+  "text": "Quiero devolver esto.",
+  "voice": "marta"
+ },
+ "sh-devolver.m": {
+  "hash": "9cce8e41cbfc070e",
+  "text": "Quiero devolver esto.",
+  "voice": "javier"
+ },
+ "sh-domingo.f": {
+  "hash": "91620b4baf5c29d7",
+  "text": "¿Abrís el domingo?",
+  "voice": "lucia"
+ },
+ "sh-domingo.m": {
+  "hash": "41e1e02fd608bfdd",
+  "text": "¿Abrís el domingo?",
+  "voice": "javier"
+ },
+ "sh-donde-esta.f": {
+  "hash": "5509f6103e1309d2",
+  "text": "¿Dónde está la leche?",
+  "voice": "lucia"
+ },
+ "sh-donde-esta.m": {
+  "hash": "7085b33d876a8396",
+  "text": "¿Dónde está la leche?",
+  "voice": "javier"
+ },
+ "sh-la-mia.f": {
+  "hash": "1b6b448995fd8c85",
+  "text": "No, gracias, traigo la mía.",
+  "voice": "carmen"
+ },
+ "sh-la-mia.m": {
+  "hash": "261b10d3e5f6c724",
+  "text": "No, gracias, traigo la mía.",
+  "voice": "dani"
+ },
+ "sh-lonchas.f": {
+  "hash": "1ba1da97731ef2ee",
+  "text": "En lonchas finas, por favor.",
+  "voice": "lucia"
+ },
+ "sh-lonchas.m": {
+  "hash": "7c464570bbb5b8bc",
+  "text": "En lonchas finas, por favor.",
+  "voice": "dani"
+ },
+ "sh-maduros.f": {
+  "hash": "864ddd766c8995eb",
+  "text": "¿Están maduros?",
+  "voice": "marta"
+ },
+ "sh-maduros.m": {
+  "hash": "4c7896f25774f7fc",
+  "text": "¿Están maduros?",
+  "voice": "dani"
+ },
+ "sh-me-lo-llevo.f": {
+  "hash": "d9fbfb7918418b37",
+  "text": "Me lo llevo.",
+  "voice": "carmen"
+ },
+ "sh-me-lo-llevo.m": {
+  "hash": "6734c01edb10a8bf",
+  "text": "Me lo llevo.",
+  "voice": "dani"
+ },
+ "sh-me-queda.f": {
+  "hash": "5051804ea70c5e15",
+  "text": "Me queda pequeño.",
+  "voice": "lucia"
+ },
+ "sh-me-queda.m": {
+  "hash": "e4ec517b64b89aaf",
+  "text": "Me queda pequeño.",
+  "voice": "javier"
+ },
+ "sh-medio-kilo.f": {
+  "hash": "8e67a36466aa8ffe",
+  "text": "Medio kilo de tomates, por favor.",
+  "voice": "lucia"
+ },
+ "sh-medio-kilo.m": {
+  "hash": "7b7e7ab16a86878a",
+  "text": "Medio kilo de tomates, por favor.",
+  "voice": "dani"
+ },
+ "sh-mirando.f": {
+  "hash": "28cedf6577ce1a3d",
+  "text": "Solo estoy mirando, gracias.",
+  "voice": "lucia"
+ },
+ "sh-mirando.m": {
+  "hash": "194afc91942a1974",
+  "text": "Solo estoy mirando, gracias.",
+  "voice": "javier"
+ },
+ "sh-nada-mas.f": {
+  "hash": "1d54fa4c5e8ca769",
+  "text": "Nada más, gracias.",
+  "voice": "marta"
+ },
+ "sh-nada-mas.m": {
+  "hash": "e92e52693f9a09f6",
+  "text": "Nada más, gracias.",
+  "voice": "dani"
+ },
+ "sh-necesitas-ticket.f": {
+  "hash": "6b05c5eafbaa349f",
+  "text": "Para cambiarlo necesitas el ticket.",
+  "voice": "marta"
+ },
+ "sh-necesitas-ticket.m": {
+  "hash": "fbea5092d60365f0",
+  "text": "Para cambiarlo necesitas el ticket.",
+  "voice": "javier"
+ },
+ "sh-oferta.f": {
+  "hash": "1a69525644554c51",
+  "text": "Oferta: dos por uno",
+  "voice": "marta"
+ },
+ "sh-oferta.m": {
+  "hash": "a731ca5205a5a295",
+  "text": "Oferta: dos por uno",
+  "voice": "dani"
+ },
+ "sh-otra-talla.f": {
+  "hash": "dc95c2bcb6619397",
+  "text": "¿Tienes esto en otra talla?",
+  "voice": "carmen"
+ },
+ "sh-otra-talla.m": {
+  "hash": "7e4197a2a24fe44d",
+  "text": "¿Tienes esto en otra talla?",
+  "voice": "javier"
+ },
+ "sh-otro-color.f": {
+  "hash": "70f6286bd52a1b54",
+  "text": "¿Lo tienes en otro color?",
+  "voice": "marta"
+ },
+ "sh-otro-color.m": {
+  "hash": "885078178d24d54a",
+  "text": "¿Lo tienes en otro color?",
+  "voice": "dani"
+ },
+ "sh-poco-mas.f": {
+  "hash": "dd390ce058a5c71f",
+  "text": "Es un poco más, ¿te lo dejo?",
+  "voice": "marta"
+ },
+ "sh-poco-mas.m": {
+  "hash": "ed19e9524e5f7a8a",
+  "text": "Es un poco más, ¿te lo dejo?",
+  "voice": "dani"
+ },
+ "sh-probadores.f": {
+  "hash": "1158b7ffe38bad30",
+  "text": "¿Dónde están los probadores?",
+  "voice": "carmen"
+ },
+ "sh-probadores.m": {
+  "hash": "5521117260ca74c2",
+  "text": "¿Dónde están los probadores?",
+  "voice": "javier"
+ },
+ "sh-que-talla.f": {
+  "hash": "ba38c1363db2507f",
+  "text": "¿Qué talla usas?",
+  "voice": "marta"
+ },
+ "sh-que-talla.m": {
+  "hash": "d0601c87716543ea",
+  "text": "¿Qué talla usas?",
+  "voice": "dani"
+ },
+ "sh-rebajas.f": {
+  "hash": "3cb67b54b20ebdd6",
+  "text": "Rebajas",
+  "voice": "marta"
+ },
+ "sh-rebajas.m": {
+  "hash": "8a537649ad62625a",
+  "text": "Rebajas",
+  "voice": "javier"
+ },
+ "sh-regalo.f": {
+  "hash": "c5498d4cf36728a4",
+  "text": "¿Es para regalo?",
+  "voice": "marta"
+ },
+ "sh-regalo.m": {
+  "hash": "1bdd903c95c1a898",
+  "text": "¿Es para regalo?",
+  "voice": "dani"
+ },
+ "sh-te-ayudo.f": {
+  "hash": "d6c71cdb5935e952",
+  "text": "¿Te ayudo en algo?",
+  "voice": "lucia"
+ },
+ "sh-te-ayudo.m": {
+  "hash": "692a6145f50e0d92",
+  "text": "¿Te ayudo en algo?",
+  "voice": "dani"
+ },
+ "sh-ultimo.f": {
+  "hash": "a31a10447e74a93a",
+  "text": "¿Quién es el último?",
+  "voice": "marta"
+ },
+ "sh-ultimo.m": {
+  "hash": "eb07fc9e4df82ecf",
+  "text": "¿Quién es el último?",
+  "voice": "dani"
  },
  "sv-algo-mas.f": {
   "hash": "c5057bfa7f1f80f6",
