@@ -295,7 +295,6 @@ export function Study({ skill, packId }: Props) {
             setTapped(t);
           }}
         />
-        <TapHint />
       </>
     ) : (
       <Spanish es={item.es} />
@@ -347,6 +346,7 @@ export function Study({ skill, packId }: Props) {
           <div class="prompt">
             {spanishLine()}
             <SpeakInline item={item} gender={gender} onSwitch={switchVoice} />
+            {canTap && <TapHint />}
           </div>
         )}
 
@@ -354,6 +354,7 @@ export function Study({ skill, packId }: Props) {
           <div class="prompt">
             {spanishLine()}
             <SpeakInline item={item} gender={gender} onSwitch={switchVoice} />
+            {canTap && <TapHint />}
             {!revealed && <p class="ask">What does it mean?</p>}
           </div>
         )}
@@ -397,6 +398,7 @@ export function Study({ skill, packId }: Props) {
               <div>
                 {spanishLine()}
                 {variant !== 'listen' && <SpeakInline item={item} gender={gender} onSwitch={switchVoice} />}
+                {canTap && <TapHint />}
               </div>
             )}
             {variant === 'ca' && (

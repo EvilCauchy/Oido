@@ -197,7 +197,11 @@ export type TableTense = 'presente' | 'imperativo' | 'perfecto' | 'ir-a';
 export const TABLE_TENSES: { id: TableTense; name: string; about: string }[] = [
   { id: 'presente', name: 'Present', about: 'What happens now or usually.' },
   { id: 'imperativo', name: 'Imperative', about: 'Telling someone to do something.' },
-  { id: 'perfecto', name: 'Present perfect', about: 'What has happened (today, this week, ever). haber + past participle.' },
+  {
+    id: 'perfecto',
+    name: 'Present perfect',
+    about: 'What has happened (today, this week, ever). haber + past participle.',
+  },
   { id: 'ir-a', name: 'Going to', about: 'What is going to happen. ir a + infinitive.' },
 ];
 
