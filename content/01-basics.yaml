@@ -14,6 +14,7 @@ id: basics
 title: Survival phrases
 description: Buy time, ask again, stay polite.
 order: 1
+icon: chat
 items:
   - id: sv-repite
     es: "Perdona, ¿me lo {repites}?"

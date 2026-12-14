@@ -214,6 +214,8 @@ export function Study({ skill, packId }: Props) {
   });
 
   const total = queue.length;
+  // The self-check explanation shows until she has graded this many cards.
+  const showHowTo = useMemo(() => events.value.filter((e) => e.kind === 'review').length < 40, [pos]);
   const title = packId ? packById(packId)?.title : undefined;
 
   if (!entry || !item || !variant) {
@@ -343,6 +345,7 @@ export function Study({ skill, packId }: Props) {
           <div class="prompt">
             <Spanish es={item.es} gap />
             <p class="ask">{item.en}</p>
+            {!revealed && <p class="ask">Which word goes in the gap?</p>}
           </div>
         )}
 
@@ -353,6 +356,14 @@ export function Study({ skill, packId }: Props) {
             </p>
             {!revealed && <p class="ask">This one's Catalan. What does it mean?</p>}
           </div>
+        )}
+
+        {/* How self-checking works, for her first few dozen cards */}
+        {!revealed && variant !== 'intro' && showHowTo && (
+          <p class="how-to">
+            No typing needed: answer in your head (or out loud), then tap <b>Show answer</b> and choose how well you knew
+            it.
+          </p>
         )}
 
         {/* Answer */}

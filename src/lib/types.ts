@@ -23,6 +23,8 @@ export interface Pack {
   title: string;
   description: string;
   order: number;
+  /** Name of the pack's picture in PackIcon (src/components/PackIcon.tsx). */
+  icon: string;
   items: string[];
 }
 

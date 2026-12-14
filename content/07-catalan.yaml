@@ -6,6 +6,7 @@ id: catalan
 title: Catalan you'll see
 description: Signs, menus and greetings in Barcelona. Reading only.
 order: 7
+icon: sign
 items:
   # Signs
   - { id: ca-obert, ca: "Obert", es: "Abierto", en: "Open", speaker: sign, priority: 1 }

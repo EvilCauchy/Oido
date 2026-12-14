@@ -2,6 +2,7 @@ id: cafe-bar
 title: Café and bar orders
 description: Coffee, drinks and something to nibble, the way people really order.
 order: 2
+icon: coffee
 items:
   # What you say
   - id: cb-que-te-pongo

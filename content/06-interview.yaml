@@ -2,6 +2,7 @@ id: interview
 title: Job hunting
 description: Dropping off a CV, interview questions, trial shifts and contracts.
 order: 6
+icon: briefcase
 items:
   # Walking in
   - id: jb-buscais

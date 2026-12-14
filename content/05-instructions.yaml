@@ -2,6 +2,7 @@ id: instructions
 title: Manager and kitchen
 description: Instructions, kitchen calls and shift talk. Mostly commands.
 order: 5
+icon: chef
 items:
   # Tasks
   - id: in-limpia-mesa

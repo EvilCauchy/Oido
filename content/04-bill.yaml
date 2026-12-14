@@ -2,6 +2,7 @@ id: bill
 title: Bill and payment
 description: Asking for the bill, splitting it, prices, cards and change.
 order: 4
+icon: card
 items:
   - id: bl-cuenta
     es: "¿Me traes la {cuenta}, por favor?"

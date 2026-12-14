@@ -640,6 +640,16 @@ p {
   font-size: 15px;
 }
 
+.how-to {
+  margin-top: 18px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--line-soft);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 .answer {
   margin-top: 28px;
   padding-top: 20px;
@@ -1365,4 +1375,24 @@ textarea.input {
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   background: var(--paper);
+}
+
+/* ---------- Pack pictures ---------- */
+
+.pack-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--terra-soft);
+  color: var(--terra);
+  align-self: flex-start;
+}
+
+.pack-icon {
+  width: 28px;
+  height: 28px;
 }

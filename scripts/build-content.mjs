@@ -54,7 +54,7 @@ for (const file of files) {
     continue;
   }
 
-  const { id, title, description = '', order = 99, items: list } = doc;
+  const { id, title, description = '', order = 99, icon = 'pack', items: list } = doc;
   if (!id || !ID_RE.test(id)) err(file, `pack needs an "id" in lowercase-with-dashes (got "${id}")`);
   if (!title) err(file, 'pack needs a "title"');
   if (!Array.isArray(list) || list.length === 0) {
@@ -97,7 +97,7 @@ for (const file of files) {
     };
     ids.push(raw.id);
   });
-  packs.push({ id, title, description, order, items: ids });
+  packs.push({ id, title, description, order, icon: String(icon), items: ids });
 }
 
 if (!comanda) err('content/', 'no file contains "comanda:" (the order-pad drill)');

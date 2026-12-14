@@ -2,6 +2,7 @@ id: table
 title: Table service
 description: Seating, taking orders, the set menu, allergies, problems.
 order: 3
+icon: plate
 items:
   # Arriving
   - id: ts-cuantos

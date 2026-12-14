@@ -9,6 +9,7 @@ import type { CardRec, Item } from '../lib/types';
 import { PackBar, PackLegend } from '../components/Progress';
 import { Back, Speaker } from '../components/icons';
 import { unsortedIds } from './Sort';
+import { PackIcon } from '../components/PackIcon';
 
 export function PackList() {
   const inactive = settings.value.inactivePacks;
@@ -25,6 +26,9 @@ export function PackList() {
           return (
             <li>
               <a class="list-row" href={`#/packs/${pk.id}`}>
+                <span class="pack-badge">
+                  <PackIcon name={pk.icon} />
+                </span>
                 <span class="grow">
                   <span style={{ fontWeight: 650 }}>{pk.title}</span>
                   {off && <span class="status" style={{ marginLeft: '8px' }}>Off</span>}
@@ -127,7 +131,12 @@ export function PackDetail({ packId }: { packId: string }) {
         <Back width={18} height={18} />
         Packs
       </button>
-      <h1 style={{ marginTop: '8px' }}>{pack.title}</h1>
+      <h1 style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <span class="pack-badge">
+          <PackIcon name={pack.icon} />
+        </span>
+        {pack.title}
+      </h1>
       <p class="muted" style={{ marginTop: '6px' }}>
         {pack.description}
       </p>
