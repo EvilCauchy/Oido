@@ -161,7 +161,7 @@ lemmas:
   bollería: { pos: noun, g: f, en: "pastries (croissants, buns)" }
   bolsa: { pos: noun, g: f, en: "bag" }
   bote: { pos: noun, g: m, en: "tip jar" }
-  bravas: { pos: noun, g: f, en: "patatas bravas: fried potatoes with a spicy sauce" }
+  bravas: { pos: noun, g: f, art: las, en: "patatas bravas: fried potatoes with a spicy sauce", note: "Always plural: las bravas." }
   cabeza: { pos: noun, g: f, en: "head" }
   cacahuete: { pos: noun, g: m, en: "peanut" }
   café: { pos: noun, g: m, en: "coffee" }
@@ -312,7 +312,7 @@ lemmas:
   trabajo: { pos: noun, g: m, en: "work, job" }
   turno: { pos: noun, g: m, en: "shift" }
   uniforme: { pos: noun, g: m, en: "uniform" }
-  urgencias: { pos: noun, g: f, en: "emergency department (A&E)" }
+  urgencias: { pos: noun, g: f, art: las, en: "emergency department (A&E)", note: "Always plural: las urgencias." }
   vaso: { pos: noun, g: m, en: "glass (without a stem)" }
   verano: { pos: noun, g: m, en: "summer", note: "tinto de verano = red wine with lemon soda" }
   vermut: { pos: noun, g: m, en: "vermouth" }
