@@ -104,18 +104,18 @@ const POS_LABEL: Record<Pos, string> = {
   name: 'name',
 };
 
-/** Official tense names, as she will hear them in lessons. */
+/** Tense names in English grammar terms (Jorge's choice, 14 Dec). */
 export const TENSE_NAME: Record<Tense, string> = {
-  presente: 'Presente',
-  imperativo: 'Imperativo',
-  perfecto: 'Pretérito perfecto',
-  indefinido: 'Pretérito indefinido',
-  imperfecto: 'Pretérito imperfecto',
-  futuro: 'Futuro',
-  subjuntivo: 'Presente de subjuntivo',
-  infinitivo: 'Infinitivo',
-  gerundio: 'Gerundio',
-  participio: 'Participio',
+  presente: 'Present',
+  imperativo: 'Imperative',
+  perfecto: 'Present perfect',
+  indefinido: 'Preterite (simple past)',
+  imperfecto: 'Imperfect',
+  futuro: 'Future',
+  subjuntivo: 'Present subjunctive',
+  infinitivo: 'Infinitive',
+  gerundio: 'Gerund (-ing form)',
+  participio: 'Past participle',
 };
 
 export const PERSON_LABEL: Record<Person, string> = {
@@ -169,7 +169,7 @@ export function describe(l: Lookup): WordView {
     if (lemma?.irr) chips.push({ text: 'irregular', cls: 'irr' });
     else if (lemma?.stem) chips.push({ text: `stem change ${lemma.stem}`, cls: 'stem' });
     const t = form.tense;
-    if (t === 'infinitivo') lines.push('Infinitivo: the base form of the verb');
+    if (t === 'infinitivo') lines.push('Infinitive: the base form of the verb');
     else if (t) {
       const who = form.person ? `, ${PERSON_LABEL[form.person]}` : '';
       lines.push(`From ${base}: ${TENSE_NAME[t]}${who}`);
@@ -195,10 +195,10 @@ export type TableTense = 'presente' | 'imperativo' | 'perfecto' | 'ir-a';
 
 /** Tenses on the verb screen, in order. The two other past tenses are in the data for later. */
 export const TABLE_TENSES: { id: TableTense; name: string; about: string }[] = [
-  { id: 'presente', name: 'Presente', about: 'What happens now or usually.' },
-  { id: 'imperativo', name: 'Imperativo', about: 'Telling someone to do something.' },
-  { id: 'perfecto', name: 'Pretérito perfecto', about: 'What has happened (today, this week, ever).' },
-  { id: 'ir-a', name: 'Ir a + infinitivo', about: 'What is going to happen.' },
+  { id: 'presente', name: 'Present', about: 'What happens now or usually.' },
+  { id: 'imperativo', name: 'Imperative', about: 'Telling someone to do something.' },
+  { id: 'perfecto', name: 'Present perfect', about: 'What has happened (today, this week, ever). haber + past participle.' },
+  { id: 'ir-a', name: 'Going to', about: 'What is going to happen. ir a + infinitive.' },
 ];
 
 const SIX: Person[] = ['yo', 'tú', 'él', 'nosotros', 'vosotros', 'ellos'];

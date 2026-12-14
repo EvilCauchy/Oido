@@ -53,7 +53,7 @@ describe('word help', () => {
     const v = describeWord(lookup('cb-ponme-cana', 'Ponme')!);
     expect(v.parts).toBe('pon + me');
     expect(v.chips[1]).toEqual({ text: 'irregular', cls: 'irr' });
-    expect(v.lines).toContain('From poner: Imperativo, tú');
+    expect(v.lines).toContain('From poner: Imperative, tú');
     expect(v.verb).toEqual({ base: 'poner', tense: 'imperativo', person: 'tú' });
   });
 
