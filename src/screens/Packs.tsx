@@ -10,12 +10,14 @@ import { PackBar, PackLegend } from '../components/Progress';
 import { Back, Speaker } from '../components/icons';
 import { unsortedIds } from './Sort';
 import { PackIcon } from '../components/PackIcon';
+import { PacksSwitch } from './Verbs';
 
 export function PackList() {
   return (
     <main class="page">
       <h1>Packs</h1>
-      <p class="muted" style={{ marginTop: '6px' }}>
+      <PacksSwitch on="packs" />
+      <p class="muted" style={{ marginTop: '12px' }}>
         Your daily practice mixes in every pack that's switched on.
       </p>
       <PackRows list={packs.filter((pk) => !pk.optional)} />

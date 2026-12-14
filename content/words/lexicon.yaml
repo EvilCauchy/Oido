@@ -1,0 +1,751 @@
+# Word help for Read cards: after "Show answer", she can tap a word in the
+# Spanish line and see what it means here. Meanings are short and plain, and
+# give the sense the word has in our cards.
+#
+# lemmas: one entry per base word (the dictionary form).
+#   pos:  noun, verb, adj, adv, pron, art, prep, conj, num, interj, name
+#   g:    m or f (masculine or feminine noun)
+#   en:   the meaning
+#   irr:  true for an irregular verb
+#   stem: for a verb where only the stem changes, e.g. "e → ie"
+#   note: one short extra line (optional)
+#   art:  the article, when it is not the usual one (el agua)
+#
+# forms: words in the cards that are not a base word, written in lowercase.
+#   of:     the base word
+#   tense:  presente, imperativo, perfecto, indefinido, imperfecto, futuro,
+#           subjuntivo, infinitivo, gerundio, participio
+#   person: yo, tú, él (shown as él / ella / usted), nosotros, vosotros,
+#           ellos (shown as ellos / ellas / ustedes), usted, ustedes
+#   parts:  for a word with pronouns joined on, e.g. "pon + me"
+#   g, n:   f or m, and pl, for adjectives and articles
+#   en:     the meaning of this form (optional)
+#
+# cards: changes for one card only, when a word means something else there.
+#   "mañana#2" means the second "mañana" in that card's line.
+#
+# A word with no entry still shows, with a note to ask about it.
+# Verb tables come from verbs.yaml (made by scripts/words/make_verbs.py).
+
+lemmas:
+  # Articles, pronouns and small words
+  el: { pos: art, en: "the (before a masculine word)" }
+  la: { pos: art, en: "the (before a feminine word)" }
+  los: { pos: art, en: "the (masculine, more than one)" }
+  las: { pos: art, en: "the (feminine, more than one)" }
+  un: { pos: art, en: "a, an (before a masculine word)" }
+  una: { pos: art, en: "a, an (before a feminine word)" }
+  unos: { pos: art, en: "some; about (with a number)" }
+  al: { pos: prep, en: "to the, at the", note: "a + el = al" }
+  del: { pos: prep, en: "of the, from the", note: "de + el = del" }
+  a: { pos: prep, en: "to, at" }
+  de: { pos: prep, en: "of, from" }
+  en: { pos: prep, en: "in, on, at" }
+  con: { pos: prep, en: "with" }
+  sin: { pos: prep, en: "without" }
+  para: { pos: prep, en: "for; to, in order to" }
+  por: { pos: prep, en: "for, by, through", note: "por favor = please" }
+  desde: { pos: prep, en: "since, from" }
+  hasta: { pos: prep, en: "until" }
+  entre: { pos: prep, en: "between, among" }
+  sobre: { pos: prep, en: "about" }
+  y: { pos: conj, en: "and" }
+  o: { pos: conj, en: "or" }
+  que: { pos: conj, en: "that" }
+  cuando: { pos: conj, en: "when" }
+  mientras: { pos: adv, en: "in the meantime" }
+  me: { pos: pron, en: "me, to me, for me" }
+  te: { pos: pron, en: "you, to you, for you (tú)" }
+  le: { pos: pron, en: "him, her, you (usted); to him, to her, to you" }
+  lo: { pos: pron, en: "it, him" }
+  nos: { pos: pron, en: "us, to us, for us" }
+  os: { pos: pron, en: "you, to you, for you (vosotros: more than one person)" }
+  se: { pos: pron, en: "a small word that goes with some verbs" }
+  yo: { pos: pron, en: "I" }
+  tú: { pos: pron, en: "you (one person, informal)" }
+  ti: { pos: pron, en: "you (after para, sobre, a…)" }
+  mí: { pos: pron, en: "me (after para, a…)", note: "para mí = for me" }
+  mi: { pos: adj, en: "my" }
+  tu: { pos: adj, en: "your (tú)" }
+  mío: { pos: pron, en: "mine" }
+  suyo: { pos: pron, en: "his, hers, theirs, yours" }
+  nuestro: { pos: pron, en: "our, ours" }
+  esto: { pos: pron, en: "this (thing)" }
+  eso: { pos: pron, en: "that (thing)" }
+  este: { pos: adj, en: "this" }
+  algo: { pos: pron, en: "something, anything" }
+  nada: { pos: pron, en: "nothing, anything" }
+  todo: { pos: pron, en: "everything, all" }
+  uno: { pos: pron, en: "one" }
+  qué: { pos: pron, en: "what? which?" }
+  quién: { pos: pron, en: "who?" }
+  cuál: { pos: pron, en: "which? what?" }
+  cuánto: { pos: adj, en: "how much?" }
+  cómo: { pos: adv, en: "how?" }
+  cuándo: { pos: adv, en: "when?" }
+  dónde: { pos: adv, en: "where?" }
+  alguno: { pos: adj, en: "any, some" }
+  otro: { pos: adj, en: "another, other" }
+  cada: { pos: adj, en: "each, every" }
+  mismo: { pos: adj, en: "same" }
+  mucho: { pos: adv, en: "a lot, much" }
+  poco: { pos: adv, en: "a little, not much" }
+  más: { pos: adv, en: "more" }
+  muy: { pos: adv, en: "very" }
+  "no": { pos: adv, en: "no, not" }
+  ya: { pos: adv, en: "already, now" }
+  aquí: { pos: adv, en: "here" }
+  ahora: { pos: adv, en: "now" }
+  hoy: { pos: adv, en: "today" }
+  mañana: { pos: adv, en: "tomorrow", note: "la mañana = the morning" }
+  luego: { pos: adv, en: "later, then" }
+  antes: { pos: adv, en: "before" }
+  después: { pos: adv, en: "after", note: "después de comer = after eating" }
+  enseguida: { pos: adv, en: "right away" }
+  todavía: { pos: adv, en: "still" }
+  dentro: { pos: adv, en: "inside" }
+  detrás: { pos: adv, en: "behind" }
+  aparte: { pos: adv, en: "on the side, separately" }
+  despacio: { pos: adv, en: "slowly" }
+  rápido: { pos: adv, en: "fast, quickly" }
+  hondo: { pos: adv, en: "deep, deeply" }
+  bien: { pos: adv, en: "well, fine, OK" }
+  solo: { pos: adv, en: "only, just" }
+
+  # Greetings and short replies
+  hola: { pos: interj, en: "hello" }
+  gracias: { pos: interj, en: "thank you" }
+  vale: { pos: interj, en: "OK" }
+  claro: { pos: interj, en: "of course, sure" }
+  porfa: { pos: interj, en: "please (casual)", note: "Short for por favor." }
+
+  # Numbers
+  dos: { pos: num, en: "two" }
+  tres: { pos: num, en: "three" }
+  cuatro: { pos: num, en: "four" }
+  cinco: { pos: num, en: "five" }
+  seis: { pos: num, en: "six" }
+  siete: { pos: num, en: "seven" }
+  ocho: { pos: num, en: "eight" }
+  diez: { pos: num, en: "ten" }
+  doce: { pos: num, en: "twelve" }
+  quince: { pos: num, en: "fifteen" }
+  veinte: { pos: num, en: "twenty" }
+  veintitrés: { pos: num, en: "twenty-three" }
+  treinta: { pos: num, en: "thirty" }
+  cuarenta: { pos: num, en: "forty" }
+  cincuenta: { pos: num, en: "fifty" }
+  sesenta: { pos: num, en: "sixty" }
+  ochenta: { pos: num, en: "eighty" }
+  noventa: { pos: num, en: "ninety" }
+  x: { pos: prep, en: "for (2 x 1 = dos por uno: two for the price of one)" }
+
+  # Names
+  barcelona: { pos: name, en: "Barcelona" }
+  japón: { pos: name, en: "Japan" }
+
+  # Nouns
+  agua: { pos: noun, g: f, art: el, en: "water", note: "Feminine, but it takes el and un: el agua, un agua." }
+  alérgeno: { pos: noun, g: m, en: "allergen" }
+  alergia: { pos: noun, g: f, en: "allergy", note: "tener alergia a = to be allergic to" }
+  americano: { pos: noun, g: m, en: "americano (espresso with hot water)" }
+  antibiótico: { pos: noun, g: m, en: "antibiotic" }
+  apellido: { pos: noun, g: m, en: "surname, last name" }
+  avena: { pos: noun, g: f, en: "oats", note: "leche de avena = oat milk" }
+  baja: { pos: noun, g: f, en: "sick leave", note: "estar de baja = to be on sick leave" }
+  bandeja: { pos: noun, g: f, en: "tray" }
+  barra: { pos: noun, g: f, en: "bar counter" }
+  barril: { pos: noun, g: m, en: "keg" }
+  bebida: { pos: noun, g: f, en: "drink" }
+  bocadillo: { pos: noun, g: m, en: "sandwich in a baguette" }
+  bollería: { pos: noun, g: f, en: "pastries (croissants, buns)" }
+  bolsa: { pos: noun, g: f, en: "bag" }
+  bote: { pos: noun, g: m, en: "tip jar" }
+  bravas: { pos: noun, g: f, en: "patatas bravas: fried potatoes with a spicy sauce" }
+  cabeza: { pos: noun, g: f, en: "head" }
+  cacahuete: { pos: noun, g: m, en: "peanut" }
+  café: { pos: noun, g: m, en: "coffee" }
+  cafetera: { pos: noun, g: f, en: "coffee machine" }
+  caja: { pos: noun, g: f, en: "box; till (cash register)" }
+  camarero: { pos: noun, g: m, en: "waiter" }
+  cambio: { pos: noun, g: m, en: "change (money)" }
+  caña: { pos: noun, g: f, en: "small glass of draught beer" }
+  carajillo: { pos: noun, g: m, en: "espresso with a shot of brandy or rum" }
+  carne: { pos: noun, g: f, en: "meat" }
+  carta: { pos: noun, g: f, en: "menu (the list of dishes)" }
+  casa: { pos: noun, g: f, en: "house", note: "Invita la casa = it's on the house" }
+  cebolla: { pos: noun, g: f, en: "onion" }
+  chocolate: { pos: noun, g: m, en: "chocolate" }
+  cita: { pos: noun, g: f, en: "appointment" }
+  clara: { pos: noun, g: f, en: "beer mixed with lemon soda" }
+  cocina: { pos: noun, g: f, en: "kitchen" }
+  cola: { pos: noun, g: f, en: "queue" }
+  color: { pos: noun, g: m, en: "colour" }
+  compañero: { pos: noun, g: m, en: "colleague, workmate", note: "For a woman: compañera." }
+  contrato: { pos: noun, g: m, en: "contract" }
+  copa: { pos: noun, g: f, en: "wine glass; a glass of (wine)" }
+  cortado: { pos: noun, g: m, en: "espresso with a splash of milk" }
+  croqueta: { pos: noun, g: f, en: "croquette" }
+  cuadrante: { pos: noun, g: m, en: "shift rota (who works when)" }
+  cuarto: { pos: noun, g: m, en: "a quarter; a quarter kilo (250 g)" }
+  cucharilla: { pos: noun, g: f, en: "teaspoon" }
+  cuchillo: { pos: noun, g: m, en: "knife" }
+  cuenta: { pos: noun, g: f, en: "bill" }
+  cuidado: { pos: noun, g: m, en: "care", note: "¡Cuidado! = careful!" }
+  currículum: { pos: noun, g: m, en: "CV" }
+  delantal: { pos: noun, g: m, en: "apron" }
+  descafeinado: { pos: noun, g: m, en: "decaf coffee" }
+  descanso: { pos: noun, g: m, en: "break (rest)" }
+  día: { pos: noun, g: m, en: "day", note: "Masculine, even though it ends in -a." }
+  disponibilidad: { pos: noun, g: f, en: "availability" }
+  doble: { pos: noun, g: f, en: "large glass of draught beer", note: "Feminine because it means una caña doble." }
+  dolor: { pos: noun, g: m, en: "pain", note: "dolor de cabeza = headache" }
+  domingo: { pos: noun, g: m, en: "Sunday" }
+  efectivo: { pos: noun, g: m, en: "cash", note: "en efectivo = in cash" }
+  encargado: { pos: noun, g: m, en: "manager (the person in charge)", note: "For a woman: encargada." }
+  ensalada: { pos: noun, g: f, en: "salad" }
+  error: { pos: noun, g: m, en: "mistake" }
+  español: { pos: noun, g: m, en: "Spanish (the language)" }
+  estómago: { pos: noun, g: m, en: "stomach" }
+  euro: { pos: noun, g: m, en: "euro" }
+  experiencia: { pos: noun, g: f, en: "experience" }
+  factura: { pos: noun, g: f, en: "invoice (a bill with tax details)" }
+  farmacia: { pos: noun, g: f, en: "pharmacy" }
+  favor: { pos: noun, g: m, en: "favour", note: "por favor = please" }
+  fiebre: { pos: noun, g: f, en: "fever" }
+  fin: { pos: noun, g: m, en: "end", note: "fin de semana = weekend" }
+  fruto: { pos: noun, g: m, en: "fruit (of a plant)", note: "frutos secos = nuts" }
+  garganta: { pos: noun, g: f, en: "throat" }
+  gas: { pos: noun, g: m, en: "gas, fizz", note: "agua con gas = sparkling water" }
+  gente: { pos: noun, g: f, en: "people", note: "Singular in Spanish: la gente es…" }
+  gluten: { pos: noun, g: m, en: "gluten" }
+  guardia: { pos: noun, g: f, en: "duty", note: "farmacia de guardia = pharmacy open at night or on holidays" }
+  hielo: { pos: noun, g: m, en: "ice" }
+  hora: { pos: noun, g: f, en: "hour; time (of day)", note: "¿A qué hora…? = At what time…?" }
+  hostelería: { pos: noun, g: f, en: "hospitality (bars, restaurants, hotels)" }
+  huevo: { pos: noun, g: m, en: "egg" }
+  ibuprofeno: { pos: noun, g: m, en: "ibuprofen" }
+  idioma: { pos: noun, g: m, en: "language", note: "Masculine, even though it ends in -a." }
+  inglés: { pos: noun, g: m, en: "English (the language)" }
+  jamón: { pos: noun, g: m, en: "cured ham" }
+  japonés: { pos: noun, g: m, en: "Japanese (the language)" }
+  jornada: { pos: noun, g: f, en: "working day", note: "media jornada = part-time; jornada completa = full-time" }
+  justificante: { pos: noun, g: m, en: "note that proves where you were (e.g. at the doctor)" }
+  kilo: { pos: noun, g: m, en: "kilo" }
+  lactosa: { pos: noun, g: f, en: "lactose" }
+  lavavajillas: { pos: noun, g: m, en: "dishwasher", note: "Most people say el lavavajillas; la lavavajillas is also correct." }
+  leche: { pos: noun, g: f, en: "milk" }
+  loncha: { pos: noun, g: f, en: "slice (of ham or cheese)" }
+  lunes: { pos: noun, g: m, en: "Monday" }
+  manzanilla: { pos: noun, g: f, en: "chamomile tea" }
+  máquina: { pos: noun, g: f, en: "machine", note: "de máquina = made in the coffee machine" }
+  marisco: { pos: noun, g: m, en: "shellfish, seafood" }
+  medicamento: { pos: noun, g: m, en: "medicine" }
+  médico: { pos: noun, g: m, en: "doctor" }
+  menú: { pos: noun, g: m, en: "set menu", note: "menú del día = set lunch with starter, main, dessert and drink" }
+  mesa: { pos: noun, g: f, en: "table" }
+  minuto: { pos: noun, g: m, en: "minute" }
+  momento: { pos: noun, g: m, en: "moment" }
+  mostaza: { pos: noun, g: f, en: "mustard" }
+  móvil: { pos: noun, g: m, en: "mobile phone" }
+  napolitana: { pos: noun, g: f, en: "pastry filled with chocolate or cream" }
+  naranja: { pos: noun, g: f, en: "orange" }
+  nie: { pos: noun, g: m, en: "NIE: foreigner's ID number in Spain" }
+  noche: { pos: noun, g: f, en: "night" }
+  nombre: { pos: noun, g: m, en: "name" }
+  nota: { pos: noun, g: f, en: "note", note: "tomar nota = to take an order" }
+  número: { pos: noun, g: m, en: "number" }
+  oferta: { pos: noun, g: f, en: "special offer" }
+  ojo: { pos: noun, g: m, en: "eye", note: "¡Ojo! = careful! watch out!" }
+  pajita: { pos: noun, g: f, en: "drinking straw" }
+  pan: { pos: noun, g: m, en: "bread" }
+  pastilla: { pos: noun, g: f, en: "pill" }
+  personal: { pos: noun, g: m, en: "staff" }
+  persona: { pos: noun, g: f, en: "person" }
+  pescado: { pos: noun, g: m, en: "fish (as food)" }
+  pin: { pos: noun, g: m, en: "PIN (card number code)" }
+  pincho: { pos: noun, g: m, en: "small portion, often on bread; a slice of tortilla" }
+  pollo: { pos: noun, g: m, en: "chicken" }
+  postre: { pos: noun, g: m, en: "dessert" }
+  primero: { pos: noun, g: m, en: "first course, starter" }
+  prisa: { pos: noun, g: f, en: "hurry", note: "darse prisa = to hurry" }
+  probador: { pos: noun, g: m, en: "fitting room" }
+  problema: { pos: noun, g: m, en: "problem", note: "Masculine, even though it ends in -a." }
+  propina: { pos: noun, g: f, en: "tip (money for the staff)" }
+  prueba: { pos: noun, g: f, en: "test; trial shift" }
+  pulpo: { pos: noun, g: m, en: "octopus" }
+  punto: { pos: noun, g: m, en: "point", note: "al punto = medium (meat)" }
+  queso: { pos: noun, g: m, en: "cheese" }
+  ración: { pos: noun, g: f, en: "full portion (a plate to share)" }
+  rebaja: { pos: noun, g: f, en: "price cut", note: "las rebajas = the sales" }
+  receta: { pos: noun, g: f, en: "prescription; recipe" }
+  regalo: { pos: noun, g: m, en: "gift, present" }
+  reserva: { pos: noun, g: f, en: "booking, reservation" }
+  ronda: { pos: noun, g: f, en: "round (of drinks)" }
+  sábado: { pos: noun, g: m, en: "Saturday" }
+  sacarina: { pos: noun, g: f, en: "sweetener" }
+  sala: { pos: noun, g: f, en: "dining room; front of house" }
+  salsa: { pos: noun, g: f, en: "sauce" }
+  segundo: { pos: noun, g: m, en: "main course" }
+  seguridad: { pos: noun, g: f, en: "security", note: "Seguridad Social = Social Security" }
+  semana: { pos: noun, g: f, en: "week" }
+  servicio: { pos: noun, g: m, en: "service (charge)" }
+  servilleta: { pos: noun, g: f, en: "napkin" }
+  soja: { pos: noun, g: f, en: "soy" }
+  sueldo: { pos: noun, g: m, en: "pay, salary" }
+  suelo: { pos: noun, g: m, en: "floor" }
+  talla: { pos: noun, g: f, en: "size (of clothes)" }
+  tarde: { pos: noun, g: f, en: "afternoon, early evening" }
+  tarjeta: { pos: noun, g: f, en: "card" }
+  taza: { pos: noun, g: f, en: "cup" }
+  tenedor: { pos: noun, g: m, en: "fork" }
+  tercio: { pos: noun, g: m, en: "33 cl bottle of beer" }
+  terraza: { pos: noun, g: f, en: "outdoor tables, terrace" }
+  ticket: { pos: noun, g: m, en: "receipt" }
+  tiempo: { pos: noun, g: m, en: "time; weather" }
+  tinto: { pos: noun, g: m, en: "red wine" }
+  tirita: { pos: noun, g: f, en: "plaster, band-aid" }
+  tomate: { pos: noun, g: m, en: "tomato" }
+  tortilla: { pos: noun, g: f, en: "Spanish omelette (egg and potato)" }
+  tos: { pos: noun, g: f, en: "cough" }
+  tostada: { pos: noun, g: f, en: "toast" }
+  trabajo: { pos: noun, g: m, en: "work, job" }
+  turno: { pos: noun, g: m, en: "shift" }
+  uniforme: { pos: noun, g: m, en: "uniform" }
+  urgencias: { pos: noun, g: f, en: "emergency department (A&E)" }
+  vaso: { pos: noun, g: m, en: "glass (without a stem)" }
+  verano: { pos: noun, g: m, en: "summer", note: "tinto de verano = red wine with lemon soda" }
+  vermut: { pos: noun, g: m, en: "vermouth" }
+  vez: { pos: noun, g: f, en: "time (one time, two times)" }
+  viernes: { pos: noun, g: m, en: "Friday" }
+  vino: { pos: noun, g: m, en: "wine" }
+  zumo: { pos: noun, g: m, en: "juice" }
+
+  # Adjectives
+  alérgico: { pos: adj, en: "allergic" }
+  bueno: { pos: adj, en: "good" }
+  celíaco: { pos: adj, en: "coeliac (can't eat gluten)" }
+  completo: { pos: adj, en: "full, complete" }
+  corto: { pos: adj, en: "short; weak (coffee)", note: "corto de café = with less coffee" }
+  fino: { pos: adj, en: "thin" }
+  frío: { pos: adj, en: "cold" }
+  junto: { pos: adj, en: "together" }
+  libre: { pos: adj, en: "free (not taken)" }
+  maduro: { pos: adj, en: "ripe" }
+  mareado: { pos: adj, en: "dizzy, sick" }
+  medio: { pos: adj, en: "half" }
+  natural: { pos: adj, en: "natural; freshly squeezed (juice)" }
+  partido: { pos: adj, en: "split", note: "turno partido = a shift with a long break in the middle" }
+  pequeño: { pos: adj, en: "small" }
+  perfecto: { pos: adj, en: "perfect" }
+  resfriado: { pos: adj, en: "with a cold" }
+  sanitario: { pos: adj, en: "health" }
+  seco: { pos: adj, en: "dry" }
+  separado: { pos: adj, en: "separate", note: "por separado = separately" }
+  social: { pos: adj, en: "social" }
+  templado: { pos: adj, en: "lukewarm, warm" }
+  tranquilo: { pos: adj, en: "calm" }
+  último: { pos: adj, en: "last" }
+  vegano: { pos: adj, en: "vegan" }
+  vegetariano: { pos: adj, en: "vegetarian" }
+
+  # Verbs
+  abrir: { pos: verb, en: "to open", irr: true, note: "Only the participle is irregular: abierto." }
+  acabar: { pos: verb, en: "to finish; to run out" }
+  acercar: { pos: verb, en: "to bring closer" }
+  aprender: { pos: verb, en: "to learn" }
+  aprovechar: { pos: verb, en: "to make the most of", note: "¡Que aproveche! = Enjoy your meal!" }
+  apuntar: { pos: verb, en: "to write down" }
+  atender: { pos: verb, en: "to serve (a customer), to look after", stem: "e → ie" }
+  ayudar: { pos: verb, en: "to help" }
+  barrer: { pos: verb, en: "to sweep" }
+  beber: { pos: verb, en: "to drink" }
+  buscar: { pos: verb, en: "to look for" }
+  cambiar: { pos: verb, en: "to change, to exchange" }
+  cerrar: { pos: verb, en: "to close", stem: "e → ie" }
+  cobrar: { pos: verb, en: "to charge, to take payment" }
+  comer: { pos: verb, en: "to eat" }
+  compartir: { pos: verb, en: "to share" }
+  consultar: { pos: verb, en: "to check with, to ask" }
+  contar: { pos: verb, en: "to tell; to count", stem: "o → ue" }
+  costar: { pos: verb, en: "to cost", stem: "o → ue" }
+  creer: { pos: verb, en: "to think, to believe" }
+  cuadrar: { pos: verb, en: "to balance (the till)" }
+  cubrir: { pos: verb, en: "to cover", irr: true, note: "Only the participle is irregular: cubierto." }
+  dar: { pos: verb, en: "to give", irr: true }
+  decir: { pos: verb, en: "to say, to tell", irr: true }
+  dejar: { pos: verb, en: "to leave (something); to let" }
+  devolver: { pos: verb, en: "to give back, to return (something)", irr: true, note: "o → ue, and the participle is devuelto." }
+  disculpar: { pos: verb, en: "to excuse" }
+  doler: { pos: verb, en: "to hurt", stem: "o → ue", note: "Me duele la cabeza = my head hurts (word for word: the head hurts me)." }
+  empezar: { pos: verb, en: "to start", stem: "e → ie" }
+  entender: { pos: verb, en: "to understand", stem: "e → ie" }
+  entrar: { pos: verb, en: "to go in; to start (a shift)" }
+  esperar: { pos: verb, en: "to wait" }
+  estar: { pos: verb, en: "to be (where, how)", irr: true }
+  faltar: { pos: verb, en: "to be missing" }
+  fichar: { pos: verb, en: "to clock in or out" }
+  fregar: { pos: verb, en: "to wash (dishes); to mop (the floor)", stem: "e → ie" }
+  gustar: { pos: verb, en: "to please", note: "Me gusta… = I like… (word for word: …pleases me)" }
+  haber: { pos: verb, en: "to have (helper verb)", irr: true, note: "he hecho = I have done; hay = there is, there are" }
+  hablar: { pos: verb, en: "to speak" }
+  hacer: { pos: verb, en: "to do, to make", irr: true }
+  incluir: { pos: verb, en: "to include", irr: true }
+  invitar: { pos: verb, en: "to invite; to pay for someone" }
+  ir: { pos: verb, en: "to go", irr: true, note: "ir a + verb = to be going to (do something)" }
+  limpiar: { pos: verb, en: "to clean" }
+  llamar: { pos: verb, en: "to call" }
+  llevar: { pos: verb, en: "to take, to carry; to have in it (food)" }
+  marchar: { pos: verb, en: "to go; (kitchen) to start cooking an order" }
+  mejorar: { pos: verb, en: "to get better, to improve" }
+  mirar: { pos: verb, en: "to look (at)" }
+  montar: { pos: verb, en: "to set up; to lay (a table)" }
+  necesitar: { pos: verb, en: "to need" }
+  oír: { pos: verb, en: "to hear", irr: true }
+  olvidar: { pos: verb, en: "to forget", note: "olvidarse de + verb = to forget to" }
+  pagar: { pos: verb, en: "to pay" }
+  pasar: { pos: verb, en: "to pass; to happen", note: "¿Qué te pasa? = What's wrong?" }
+  pedir: { pos: verb, en: "to ask for, to order", stem: "e → i" }
+  perdonar: { pos: verb, en: "to forgive", note: "Perdona = sorry, excuse me" }
+  picar: { pos: verb, en: "to snack, to nibble; to be spicy" }
+  poder: { pos: verb, en: "can, to be able to", irr: true }
+  poner: { pos: verb, en: "to put; to give, to serve (at the bar)", irr: true }
+  preguntar: { pos: verb, en: "to ask (a question)" }
+  preparar: { pos: verb, en: "to prepare, to get ready" }
+  quedar: { pos: verb, en: "to be left; to fit; to stay" }
+  quemar: { pos: verb, en: "to burn" }
+  querer: { pos: verb, en: "to want", irr: true }
+  recetar: { pos: verb, en: "to prescribe" }
+  recoger: { pos: verb, en: "to pick up, to clear" }
+  recomendar: { pos: verb, en: "to recommend", stem: "e → ie" }
+  referir: { pos: verb, en: "to refer", stem: "e → ie", note: "¿Te refieres a…? = Do you mean…?" }
+  repartir: { pos: verb, en: "to share out" }
+  repetir: { pos: verb, en: "to repeat, to say again", stem: "e → i" }
+  reponer: { pos: verb, en: "to restock, to refill", irr: true }
+  respirar: { pos: verb, en: "to breathe" }
+  retirar: { pos: verb, en: "to take away, to clear" }
+  saber: { pos: verb, en: "to know; to know how to", irr: true }
+  sacar: { pos: verb, en: "to take out" }
+  salir: { pos: verb, en: "to go out, to come out", irr: true }
+  señalar: { pos: verb, en: "to point at" }
+  sentir: { pos: verb, en: "to feel; to be sorry", stem: "e → ie", note: "Lo siento = I'm sorry" }
+  ser: { pos: verb, en: "to be (who, what)", irr: true }
+  servir: { pos: verb, en: "to serve", stem: "e → i" }
+  solucionar: { pos: verb, en: "to sort out, to fix" }
+  tardar: { pos: verb, en: "to take (time)" }
+  tener: { pos: verb, en: "to have", irr: true }
+  terminar: { pos: verb, en: "to finish" }
+  tocar: { pos: verb, en: "to touch" }
+  tomar: { pos: verb, en: "to have (food, drink); to take" }
+  trabajar: { pos: verb, en: "to work" }
+  traer: { pos: verb, en: "to bring", irr: true }
+  usar: { pos: verb, en: "to use" }
+  vender: { pos: verb, en: "to sell" }
+  venir: { pos: verb, en: "to come", irr: true }
+  volver: { pos: verb, en: "to come back", irr: true, note: "o → ue, and the participle is vuelto." }
+  vomitar: { pos: verb, en: "to be sick, to throw up" }
+
+forms:
+  # Nouns and adjectives in another form
+  alérgenos: { of: alérgeno, n: pl }
+  alérgica: { of: alérgico, g: f, note: "Alérgica for a woman, alérgico for a man." }
+  algún: { of: alguno, note: "alguno becomes algún before a masculine word" }
+  buenas: { of: bueno, g: f, n: pl }
+  buenísimo: { of: bueno, en: "really good, delicious", note: "-ísimo = very" }
+  buenos: { of: bueno, n: pl }
+  camarera: { of: camarero, g: f, en: "waitress" }
+  celíaca: { of: celíaco, g: f, note: "Celíaca for a woman, celíaco for a man." }
+  completa: { of: completo, g: f }
+  croquetas: { of: croqueta, n: pl }
+  cuántos: { of: cuánto, n: pl, en: "how many?" }
+  días: { of: día, n: pl }
+  esta: { of: este, g: f }
+  euros: { of: euro, n: pl }
+  finas: { of: fino, g: f, n: pl }
+  fines: { of: fin, n: pl }
+  fría: { of: frío, g: f }
+  frutos: { of: fruto, n: pl }
+  horas: { of: hora, n: pl }
+  idiomas: { of: idioma, n: pl }
+  juntos: { of: junto, n: pl }
+  lonchas: { of: loncha, n: pl }
+  maduros: { of: maduro, n: pl }
+  mareada: { of: mareado, g: f, note: "Mareada for a woman, mareado for a man." }
+  media: { of: medio, g: f }
+  medias: { of: medio, g: f, n: pl, en: "a medias = half each" }
+  mía: { of: mío, g: f }
+  minutos: { of: minuto, n: pl }
+  noches: { of: noche, n: pl }
+  otra: { of: otro, g: f }
+  personas: { of: persona, n: pl }
+  probadores: { of: probador, n: pl }
+  propinas: { of: propina, n: pl }
+  rebajas: { of: rebaja, n: pl, en: "the sales (lower prices)" }
+  resfriada: { of: resfriado, g: f, note: "Resfriada for a woman, resfriado for a man." }
+  sanitaria: { of: sanitario, g: f, note: "tarjeta sanitaria = health card" }
+  secos: { of: seco, n: pl }
+  segundos: { of: segundo, n: pl, en: "main courses" }
+  servilletas: { of: servilleta, n: pl }
+  tardes: { of: tarde, n: pl }
+  templada: { of: templado, g: f }
+  tiritas: { of: tirita, n: pl }
+  todos: { of: todo, n: pl, en: "everyone, all" }
+  tomates: { of: tomate, n: pl }
+  tranquila: { of: tranquilo, g: f, en: "calm (= don't worry)" }
+  vasos: { of: vaso, n: pl }
+  veces: { of: vez, n: pl, note: "vez → veces" }
+  vinos: { of: vino, n: pl }
+  oído: { of: oír, tense: participio, en: "Heard! (= got it)" }
+
+  # Verbs
+  abrís: { of: abrir, tense: presente, person: vosotros }
+  acabado: { of: acabar, tense: participio }
+  acabes: { of: acabar, tense: subjuntivo, person: tú, note: "After cuando, a future action uses this form." }
+  acerca: { of: acercar, tense: imperativo, person: tú }
+  aprendiendo: { of: aprender, tense: gerundio, en: "learning", note: "estoy aprendiendo = I am learning" }
+  aprendo: { of: aprender, tense: presente, person: yo }
+  aproveche: { of: aprovechar, tense: subjuntivo, person: él, en: "¡Que aproveche! = Enjoy your meal!" }
+  apunto: { of: apuntar, tense: presente, person: yo }
+  atiende: { of: atender, tense: imperativo, person: tú }
+  atiendo: { of: atender, tense: presente, person: yo, note: "Ahora mismo te atiendo = I'll be right with you" }
+  ayudas: { of: ayudar, tense: presente, person: tú }
+  ayudo: { of: ayudar, tense: presente, person: yo }
+  barre: { of: barrer, tense: imperativo, person: tú }
+  buscáis: { of: buscar, tense: presente, person: vosotros }
+  cambiarlo: { of: cambiar, tense: infinitivo, parts: "cambiar + lo", en: "to exchange it" }
+  cerráis: { of: cerrar, tense: presente, person: vosotros }
+  cierras: { of: cerrar, tense: presente, person: tú }
+  cóbrale: { of: cobrar, tense: imperativo, person: tú, parts: "cobra + le", en: "take payment from them" }
+  cobras: { of: cobrar, tense: presente, person: tú }
+  consulto: { of: consultar, tense: presente, person: yo }
+  creo: { of: creer, tense: presente, person: yo }
+  cuéntame: { of: contar, tense: imperativo, person: tú, parts: "cuenta + me", en: "tell me" }
+  cuesta: { of: costar, tense: presente, person: él }
+  damos: { of: dar, tense: presente, person: nosotros }
+  das: { of: dar, tense: presente, person: tú, note: "¿Me das…? = Can I have…?" }
+  date: { of: dar, tense: imperativo, person: tú, parts: "da + te", note: "¡Date prisa! = Hurry up!" }
+  déjanos: { of: dejar, tense: imperativo, person: tú, parts: "deja + nos", en: "leave (with) us" }
+  dejo: { of: dejar, tense: presente, person: yo }
+  dices: { of: decir, tense: presente, person: tú, note: "¿Me dices…? = Can you tell me…?" }
+  disculpa: { of: disculpar, tense: imperativo, person: tú, en: "excuse me" }
+  doy: { of: dar, tense: presente, person: yo }
+  duele: { of: doler, tense: presente, person: él }
+  entendido: { of: entender, tense: participio }
+  entras: { of: entrar, tense: presente, person: tú }
+  eres: { of: ser, tense: presente, person: tú }
+  es: { of: ser, tense: presente, person: él }
+  espera: { of: esperar, tense: imperativo, person: tú }
+  esperando: { of: esperar, tense: gerundio, en: "waiting" }
+  está: { of: estar, tense: presente, person: él }
+  están: { of: estar, tense: presente, person: ellos }
+  estás: { of: estar, tense: presente, person: tú }
+  estoy: { of: estar, tense: presente, person: yo }
+  falta: { of: faltar, tense: presente, person: él }
+  friega: { of: fregar, tense: imperativo, person: tú }
+  gusta: { of: gustar, tense: presente, person: él, note: "Me gusta… = I like…" }
+  gustado: { of: gustar, tense: participio }
+  ha: { of: haber, tense: presente, person: él }
+  habéis: { of: haber, tense: presente, person: vosotros }
+  hablas: { of: hablar, tense: presente, person: tú }
+  hablo: { of: hablar, tense: presente, person: yo }
+  hace: { of: hacer, tense: presente, person: él }
+  hacemos: { of: hacer, tense: presente, person: nosotros }
+  haces: { of: hacer, tense: presente, person: tú }
+  has: { of: haber, tense: presente, person: tú }
+  hay: { of: haber, en: "there is, there are", note: "A special form of haber. hay que + verb = you have to, we need to" }
+  he: { of: haber, tense: presente, person: yo }
+  hecha: { of: hacer, tense: participio, g: f, en: "cooked", note: "poco hecha = rare; muy hecha = well done. Feminine because carne is feminine." }
+  incluido: { of: incluir, tense: participio, en: "included" }
+  incluye: { of: incluir, tense: presente, person: él }
+  invita: { of: invitar, tense: presente, person: él, en: "pays (for you)" }
+  limpia: { of: limpiar, tense: imperativo, person: tú }
+  llamamos: { of: llamar, tense: presente, person: nosotros }
+  llamarán: { of: llamar, tense: futuro, person: ellos }
+  lleva: { of: llevar, tense: presente, person: él, en: "has in it, contains" }
+  llévaselo: { of: llevar, tense: imperativo, person: tú, parts: "lleva + se + lo", en: "take it to them" }
+  llevo: { of: llevar, tense: presente, person: yo, note: "Me lo llevo = I'll take it" }
+  marcha: { of: marchar, tense: imperativo, person: tú, en: "start cooking, send to the kitchen" }
+  marchando: { of: marchar, tense: gerundio, en: "coming right up" }
+  mejoro: { of: mejorar, tense: presente, person: yo }
+  mira: { of: mirar, tense: imperativo, person: tú, en: "look at, check" }
+  mirando: { of: mirar, tense: gerundio, en: "looking" }
+  monta: { of: montar, tense: imperativo, person: tú, en: "lay, set (the table)" }
+  necesitas: { of: necesitar, tense: presente, person: tú }
+  necesito: { of: necesitar, tense: presente, person: yo }
+  olvides: { of: olvidar, tense: subjuntivo, person: tú, note: "No te olvides de… = Don't forget to… ('Don't' commands use this form.)" }
+  oye: { of: oír, tense: imperativo, person: tú, en: "hey! (word for word: hear)" }
+  pagamos: { of: pagar, tense: presente, person: nosotros }
+  pasa: { of: pasar, tense: presente, person: él, en: "happens" }
+  pásame: { of: pasar, tense: imperativo, person: tú, parts: "pasa + me", en: "pass me" }
+  pedido: { of: pedir, tense: participio, en: "ordered" }
+  perdona: { of: perdonar, tense: imperativo, person: tú, en: "sorry, excuse me" }
+  pica: { of: picar, tense: presente, person: él, en: "is spicy" }
+  pon: { of: poner, tense: imperativo, person: tú, en: "put in, enter" }
+  pones: { of: poner, tense: presente, person: tú, note: "¿Me pones…? = Can I get…?" }
+  pongo: { of: poner, tense: presente, person: yo, note: "¿Qué te pongo? = What can I get you?" }
+  ponme: { of: poner, tense: imperativo, person: tú, parts: "pon + me", en: "give me" }
+  ponte: { of: poner, tense: imperativo, person: tú, parts: "pon + te", en: "put on (yourself)" }
+  pregunto: { of: preguntar, tense: presente, person: yo }
+  preparo: { of: preparar, tense: presente, person: yo }
+  puedas: { of: poder, tense: subjuntivo, person: tú, note: "cuando puedas = whenever you can" }
+  puede: { of: poder, tense: presente, person: usted }
+  puedes: { of: poder, tense: presente, person: tú }
+  puedo: { of: poder, tense: presente, person: yo }
+  queda: { of: quedar, tense: presente, person: él }
+  quédate: { of: quedar, tense: imperativo, person: tú, parts: "queda + te", en: "keep", note: "Quédate con el cambio = keep the change" }
+  quema: { of: quemar, tense: presente, person: él, en: "it's very hot (word for word: it burns)" }
+  queréis: { of: querer, tense: presente, person: vosotros }
+  quieres: { of: querer, tense: presente, person: tú }
+  quiero: { of: querer, tense: presente, person: yo }
+  recoge: { of: recoger, tense: imperativo, person: tú, en: "clear" }
+  recomiendas: { of: recomendar, tense: presente, person: tú }
+  recomiendo: { of: recomendar, tense: presente, person: yo }
+  refieres: { of: referir, tense: presente, person: tú, en: "you mean (te refieres)" }
+  reparten: { of: repartir, tense: presente, person: ellos, en: "are shared out (se reparten)" }
+  repites: { of: repetir, tense: presente, person: tú, note: "¿Me lo repites? = Can you say it again?" }
+  repón: { of: reponer, tense: imperativo, person: tú }
+  respire: { of: respirar, tense: imperativo, person: usted }
+  sabéis: { of: saber, tense: presente, person: vosotros }
+  sabes: { of: saber, tense: presente, person: tú, en: "you know how to, can you" }
+  saca: { of: sacar, tense: imperativo, person: tú }
+  sale: { of: salir, tense: presente, person: él, en: "is coming out (from the kitchen)" }
+  salido: { of: salir, tense: participio, en: "gone out (from the kitchen)" }
+  siento: { of: sentir, tense: presente, person: yo, note: "Lo siento = I'm sorry" }
+  sirvo: { of: servir, tense: presente, person: yo }
+  sois: { of: ser, tense: presente, person: vosotros }
+  soluciono: { of: solucionar, tense: presente, person: yo }
+  somos: { of: ser, tense: presente, person: nosotros }
+  son: { of: ser, tense: presente, person: ellos, note: "Son tres euros = That's three euros." }
+  soy: { of: ser, tense: presente, person: yo }
+  tarda: { of: tardar, tense: presente, person: él, en: "takes (a long time)" }
+  tenéis: { of: tener, tense: presente, person: vosotros }
+  tenemos: { of: tener, tense: presente, person: nosotros }
+  tengo: { of: tener, tense: presente, person: yo }
+  terminado: { of: terminar, tense: participio }
+  tiene: { of: tener, tense: presente, person: él }
+  tienes: { of: tener, tense: presente, person: tú }
+  toma: { of: tomar, tense: imperativo, person: tú, note: "tomar nota = to take an order" }
+  tómatelo: { of: tomar, tense: imperativo, person: tú, parts: "toma + te + lo", en: "take it" }
+  toques: { of: tocar, tense: subjuntivo, person: tú, note: "No toques… = Don't touch… ('Don't' commands use this form.)" }
+  trabajado: { of: trabajar, tense: participio }
+  trabajé: { of: trabajar, tense: indefinido, person: yo }
+  tráeme: { of: traer, tense: imperativo, person: tú, parts: "trae + me", en: "bring me" }
+  traes: { of: traer, tense: presente, person: tú, note: "¿Me traes…? = Can you bring me…?" }
+  traigo: { of: traer, tense: presente, person: yo, note: "¿Os traigo…? = Shall I bring you…?" }
+  usas: { of: usar, tense: presente, person: tú, en: "you wear (a size)" }
+  vais: { of: ir, tense: presente, person: vosotros, note: "vais a + verb = you are going to…" }
+  vas: { of: ir, tense: presente, person: tú, note: "vas a + verb = you are going to…" }
+  vaya: { of: ir, tense: subjuntivo, person: él, note: "¡Que vaya bien! = Hope it goes well!" }
+  ven: { of: venir, tense: imperativo, person: tú }
+  vende: { of: vender, tense: presente, person: él, en: "is sold (se vende)" }
+  vengo: { of: venir, tense: presente, person: yo, note: "Vengo a… = I've come to…" }
+  vomitado: { of: vomitar, tense: participio }
+  voy: { of: ir, tense: presente, person: yo }
+  vuelve: { of: volver, tense: imperativo, person: tú }
+  vuelvo: { of: volver, tense: presente, person: yo }
+
+  # Verb forms that are also base words
+  ayudar: { of: ayudar, tense: infinitivo }
+  beber: { of: beber, tense: infinitivo, note: "de beber = to drink" }
+  cambiar: { of: cambiar, tense: infinitivo }
+  comer: { of: comer, tense: infinitivo }
+  compartir: { of: compartir, tense: infinitivo }
+  cuadrar: { of: cuadrar, tense: infinitivo }
+  cubrir: { of: cubrir, tense: infinitivo }
+  dar: { of: dar, tense: infinitivo }
+  dejar: { of: dejar, tense: infinitivo }
+  devolver: { of: devolver, tense: infinitivo }
+  empezar: { of: empezar, tense: infinitivo }
+  esperar: { of: esperar, tense: infinitivo }
+  fichar: { of: fichar, tense: infinitivo }
+  hacer: { of: hacer, tense: infinitivo }
+  llevar: { of: llevar, tense: infinitivo, en: "to take away", note: "para llevar = to take away" }
+  pagar: { of: pagar, tense: infinitivo }
+  pedir: { of: pedir, tense: infinitivo, note: "pedir cita = to make an appointment" }
+  picar: { of: picar, tense: infinitivo, note: "algo para picar = something to nibble" }
+  poner: { of: poner, tense: infinitivo }
+  quedar: { of: quedar, tense: infinitivo, en: "to stay" }
+  recetar: { of: recetar, tense: infinitivo }
+  repetir: { of: repetir, tense: infinitivo }
+  retirar: { of: retirar, tense: infinitivo }
+  señalar: { of: señalar, tense: infinitivo }
+  tomar: { of: tomar, tense: infinitivo, en: "to have (eat or drink)" }
+  trabajar: { of: trabajar, tense: infinitivo }
+  usar: { of: usar, tense: infinitivo }
+
+cards:
+  sv-como: { cómo: { en: "pardon? sorry, what?" } }
+  sv-apunto: { que: { en: "so (that)", note: "…que te lo apunto = …so I can write it down" } }
+  sv-aproveche: { que: { en: "may…", note: "¡Que aproveche! = Enjoy your meal!" } }
+  sv-vaya-bien: { que: { en: "may…, hope…" } }
+  sv-de-nada: { nada: { note: "De nada = You're welcome" } }
+  sv-hasta-luego: { hasta: { note: "Hasta luego = See you later, bye" } }
+  sv-companero: { le: { en: "him (= my colleague)" } }
+  sv-atiendo: { mismo: { en: "right (ahora mismo = right now)" } }
+  sv-buenas: { buenas: { en: "hi! (short for buenos días or buenas tardes)" } }
+  sv-ya-esta: { ya: { en: "ya está = that's it, that's all" } }
+  sv-no-queda: { queda: { en: "there is (some) left", note: "no queda = there's none left" } }
+  sv-se-acabado:
+    se: { en: "se nos ha acabado = it has run out on us" }
+    acabado: { en: "run out" }
+  sv-cambio-ahora: { cambio: { of: cambiar, tense: presente, person: yo, en: "I change (it)" } }
+  sv-refieres: { te: { en: "yourself (te refieres = you mean)" } }
+  sv-tu-usted: { le: { en: "you (usted, polite)" } }
+  cb-fria-tiempo: { tiempo: { en: "del tiempo = at room temperature (not from the fridge)" } }
+  cb-copa-tinto: { tinto: { pos: adj, en: "red (wine)" } }
+  cb-media-croquetas: { media: { pos: noun, en: "half portion", note: "media ración = half portion" } }
+  cb-solo: { solo: { pos: adj, en: "black (coffee with no milk)", note: "café solo = espresso" } }
+  cb-agua-gas: { un: { note: "Agua is feminine, but takes un and el." } }
+  cb-lo-mismo: { lo: { pos: art, en: "the (thing)", note: "lo mismo = the same" } }
+  ts-esperar: { unos: { en: "about" }, hay: { en: "you have to", note: "hay que + verb = you have to" }, que: { en: "(part of hay que)" } }
+  ts-soluciono: { mismo: { en: "right (ahora mismo = right now)" } }
+  ts-traigo-beber: { mientras: { en: "in the meantime" } }
+  ts-tarda: { lo: { pos: art, en: "the (thing)", note: "lo nuestro = our food" } }
+  ts-no-pedido: { lo: { pos: art, en: "what (lo que = what, the thing that)" }, que: { en: "that, which" } }
+  ts-ya-sale: { ya: { en: "now, right now" } }
+  ts-picante: { mucho: { en: "very, a lot" } }
+  bl-cada-uno: { lo: { pos: art, en: "the (thing)", note: "lo suyo = what is theirs" } }
+  in-cambia-barril: { hay: { en: "we need to", note: "hay que + verb = we need to, you have to" }, que: { en: "(part of hay que)" } }
+  in-caja: { hay: { en: "we need to", note: "hay que + verb = we need to, you have to" }, que: { en: "(part of hay que)" }, caja: { en: "till (cash register)" } }
+  in-lleva-mesa: { lleva: { tense: imperativo, person: tú, en: "take" } }
+  in-friega-vasos: { friega: { en: "wash" } }
+  in-barre-friega: { friega: { en: "mop" } }
+  in-toma-nota: { toma: { en: "take" } }
+  in-tranquila: { pasa: { note: "no pasa nada = it's fine, don't worry" }, nada: { note: "no pasa nada = it's fine, don't worry" } }
+  in-ojo-quema: { que: { en: "because" } }
+  in-detras: { voy: { en: "I'm (going) behind you" } }
+  in-sale-cuatro: { la: { note: "la de la cuatro = table four's (order)" } }
+  in-ha-salido: { lo: { pos: art, en: "the (thing)", note: "lo de la ocho = table eight's food" }, ya: { en: "yet" } }
+  in-cuando-acabes: { ven: { en: "come" } }
+  in-cuadrante: { mira: { en: "check, look at" } }
+  jb-vuelve: { "mañana#2": { pos: noun, g: f, en: "morning", note: "mañana por la mañana = tomorrow morning" } }
+  jb-por-que: { qué: { note: "¿Por qué…? = Why…?" } }
+  jb-camarera: { de: { en: "as", note: "de camarera = as a waitress" } }
+  jb-trabaje-de: { de: { en: "as", note: "de camarera = as a waitress" } }
+  jb-dejanos: { llamamos: { en: "we'll call" } }
+  jb-bandeja: { llevar: { en: "to carry" } }
+  jb-manana-mismo: { mismo: { en: "even, as soon as", note: "mañana mismo = as soon as tomorrow" } }
+  jb-cuanto-tiempo: { tiempo: { en: "time", note: "¿Cuánto tiempo…? = How long…?" }, vas: { en: "you are going (to)" } }
+  jb-sobre-ti: { poco: { en: "a little", note: "un poco = a little" } }
+  jb-hablo: { poco: { en: "a little", note: "un poco de = a little" } }
+  jb-completa: { completa: { en: "full (= any time)" } }
+  jb-prueba: { hacemos: { en: "we give (you)" } }
+  jb-te-llamamos: { llamamos: { en: "we'll call" } }
+  jb-propinas: { se: { en: "se reparten = are shared out" } }
+  hl-desde-hace: { hace: { en: "for (time)", note: "desde hace tres días = for three days (until now)" } }
+  hl-sin-receta: { se: { en: "se vende = is sold" } }
+  hl-que-le-pasa: { le: { en: "you (usted)" }, pasa: { en: "is wrong (with you)", note: "¿Qué le pasa? = What's wrong?" } }
+  hl-antibiotico: { le: { en: "you (usted)" }, voy: { note: "voy a + verb = I'm going to…" } }
+  hl-baja: { le: { en: "you (usted)" } }
+  hl-ibuprofeno: { caja: { en: "box" } }
+  hl-no-alergica: { nada: { en: "anything (with no)" } }
+  hl-despues-comer: { comer: { en: "eating, a meal" } }
+  hl-justificante: { puede: { en: "can you (usted)" } }
+  hl-ya-te-llamaran: { ya: { en: "soon" } }
+  sh-la-mia: { traigo: { en: "I brought (word for word: I bring)" } }
+  sh-poco-mas: { dejo: { en: "(shall) I leave (it like that)" }, poco: { note: "un poco más = a little more" } }
+  sh-nada-mas: { nada: { note: "nada más = nothing else" } }
+  sh-mirando: { solo: { en: "just, only" } }
+  sh-me-queda: { queda: { en: "fits (me)", note: "me queda pequeño = it's too small for me" } }
+  sh-me-lo-llevo: { llevo: { en: "I'll take (it)" } }
+  sh-necesitas-ticket: { cambiarlo: { en: "to exchange it" } }

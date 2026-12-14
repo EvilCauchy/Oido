@@ -1,0 +1,758 @@
+# Verb tables for the Verbs screen. Made by scripts/words/make_verbs.py from
+# the verbs in lexicon.yaml; run it again after adding a verb.
+# presente, perfecto, indefinido, imperfecto: yo, tú, él/ella/usted,
+#   nosotros, vosotros, ellos/ellas/ustedes
+# imperativo: tú, usted, vosotros, ustedes
+
+abrir:
+  gerundio: abriendo
+  imperativo: [abre, abra, abrid, abran]
+  imperfecto: [abría, abrías, abría, abríamos, abríais, abrían]
+  indefinido: [abrí, abriste, abrió, abrimos, abristeis, abrieron]
+  participio: abierto
+  perfecto: [he abierto, has abierto, ha abierto, hemos abierto, habéis abierto, han abierto]
+  presente: [abro, abres, abre, abrimos, abrís, abren]
+acabar:
+  gerundio: acabando
+  imperativo: [acaba, acabe, acabad, acaben]
+  imperfecto: [acababa, acababas, acababa, acabábamos, acababais, acababan]
+  indefinido: [acabé, acabaste, acabó, acabamos, acabasteis, acabaron]
+  participio: acabado
+  perfecto: [he acabado, has acabado, ha acabado, hemos acabado, habéis acabado, han acabado]
+  presente: [acabo, acabas, acaba, acabamos, acabáis, acaban]
+acercar:
+  gerundio: acercando
+  imperativo: [acerca, acerque, acercad, acerquen]
+  imperfecto: [acercaba, acercabas, acercaba, acercábamos, acercabais, acercaban]
+  indefinido: [acerqué, acercaste, acercó, acercamos, acercasteis, acercaron]
+  participio: acercado
+  perfecto: [he acercado, has acercado, ha acercado, hemos acercado, habéis acercado, han acercado]
+  presente: [acerco, acercas, acerca, acercamos, acercáis, acercan]
+aprender:
+  gerundio: aprendiendo
+  imperativo: [aprende, aprenda, aprended, aprendan]
+  imperfecto: [aprendía, aprendías, aprendía, aprendíamos, aprendíais, aprendían]
+  indefinido: [aprendí, aprendiste, aprendió, aprendimos, aprendisteis, aprendieron]
+  participio: aprendido
+  perfecto: [he aprendido, has aprendido, ha aprendido, hemos aprendido, habéis aprendido, han aprendido]
+  presente: [aprendo, aprendes, aprende, aprendemos, aprendéis, aprenden]
+aprovechar:
+  gerundio: aprovechando
+  imperativo: [aprovecha, aproveche, aprovechad, aprovechen]
+  imperfecto: [aprovechaba, aprovechabas, aprovechaba, aprovechábamos, aprovechabais, aprovechaban]
+  indefinido: [aproveché, aprovechaste, aprovechó, aprovechamos, aprovechasteis, aprovecharon]
+  participio: aprovechado
+  perfecto: [he aprovechado, has aprovechado, ha aprovechado, hemos aprovechado, habéis aprovechado, han aprovechado]
+  presente: [aprovecho, aprovechas, aprovecha, aprovechamos, aprovecháis, aprovechan]
+apuntar:
+  gerundio: apuntando
+  imperativo: [apunta, apunte, apuntad, apunten]
+  imperfecto: [apuntaba, apuntabas, apuntaba, apuntábamos, apuntabais, apuntaban]
+  indefinido: [apunté, apuntaste, apuntó, apuntamos, apuntasteis, apuntaron]
+  participio: apuntado
+  perfecto: [he apuntado, has apuntado, ha apuntado, hemos apuntado, habéis apuntado, han apuntado]
+  presente: [apunto, apuntas, apunta, apuntamos, apuntáis, apuntan]
+atender:
+  gerundio: atendiendo
+  imperativo: [atiende, atienda, atended, atiendan]
+  imperfecto: [atendía, atendías, atendía, atendíamos, atendíais, atendían]
+  indefinido: [atendí, atendiste, atendió, atendimos, atendisteis, atendieron]
+  participio: atendido
+  perfecto: [he atendido, has atendido, ha atendido, hemos atendido, habéis atendido, han atendido]
+  presente: [atiendo, atiendes, atiende, atendemos, atendéis, atienden]
+ayudar:
+  gerundio: ayudando
+  imperativo: [ayuda, ayude, ayudad, ayuden]
+  imperfecto: [ayudaba, ayudabas, ayudaba, ayudábamos, ayudabais, ayudaban]
+  indefinido: [ayudé, ayudaste, ayudó, ayudamos, ayudasteis, ayudaron]
+  participio: ayudado
+  perfecto: [he ayudado, has ayudado, ha ayudado, hemos ayudado, habéis ayudado, han ayudado]
+  presente: [ayudo, ayudas, ayuda, ayudamos, ayudáis, ayudan]
+barrer:
+  gerundio: barriendo
+  imperativo: [barre, barra, barred, barran]
+  imperfecto: [barría, barrías, barría, barríamos, barríais, barrían]
+  indefinido: [barrí, barriste, barrió, barrimos, barristeis, barrieron]
+  participio: barrido
+  perfecto: [he barrido, has barrido, ha barrido, hemos barrido, habéis barrido, han barrido]
+  presente: [barro, barres, barre, barremos, barréis, barren]
+beber:
+  gerundio: bebiendo
+  imperativo: [bebe, beba, bebed, beban]
+  imperfecto: [bebía, bebías, bebía, bebíamos, bebíais, bebían]
+  indefinido: [bebí, bebiste, bebió, bebimos, bebisteis, bebieron]
+  participio: bebido
+  perfecto: [he bebido, has bebido, ha bebido, hemos bebido, habéis bebido, han bebido]
+  presente: [bebo, bebes, bebe, bebemos, bebéis, beben]
+buscar:
+  gerundio: buscando
+  imperativo: [busca, busque, buscad, busquen]
+  imperfecto: [buscaba, buscabas, buscaba, buscábamos, buscabais, buscaban]
+  indefinido: [busqué, buscaste, buscó, buscamos, buscasteis, buscaron]
+  participio: buscado
+  perfecto: [he buscado, has buscado, ha buscado, hemos buscado, habéis buscado, han buscado]
+  presente: [busco, buscas, busca, buscamos, buscáis, buscan]
+cambiar:
+  gerundio: cambiando
+  imperativo: [cambia, cambie, cambiad, cambien]
+  imperfecto: [cambiaba, cambiabas, cambiaba, cambiábamos, cambiabais, cambiaban]
+  indefinido: [cambié, cambiaste, cambió, cambiamos, cambiasteis, cambiaron]
+  participio: cambiado
+  perfecto: [he cambiado, has cambiado, ha cambiado, hemos cambiado, habéis cambiado, han cambiado]
+  presente: [cambio, cambias, cambia, cambiamos, cambiáis, cambian]
+cerrar:
+  gerundio: cerrando
+  imperativo: [cierra, cierre, cerrad, cierren]
+  imperfecto: [cerraba, cerrabas, cerraba, cerrábamos, cerrabais, cerraban]
+  indefinido: [cerré, cerraste, cerró, cerramos, cerrasteis, cerraron]
+  participio: cerrado
+  perfecto: [he cerrado, has cerrado, ha cerrado, hemos cerrado, habéis cerrado, han cerrado]
+  presente: [cierro, cierras, cierra, cerramos, cerráis, cierran]
+cobrar:
+  gerundio: cobrando
+  imperativo: [cobra, cobre, cobrad, cobren]
+  imperfecto: [cobraba, cobrabas, cobraba, cobrábamos, cobrabais, cobraban]
+  indefinido: [cobré, cobraste, cobró, cobramos, cobrasteis, cobraron]
+  participio: cobrado
+  perfecto: [he cobrado, has cobrado, ha cobrado, hemos cobrado, habéis cobrado, han cobrado]
+  presente: [cobro, cobras, cobra, cobramos, cobráis, cobran]
+comer:
+  gerundio: comiendo
+  imperativo: [come, coma, comed, coman]
+  imperfecto: [comía, comías, comía, comíamos, comíais, comían]
+  indefinido: [comí, comiste, comió, comimos, comisteis, comieron]
+  participio: comido
+  perfecto: [he comido, has comido, ha comido, hemos comido, habéis comido, han comido]
+  presente: [como, comes, come, comemos, coméis, comen]
+compartir:
+  gerundio: compartiendo
+  imperativo: [comparte, comparta, compartid, compartan]
+  imperfecto: [compartía, compartías, compartía, compartíamos, compartíais, compartían]
+  indefinido: [compartí, compartiste, compartió, compartimos, compartisteis, compartieron]
+  participio: compartido
+  perfecto: [he compartido, has compartido, ha compartido, hemos compartido, habéis compartido, han compartido]
+  presente: [comparto, compartes, comparte, compartimos, compartís, comparten]
+consultar:
+  gerundio: consultando
+  imperativo: [consulta, consulte, consultad, consulten]
+  imperfecto: [consultaba, consultabas, consultaba, consultábamos, consultabais, consultaban]
+  indefinido: [consulté, consultaste, consultó, consultamos, consultasteis, consultaron]
+  participio: consultado
+  perfecto: [he consultado, has consultado, ha consultado, hemos consultado, habéis consultado, han consultado]
+  presente: [consulto, consultas, consulta, consultamos, consultáis, consultan]
+contar:
+  gerundio: contando
+  imperativo: [cuenta, cuente, contad, cuenten]
+  imperfecto: [contaba, contabas, contaba, contábamos, contabais, contaban]
+  indefinido: [conté, contaste, contó, contamos, contasteis, contaron]
+  participio: contado
+  perfecto: [he contado, has contado, ha contado, hemos contado, habéis contado, han contado]
+  presente: [cuento, cuentas, cuenta, contamos, contáis, cuentan]
+costar:
+  gerundio: costando
+  imperativo: [cuesta, cueste, costad, cuesten]
+  imperfecto: [costaba, costabas, costaba, costábamos, costabais, costaban]
+  indefinido: [costé, costaste, costó, costamos, costasteis, costaron]
+  participio: costado
+  perfecto: [he costado, has costado, ha costado, hemos costado, habéis costado, han costado]
+  presente: [cuesto, cuestas, cuesta, costamos, costáis, cuestan]
+creer:
+  gerundio: creyendo
+  imperativo: [cree, crea, creed, crean]
+  imperfecto: [creía, creías, creía, creíamos, creíais, creían]
+  indefinido: [creí, creíste, creyó, creímos, creísteis, creyeron]
+  participio: creído
+  perfecto: [he creído, has creído, ha creído, hemos creído, habéis creído, han creído]
+  presente: [creo, crees, cree, creemos, creéis, creen]
+cuadrar:
+  gerundio: cuadrando
+  imperativo: [cuadra, cuadre, cuadrad, cuadren]
+  imperfecto: [cuadraba, cuadrabas, cuadraba, cuadrábamos, cuadrabais, cuadraban]
+  indefinido: [cuadré, cuadraste, cuadró, cuadramos, cuadrasteis, cuadraron]
+  participio: cuadrado
+  perfecto: [he cuadrado, has cuadrado, ha cuadrado, hemos cuadrado, habéis cuadrado, han cuadrado]
+  presente: [cuadro, cuadras, cuadra, cuadramos, cuadráis, cuadran]
+cubrir:
+  gerundio: cubriendo
+  imperativo: [cubre, cubra, cubrid, cubran]
+  imperfecto: [cubría, cubrías, cubría, cubríamos, cubríais, cubrían]
+  indefinido: [cubrí, cubriste, cubrió, cubrimos, cubristeis, cubrieron]
+  participio: cubierto
+  perfecto: [he cubierto, has cubierto, ha cubierto, hemos cubierto, habéis cubierto, han cubierto]
+  presente: [cubro, cubres, cubre, cubrimos, cubrís, cubren]
+dar:
+  gerundio: dando
+  imperativo: [da, dé, dad, den]
+  imperfecto: [daba, dabas, daba, dábamos, dabais, daban]
+  indefinido: [di, diste, dio, dimos, disteis, dieron]
+  participio: dado
+  perfecto: [he dado, has dado, ha dado, hemos dado, habéis dado, han dado]
+  presente: [doy, das, da, damos, dais, dan]
+decir:
+  gerundio: diciendo
+  imperativo: [di, diga, decid, digan]
+  imperfecto: [decía, decías, decía, decíamos, decíais, decían]
+  indefinido: [dije, dijiste, dijo, dijimos, dijisteis, dijeron]
+  participio: dicho
+  perfecto: [he dicho, has dicho, ha dicho, hemos dicho, habéis dicho, han dicho]
+  presente: [digo, dices, dice, decimos, decís, dicen]
+dejar:
+  gerundio: dejando
+  imperativo: [deja, deje, dejad, dejen]
+  imperfecto: [dejaba, dejabas, dejaba, dejábamos, dejabais, dejaban]
+  indefinido: [dejé, dejaste, dejó, dejamos, dejasteis, dejaron]
+  participio: dejado
+  perfecto: [he dejado, has dejado, ha dejado, hemos dejado, habéis dejado, han dejado]
+  presente: [dejo, dejas, deja, dejamos, dejáis, dejan]
+devolver:
+  gerundio: devolviendo
+  imperativo: [devuelve, devuelva, devolved, devuelvan]
+  imperfecto: [devolvía, devolvías, devolvía, devolvíamos, devolvíais, devolvían]
+  indefinido: [devolví, devolviste, devolvió, devolvimos, devolvisteis, devolvieron]
+  participio: devuelto
+  perfecto: [he devuelto, has devuelto, ha devuelto, hemos devuelto, habéis devuelto, han devuelto]
+  presente: [devuelvo, devuelves, devuelve, devolvemos, devolvéis, devuelven]
+disculpar:
+  gerundio: disculpando
+  imperativo: [disculpa, disculpe, disculpad, disculpen]
+  imperfecto: [disculpaba, disculpabas, disculpaba, disculpábamos, disculpabais, disculpaban]
+  indefinido: [disculpé, disculpaste, disculpó, disculpamos, disculpasteis, disculparon]
+  participio: disculpado
+  perfecto: [he disculpado, has disculpado, ha disculpado, hemos disculpado, habéis disculpado, han disculpado]
+  presente: [disculpo, disculpas, disculpa, disculpamos, disculpáis, disculpan]
+doler:
+  gerundio: doliendo
+  imperativo: [duele, duela, doled, duelan]
+  imperfecto: [dolía, dolías, dolía, dolíamos, dolíais, dolían]
+  indefinido: [dolí, doliste, dolió, dolimos, dolisteis, dolieron]
+  participio: dolido
+  perfecto: [he dolido, has dolido, ha dolido, hemos dolido, habéis dolido, han dolido]
+  presente: [duelo, dueles, duele, dolemos, doléis, duelen]
+empezar:
+  gerundio: empezando
+  imperativo: [empieza, empiece, empezad, empiecen]
+  imperfecto: [empezaba, empezabas, empezaba, empezábamos, empezabais, empezaban]
+  indefinido: [empecé, empezaste, empezó, empezamos, empezasteis, empezaron]
+  participio: empezado
+  perfecto: [he empezado, has empezado, ha empezado, hemos empezado, habéis empezado, han empezado]
+  presente: [empiezo, empiezas, empieza, empezamos, empezáis, empiezan]
+entender:
+  gerundio: entendiendo
+  imperativo: [entiende, entienda, entended, entiendan]
+  imperfecto: [entendía, entendías, entendía, entendíamos, entendíais, entendían]
+  indefinido: [entendí, entendiste, entendió, entendimos, entendisteis, entendieron]
+  participio: entendido
+  perfecto: [he entendido, has entendido, ha entendido, hemos entendido, habéis entendido, han entendido]
+  presente: [entiendo, entiendes, entiende, entendemos, entendéis, entienden]
+entrar:
+  gerundio: entrando
+  imperativo: [entra, entre, entrad, entren]
+  imperfecto: [entraba, entrabas, entraba, entrábamos, entrabais, entraban]
+  indefinido: [entré, entraste, entró, entramos, entrasteis, entraron]
+  participio: entrado
+  perfecto: [he entrado, has entrado, ha entrado, hemos entrado, habéis entrado, han entrado]
+  presente: [entro, entras, entra, entramos, entráis, entran]
+esperar:
+  gerundio: esperando
+  imperativo: [espera, espere, esperad, esperen]
+  imperfecto: [esperaba, esperabas, esperaba, esperábamos, esperabais, esperaban]
+  indefinido: [esperé, esperaste, esperó, esperamos, esperasteis, esperaron]
+  participio: esperado
+  perfecto: [he esperado, has esperado, ha esperado, hemos esperado, habéis esperado, han esperado]
+  presente: [espero, esperas, espera, esperamos, esperáis, esperan]
+estar:
+  gerundio: estando
+  imperativo: [está, esté, estad, estén]
+  imperfecto: [estaba, estabas, estaba, estábamos, estabais, estaban]
+  indefinido: [estuve, estuviste, estuvo, estuvimos, estuvisteis, estuvieron]
+  participio: estado
+  perfecto: [he estado, has estado, ha estado, hemos estado, habéis estado, han estado]
+  presente: [estoy, estás, está, estamos, estáis, están]
+faltar:
+  gerundio: faltando
+  imperativo: [falta, falte, faltad, falten]
+  imperfecto: [faltaba, faltabas, faltaba, faltábamos, faltabais, faltaban]
+  indefinido: [falté, faltaste, faltó, faltamos, faltasteis, faltaron]
+  participio: faltado
+  perfecto: [he faltado, has faltado, ha faltado, hemos faltado, habéis faltado, han faltado]
+  presente: [falto, faltas, falta, faltamos, faltáis, faltan]
+fichar:
+  gerundio: fichando
+  imperativo: [ficha, fiche, fichad, fichen]
+  imperfecto: [fichaba, fichabas, fichaba, fichábamos, fichabais, fichaban]
+  indefinido: [fiché, fichaste, fichó, fichamos, fichasteis, ficharon]
+  participio: fichado
+  perfecto: [he fichado, has fichado, ha fichado, hemos fichado, habéis fichado, han fichado]
+  presente: [ficho, fichas, ficha, fichamos, ficháis, fichan]
+fregar:
+  gerundio: fregando
+  imperativo: [friega, friegue, fregad, frieguen]
+  imperfecto: [fregaba, fregabas, fregaba, fregábamos, fregabais, fregaban]
+  indefinido: [fregué, fregaste, fregó, fregamos, fregasteis, fregaron]
+  participio: fregado
+  perfecto: [he fregado, has fregado, ha fregado, hemos fregado, habéis fregado, han fregado]
+  presente: [friego, friegas, friega, fregamos, fregáis, friegan]
+gustar:
+  gerundio: gustando
+  imperativo: [gusta, guste, gustad, gusten]
+  imperfecto: [gustaba, gustabas, gustaba, gustábamos, gustabais, gustaban]
+  indefinido: [gusté, gustaste, gustó, gustamos, gustasteis, gustaron]
+  participio: gustado
+  perfecto: [he gustado, has gustado, ha gustado, hemos gustado, habéis gustado, han gustado]
+  presente: [gusto, gustas, gusta, gustamos, gustáis, gustan]
+haber:
+  gerundio: habiendo
+  imperativo: []
+  imperfecto: [había, habías, había, habíamos, habíais, habían]
+  indefinido: [hube, hubiste, hubo, hubimos, hubisteis, hubieron]
+  participio: habido
+  perfecto: []
+  presente: [he, has, ha, hemos, habéis, han]
+hablar:
+  gerundio: hablando
+  imperativo: [habla, hable, hablad, hablen]
+  imperfecto: [hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban]
+  indefinido: [hablé, hablaste, habló, hablamos, hablasteis, hablaron]
+  participio: hablado
+  perfecto: [he hablado, has hablado, ha hablado, hemos hablado, habéis hablado, han hablado]
+  presente: [hablo, hablas, habla, hablamos, habláis, hablan]
+hacer:
+  gerundio: haciendo
+  imperativo: [haz, haga, haced, hagan]
+  imperfecto: [hacía, hacías, hacía, hacíamos, hacíais, hacían]
+  indefinido: [hice, hiciste, hizo, hicimos, hicisteis, hicieron]
+  participio: hecho
+  perfecto: [he hecho, has hecho, ha hecho, hemos hecho, habéis hecho, han hecho]
+  presente: [hago, haces, hace, hacemos, hacéis, hacen]
+incluir:
+  gerundio: incluyendo
+  imperativo: [incluye, incluya, incluid, incluyan]
+  imperfecto: [incluía, incluías, incluía, incluíamos, incluíais, incluían]
+  indefinido: [incluí, incluiste, incluyó, incluimos, incluisteis, incluyeron]
+  participio: incluido
+  perfecto: [he incluido, has incluido, ha incluido, hemos incluido, habéis incluido, han incluido]
+  presente: [incluyo, incluyes, incluye, incluimos, incluís, incluyen]
+invitar:
+  gerundio: invitando
+  imperativo: [invita, invite, invitad, inviten]
+  imperfecto: [invitaba, invitabas, invitaba, invitábamos, invitabais, invitaban]
+  indefinido: [invité, invitaste, invitó, invitamos, invitasteis, invitaron]
+  participio: invitado
+  perfecto: [he invitado, has invitado, ha invitado, hemos invitado, habéis invitado, han invitado]
+  presente: [invito, invitas, invita, invitamos, invitáis, invitan]
+ir:
+  gerundio: yendo
+  imperativo: [ve, vaya, id, vayan]
+  imperfecto: [iba, ibas, iba, íbamos, ibais, iban]
+  indefinido: [fui, fuiste, fue, fuimos, fuisteis, fueron]
+  participio: ido
+  perfecto: [he ido, has ido, ha ido, hemos ido, habéis ido, han ido]
+  presente: [voy, vas, va, vamos, vais, van]
+limpiar:
+  gerundio: limpiando
+  imperativo: [limpia, limpie, limpiad, limpien]
+  imperfecto: [limpiaba, limpiabas, limpiaba, limpiábamos, limpiabais, limpiaban]
+  indefinido: [limpié, limpiaste, limpió, limpiamos, limpiasteis, limpiaron]
+  participio: limpiado
+  perfecto: [he limpiado, has limpiado, ha limpiado, hemos limpiado, habéis limpiado, han limpiado]
+  presente: [limpio, limpias, limpia, limpiamos, limpiáis, limpian]
+llamar:
+  gerundio: llamando
+  imperativo: [llama, llame, llamad, llamen]
+  imperfecto: [llamaba, llamabas, llamaba, llamábamos, llamabais, llamaban]
+  indefinido: [llamé, llamaste, llamó, llamamos, llamasteis, llamaron]
+  participio: llamado
+  perfecto: [he llamado, has llamado, ha llamado, hemos llamado, habéis llamado, han llamado]
+  presente: [llamo, llamas, llama, llamamos, llamáis, llaman]
+llevar:
+  gerundio: llevando
+  imperativo: [lleva, lleve, llevad, lleven]
+  imperfecto: [llevaba, llevabas, llevaba, llevábamos, llevabais, llevaban]
+  indefinido: [llevé, llevaste, llevó, llevamos, llevasteis, llevaron]
+  participio: llevado
+  perfecto: [he llevado, has llevado, ha llevado, hemos llevado, habéis llevado, han llevado]
+  presente: [llevo, llevas, lleva, llevamos, lleváis, llevan]
+marchar:
+  gerundio: marchando
+  imperativo: [marcha, marche, marchad, marchen]
+  imperfecto: [marchaba, marchabas, marchaba, marchábamos, marchabais, marchaban]
+  indefinido: [marché, marchaste, marchó, marchamos, marchasteis, marcharon]
+  participio: marchado
+  perfecto: [he marchado, has marchado, ha marchado, hemos marchado, habéis marchado, han marchado]
+  presente: [marcho, marchas, marcha, marchamos, marcháis, marchan]
+mejorar:
+  gerundio: mejorando
+  imperativo: [mejora, mejore, mejorad, mejoren]
+  imperfecto: [mejoraba, mejorabas, mejoraba, mejorábamos, mejorabais, mejoraban]
+  indefinido: [mejoré, mejoraste, mejoró, mejoramos, mejorasteis, mejoraron]
+  participio: mejorado
+  perfecto: [he mejorado, has mejorado, ha mejorado, hemos mejorado, habéis mejorado, han mejorado]
+  presente: [mejoro, mejoras, mejora, mejoramos, mejoráis, mejoran]
+mirar:
+  gerundio: mirando
+  imperativo: [mira, mire, mirad, miren]
+  imperfecto: [miraba, mirabas, miraba, mirábamos, mirabais, miraban]
+  indefinido: [miré, miraste, miró, miramos, mirasteis, miraron]
+  participio: mirado
+  perfecto: [he mirado, has mirado, ha mirado, hemos mirado, habéis mirado, han mirado]
+  presente: [miro, miras, mira, miramos, miráis, miran]
+montar:
+  gerundio: montando
+  imperativo: [monta, monte, montad, monten]
+  imperfecto: [montaba, montabas, montaba, montábamos, montabais, montaban]
+  indefinido: [monté, montaste, montó, montamos, montasteis, montaron]
+  participio: montado
+  perfecto: [he montado, has montado, ha montado, hemos montado, habéis montado, han montado]
+  presente: [monto, montas, monta, montamos, montáis, montan]
+necesitar:
+  gerundio: necesitando
+  imperativo: [necesita, necesite, necesitad, necesiten]
+  imperfecto: [necesitaba, necesitabas, necesitaba, necesitábamos, necesitabais, necesitaban]
+  indefinido: [necesité, necesitaste, necesitó, necesitamos, necesitasteis, necesitaron]
+  participio: necesitado
+  perfecto: [he necesitado, has necesitado, ha necesitado, hemos necesitado, habéis necesitado, han necesitado]
+  presente: [necesito, necesitas, necesita, necesitamos, necesitáis, necesitan]
+olvidar:
+  gerundio: olvidando
+  imperativo: [olvida, olvide, olvidad, olviden]
+  imperfecto: [olvidaba, olvidabas, olvidaba, olvidábamos, olvidabais, olvidaban]
+  indefinido: [olvidé, olvidaste, olvidó, olvidamos, olvidasteis, olvidaron]
+  participio: olvidado
+  perfecto: [he olvidado, has olvidado, ha olvidado, hemos olvidado, habéis olvidado, han olvidado]
+  presente: [olvido, olvidas, olvida, olvidamos, olvidáis, olvidan]
+oír:
+  gerundio: oyendo
+  imperativo: [oye, oiga, oíd, oigan]
+  imperfecto: [oía, oías, oía, oíamos, oíais, oían]
+  indefinido: [oí, oíste, oyó, oímos, oísteis, oyeron]
+  participio: oído
+  perfecto: [he oído, has oído, ha oído, hemos oído, habéis oído, han oído]
+  presente: [oigo, oyes, oye, oímos, oís, oyen]
+pagar:
+  gerundio: pagando
+  imperativo: [paga, pague, pagad, paguen]
+  imperfecto: [pagaba, pagabas, pagaba, pagábamos, pagabais, pagaban]
+  indefinido: [pagué, pagaste, pagó, pagamos, pagasteis, pagaron]
+  participio: pagado
+  perfecto: [he pagado, has pagado, ha pagado, hemos pagado, habéis pagado, han pagado]
+  presente: [pago, pagas, paga, pagamos, pagáis, pagan]
+pasar:
+  gerundio: pasando
+  imperativo: [pasa, pase, pasad, pasen]
+  imperfecto: [pasaba, pasabas, pasaba, pasábamos, pasabais, pasaban]
+  indefinido: [pasé, pasaste, pasó, pasamos, pasasteis, pasaron]
+  participio: pasado
+  perfecto: [he pasado, has pasado, ha pasado, hemos pasado, habéis pasado, han pasado]
+  presente: [paso, pasas, pasa, pasamos, pasáis, pasan]
+pedir:
+  gerundio: pidiendo
+  imperativo: [pide, pida, pedid, pidan]
+  imperfecto: [pedía, pedías, pedía, pedíamos, pedíais, pedían]
+  indefinido: [pedí, pediste, pidió, pedimos, pedisteis, pidieron]
+  participio: pedido
+  perfecto: [he pedido, has pedido, ha pedido, hemos pedido, habéis pedido, han pedido]
+  presente: [pido, pides, pide, pedimos, pedís, piden]
+perdonar:
+  gerundio: perdonando
+  imperativo: [perdona, perdone, perdonad, perdonen]
+  imperfecto: [perdonaba, perdonabas, perdonaba, perdonábamos, perdonabais, perdonaban]
+  indefinido: [perdoné, perdonaste, perdonó, perdonamos, perdonasteis, perdonaron]
+  participio: perdonado
+  perfecto: [he perdonado, has perdonado, ha perdonado, hemos perdonado, habéis perdonado, han perdonado]
+  presente: [perdono, perdonas, perdona, perdonamos, perdonáis, perdonan]
+picar:
+  gerundio: picando
+  imperativo: [pica, pique, picad, piquen]
+  imperfecto: [picaba, picabas, picaba, picábamos, picabais, picaban]
+  indefinido: [piqué, picaste, picó, picamos, picasteis, picaron]
+  participio: picado
+  perfecto: [he picado, has picado, ha picado, hemos picado, habéis picado, han picado]
+  presente: [pico, picas, pica, picamos, picáis, pican]
+poder:
+  gerundio: pudiendo
+  imperativo: [puede, pueda, poded, puedan]
+  imperfecto: [podía, podías, podía, podíamos, podíais, podían]
+  indefinido: [pude, pudiste, pudo, pudimos, pudisteis, pudieron]
+  participio: podido
+  perfecto: [he podido, has podido, ha podido, hemos podido, habéis podido, han podido]
+  presente: [puedo, puedes, puede, podemos, podéis, pueden]
+poner:
+  gerundio: poniendo
+  imperativo: [pon, ponga, poned, pongan]
+  imperfecto: [ponía, ponías, ponía, poníamos, poníais, ponían]
+  indefinido: [puse, pusiste, puso, pusimos, pusisteis, pusieron]
+  participio: puesto
+  perfecto: [he puesto, has puesto, ha puesto, hemos puesto, habéis puesto, han puesto]
+  presente: [pongo, pones, pone, ponemos, ponéis, ponen]
+preguntar:
+  gerundio: preguntando
+  imperativo: [pregunta, pregunte, preguntad, pregunten]
+  imperfecto: [preguntaba, preguntabas, preguntaba, preguntábamos, preguntabais, preguntaban]
+  indefinido: [pregunté, preguntaste, preguntó, preguntamos, preguntasteis, preguntaron]
+  participio: preguntado
+  perfecto: [he preguntado, has preguntado, ha preguntado, hemos preguntado, habéis preguntado, han preguntado]
+  presente: [pregunto, preguntas, pregunta, preguntamos, preguntáis, preguntan]
+preparar:
+  gerundio: preparando
+  imperativo: [prepara, prepare, preparad, preparen]
+  imperfecto: [preparaba, preparabas, preparaba, preparábamos, preparabais, preparaban]
+  indefinido: [preparé, preparaste, preparó, preparamos, preparasteis, prepararon]
+  participio: preparado
+  perfecto: [he preparado, has preparado, ha preparado, hemos preparado, habéis preparado, han preparado]
+  presente: [preparo, preparas, prepara, preparamos, preparáis, preparan]
+quedar:
+  gerundio: quedando
+  imperativo: [queda, quede, quedad, queden]
+  imperfecto: [quedaba, quedabas, quedaba, quedábamos, quedabais, quedaban]
+  indefinido: [quedé, quedaste, quedó, quedamos, quedasteis, quedaron]
+  participio: quedado
+  perfecto: [he quedado, has quedado, ha quedado, hemos quedado, habéis quedado, han quedado]
+  presente: [quedo, quedas, queda, quedamos, quedáis, quedan]
+quemar:
+  gerundio: quemando
+  imperativo: [quema, queme, quemad, quemen]
+  imperfecto: [quemaba, quemabas, quemaba, quemábamos, quemabais, quemaban]
+  indefinido: [quemé, quemaste, quemó, quemamos, quemasteis, quemaron]
+  participio: quemado
+  perfecto: [he quemado, has quemado, ha quemado, hemos quemado, habéis quemado, han quemado]
+  presente: [quemo, quemas, quema, quemamos, quemáis, queman]
+querer:
+  gerundio: queriendo
+  imperativo: [quiere, quiera, quered, quieran]
+  imperfecto: [quería, querías, quería, queríamos, queríais, querían]
+  indefinido: [quise, quisiste, quiso, quisimos, quisisteis, quisieron]
+  participio: querido
+  perfecto: [he querido, has querido, ha querido, hemos querido, habéis querido, han querido]
+  presente: [quiero, quieres, quiere, queremos, queréis, quieren]
+recetar:
+  gerundio: recetando
+  imperativo: [receta, recete, recetad, receten]
+  imperfecto: [recetaba, recetabas, recetaba, recetábamos, recetabais, recetaban]
+  indefinido: [receté, recetaste, recetó, recetamos, recetasteis, recetaron]
+  participio: recetado
+  perfecto: [he recetado, has recetado, ha recetado, hemos recetado, habéis recetado, han recetado]
+  presente: [receto, recetas, receta, recetamos, recetáis, recetan]
+recoger:
+  gerundio: recogiendo
+  imperativo: [recoge, recoja, recoged, recojan]
+  imperfecto: [recogía, recogías, recogía, recogíamos, recogíais, recogían]
+  indefinido: [recogí, recogiste, recogió, recogimos, recogisteis, recogieron]
+  participio: recogido
+  perfecto: [he recogido, has recogido, ha recogido, hemos recogido, habéis recogido, han recogido]
+  presente: [recojo, recoges, recoge, recogemos, recogéis, recogen]
+recomendar:
+  gerundio: recomendando
+  imperativo: [recomienda, recomiende, recomendad, recomienden]
+  imperfecto: [recomendaba, recomendabas, recomendaba, recomendábamos, recomendabais, recomendaban]
+  indefinido: [recomendé, recomendaste, recomendó, recomendamos, recomendasteis, recomendaron]
+  participio: recomendado
+  perfecto: [he recomendado, has recomendado, ha recomendado, hemos recomendado, habéis recomendado, han recomendado]
+  presente: [recomiendo, recomiendas, recomienda, recomendamos, recomendáis, recomiendan]
+referir:
+  gerundio: refiriendo
+  imperativo: [refiere, refiera, referid, refieran]
+  imperfecto: [refería, referías, refería, referíamos, referíais, referían]
+  indefinido: [referí, referiste, refirió, referimos, referisteis, refirieron]
+  participio: referido
+  perfecto: [he referido, has referido, ha referido, hemos referido, habéis referido, han referido]
+  presente: [refiero, refieres, refiere, referimos, referís, refieren]
+repartir:
+  gerundio: repartiendo
+  imperativo: [reparte, reparta, repartid, repartan]
+  imperfecto: [repartía, repartías, repartía, repartíamos, repartíais, repartían]
+  indefinido: [repartí, repartiste, repartió, repartimos, repartisteis, repartieron]
+  participio: repartido
+  perfecto: [he repartido, has repartido, ha repartido, hemos repartido, habéis repartido, han repartido]
+  presente: [reparto, repartes, reparte, repartimos, repartís, reparten]
+repetir:
+  gerundio: repitiendo
+  imperativo: [repite, repita, repetid, repitan]
+  imperfecto: [repetía, repetías, repetía, repetíamos, repetíais, repetían]
+  indefinido: [repetí, repetiste, repitió, repetimos, repetisteis, repitieron]
+  participio: repetido
+  perfecto: [he repetido, has repetido, ha repetido, hemos repetido, habéis repetido, han repetido]
+  presente: [repito, repites, repite, repetimos, repetís, repiten]
+reponer:
+  gerundio: reponiendo
+  imperativo: [repón, reponga, reponed, repongan]
+  imperfecto: [reponía, reponías, reponía, reponíamos, reponíais, reponían]
+  indefinido: [repuse, repusiste, repuso, repusimos, repusisteis, repusieron]
+  participio: repuesto
+  perfecto: [he repuesto, has repuesto, ha repuesto, hemos repuesto, habéis repuesto, han repuesto]
+  presente: [repongo, repones, repone, reponemos, reponéis, reponen]
+respirar:
+  gerundio: respirando
+  imperativo: [respira, respire, respirad, respiren]
+  imperfecto: [respiraba, respirabas, respiraba, respirábamos, respirabais, respiraban]
+  indefinido: [respiré, respiraste, respiró, respiramos, respirasteis, respiraron]
+  participio: respirado
+  perfecto: [he respirado, has respirado, ha respirado, hemos respirado, habéis respirado, han respirado]
+  presente: [respiro, respiras, respira, respiramos, respiráis, respiran]
+retirar:
+  gerundio: retirando
+  imperativo: [retira, retire, retirad, retiren]
+  imperfecto: [retiraba, retirabas, retiraba, retirábamos, retirabais, retiraban]
+  indefinido: [retiré, retiraste, retiró, retiramos, retirasteis, retiraron]
+  participio: retirado
+  perfecto: [he retirado, has retirado, ha retirado, hemos retirado, habéis retirado, han retirado]
+  presente: [retiro, retiras, retira, retiramos, retiráis, retiran]
+saber:
+  gerundio: sabiendo
+  imperativo: [sabe, sepa, sabed, sepan]
+  imperfecto: [sabía, sabías, sabía, sabíamos, sabíais, sabían]
+  indefinido: [supe, supiste, supo, supimos, supisteis, supieron]
+  participio: sabido
+  perfecto: [he sabido, has sabido, ha sabido, hemos sabido, habéis sabido, han sabido]
+  presente: [sé, sabes, sabe, sabemos, sabéis, saben]
+sacar:
+  gerundio: sacando
+  imperativo: [saca, saque, sacad, saquen]
+  imperfecto: [sacaba, sacabas, sacaba, sacábamos, sacabais, sacaban]
+  indefinido: [saqué, sacaste, sacó, sacamos, sacasteis, sacaron]
+  participio: sacado
+  perfecto: [he sacado, has sacado, ha sacado, hemos sacado, habéis sacado, han sacado]
+  presente: [saco, sacas, saca, sacamos, sacáis, sacan]
+salir:
+  gerundio: saliendo
+  imperativo: [sal, salga, salid, salgan]
+  imperfecto: [salía, salías, salía, salíamos, salíais, salían]
+  indefinido: [salí, saliste, salió, salimos, salisteis, salieron]
+  participio: salido
+  perfecto: [he salido, has salido, ha salido, hemos salido, habéis salido, han salido]
+  presente: [salgo, sales, sale, salimos, salís, salen]
+sentir:
+  gerundio: sintiendo
+  imperativo: [siente, sienta, sentid, sientan]
+  imperfecto: [sentía, sentías, sentía, sentíamos, sentíais, sentían]
+  indefinido: [sentí, sentiste, sintió, sentimos, sentisteis, sintieron]
+  participio: sentido
+  perfecto: [he sentido, has sentido, ha sentido, hemos sentido, habéis sentido, han sentido]
+  presente: [siento, sientes, siente, sentimos, sentís, sienten]
+ser:
+  gerundio: siendo
+  imperativo: [sé, sea, sed, sean]
+  imperfecto: [era, eras, era, éramos, erais, eran]
+  indefinido: [fui, fuiste, fue, fuimos, fuisteis, fueron]
+  participio: sido
+  perfecto: [he sido, has sido, ha sido, hemos sido, habéis sido, han sido]
+  presente: [soy, eres, es, somos, sois, son]
+servir:
+  gerundio: sirviendo
+  imperativo: [sirve, sirva, servid, sirvan]
+  imperfecto: [servía, servías, servía, servíamos, servíais, servían]
+  indefinido: [serví, serviste, sirvió, servimos, servisteis, sirvieron]
+  participio: servido
+  perfecto: [he servido, has servido, ha servido, hemos servido, habéis servido, han servido]
+  presente: [sirvo, sirves, sirve, servimos, servís, sirven]
+señalar:
+  gerundio: señalando
+  imperativo: [señala, señale, señalad, señalen]
+  imperfecto: [señalaba, señalabas, señalaba, señalábamos, señalabais, señalaban]
+  indefinido: [señalé, señalaste, señaló, señalamos, señalasteis, señalaron]
+  participio: señalado
+  perfecto: [he señalado, has señalado, ha señalado, hemos señalado, habéis señalado, han señalado]
+  presente: [señalo, señalas, señala, señalamos, señaláis, señalan]
+solucionar:
+  gerundio: solucionando
+  imperativo: [soluciona, solucione, solucionad, solucionen]
+  imperfecto: [solucionaba, solucionabas, solucionaba, solucionábamos, solucionabais, solucionaban]
+  indefinido: [solucioné, solucionaste, solucionó, solucionamos, solucionasteis, solucionaron]
+  participio: solucionado
+  perfecto: [he solucionado, has solucionado, ha solucionado, hemos solucionado, habéis solucionado, han solucionado]
+  presente: [soluciono, solucionas, soluciona, solucionamos, solucionáis, solucionan]
+tardar:
+  gerundio: tardando
+  imperativo: [tarda, tarde, tardad, tarden]
+  imperfecto: [tardaba, tardabas, tardaba, tardábamos, tardabais, tardaban]
+  indefinido: [tardé, tardaste, tardó, tardamos, tardasteis, tardaron]
+  participio: tardado
+  perfecto: [he tardado, has tardado, ha tardado, hemos tardado, habéis tardado, han tardado]
+  presente: [tardo, tardas, tarda, tardamos, tardáis, tardan]
+tener:
+  gerundio: teniendo
+  imperativo: [ten, tenga, tened, tengan]
+  imperfecto: [tenía, tenías, tenía, teníamos, teníais, tenían]
+  indefinido: [tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron]
+  participio: tenido
+  perfecto: [he tenido, has tenido, ha tenido, hemos tenido, habéis tenido, han tenido]
+  presente: [tengo, tienes, tiene, tenemos, tenéis, tienen]
+terminar:
+  gerundio: terminando
+  imperativo: [termina, termine, terminad, terminen]
+  imperfecto: [terminaba, terminabas, terminaba, terminábamos, terminabais, terminaban]
+  indefinido: [terminé, terminaste, terminó, terminamos, terminasteis, terminaron]
+  participio: terminado
+  perfecto: [he terminado, has terminado, ha terminado, hemos terminado, habéis terminado, han terminado]
+  presente: [termino, terminas, termina, terminamos, termináis, terminan]
+tocar:
+  gerundio: tocando
+  imperativo: [toca, toque, tocad, toquen]
+  imperfecto: [tocaba, tocabas, tocaba, tocábamos, tocabais, tocaban]
+  indefinido: [toqué, tocaste, tocó, tocamos, tocasteis, tocaron]
+  participio: tocado
+  perfecto: [he tocado, has tocado, ha tocado, hemos tocado, habéis tocado, han tocado]
+  presente: [toco, tocas, toca, tocamos, tocáis, tocan]
+tomar:
+  gerundio: tomando
+  imperativo: [toma, tome, tomad, tomen]
+  imperfecto: [tomaba, tomabas, tomaba, tomábamos, tomabais, tomaban]
+  indefinido: [tomé, tomaste, tomó, tomamos, tomasteis, tomaron]
+  participio: tomado
+  perfecto: [he tomado, has tomado, ha tomado, hemos tomado, habéis tomado, han tomado]
+  presente: [tomo, tomas, toma, tomamos, tomáis, toman]
+trabajar:
+  gerundio: trabajando
+  imperativo: [trabaja, trabaje, trabajad, trabajen]
+  imperfecto: [trabajaba, trabajabas, trabajaba, trabajábamos, trabajabais, trabajaban]
+  indefinido: [trabajé, trabajaste, trabajó, trabajamos, trabajasteis, trabajaron]
+  participio: trabajado
+  perfecto: [he trabajado, has trabajado, ha trabajado, hemos trabajado, habéis trabajado, han trabajado]
+  presente: [trabajo, trabajas, trabaja, trabajamos, trabajáis, trabajan]
+traer:
+  gerundio: trayendo
+  imperativo: [trae, traiga, traed, traigan]
+  imperfecto: [traía, traías, traía, traíamos, traíais, traían]
+  indefinido: [traje, trajiste, trajo, trajimos, trajisteis, trajeron]
+  participio: traído
+  perfecto: [he traído, has traído, ha traído, hemos traído, habéis traído, han traído]
+  presente: [traigo, traes, trae, traemos, traéis, traen]
+usar:
+  gerundio: usando
+  imperativo: [usa, use, usad, usen]
+  imperfecto: [usaba, usabas, usaba, usábamos, usabais, usaban]
+  indefinido: [usé, usaste, usó, usamos, usasteis, usaron]
+  participio: usado
+  perfecto: [he usado, has usado, ha usado, hemos usado, habéis usado, han usado]
+  presente: [uso, usas, usa, usamos, usáis, usan]
+vender:
+  gerundio: vendiendo
+  imperativo: [vende, venda, vended, vendan]
+  imperfecto: [vendía, vendías, vendía, vendíamos, vendíais, vendían]
+  indefinido: [vendí, vendiste, vendió, vendimos, vendisteis, vendieron]
+  participio: vendido
+  perfecto: [he vendido, has vendido, ha vendido, hemos vendido, habéis vendido, han vendido]
+  presente: [vendo, vendes, vende, vendemos, vendéis, venden]
+venir:
+  gerundio: viniendo
+  imperativo: [ven, venga, venid, vengan]
+  imperfecto: [venía, venías, venía, veníamos, veníais, venían]
+  indefinido: [vine, viniste, vino, vinimos, vinisteis, vinieron]
+  participio: venido
+  perfecto: [he venido, has venido, ha venido, hemos venido, habéis venido, han venido]
+  presente: [vengo, vienes, viene, venimos, venís, vienen]
+volver:
+  gerundio: volviendo
+  imperativo: [vuelve, vuelva, volved, vuelvan]
+  imperfecto: [volvía, volvías, volvía, volvíamos, volvíais, volvían]
+  indefinido: [volví, volviste, volvió, volvimos, volvisteis, volvieron]
+  participio: vuelto
+  perfecto: [he vuelto, has vuelto, ha vuelto, hemos vuelto, habéis vuelto, han vuelto]
+  presente: [vuelvo, vuelves, vuelve, volvemos, volvéis, vuelven]
+vomitar:
+  gerundio: vomitando
+  imperativo: [vomita, vomite, vomitad, vomiten]
+  imperfecto: [vomitaba, vomitabas, vomitaba, vomitábamos, vomitabais, vomitaban]
+  indefinido: [vomité, vomitaste, vomitó, vomitamos, vomitasteis, vomitaron]
+  participio: vomitado
+  perfecto: [he vomitado, has vomitado, ha vomitado, hemos vomitado, habéis vomitado, han vomitado]
+  presente: [vomito, vomitas, vomita, vomitamos, vomitáis, vomitan]

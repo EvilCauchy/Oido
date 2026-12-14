@@ -110,3 +110,9 @@ export const Ask = (p: P) => (
     <path d="M12 14.2h.01" />
   </svg>
 );
+
+export const Next = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M9 5l7 7-7 7" />
+  </svg>
+);

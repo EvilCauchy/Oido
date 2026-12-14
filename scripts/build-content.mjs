@@ -170,6 +170,41 @@ else {
   comanda = { menu, mods, orders };
 }
 
+// Word help (content/words/): meanings for the tap-a-word popup and verb tables.
+const wordsDir = join(contentDir, 'words');
+let words = { lemmas: {}, forms: {}, cards: {}, verbs: {} };
+const wordWarnings = [];
+if (existsSync(join(wordsDir, 'lexicon.yaml'))) {
+  try {
+    const lex = yaml.load(readFileSync(join(wordsDir, 'lexicon.yaml'), 'utf8')) ?? {};
+    const verbs = existsSync(join(wordsDir, 'verbs.yaml'))
+      ? (yaml.load(readFileSync(join(wordsDir, 'verbs.yaml'), 'utf8')) ?? {})
+      : {};
+    words = { lemmas: lex.lemmas ?? {}, forms: lex.forms ?? {}, cards: lex.cards ?? {}, verbs };
+  } catch (e) {
+    err('content/words/', `not valid YAML: ${e.message.split('\n')[0]}`);
+  }
+  const { lemmas, forms, cards: perCard } = words;
+  for (const [w, f] of Object.entries(forms))
+    if (f.of && !lemmas[f.of]) err('content/words/lexicon.yaml', `form "${w}" points to "${f.of}", which has no entry`);
+  for (const [w, l] of Object.entries(lemmas))
+    if (!l || !l.pos || !l.en) err('content/words/lexicon.yaml', `"${w}" needs pos and en`);
+  for (const id of Object.keys(perCard))
+    if (!items[id]) err('content/words/lexicon.yaml', `cards: no item with id "${id}"`);
+  // Words with no entry are allowed (the popup says so), but listed here.
+  for (const it of Object.values(items)) {
+    if (it.ca) continue;
+    for (const w of plainWords(it.es)) {
+      const k = w.toLowerCase();
+      if (!forms[k] && !lemmas[k] && !perCard[it.id]?.[k]) wordWarnings.push(`${k} (${it.id})`);
+    }
+  }
+}
+
+function plainWords(es) {
+  return es.replace(/[{}]/g, '').match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g) ?? [];
+}
+
 if (errors.length) {
   console.error(`\nContent has ${errors.length} problem(s):\n`);
   for (const e of errors) console.error('  - ' + e);
@@ -190,7 +225,12 @@ const audio = existsSync(audioDir)
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'content.json'), JSON.stringify({ version, ...body }));
 writeFileSync(join(outDir, 'audio.json'), JSON.stringify(audio));
+writeFileSync(join(outDir, 'words.json'), JSON.stringify(words));
 const nItems = Object.keys(items).length;
 console.log(
   `Content OK: ${packs.length} packs, ${nItems} items, ${comanda.orders.length} orders, ${audio.length} audio files (v${version})`,
 );
+console.log(
+  `Word help: ${Object.keys(words.lemmas).length} words, ${Object.keys(words.forms).length} forms, ${Object.keys(words.verbs).length} verb tables`,
+);
+if (wordWarnings.length) console.log(`  No word help yet for: ${[...new Set(wordWarnings)].slice(0, 40).join(', ')}`);

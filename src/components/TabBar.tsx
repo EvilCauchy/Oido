@@ -7,7 +7,7 @@ export function TabBar() {
   const isAdmin = profile.value?.role === 'admin';
   const tabs = [
     { path: '', label: 'Today', Icon: Home, match: [''] },
-    { path: 'packs', label: 'Packs', Icon: Layers, match: ['packs'] },
+    { path: 'packs', label: 'Packs', Icon: Layers, match: ['packs', 'verbs'] },
     { path: 'notes', label: 'Notes', Icon: Note, match: ['notes', 'capture'] },
     { path: 'progress', label: 'Progress', Icon: Chart, match: ['progress'] },
     ...(isAdmin ? [{ path: 'teacher', label: 'Teacher', Icon: Person, match: ['teacher'] }] : []),

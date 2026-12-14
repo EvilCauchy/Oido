@@ -13,6 +13,7 @@ import { Home } from './screens/Home';
 import { Study } from './screens/Study';
 import { Sort } from './screens/Sort';
 import { PackDetail, PackList } from './screens/Packs';
+import { VerbList, VerbScreen } from './screens/Verbs';
 import { Comanda } from './screens/Comanda';
 import { ProgressScreen } from './screens/ProgressScreen';
 import { Teacher } from './screens/Teacher';
@@ -44,9 +45,17 @@ async function enter(user: User): Promise<void> {
     /* ignore a broken cache */
   }
   try {
-    const { data, error } = await supabase.from('profiles').select('display_name, role').eq('id', user.id).maybeSingle();
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('display_name, role')
+      .eq('id', user.id)
+      .maybeSingle();
     if (!error && data) {
-      prof = { ...prof, displayName: data.display_name ?? prof.displayName, role: data.role === 'admin' ? 'admin' : 'learner' };
+      prof = {
+        ...prof,
+        displayName: data.display_name ?? prof.displayName,
+        role: data.role === 'admin' ? 'admin' : 'learner',
+      };
       localStorage.setItem(cacheKey, JSON.stringify(prof));
     }
   } catch {
@@ -98,6 +107,8 @@ function Screen() {
       return <Sort key={second} packId={second ?? ''} />;
     case 'packs':
       return second ? <PackDetail packId={second} /> : <PackList />;
+    case 'verbs':
+      return second ? <VerbScreen base={second} /> : <VerbList />;
     case 'comanda':
       return <Comanda />;
     case 'progress':

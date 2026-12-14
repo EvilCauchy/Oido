@@ -2,25 +2,19 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { allItems, items, optionalPacks, packById, packOrder, parts, plain, speakerLabel } from '../lib/content';
 import { go } from '../lib/router';
 import { buildQueue, newCountToday, pickVariant, requeueAt, type QueueEntry, type Variant } from '../lib/session';
-import {
-  applyCheck,
-  applyGrade,
-  cardKey,
-  isNew,
-  markMastered,
-  previewDue,
-  Rating,
-  type Grade,
-} from '../lib/srs';
+import { applyCheck, applyGrade, cardKey, isNew, markMastered, previewDue, Rating, type Grade } from '../lib/srs';
 import { hasBothVoices, nextGender, otherGender, say, stopSpeech, unlockSpeech, type Gender } from '../lib/speech';
 import { addEvent, cards, events, putCards, settings } from '../lib/store';
 import { syncNow } from '../lib/sync';
 import { shortInterval, uuid } from '../lib/time';
 import type { Item, Skill } from '../lib/types';
-import { Speaker } from '../components/icons';
+import { Back, Speaker } from '../components/icons';
 import { BackButton } from '../components/BackButton';
 import { AskButton } from '../components/Ask';
 import { LEARNER_NAME } from '../config';
+import { rememberWordHelpUsed, TapHint, TappableSpanish, WordPopup, type Tapped } from '../components/WordHelp';
+import { VerbView, type FromWord } from '../components/VerbTable';
+import { lookup, tableTarget, type Person, type Tense } from '../lib/words';
 
 const GRADES: { g: Grade; label: string; cls: string }[] = [
   { g: Rating.Again, label: 'Missed', cls: 'again' },
@@ -33,15 +27,7 @@ function Spanish({ es, gap = false }: { es: string; gap?: boolean }) {
   return (
     <p class="es" lang="es">
       {parts(es).map((p) =>
-        p.key ? (
-          gap ? (
-            <span class="gap" aria-label="blank" />
-          ) : (
-            <span class="key">{p.text}</span>
-          )
-        ) : (
-          p.text
-        ),
+        p.key ? gap ? <span class="gap" aria-label="blank" /> : <span class="key">{p.text}</span> : p.text,
       )}
     </p>
   );
@@ -101,6 +87,9 @@ export function Study({ skill, packId }: Props) {
   const shownAt = useRef(Date.now());
   const revealMs = useRef(0);
   const [tally, setTally] = useState({ done: 0, pass: 0, fresh: 0, mastered: 0 });
+  // Word help (Read cards): the word she tapped, and the verb table she opened from it.
+  const [tapped, setTapped] = useState<Tapped | null>(null);
+  const [verb, setVerb] = useState<{ base: string; tense?: Tense; person?: Person; from: FromWord } | null>(null);
 
   const entry = queue[pos] as QueueEntry | undefined;
   const item = entry ? items[entry.itemId] : undefined;
@@ -150,6 +139,8 @@ export function Study({ skill, packId }: Props) {
     setPos((p) => p + 1);
     setRevealed(false);
     setSwitched(false);
+    setTapped(null);
+    setVerb(null);
   };
 
   const grade = async (g: Grade) => {
@@ -198,7 +189,7 @@ export function Study({ skill, packId }: Props) {
   // Keyboard: space shows the answer, 1–4 grade. Handy on a laptop.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!entry) return;
+      if (!entry || tapped || verb) return;
       // Typing a question in the Ask sheet must not grade the card.
       if ((e.target as HTMLElement | null)?.closest?.('input, textarea, select')) return;
       if ((e.key === ' ' || e.key === 'Enter') && !revealed && variant !== 'intro') {
@@ -228,7 +219,8 @@ export function Study({ skill, packId }: Props) {
           <h1>{empty ? "You're all caught up" : `¡Muy bien, ${LEARNER_NAME}!`}</h1>
           {empty ? (
             <p class="muted" style={{ marginTop: '12px' }}>
-              {title ? `Nothing to review in ${title} right now.` : 'Nothing to review right now.'} Want to learn a few new ones?
+              {title ? `Nothing to review in ${title} right now.` : 'Nothing to review right now.'} Want to learn a few
+              new ones?
             </p>
           ) : (
             <div class="done-stats">
@@ -269,10 +261,45 @@ export function Study({ skill, packId }: Props) {
     );
   }
 
+  if (verb) {
+    const target = tableTarget(verb.tense, verb.person);
+    return (
+      <main class="page focus">
+        <div class="study-top">
+          <button class="back-btn" onClick={() => setVerb(null)}>
+            <Back />
+            Back to the card
+          </button>
+        </div>
+        <VerbView base={verb.base} tense={target.tense} person={target.person} from={verb.from} />
+      </main>
+    );
+  }
+
   const isCheck = entry.kind === 'check';
   const isFresh = isNew(rec) && entry.kind !== 'check';
   const previews = previewDue(rec, new Date());
   const showAnswer = revealed || variant === 'intro';
+
+  // On Read cards, once the Spanish is shown in full, every word can be tapped.
+  const canTap = skill === 'read' && showAnswer;
+  const spanishLine = () =>
+    canTap ? (
+      <>
+        <TappableSpanish
+          itemId={item.id}
+          es={item.es}
+          tapped={tapped}
+          onTap={(t) => {
+            rememberWordHelpUsed();
+            setTapped(t);
+          }}
+        />
+        <TapHint />
+      </>
+    ) : (
+      <Spanish es={item.es} />
+    );
 
   return (
     <main class="page focus">
@@ -303,11 +330,7 @@ export function Study({ skill, packId }: Props) {
         {/* Prompt */}
         {variant === 'listen' && (
           <div class="listen-stage">
-            <button
-              class={`play${speaking ? ' speaking' : ''}`}
-              aria-label="Play again"
-              onClick={() => void play()}
-            >
+            <button class={`play${speaking ? ' speaking' : ''}`} aria-label="Play again" onClick={() => void play()}>
               <Speaker />
             </button>
             <div class="listen-tools">
@@ -322,14 +345,14 @@ export function Study({ skill, packId }: Props) {
 
         {variant === 'intro' && (
           <div class="prompt">
-            <Spanish es={item.es} />
+            {spanishLine()}
             <SpeakInline item={item} gender={gender} onSwitch={switchVoice} />
           </div>
         )}
 
         {variant === 'es-en' && (
           <div class="prompt">
-            <Spanish es={item.es} />
+            {spanishLine()}
             <SpeakInline item={item} gender={gender} onSwitch={switchVoice} />
             {!revealed && <p class="ask">What does it mean?</p>}
           </div>
@@ -362,8 +385,8 @@ export function Study({ skill, packId }: Props) {
         {/* How self-checking works, for her first few dozen cards */}
         {!revealed && variant !== 'intro' && showHowTo && (
           <p class="how-to">
-            No typing needed: answer in your head (or out loud), then tap <b>Show answer</b> and choose how well you knew
-            it.
+            No typing needed: answer in your head (or out loud), then tap <b>Show answer</b> and choose how well you
+            knew it.
           </p>
         )}
 
@@ -372,7 +395,7 @@ export function Study({ skill, packId }: Props) {
           <div class="answer">
             {(variant === 'listen' || variant === 'en-es' || variant === 'cloze') && (
               <div>
-                <Spanish es={item.es} />
+                {spanishLine()}
                 {variant !== 'listen' && <SpeakInline item={item} gender={gender} onSwitch={switchVoice} />}
               </div>
             )}
@@ -431,6 +454,19 @@ export function Study({ skill, packId }: Props) {
           )}
         </div>
       </div>
+
+      {tapped && (
+        <WordPopup
+          tapped={tapped}
+          onClose={() => setTapped(null)}
+          onVerb={(base, tense, person) => {
+            const l = lookup(tapped.itemId, tapped.word, tapped.nth);
+            setVerb({ base, tense, person, from: { word: tapped.word, parts: l?.form.parts } });
+            setTapped(null);
+            scrollTo(0, 0);
+          }}
+        />
+      )}
     </main>
   );
 }
