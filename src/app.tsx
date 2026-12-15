@@ -16,7 +16,9 @@ import { PackDetail, PackList } from './screens/Packs';
 import { VerbList, VerbScreen } from './screens/Verbs';
 import { Comanda } from './screens/Comanda';
 import { ProgressScreen } from './screens/ProgressScreen';
-import { Teacher } from './screens/Teacher';
+import { TeacherHome, TeacherNotes, TeacherProgress } from './screens/Teacher';
+import { TeacherPackDetail, TeacherPackList } from './screens/TeacherPacks';
+import { initTeacherMode, resetTeacherData, teacherMode } from './lib/teacher';
 import { Notes } from './screens/Notes';
 import { About } from './screens/About';
 import { Settings } from './screens/Settings';
@@ -63,6 +65,7 @@ async function enter(user: User): Promise<void> {
     /* offline: use the cached profile */
   }
   await openUserData(prof);
+  initTeacherMode();
   phase.value = 'ready';
   stopSync?.();
   stopSync = startAutoSync();
@@ -85,14 +88,36 @@ async function boot(): Promise<void> {
       stopSync?.();
       stopSync = null;
       closeUserData();
+      resetTeacherData();
       phase.value = 'signed-out';
     }
   });
 }
 
+/** Teacher mode: the same tabs, showing the learner's data. Anything else falls through to the learner app. */
+function teacherScreen(first: string, second?: string) {
+  switch (first) {
+    case '':
+    case 'teacher':
+    case 'about':
+      return <TeacherHome />;
+    case 'packs':
+      return second ? <TeacherPackDetail packId={second} /> : <TeacherPackList />;
+    case 'notes':
+    case 'capture':
+      return <TeacherNotes />;
+    case 'progress':
+      return <TeacherProgress />;
+    default:
+      return null;
+  }
+}
+
 function Screen() {
   const { parts, query } = route.value;
   const [first, second] = parts;
+  const t = teacherMode.value ? teacherScreen(first ?? '', second) : null;
+  if (t) return t;
   switch (first ?? '') {
     case '':
       return <Home />;
@@ -115,7 +140,7 @@ function Screen() {
     case 'progress':
       return <ProgressScreen />;
     case 'teacher':
-      return <Teacher />;
+      return <Home />;
     case 'notes':
     case 'capture':
       return <Notes />;

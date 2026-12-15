@@ -9,6 +9,7 @@ import type { Skill } from '../lib/types';
 import { Book, Headphones, Note, Plus } from '../components/icons';
 import { unlockSpeech } from '../lib/speech';
 import { Welcome, welcomeSeen } from '../components/Welcome';
+import { isAdmin, setPractising } from '../lib/teacher';
 
 function countsFor(skill: Skill) {
   return dueCounts({
@@ -53,6 +54,11 @@ export function Home() {
   return (
     <main class="page home">
       <div class="panot" aria-hidden="true" />
+      {isAdmin.value && (
+        <button class="link teacher-back" onClick={() => setPractising(false)}>
+          Practising as a learner. Back to the teacher view
+        </button>
+      )}
       <p class="today-date">{date}</p>
       <h1>Hola{name ? `, ${name}` : ''}</h1>
 

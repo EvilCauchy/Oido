@@ -6,6 +6,7 @@ import { syncNow } from '../lib/sync';
 import { relativeTime } from '../lib/time';
 import { go } from '../lib/router';
 import { resetWelcome } from '../components/Welcome';
+import { isAdmin, learnerName, setPractising, teacherMode } from '../lib/teacher';
 
 function Choice<T extends number | string>({
   label,
@@ -41,10 +42,26 @@ export function Settings() {
   const sync = syncState.value;
   const voices = spanishVoices.value;
   const p = profile.value;
+  const teacher = teacherMode.value;
 
   return (
     <main class="page">
       <h1>Settings</h1>
+
+      {isAdmin.value && (
+        <section class="section stack">
+          <h2>Teacher</h2>
+          <label class="toggle">
+            <input type="checkbox" checked={!teacher} onChange={(e) => setPractising(e.currentTarget.checked)} />
+            <span>Practise as a learner</span>
+          </label>
+          <p class="small muted">
+            {teacher
+              ? `Off: the tabs show ${learnerName.value}'s data. On: the app looks the way she sees it, with your own test progress.`
+              : `On: you see the app the way she does, with your own test progress. Switch it off to see ${learnerName.value}'s data again.`}
+          </p>
+        </section>
+      )}
 
       {!standalone && (
         <section class="section">
@@ -116,46 +133,50 @@ export function Settings() {
         </p>
       </section>
 
-      <section class="section stack">
-        <h2>Daily practice</h2>
-        <Choice
-          label="New cards per day (each mode)"
-          value={s.newPerDay}
-          options={[5, 10, 15, 20].map((v) => ({ v, label: String(v) }))}
-          onPick={(newPerDay) => saveSettings({ newPerDay })}
-        />
-        <Choice
-          label="Cards per session"
-          value={s.sessionSize}
-          options={[10, 20, 30].map((v) => ({ v, label: String(v) }))}
-          onPick={(sessionSize) => saveSettings({ sessionSize })}
-        />
-        <label class="toggle">
-          <input
-            type="checkbox"
-            checked={s.autoPlayRead}
-            onChange={(e) => saveSettings({ autoPlayRead: e.currentTarget.checked })}
+      {!teacher && (
+        <section class="section stack">
+          <h2>Daily practice</h2>
+          <Choice
+            label="New cards per day (each mode)"
+            value={s.newPerDay}
+            options={[5, 10, 15, 20].map((v) => ({ v, label: String(v) }))}
+            onPick={(newPerDay) => saveSettings({ newPerDay })}
           />
-          <span>Play the Spanish on Read cards</span>
-        </label>
-        <p class="small muted">
-          Plays the recording as soon as the whole Spanish line is on the screen, so you hear it while you read.
-        </p>
-      </section>
+          <Choice
+            label="Cards per session"
+            value={s.sessionSize}
+            options={[10, 20, 30].map((v) => ({ v, label: String(v) }))}
+            onPick={(sessionSize) => saveSettings({ sessionSize })}
+          />
+          <label class="toggle">
+            <input
+              type="checkbox"
+              checked={s.autoPlayRead}
+              onChange={(e) => saveSettings({ autoPlayRead: e.currentTarget.checked })}
+            />
+            <span>Play the Spanish on Read cards</span>
+          </label>
+          <p class="small muted">
+            Plays the recording as soon as the whole Spanish line is on the screen, so you hear it while you read.
+          </p>
+        </section>
+      )}
 
-      <section class="section stack">
-        <h2>Help</h2>
-        <p class="small muted">A short tour of how the app works and what each part of the menu does.</p>
-        <button
-          class="btn quiet"
-          onClick={() => {
-            resetWelcome();
-            go('');
-          }}
-        >
-          Show the welcome screens again
-        </button>
-      </section>
+      {!teacher && (
+        <section class="section stack">
+          <h2>Help</h2>
+          <p class="small muted">A short tour of how the app works and what each part of the menu does.</p>
+          <button
+            class="btn quiet"
+            onClick={() => {
+              resetWelcome();
+              go('');
+            }}
+          >
+            Show the welcome screens again
+          </button>
+        </section>
+      )}
 
       <section class="section stack">
         <h2>Sync</h2>

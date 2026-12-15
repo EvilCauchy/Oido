@@ -1,11 +1,75 @@
 import { useEffect, useState } from 'preact/hooks';
-import { fetchLearners, fetchSnapshot, updateCaptureStatus, type LearnerRow, type Snapshot } from '../lib/remote';
-import { profile } from '../lib/store';
-import { relativeTime } from '../lib/time';
+import { updateCaptureStatus, type Snapshot } from '../lib/remote';
+import { dayKey, lastDays, relativeTime } from '../lib/time';
 import type { CaptureRec, CaptureStatus } from '../lib/types';
-import { aboutText } from '../lib/content';
+import { aboutText, content } from '../lib/content';
+import { go } from '../lib/router';
 import { ProgressView } from '../components/Progress';
 import { hasAnswers, type AboutMe } from '../lib/about';
+import { comandaByLevel, streak } from '../lib/stats';
+import { buildReport, reportFileName, saveTextFile } from '../lib/report';
+import {
+  ensureTeacherData,
+  learnerId,
+  learnerName,
+  learners,
+  pickLearner,
+  refreshTeacherData,
+  setPractising,
+  snapshot,
+  teacherState,
+} from '../lib/teacher';
+
+/** The learner's data for the teacher screens, loaded once and shared between tabs. */
+export function useLearnerData(): Snapshot | null {
+  useEffect(() => {
+    void ensureTeacherData();
+  }, []);
+  return snapshot.value;
+}
+
+/** Title, whose data this is, and a Refresh button. `picker` adds the learner choice. */
+export function LearnerHeader({ title, picker = false }: { title: string; picker?: boolean }) {
+  const st = teacherState.value;
+  const list = learners.value;
+  return (
+    <>
+      <h1>{title}</h1>
+      {picker && list && list.length > 1 && (
+        <div class="segmented" role="group" aria-label="Learner" style={{ marginTop: '12px' }}>
+          {list.map((l) => (
+            <button aria-pressed={learnerId.value === l.id} onClick={() => pickLearner(l.id)}>
+              {l.display_name ?? l.id.slice(0, 6)}
+            </button>
+          ))}
+        </div>
+      )}
+      <div class="row" style={{ marginTop: '6px' }}>
+        <p class="small muted">
+          {st.loading
+            ? 'Loading…'
+            : st.loadedAt
+              ? `${learnerName.value}'s data from her last sync. Loaded ${relativeTime(st.loadedAt)}.`
+              : ''}
+        </p>
+        <span class="spacer" />
+        <button class="btn quiet small" onClick={() => void refreshTeacherData()} disabled={st.loading}>
+          Refresh
+        </button>
+      </div>
+      {st.error && (
+        <p class="error" style={{ marginTop: '12px' }}>
+          Couldn't load: {st.error}. Check the connection and try again.
+        </p>
+      )}
+      {list && list.length === 0 && (
+        <p class="muted" style={{ marginTop: '12px' }}>
+          No learner accounts yet. Create her user in Supabase (see the README).
+        </p>
+      )}
+    </>
+  );
+}
 
 /** Her "About me" answers, leaving out what she didn't answer. */
 function AboutView({ a }: { a: AboutMe }) {
@@ -32,10 +96,22 @@ function AboutView({ a }: { a: AboutMe }) {
   );
 }
 
-function CaptureRow({ c, onChange }: { c: CaptureRec; onChange: (status: CaptureStatus, note?: string) => Promise<void> }) {
+const noteWhere = (c: CaptureRec) => {
+  const about = aboutText(c.context);
+  return about
+    ? `Question about “${about}”`
+    : `${c.kind === 'request' ? 'Wants to learn' : 'Heard'}, ${c.context.toLowerCase()}`;
+};
+
+function CaptureRow({
+  c,
+  onChange,
+}: {
+  c: CaptureRec;
+  onChange: (status: CaptureStatus, note?: string) => Promise<void>;
+}) {
   const [note, setNote] = useState(c.adminNote ?? '');
   const [busy, setBusy] = useState(false);
-  const about = aboutText(c.context);
   const act = async (status: CaptureStatus) => {
     setBusy(true);
     try {
@@ -50,8 +126,7 @@ function CaptureRow({ c, onChange }: { c: CaptureRec; onChange: (status: Capture
         <span class="grow" style={{ flex: 1 }}>
           <span style={{ fontWeight: 650 }}>{c.text}</span>
           <span class="sub small muted" style={{ display: 'block' }}>
-            {about ? `Question about “${about}”` : `${c.kind === 'request' ? 'Wants to learn' : 'Heard'}, ${c.context.toLowerCase()}`},{' '}
-            {relativeTime(c.createdAt)}
+            {noteWhere(c)}, {relativeTime(c.createdAt)}
             {c.guess ? `. She thought: ${c.guess}` : ''}
           </span>
         </span>
@@ -61,7 +136,9 @@ function CaptureRow({ c, onChange }: { c: CaptureRec; onChange: (status: Capture
         class="input"
         style={{ minHeight: '64px' }}
         lang="es"
-        placeholder={c.kind === 'request' ? 'Your answer, e.g. "El datáfono no funciona."' : 'What it meant, or a note for her'}
+        placeholder={
+          c.kind === 'request' ? 'Your answer, e.g. "El datáfono no funciona."' : 'What it meant, or a note for her'
+        }
         value={note}
         onInput={(e) => setNote(e.currentTarget.value)}
       />
@@ -77,94 +154,128 @@ function CaptureRow({ c, onChange }: { c: CaptureRec; onChange: (status: Capture
   );
 }
 
-export function Teacher() {
-  const me = profile.value;
-  const [learners, setLearners] = useState<LearnerRow[] | null>(null);
-  const [who, setWho] = useState<string | null>(null);
-  const [snap, setSnap] = useState<Snapshot | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+function ReportSection({ snap, name }: { snap: Snapshot; name: string }) {
+  const [days, setDays] = useState(30);
+  const [msg, setMsg] = useState<string | null>(null);
+  const text = () => buildReport({ name, snap, content, days });
+  return (
+    <section class="section stack">
+      <h2>Report</h2>
+      <p class="small muted">
+        One Markdown file with her About me, practice, packs, the items she struggles with, notes and order pad scores.
+        Useful for planning lessons and new content.
+      </p>
+      <div class="segmented" role="group" aria-label="Period">
+        {[7, 30, 120].map((d) => (
+          <button
+            aria-pressed={days === d}
+            onClick={() => {
+              setDays(d);
+              setMsg(null);
+            }}
+          >
+            Last {d} days
+          </button>
+        ))}
+      </div>
+      <div class="row">
+        <button
+          class="btn"
+          style={{ flex: 1 }}
+          onClick={async () => {
+            const r = await saveTextFile(reportFileName(name), text());
+            setMsg(r === 'downloaded' ? 'Downloaded.' : r === 'shared' ? 'Shared.' : null);
+          }}
+        >
+          Download
+        </button>
+        <button
+          class="btn quiet"
+          style={{ flex: 1 }}
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(text());
+              setMsg('Copied. You can paste it anywhere.');
+            } catch {
+              setMsg("Couldn't copy here. Use Download instead.");
+            }
+          }}
+        >
+          Copy text
+        </button>
+      </div>
+      {msg && (
+        <p class="small muted" aria-live="polite">
+          {msg}
+        </p>
+      )}
+    </section>
+  );
+}
 
-  useEffect(() => {
-    fetchLearners()
-      .then((list) => {
-        const others = list.filter((l) => l.id !== me?.id && l.role !== 'admin');
-        setLearners(others);
-        if (others[0]) setWho(others[0].id);
-      })
-      .catch((e: Error) => setError(e.message));
-  }, []);
-
-  const load = (id: string) => {
-    setLoading(true);
-    setError(null);
-    fetchSnapshot(id)
-      .then(setSnap)
-      .catch((e: Error) => setError(e.message))
-      .finally(() => setLoading(false));
-  };
-
-  useEffect(() => {
-    if (who) load(who);
-  }, [who]);
-
-  const newNotes = snap?.captures.filter((c) => c.status === 'new') ?? [];
-  const oldNotes = snap?.captures.filter((c) => c.status !== 'new') ?? [];
-  const name = learners?.find((l) => l.id === who)?.display_name ?? 'Learner';
+/** Teacher mode's first tab: how she is doing, what is waiting, About me, and the report. */
+export function TeacherHome() {
+  const snap = useLearnerData();
+  const name = learnerName.value;
+  const activity = snap?.events.filter((e) => e.kind === 'review' || e.kind === 'comanda') ?? [];
+  const last = activity.length ? activity[activity.length - 1].ts : undefined;
+  const week = new Set(lastDays(7));
+  const thisWeek = activity.filter((e) => week.has(dayKey(e.ts)));
+  const daysThisWeek = new Set(thisWeek.map((e) => dayKey(e.ts))).size;
+  const waiting = snap?.captures.filter((c) => c.status === 'new') ?? [];
 
   return (
     <main class="page">
-      <h1>Teacher</h1>
-      {error && (
-        <p class="error" style={{ marginTop: '12px' }}>
-          Couldn't load: {error}. Check the connection and try again.
-        </p>
-      )}
-      {learners && learners.length === 0 && (
-        <p class="muted" style={{ marginTop: '12px' }}>
-          No learner accounts yet. Create her user in Supabase (see the README).
-        </p>
-      )}
-      {learners && learners.length > 1 && (
-        <div class="segmented" style={{ marginTop: '16px' }}>
-          {learners.map((l) => (
-            <button aria-pressed={who === l.id} onClick={() => setWho(l.id)}>
-              {l.display_name ?? l.id.slice(0, 6)}
-            </button>
-          ))}
-        </div>
-      )}
-      {who && (
-        <div class="row" style={{ marginTop: '8px' }}>
-          <p class="muted">{loading ? 'Loading…' : `Showing ${name}'s progress, as of her last sync.`}</p>
-          <span class="spacer" />
-          <button class="btn quiet small" onClick={() => load(who)} disabled={loading}>
-            Refresh
-          </button>
-        </div>
-      )}
-
+      <p class="today-date">Teacher view</p>
+      <LearnerHeader title={name} picker />
       {snap && (
         <>
+          <div class="tiles" style={{ marginTop: '16px' }}>
+            <div class="tile">
+              <b class="tile-text">{last ? relativeTime(last) : 'Not yet'}</b>
+              <span>last practice</span>
+            </div>
+            <div class="tile">
+              <b>{streak(snap.events)}</b>
+              <span>day streak</span>
+            </div>
+            <div class="tile">
+              <b>{daysThisWeek} of 7</b>
+              <span>days this week</span>
+            </div>
+            <div class="tile">
+              <b>{thisWeek.length}</b>
+              <span>cards this week</span>
+            </div>
+          </div>
+
           <section class="section">
-            <h2>Notes and requests{newNotes.length ? ` (${newNotes.length} new)` : ''}</h2>
-            {snap.captures.length === 0 ? (
-              <p class="muted small">Nothing yet. What she writes in Notes shows up here.</p>
+            <h2>Waiting for an answer{waiting.length ? ` (${waiting.length})` : ''}</h2>
+            {waiting.length === 0 ? (
+              <p class="muted small">Nothing waiting. New notes and questions show up here.</p>
             ) : (
               <ul class="list">
-                {[...newNotes, ...oldNotes].map((c) => (
-                  <CaptureRow
-                    key={c.id}
-                    c={c}
-                    onChange={async (status, note) => {
-                      await updateCaptureStatus(c.id, status, note);
-                      load(who!);
-                    }}
-                  />
+                {waiting.slice(0, 3).map((c) => (
+                  <li>
+                    <a class="list-row" href="#/notes">
+                      <span class="grow">
+                        {c.text}
+                        <span class="sub">
+                          {noteWhere(c)}, {relativeTime(c.createdAt)}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
                 ))}
               </ul>
             )}
+            {waiting.length > 3 && (
+              <button class="link" style={{ marginTop: '8px' }} onClick={() => go('notes')}>
+                All {waiting.length} in Notes
+              </button>
+            )}
           </section>
+
           <section class="section">
             <h2>About me{snap.about ? `, updated ${relativeTime(snap.about.ts)}` : ''}</h2>
             {snap.about && hasAnswers(snap.about.answers) ? (
@@ -173,8 +284,98 @@ export function Teacher() {
               <p class="muted small">Not filled in yet. She can do it from Notes, About me.</p>
             )}
           </section>
-          <section class="section">
+
+          <ReportSection snap={snap} name={name} />
+
+          <section class="section stack">
+            <h2>Practise as a learner</h2>
+            <p class="small muted">
+              See the app the way she sees it, with your own test progress. A link at the top of Today brings you back
+              here.
+            </p>
+            <button
+              class="btn quiet"
+              onClick={() => {
+                setPractising(true);
+                go('');
+              }}
+            >
+              Practise as a learner
+            </button>
+          </section>
+        </>
+      )}
+    </main>
+  );
+}
+
+/** Her notes and questions, newest waiting first, with the reply box. */
+export function TeacherNotes() {
+  const snap = useLearnerData();
+  const waiting = snap?.captures.filter((c) => c.status === 'new') ?? [];
+  const done = snap?.captures.filter((c) => c.status !== 'new') ?? [];
+  const row = (c: CaptureRec) => (
+    <CaptureRow
+      key={c.id}
+      c={c}
+      onChange={async (status, note) => {
+        await updateCaptureStatus(c.id, status, note);
+        await refreshTeacherData();
+      }}
+    />
+  );
+  return (
+    <main class="page">
+      <LearnerHeader title="Notes" />
+      {snap && snap.captures.length === 0 && (
+        <p class="muted" style={{ marginTop: '16px' }}>
+          Nothing yet. What she writes in Notes, and her questions from Ask, show up here.
+        </p>
+      )}
+      {waiting.length > 0 && (
+        <section class="section">
+          <h2>Waiting for an answer ({waiting.length})</h2>
+          <ul class="list">{waiting.map(row)}</ul>
+        </section>
+      )}
+      {done.length > 0 && (
+        <section class="section">
+          <h2>Answered</h2>
+          <ul class="list">{done.map(row)}</ul>
+        </section>
+      )}
+    </main>
+  );
+}
+
+/** Her progress page, plus the order pad by level. */
+export function TeacherProgress() {
+  const snap = useLearnerData();
+  const levels = snap ? comandaByLevel(snap.events, 30) : [];
+  return (
+    <main class="page">
+      <LearnerHeader title="Progress" />
+      {snap && (
+        <>
+          <div style={{ marginTop: '20px' }}>
             <ProgressView cards={snap.cards} events={snap.events} />
+          </div>
+          <section class="section">
+            <h2>Order pad by level, last 30 days</h2>
+            {levels.length === 0 ? (
+              <p class="muted small">Not used in the last 30 days.</p>
+            ) : (
+              <div class="tiles" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+                {levels.map((l) => (
+                  <div class="tile">
+                    <b>{Math.round(l.avg * 100)}%</b>
+                    <span>
+                      level {l.level}, {l.n} {l.n === 1 ? 'order' : 'orders'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
         </>
       )}

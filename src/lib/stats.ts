@@ -54,6 +54,20 @@ export function comandaAverage(events: EventRec[], days: number, now = new Date(
   return scores.length ? { avg: scores.reduce((a, b) => a + b, 0) / scores.length, total: scores.length } : null;
 }
 
+/** Order pad average score per level, over the last `days` days. Levels not tried are left out. */
+export function comandaByLevel(events: EventRec[], days: number, now = new Date()) {
+  const since = new Set(lastDays(days, now));
+  const rows = [1, 2, 3].map((level) => ({ level, n: 0, sum: 0 }));
+  for (const e of events) {
+    if (e.kind !== 'comanda' || !since.has(dayKey(e.ts))) continue;
+    const row = rows[Number(e.data.level) - 1];
+    if (!row) continue;
+    row.n++;
+    row.sum += Number(e.data.score);
+  }
+  return rows.filter((r) => r.n).map((r) => ({ level: r.level, n: r.n, avg: r.sum / r.n }));
+}
+
 export interface PackProgress {
   pack: Pack;
   total: number;
