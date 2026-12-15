@@ -79,7 +79,7 @@ python scripts/tts/generate_audio.py                 # then everything (about 27
 python scripts/tts/generate_audio.py --check         # optional: Whisper flags lines that sound wrong
 ```
 
-`--check` writes `scripts/tts/check-report.txt` with the lines to listen to again. To redo one:
+`--check` writes `scripts/tts/check-report.txt` with the lines to listen to again. Numbers Whisper writes as digits ("15,50", "8:40", "2x1") are turned into words first, so they don't cause false alarms. The numbers drill (`content/numbers.yaml`) is read like the other packs. To redo one:
 
 ```sh
 python scripts/tts/generate_audio.py --only in-oido,o3-cambio-tercios --force

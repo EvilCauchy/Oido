@@ -1049,6 +1049,26 @@
   "text": "Espera aquí, ya te llamarán.",
   "voice": "dani"
  },
+ "in-alguien-cubra.f": {
+  "hash": "b38c9b7e97b9e979",
+  "text": "Necesito a alguien que te cubra.",
+  "voice": "lucia"
+ },
+ "in-alguien-cubra.m": {
+  "hash": "6d9c429c5c43bbc4",
+  "text": "Necesito a alguien que te cubra.",
+  "voice": "dani"
+ },
+ "in-apuntalo.f": {
+  "hash": "227b22c08af8d6d1",
+  "text": "Apúntalo en el cuadrante.",
+  "voice": "carmen"
+ },
+ "in-apuntalo.m": {
+  "hash": "8aaac8508fa825d7",
+  "text": "Apúntalo en el cuadrante.",
+  "voice": "javier"
+ },
  "in-atiende-barra.f": {
   "hash": "f6b830e06f72d808",
   "text": "Atiende la barra un momento.",
@@ -1089,6 +1109,36 @@
   "text": "Hay que cambiar el barril.",
   "voice": "javier"
  },
+ "in-cambia-sueldo.f": {
+  "hash": "d9699760e9d0bde6",
+  "text": "¿Cambiaría mi sueldo?",
+  "voice": "lucia"
+ },
+ "in-cambia-sueldo.m": {
+  "hash": "7274a471ba8aa745",
+  "text": "¿Cambiaría mi sueldo?",
+  "voice": "dani"
+ },
+ "in-cambiar-libre.f": {
+  "hash": "c9feba0559fc80d4",
+  "text": "¿Me puedes cambiar el día libre?",
+  "voice": "lucia"
+ },
+ "in-cambiar-libre.m": {
+  "hash": "51c88fe6e4ef5faa",
+  "text": "¿Me puedes cambiar el día libre?",
+  "voice": "javier"
+ },
+ "in-cambiar-turno.f": {
+  "hash": "9036732295199932",
+  "text": "¿Puedo cambiar el turno con un compañero?",
+  "voice": "carmen"
+ },
+ "in-cambiar-turno.m": {
+  "hash": "cd1cfd93fcc86f2d",
+  "text": "¿Puedo cambiar el turno con un compañero?",
+  "voice": "javier"
+ },
  "in-cierras.f": {
   "hash": "1ead0c09105c2908",
   "text": "Hoy cierras tú.",
@@ -1097,6 +1147,16 @@
  "in-cierras.m": {
   "hash": "81d101f9044a4ef3",
   "text": "Hoy cierras tú.",
+  "voice": "dani"
+ },
+ "in-cinco-dias.f": {
+  "hash": "bdddacd1098e783b",
+  "text": "Me gustaría trabajar cinco días.",
+  "voice": "lucia"
+ },
+ "in-cinco-dias.m": {
+  "hash": "39579ef6323547cd",
+  "text": "Me gustaría trabajar cinco días.",
   "voice": "dani"
  },
  "in-cobra-ocho.f": {
@@ -1108,6 +1168,16 @@
   "hash": "b2b5e1abedc8bfd3",
   "text": "Cóbrale a la mesa ocho.",
   "voice": "javier"
+ },
+ "in-con-tiempo.f": {
+  "hash": "5bfb2166129c0d3a",
+  "text": "Te lo digo con tiempo.",
+  "voice": "lucia"
+ },
+ "in-con-tiempo.m": {
+  "hash": "406de4e4622d0a09",
+  "text": "Te lo digo con tiempo.",
+  "voice": "dani"
  },
  "in-cuadrante.f": {
   "hash": "0e7cc54542b2bc1d",
@@ -1137,6 +1207,16 @@
  "in-cubrir.m": {
   "hash": "f3d189e7a17f2043",
   "text": "¿Puedes cubrir el turno del sábado?",
+  "voice": "dani"
+ },
+ "in-dejame-pensar.f": {
+  "hash": "1370c6656fabf02b",
+  "text": "Déjame que lo piense.",
+  "voice": "marta"
+ },
+ "in-dejame-pensar.m": {
+  "hash": "5e8b96e5fa3fabc6",
+  "text": "Déjame que lo piense.",
   "voice": "dani"
  },
  "in-delantal.f": {
@@ -1169,6 +1249,16 @@
   "text": "¡Cuidado, voy detrás!",
   "voice": "dani"
  },
+ "in-dia-23-libre.f": {
+  "hash": "fd80a52031820b0c",
+  "text": "Necesito el día veintitrés libre.",
+  "voice": "carmen"
+ },
+ "in-dia-23-libre.m": {
+  "hash": "d25c066d59622af3",
+  "text": "Necesito el día veintitrés libre.",
+  "voice": "dani"
+ },
  "in-dia-libre.f": {
   "hash": "8f641dbff1028dac",
   "text": "Tu día libre es el lunes.",
@@ -1177,6 +1267,26 @@
  "in-dia-libre.m": {
   "hash": "3f6f7edba47ce989",
   "text": "Tu día libre es el lunes.",
+  "voice": "dani"
+ },
+ "in-dias-seguidos.f": {
+  "hash": "d4479f07468f1733",
+  "text": "Prefiero librar dos días seguidos.",
+  "voice": "lucia"
+ },
+ "in-dias-seguidos.m": {
+  "hash": "a94d8c6880060740",
+  "text": "Prefiero librar dos días seguidos.",
+  "voice": "javier"
+ },
+ "in-dos-libres.f": {
+  "hash": "38d0827a55fb13dd",
+  "text": "¿Podría tener dos días libres?",
+  "voice": "marta"
+ },
+ "in-dos-libres.m": {
+  "hash": "cd15bd3a2b9c7686",
+  "text": "¿Podría tener dos días libres?",
   "voice": "dani"
  },
  "in-entras-ocho.f": {
@@ -1219,6 +1329,16 @@
   "text": "Friega los vasos.",
   "voice": "dani"
  },
+ "in-gusta-aqui.f": {
+  "hash": "4aea5f6e9f6859cc",
+  "text": "Me gusta mucho trabajar aquí.",
+  "voice": "lucia"
+ },
+ "in-gusta-aqui.m": {
+  "hash": "3cb972e3d5a85f22",
+  "text": "Me gusta mucho trabajar aquí.",
+  "voice": "javier"
+ },
  "in-ha-salido.f": {
   "hash": "cab8d28e3af90669",
   "text": "¿Ha salido ya lo de la ocho?",
@@ -1228,6 +1348,26 @@
   "hash": "33242917b8ff38af",
   "text": "¿Ha salido ya lo de la ocho?",
   "voice": "dani"
+ },
+ "in-librar-martes.f": {
+  "hash": "f3419157ec7e578e",
+  "text": "¿Puedo librar el martes?",
+  "voice": "carmen"
+ },
+ "in-librar-martes.m": {
+  "hash": "b1d82472f476eadf",
+  "text": "¿Puedo librar el martes?",
+  "voice": "javier"
+ },
+ "in-libras-miercoles.f": {
+  "hash": "c8408c95413fecc8",
+  "text": "Esta semana libras el miércoles.",
+  "voice": "lucia"
+ },
+ "in-libras-miercoles.m": {
+  "hash": "9105b34e7786670c",
+  "text": "Esta semana libras el miércoles.",
+  "voice": "javier"
  },
  "in-limpia-mesa.f": {
   "hash": "a42915aa984c1ba5",
@@ -1257,6 +1397,26 @@
  "in-llevaselo.m": {
   "hash": "5f9adc06f8627a03",
   "text": "Llévaselo a la mesa dos.",
+  "voice": "javier"
+ },
+ "in-lo-entiendo.f": {
+  "hash": "318310974f762208",
+  "text": "Vale, lo entiendo.",
+  "voice": "carmen"
+ },
+ "in-lo-entiendo.m": {
+  "hash": "e39460822a000ebb",
+  "text": "Vale, lo entiendo.",
+  "voice": "javier"
+ },
+ "in-lo-piensas.f": {
+  "hash": "e7666639250cb8f6",
+  "text": "¿Lo piensas y me dices?",
+  "voice": "lucia"
+ },
+ "in-lo-piensas.m": {
+  "hash": "e5777fafdfa54f2b",
+  "text": "¿Lo piensas y me dices?",
   "voice": "javier"
  },
  "in-marcha-segundos.f": {
@@ -1289,6 +1449,26 @@
   "text": "¡Marchando!",
   "voice": "dani"
  },
+ "in-menos-horas.f": {
+  "hash": "a14726b052577b23",
+  "text": "Tendrías menos horas en el contrato.",
+  "voice": "marta"
+ },
+ "in-menos-horas.m": {
+  "hash": "43f52f2d0a01fc96",
+  "text": "Tendrías menos horas en el contrato.",
+  "voice": "dani"
+ },
+ "in-mes-viene.f": {
+  "hash": "d9e27269a46c6298",
+  "text": "A partir del mes que viene.",
+  "voice": "lucia"
+ },
+ "in-mes-viene.m": {
+  "hash": "9b480535478df304",
+  "text": "A partir del mes que viene.",
+  "voice": "dani"
+ },
  "in-monta-mesa.f": {
   "hash": "0030cc3100530ddc",
   "text": "Monta la mesa seis para cuatro personas.",
@@ -1299,6 +1479,16 @@
   "text": "Monta la mesa seis para cuatro personas.",
   "voice": "dani"
  },
+ "in-mucho-trabajo.f": {
+  "hash": "1bedbab14137cbeb",
+  "text": "Ese día hay mucho trabajo.",
+  "voice": "lucia"
+ },
+ "in-mucho-trabajo.m": {
+  "hash": "7ac76e0fd72ffdba",
+  "text": "Ese día hay mucho trabajo.",
+  "voice": "javier"
+ },
  "in-no-olvides.f": {
   "hash": "0867616aa7e76624",
   "text": "No te olvides de fichar.",
@@ -1307,6 +1497,16 @@
  "in-no-olvides.m": {
   "hash": "d0be8898274afb73",
   "text": "No te olvides de fichar.",
+  "voice": "dani"
+ },
+ "in-no-posible.f": {
+  "hash": "074c2cf8da10cbf1",
+  "text": "Ahora mismo no es posible.",
+  "voice": "lucia"
+ },
+ "in-no-posible.m": {
+  "hash": "68724802af7ee978",
+  "text": "Ahora mismo no es posible.",
   "voice": "dani"
  },
  "in-no-toques.f": {
@@ -1359,6 +1559,26 @@
   "text": "Pásame la bandeja.",
   "voice": "javier"
  },
+ "in-pedir-vacaciones.f": {
+  "hash": "6ff6246ae73e1977",
+  "text": "Quería pedir vacaciones en enero.",
+  "voice": "marta"
+ },
+ "in-pedir-vacaciones.m": {
+  "hash": "a3400a461f67ccd5",
+  "text": "Quería pedir vacaciones en enero.",
+  "voice": "javier"
+ },
+ "in-pedirte-cosa.f": {
+  "hash": "646e78838cee3788",
+  "text": "Quería pedirte una cosa.",
+  "voice": "marta"
+ },
+ "in-pedirte-cosa.m": {
+  "hash": "99bcd3f94604a99a",
+  "text": "Quería pedirte una cosa.",
+  "voice": "dani"
+ },
  "in-prisa.f": {
   "hash": "3c474f531c6bb97f",
   "text": "¡Date prisa!",
@@ -1368,6 +1588,36 @@
   "hash": "2f75093bf25f97cf",
   "text": "¡Date prisa!",
   "voice": "dani"
+ },
+ "in-probamos-mes.f": {
+  "hash": "27b7db4c67a7d689",
+  "text": "Vale, probamos un mes.",
+  "voice": "lucia"
+ },
+ "in-probamos-mes.m": {
+  "hash": "cc8a7073f139ab41",
+  "text": "Vale, probamos un mes.",
+  "voice": "dani"
+ },
+ "in-que-dia-librar.f": {
+  "hash": "8a6b6e541bf7c9e9",
+  "text": "¿Qué día prefieres librar?",
+  "voice": "carmen"
+ },
+ "in-que-dia-librar.m": {
+  "hash": "28cc78f50383f8a2",
+  "text": "¿Qué día prefieres librar?",
+  "voice": "javier"
+ },
+ "in-quedan-vacaciones.f": {
+  "hash": "119d7d16deefd18d",
+  "text": "¿Cuántos días de vacaciones me quedan?",
+  "voice": "carmen"
+ },
+ "in-quedan-vacaciones.m": {
+  "hash": "5eb41f58ea154d7e",
+  "text": "¿Cuántos días de vacaciones me quedan?",
+  "voice": "javier"
  },
  "in-recoge-terraza.f": {
   "hash": "521d925ee84ea1c4",
@@ -1389,6 +1639,16 @@
   "text": "Repón las servilletas.",
   "voice": "javier"
  },
+ "in-sabado-libre.f": {
+  "hash": "ae1faa06fcd34ed4",
+  "text": "Me gustaría tener el sábado libre.",
+  "voice": "lucia"
+ },
+ "in-sabado-libre.m": {
+  "hash": "e1b80682bca6fd4c",
+  "text": "Me gustaría tener el sábado libre.",
+  "voice": "javier"
+ },
  "in-saca-vasos.f": {
   "hash": "9b66fab4195905ee",
   "text": "Saca los vasos del lavavajillas.",
@@ -1399,6 +1659,16 @@
   "text": "Saca los vasos del lavavajillas.",
   "voice": "dani"
  },
+ "in-sale-cuadrante.f": {
+  "hash": "056506622240c9e4",
+  "text": "¿Cuándo sale el cuadrante?",
+  "voice": "carmen"
+ },
+ "in-sale-cuadrante.m": {
+  "hash": "4398b1fd88187c4e",
+  "text": "¿Cuándo sale el cuadrante?",
+  "voice": "javier"
+ },
  "in-sale-cuatro.f": {
   "hash": "5e6b0f5ea5ebb0ae",
   "text": "¡Sale la de la cuatro!",
@@ -1408,6 +1678,56 @@
   "hash": "19d5c27f798a6245",
   "text": "¡Sale la de la cuatro!",
   "voice": "javier"
+ },
+ "in-seis-dias.f": {
+  "hash": "b4df271e7bb0bac4",
+  "text": "Ahora trabajo seis días a la semana.",
+  "voice": "marta"
+ },
+ "in-seis-dias.m": {
+  "hash": "758b7433e3346780",
+  "text": "Ahora trabajo seis días a la semana.",
+  "voice": "dani"
+ },
+ "in-si-te-cubre.f": {
+  "hash": "cd7b0f20675b1618",
+  "text": "Si alguien te cubre, vale.",
+  "voice": "carmen"
+ },
+ "in-si-te-cubre.m": {
+  "hash": "c6543e28bfe9c3b4",
+  "text": "Si alguien te cubre, vale.",
+  "voice": "dani"
+ },
+ "in-tengo-medico.f": {
+  "hash": "82d621b0cee3ffed",
+  "text": "Tengo médico el jueves por la mañana.",
+  "voice": "carmen"
+ },
+ "in-tengo-medico.m": {
+  "hash": "bde328d6c18058a0",
+  "text": "Tengo médico el jueves por la mañana.",
+  "voice": "dani"
+ },
+ "in-tiempo-estudiar.f": {
+  "hash": "4769af0d926ed660",
+  "text": "Necesito tiempo para estudiar.",
+  "voice": "lucia"
+ },
+ "in-tiempo-estudiar.m": {
+  "hash": "12ba0d171449144a",
+  "text": "Necesito tiempo para estudiar.",
+  "voice": "javier"
+ },
+ "in-tienes-momento.f": {
+  "hash": "83075db340a02d1c",
+  "text": "¿Tienes un momento?",
+  "voice": "lucia"
+ },
+ "in-tienes-momento.m": {
+  "hash": "934b8012d278659d",
+  "text": "¿Tienes un momento?",
+  "voice": "dani"
  },
  "in-toma-nota.f": {
   "hash": "0907daff6db4e9ba",
@@ -1788,6 +2108,1586 @@
   "hash": "1424625ad65fc211",
   "text": "Vuelve mañana por la mañana.",
   "voice": "dani"
+ },
+ "nu-buffet-16.f": {
+  "hash": "b4afa3e43bb42284",
+  "text": "El buffet cuesta dieciséis euros por persona.",
+  "voice": "carmen"
+ },
+ "nu-buffet-16.m": {
+  "hash": "4e979bcfac482f98",
+  "text": "El buffet cuesta dieciséis euros por persona.",
+  "voice": "javier"
+ },
+ "nu-buffet-18.f": {
+  "hash": "7ceedb87c126b975",
+  "text": "El buffet cuesta dieciocho euros por persona.",
+  "voice": "carmen"
+ },
+ "nu-buffet-18.m": {
+  "hash": "f980c6b81348b0b1",
+  "text": "El buffet cuesta dieciocho euros por persona.",
+  "voice": "dani"
+ },
+ "nu-buffet-19.f": {
+  "hash": "05844b4d3965f5e3",
+  "text": "El buffet cuesta diecinueve euros por persona.",
+  "voice": "marta"
+ },
+ "nu-buffet-19.m": {
+  "hash": "ce52d43ff8782db7",
+  "text": "El buffet cuesta diecinueve euros por persona.",
+  "voice": "dani"
+ },
+ "nu-buffet-22.f": {
+  "hash": "d16f350dbe1d0afe",
+  "text": "El buffet cuesta veintidós euros por persona.",
+  "voice": "marta"
+ },
+ "nu-buffet-22.m": {
+  "hash": "6c13e333752edf0d",
+  "text": "El buffet cuesta veintidós euros por persona.",
+  "voice": "javier"
+ },
+ "nu-buffet-24.f": {
+  "hash": "12e24512629537ee",
+  "text": "El buffet cuesta veinticuatro euros por persona.",
+  "voice": "lucia"
+ },
+ "nu-buffet-24.m": {
+  "hash": "035f1970c44fdc8a",
+  "text": "El buffet cuesta veinticuatro euros por persona.",
+  "voice": "javier"
+ },
+ "nu-buffet-26.f": {
+  "hash": "eeca3464bdc0a2cb",
+  "text": "El buffet cuesta veintiséis euros por persona.",
+  "voice": "lucia"
+ },
+ "nu-buffet-26.m": {
+  "hash": "8a021fc0fb4a6a24",
+  "text": "El buffet cuesta veintiséis euros por persona.",
+  "voice": "dani"
+ },
+ "nu-buffet-29.f": {
+  "hash": "64ca74b2eb407882",
+  "text": "El buffet cuesta veintinueve euros por persona.",
+  "voice": "carmen"
+ },
+ "nu-buffet-29.m": {
+  "hash": "0329d312c75eabe5",
+  "text": "El buffet cuesta veintinueve euros por persona.",
+  "voice": "dani"
+ },
+ "nu-cervezas-2.f": {
+  "hash": "ffce0ea973f9b4c1",
+  "text": "Dos cervezas más, por favor.",
+  "voice": "marta"
+ },
+ "nu-cervezas-2.m": {
+  "hash": "d6030867769ec648",
+  "text": "Dos cervezas más, por favor.",
+  "voice": "javier"
+ },
+ "nu-cervezas-3.f": {
+  "hash": "bddfcd7ed994aa53",
+  "text": "Tres cervezas más, por favor.",
+  "voice": "marta"
+ },
+ "nu-cervezas-3.m": {
+  "hash": "478469bde48ac0b0",
+  "text": "Tres cervezas más, por favor.",
+  "voice": "javier"
+ },
+ "nu-cervezas-4.f": {
+  "hash": "bea829ac8d33665a",
+  "text": "Cuatro cervezas más, por favor.",
+  "voice": "lucia"
+ },
+ "nu-cervezas-4.m": {
+  "hash": "a0a152202b8d4256",
+  "text": "Cuatro cervezas más, por favor.",
+  "voice": "javier"
+ },
+ "nu-cervezas-5.f": {
+  "hash": "7d471d4f1448fed3",
+  "text": "Cinco cervezas más, por favor.",
+  "voice": "carmen"
+ },
+ "nu-cervezas-5.m": {
+  "hash": "123b3abdb05a9b37",
+  "text": "Cinco cervezas más, por favor.",
+  "voice": "javier"
+ },
+ "nu-cervezas-6.f": {
+  "hash": "3da7c67a03e2a40f",
+  "text": "Seis cervezas más, por favor.",
+  "voice": "marta"
+ },
+ "nu-cervezas-6.m": {
+  "hash": "4e1185a48aeb401e",
+  "text": "Seis cervezas más, por favor.",
+  "voice": "dani"
+ },
+ "nu-entras-100.f": {
+  "hash": "105bea166aa0f1b2",
+  "text": "Mañana entras a la una.",
+  "voice": "carmen"
+ },
+ "nu-entras-100.m": {
+  "hash": "12875bb3a7c3bc31",
+  "text": "Mañana entras a la una.",
+  "voice": "dani"
+ },
+ "nu-entras-1200.f": {
+  "hash": "02582a1f0acd956b",
+  "text": "Mañana entras a las doce.",
+  "voice": "lucia"
+ },
+ "nu-entras-1200.m": {
+  "hash": "29458a07a6e7d58c",
+  "text": "Mañana entras a las doce.",
+  "voice": "javier"
+ },
+ "nu-entras-1230.f": {
+  "hash": "97bdf2437a9938d8",
+  "text": "Mañana entras a las doce y media.",
+  "voice": "lucia"
+ },
+ "nu-entras-1230.m": {
+  "hash": "5bb639de4a318697",
+  "text": "Mañana entras a las doce y media.",
+  "voice": "javier"
+ },
+ "nu-entras-730.f": {
+  "hash": "32426f585a395c17",
+  "text": "Mañana entras a las siete y media.",
+  "voice": "lucia"
+ },
+ "nu-entras-730.m": {
+  "hash": "c4ab7ce6dacd821c",
+  "text": "Mañana entras a las siete y media.",
+  "voice": "javier"
+ },
+ "nu-entras-745.f": {
+  "hash": "1ca3cf921de1d797",
+  "text": "Mañana entras a las ocho menos cuarto.",
+  "voice": "lucia"
+ },
+ "nu-entras-745.m": {
+  "hash": "d2c70947763e01c0",
+  "text": "Mañana entras a las ocho menos cuarto.",
+  "voice": "javier"
+ },
+ "nu-entras-800.f": {
+  "hash": "c8220d50407a752d",
+  "text": "Mañana entras a las ocho.",
+  "voice": "lucia"
+ },
+ "nu-entras-800.m": {
+  "hash": "49fbdbd677a20f09",
+  "text": "Mañana entras a las ocho.",
+  "voice": "dani"
+ },
+ "nu-entras-815.f": {
+  "hash": "1775279016954e40",
+  "text": "Mañana entras a las ocho y cuarto.",
+  "voice": "lucia"
+ },
+ "nu-entras-815.m": {
+  "hash": "3fd8294df615c6b5",
+  "text": "Mañana entras a las ocho y cuarto.",
+  "voice": "dani"
+ },
+ "nu-librar-dia-12.f": {
+  "hash": "f6f8cf300fd2deb9",
+  "text": "¿Puedo librar el día doce?",
+  "voice": "lucia"
+ },
+ "nu-librar-dia-12.m": {
+  "hash": "53cdc4755770b770",
+  "text": "¿Puedo librar el día doce?",
+  "voice": "dani"
+ },
+ "nu-librar-dia-15.f": {
+  "hash": "06fc722ed14b06a5",
+  "text": "¿Puedo librar el día quince?",
+  "voice": "marta"
+ },
+ "nu-librar-dia-15.m": {
+  "hash": "150e3ad08e694b6f",
+  "text": "¿Puedo librar el día quince?",
+  "voice": "javier"
+ },
+ "nu-librar-dia-18.f": {
+  "hash": "d23de0814affb0ae",
+  "text": "¿Puedo librar el día dieciocho?",
+  "voice": "marta"
+ },
+ "nu-librar-dia-18.m": {
+  "hash": "b1f21ff319078358",
+  "text": "¿Puedo librar el día dieciocho?",
+  "voice": "javier"
+ },
+ "nu-librar-dia-21.f": {
+  "hash": "f64c6e71197e2c3f",
+  "text": "¿Puedo librar el día veintiuno?",
+  "voice": "lucia"
+ },
+ "nu-librar-dia-21.m": {
+  "hash": "534733f1ea0ab63c",
+  "text": "¿Puedo librar el día veintiuno?",
+  "voice": "javier"
+ },
+ "nu-librar-dia-23.f": {
+  "hash": "d60e35ac81b89af8",
+  "text": "¿Puedo librar el día veintitrés?",
+  "voice": "carmen"
+ },
+ "nu-librar-dia-23.m": {
+  "hash": "070363abbf3d1eda",
+  "text": "¿Puedo librar el día veintitrés?",
+  "voice": "dani"
+ },
+ "nu-librar-dia-26.f": {
+  "hash": "2366d6bb22f3f69f",
+  "text": "¿Puedo librar el día veintiséis?",
+  "voice": "carmen"
+ },
+ "nu-librar-dia-26.m": {
+  "hash": "26f63eacdb7db2b8",
+  "text": "¿Puedo librar el día veintiséis?",
+  "voice": "dani"
+ },
+ "nu-librar-dia-28.f": {
+  "hash": "7a1c38455fde3a1c",
+  "text": "¿Puedo librar el día veintiocho?",
+  "voice": "carmen"
+ },
+ "nu-librar-dia-28.m": {
+  "hash": "67874efc9e730d13",
+  "text": "¿Puedo librar el día veintiocho?",
+  "voice": "javier"
+ },
+ "nu-librar-dia-3.f": {
+  "hash": "6e45fe01baaed4eb",
+  "text": "¿Puedo librar el día tres?",
+  "voice": "carmen"
+ },
+ "nu-librar-dia-3.m": {
+  "hash": "b5b606477cd59577",
+  "text": "¿Puedo librar el día tres?",
+  "voice": "dani"
+ },
+ "nu-librar-dia-30.f": {
+  "hash": "ccdcf70a7ca0b95b",
+  "text": "¿Puedo librar el día treinta?",
+  "voice": "carmen"
+ },
+ "nu-librar-dia-30.m": {
+  "hash": "34d3df4ceefc01f2",
+  "text": "¿Puedo librar el día treinta?",
+  "voice": "dani"
+ },
+ "nu-librar-dia-31.f": {
+  "hash": "466520e6e8f3c18b",
+  "text": "¿Puedo librar el día treinta y uno?",
+  "voice": "carmen"
+ },
+ "nu-librar-dia-31.m": {
+  "hash": "5959a96e108f0939",
+  "text": "¿Puedo librar el día treinta y uno?",
+  "voice": "dani"
+ },
+ "nu-librar-dia-7.f": {
+  "hash": "9ce2cf2f2b148fda",
+  "text": "¿Puedo librar el día siete?",
+  "voice": "lucia"
+ },
+ "nu-librar-dia-7.m": {
+  "hash": "12fe9988c30e5742",
+  "text": "¿Puedo librar el día siete?",
+  "voice": "javier"
+ },
+ "nu-libre-13.f": {
+  "hash": "26e0ec01f8ae02a2",
+  "text": "La mesa trece está libre.",
+  "voice": "carmen"
+ },
+ "nu-libre-13.m": {
+  "hash": "f04e77b5ccffc857",
+  "text": "La mesa trece está libre.",
+  "voice": "dani"
+ },
+ "nu-libre-14.f": {
+  "hash": "a0ff2342c4097715",
+  "text": "La mesa catorce está libre.",
+  "voice": "carmen"
+ },
+ "nu-libre-14.m": {
+  "hash": "9dd8d86d70934d00",
+  "text": "La mesa catorce está libre.",
+  "voice": "dani"
+ },
+ "nu-libre-15.f": {
+  "hash": "f3c5a8474f01ea84",
+  "text": "La mesa quince está libre.",
+  "voice": "carmen"
+ },
+ "nu-libre-15.m": {
+  "hash": "158d7445f035fa8e",
+  "text": "La mesa quince está libre.",
+  "voice": "javier"
+ },
+ "nu-libre-16.f": {
+  "hash": "0405d7b22cd3c185",
+  "text": "La mesa dieciséis está libre.",
+  "voice": "lucia"
+ },
+ "nu-libre-16.m": {
+  "hash": "5f030fc28ef3693a",
+  "text": "La mesa dieciséis está libre.",
+  "voice": "dani"
+ },
+ "nu-libre-17.f": {
+  "hash": "ccd50e67401a4fc4",
+  "text": "La mesa diecisiete está libre.",
+  "voice": "carmen"
+ },
+ "nu-libre-17.m": {
+  "hash": "8d295c9a6da7a3c8",
+  "text": "La mesa diecisiete está libre.",
+  "voice": "javier"
+ },
+ "nu-libre-30.f": {
+  "hash": "64b32f0281297362",
+  "text": "La mesa treinta está libre.",
+  "voice": "marta"
+ },
+ "nu-libre-30.m": {
+  "hash": "60590cef8ce364bb",
+  "text": "La mesa treinta está libre.",
+  "voice": "javier"
+ },
+ "nu-libre-40.f": {
+  "hash": "8efe185c72ee2dce",
+  "text": "La mesa cuarenta está libre.",
+  "voice": "carmen"
+ },
+ "nu-libre-40.m": {
+  "hash": "5a5719038d2540e5",
+  "text": "La mesa cuarenta está libre.",
+  "voice": "javier"
+ },
+ "nu-libre-50.f": {
+  "hash": "7518c258854b5b20",
+  "text": "La mesa cincuenta está libre.",
+  "voice": "marta"
+ },
+ "nu-libre-50.m": {
+  "hash": "f96231072fb11b5f",
+  "text": "La mesa cincuenta está libre.",
+  "voice": "javier"
+ },
+ "nu-libre-60.f": {
+  "hash": "4530a1c416e8933b",
+  "text": "La mesa sesenta está libre.",
+  "voice": "marta"
+ },
+ "nu-libre-60.m": {
+  "hash": "50d531819c59d3f7",
+  "text": "La mesa sesenta está libre.",
+  "voice": "dani"
+ },
+ "nu-libre-66.f": {
+  "hash": "7b427229d06e4301",
+  "text": "La mesa sesenta y seis está libre.",
+  "voice": "marta"
+ },
+ "nu-libre-66.m": {
+  "hash": "f8d79e5d454e8428",
+  "text": "La mesa sesenta y seis está libre.",
+  "voice": "dani"
+ },
+ "nu-libre-70.f": {
+  "hash": "3d5ba9466ad84524",
+  "text": "La mesa setenta está libre.",
+  "voice": "lucia"
+ },
+ "nu-libre-70.m": {
+  "hash": "07785609833141c1",
+  "text": "La mesa setenta está libre.",
+  "voice": "javier"
+ },
+ "nu-libre-76.f": {
+  "hash": "aeea6ddfdd5d41bf",
+  "text": "La mesa setenta y seis está libre.",
+  "voice": "marta"
+ },
+ "nu-libre-76.m": {
+  "hash": "f70aa20a9eff4eab",
+  "text": "La mesa setenta y seis está libre.",
+  "voice": "dani"
+ },
+ "nu-mesa-agua-21.f": {
+  "hash": "3483ff1a5005b0c4",
+  "text": "La mesa veintiuno quiere más agua.",
+  "voice": "marta"
+ },
+ "nu-mesa-agua-21.m": {
+  "hash": "63791c404c003897",
+  "text": "La mesa veintiuno quiere más agua.",
+  "voice": "dani"
+ },
+ "nu-mesa-agua-24.f": {
+  "hash": "432bdb3f1abfc5a2",
+  "text": "La mesa veinticuatro quiere más agua.",
+  "voice": "marta"
+ },
+ "nu-mesa-agua-24.m": {
+  "hash": "bde8fcd72b13004e",
+  "text": "La mesa veinticuatro quiere más agua.",
+  "voice": "javier"
+ },
+ "nu-mesa-agua-27.f": {
+  "hash": "125044ec4579e039",
+  "text": "La mesa veintisiete quiere más agua.",
+  "voice": "marta"
+ },
+ "nu-mesa-agua-27.m": {
+  "hash": "e9b9aec94f2e0770",
+  "text": "La mesa veintisiete quiere más agua.",
+  "voice": "dani"
+ },
+ "nu-mesa-agua-32.f": {
+  "hash": "3cddc1132e910d47",
+  "text": "La mesa treinta y dos quiere más agua.",
+  "voice": "carmen"
+ },
+ "nu-mesa-agua-32.m": {
+  "hash": "dca48209bdbe775c",
+  "text": "La mesa treinta y dos quiere más agua.",
+  "voice": "javier"
+ },
+ "nu-mesa-agua-35.f": {
+  "hash": "1fcf9772c1b9f517",
+  "text": "La mesa treinta y cinco quiere más agua.",
+  "voice": "marta"
+ },
+ "nu-mesa-agua-35.m": {
+  "hash": "9fe2f932c40c27ca",
+  "text": "La mesa treinta y cinco quiere más agua.",
+  "voice": "dani"
+ },
+ "nu-mesa-agua-38.f": {
+  "hash": "9ab53a5d367f207d",
+  "text": "La mesa treinta y ocho quiere más agua.",
+  "voice": "carmen"
+ },
+ "nu-mesa-agua-38.m": {
+  "hash": "2841c8118559175d",
+  "text": "La mesa treinta y ocho quiere más agua.",
+  "voice": "javier"
+ },
+ "nu-mesa-agua-41.f": {
+  "hash": "5cf5f6d8524c0fcb",
+  "text": "La mesa cuarenta y uno quiere más agua.",
+  "voice": "marta"
+ },
+ "nu-mesa-agua-41.m": {
+  "hash": "1ab99c7f601903d2",
+  "text": "La mesa cuarenta y uno quiere más agua.",
+  "voice": "dani"
+ },
+ "nu-mesa-agua-46.f": {
+  "hash": "303fa38877bf35c5",
+  "text": "La mesa cuarenta y seis quiere más agua.",
+  "voice": "marta"
+ },
+ "nu-mesa-agua-46.m": {
+  "hash": "fac33ef71518c999",
+  "text": "La mesa cuarenta y seis quiere más agua.",
+  "voice": "dani"
+ },
+ "nu-mesa-agua-53.f": {
+  "hash": "45677c9ee104ae29",
+  "text": "La mesa cincuenta y tres quiere más agua.",
+  "voice": "lucia"
+ },
+ "nu-mesa-agua-53.m": {
+  "hash": "d374c738d53fca84",
+  "text": "La mesa cincuenta y tres quiere más agua.",
+  "voice": "javier"
+ },
+ "nu-mesa-agua-57.f": {
+  "hash": "d56bcbc2c8a183e5",
+  "text": "La mesa cincuenta y siete quiere más agua.",
+  "voice": "lucia"
+ },
+ "nu-mesa-agua-57.m": {
+  "hash": "3386848d1f546ea4",
+  "text": "La mesa cincuenta y siete quiere más agua.",
+  "voice": "dani"
+ },
+ "nu-mesa-cuenta-1.f": {
+  "hash": "baca1110758a2445",
+  "text": "La mesa uno pide la cuenta.",
+  "voice": "lucia"
+ },
+ "nu-mesa-cuenta-1.m": {
+  "hash": "a07b0277fa617090",
+  "text": "La mesa uno pide la cuenta.",
+  "voice": "dani"
+ },
+ "nu-mesa-cuenta-11.f": {
+  "hash": "cace48663d92e5c2",
+  "text": "La mesa once pide la cuenta.",
+  "voice": "marta"
+ },
+ "nu-mesa-cuenta-11.m": {
+  "hash": "67bfaa24f676ed3e",
+  "text": "La mesa once pide la cuenta.",
+  "voice": "dani"
+ },
+ "nu-mesa-cuenta-13.f": {
+  "hash": "9498aa1e525186b0",
+  "text": "La mesa trece pide la cuenta.",
+  "voice": "lucia"
+ },
+ "nu-mesa-cuenta-13.m": {
+  "hash": "7b9d2b5d1f59590f",
+  "text": "La mesa trece pide la cuenta.",
+  "voice": "dani"
+ },
+ "nu-mesa-cuenta-15.f": {
+  "hash": "3bd5c712fb2f170d",
+  "text": "La mesa quince pide la cuenta.",
+  "voice": "carmen"
+ },
+ "nu-mesa-cuenta-15.m": {
+  "hash": "ea452523558a0aa2",
+  "text": "La mesa quince pide la cuenta.",
+  "voice": "dani"
+ },
+ "nu-mesa-cuenta-17.f": {
+  "hash": "d6a0c7ef7cadba74",
+  "text": "La mesa diecisiete pide la cuenta.",
+  "voice": "marta"
+ },
+ "nu-mesa-cuenta-17.m": {
+  "hash": "1a379c7da473f953",
+  "text": "La mesa diecisiete pide la cuenta.",
+  "voice": "dani"
+ },
+ "nu-mesa-cuenta-19.f": {
+  "hash": "c333098c790cff5e",
+  "text": "La mesa diecinueve pide la cuenta.",
+  "voice": "carmen"
+ },
+ "nu-mesa-cuenta-19.m": {
+  "hash": "2f68f346af011413",
+  "text": "La mesa diecinueve pide la cuenta.",
+  "voice": "dani"
+ },
+ "nu-mesa-cuenta-3.f": {
+  "hash": "3ee82590b6ed3a0b",
+  "text": "La mesa tres pide la cuenta.",
+  "voice": "carmen"
+ },
+ "nu-mesa-cuenta-3.m": {
+  "hash": "38b477118fa141b2",
+  "text": "La mesa tres pide la cuenta.",
+  "voice": "dani"
+ },
+ "nu-mesa-cuenta-5.f": {
+  "hash": "a6042c906b97beb4",
+  "text": "La mesa cinco pide la cuenta.",
+  "voice": "lucia"
+ },
+ "nu-mesa-cuenta-5.m": {
+  "hash": "890e337cb95dc0be",
+  "text": "La mesa cinco pide la cuenta.",
+  "voice": "dani"
+ },
+ "nu-mesa-cuenta-7.f": {
+  "hash": "1e03c5b1a39fb16d",
+  "text": "La mesa siete pide la cuenta.",
+  "voice": "carmen"
+ },
+ "nu-mesa-cuenta-7.m": {
+  "hash": "8ed127085b8f0320",
+  "text": "La mesa siete pide la cuenta.",
+  "voice": "javier"
+ },
+ "nu-mesa-cuenta-9.f": {
+  "hash": "b90d5c1dc1c4d57e",
+  "text": "La mesa nueve pide la cuenta.",
+  "voice": "marta"
+ },
+ "nu-mesa-cuenta-9.m": {
+  "hash": "cb1d8f92dc3bd733",
+  "text": "La mesa nueve pide la cuenta.",
+  "voice": "dani"
+ },
+ "nu-mesa-para-2.f": {
+  "hash": "ad5fe896ff4d781f",
+  "text": "Una mesa para dos, por favor.",
+  "voice": "marta"
+ },
+ "nu-mesa-para-2.m": {
+  "hash": "4445c61db4d71e63",
+  "text": "Una mesa para dos, por favor.",
+  "voice": "dani"
+ },
+ "nu-mesa-para-3.f": {
+  "hash": "08b2ca586d081e72",
+  "text": "Una mesa para tres, por favor.",
+  "voice": "carmen"
+ },
+ "nu-mesa-para-3.m": {
+  "hash": "f148137d65caa59b",
+  "text": "Una mesa para tres, por favor.",
+  "voice": "javier"
+ },
+ "nu-mesa-para-4.f": {
+  "hash": "98272c16f83c5949",
+  "text": "Una mesa para cuatro, por favor.",
+  "voice": "lucia"
+ },
+ "nu-mesa-para-4.m": {
+  "hash": "471a2d88e3966b27",
+  "text": "Una mesa para cuatro, por favor.",
+  "voice": "dani"
+ },
+ "nu-mesa-para-5.f": {
+  "hash": "11467fa866e2298b",
+  "text": "Una mesa para cinco, por favor.",
+  "voice": "marta"
+ },
+ "nu-mesa-para-5.m": {
+  "hash": "cc333ea5367dce74",
+  "text": "Una mesa para cinco, por favor.",
+  "voice": "dani"
+ },
+ "nu-mesa-para-6.f": {
+  "hash": "9d22c521408e27b4",
+  "text": "Una mesa para seis, por favor.",
+  "voice": "carmen"
+ },
+ "nu-mesa-para-6.m": {
+  "hash": "c9a8acba6c4a7171",
+  "text": "Una mesa para seis, por favor.",
+  "voice": "javier"
+ },
+ "nu-mesa-para-8.f": {
+  "hash": "9442c511787e2e8f",
+  "text": "Una mesa para ocho, por favor.",
+  "voice": "lucia"
+ },
+ "nu-mesa-para-8.m": {
+  "hash": "cab63f9ce9ac04ab",
+  "text": "Una mesa para ocho, por favor.",
+  "voice": "javier"
+ },
+ "nu-para-la-10.f": {
+  "hash": "17aaec632c9836b3",
+  "text": "Esto es para la diez.",
+  "voice": "carmen"
+ },
+ "nu-para-la-10.m": {
+  "hash": "5b742f992f7be4cc",
+  "text": "Esto es para la diez.",
+  "voice": "dani"
+ },
+ "nu-para-la-12.f": {
+  "hash": "c0d6aa071c427167",
+  "text": "Esto es para la doce.",
+  "voice": "marta"
+ },
+ "nu-para-la-12.m": {
+  "hash": "48d474b4af98687a",
+  "text": "Esto es para la doce.",
+  "voice": "javier"
+ },
+ "nu-para-la-14.f": {
+  "hash": "715ce80f1843a9b7",
+  "text": "Esto es para la catorce.",
+  "voice": "carmen"
+ },
+ "nu-para-la-14.m": {
+  "hash": "065e0aaf5fe1fe72",
+  "text": "Esto es para la catorce.",
+  "voice": "javier"
+ },
+ "nu-para-la-16.f": {
+  "hash": "866e2882f23d89ea",
+  "text": "Esto es para la dieciséis.",
+  "voice": "marta"
+ },
+ "nu-para-la-16.m": {
+  "hash": "0860604c7d9ae27f",
+  "text": "Esto es para la dieciséis.",
+  "voice": "javier"
+ },
+ "nu-para-la-18.f": {
+  "hash": "03166e95bb806472",
+  "text": "Esto es para la dieciocho.",
+  "voice": "carmen"
+ },
+ "nu-para-la-18.m": {
+  "hash": "40569bf72360de46",
+  "text": "Esto es para la dieciocho.",
+  "voice": "dani"
+ },
+ "nu-para-la-2.f": {
+  "hash": "aad54f0aec61a0aa",
+  "text": "Esto es para la dos.",
+  "voice": "lucia"
+ },
+ "nu-para-la-2.m": {
+  "hash": "53fee2bcf219f238",
+  "text": "Esto es para la dos.",
+  "voice": "dani"
+ },
+ "nu-para-la-20.f": {
+  "hash": "97c34d60589f6068",
+  "text": "Esto es para la veinte.",
+  "voice": "carmen"
+ },
+ "nu-para-la-20.m": {
+  "hash": "d836dd9ffc4d80ce",
+  "text": "Esto es para la veinte.",
+  "voice": "dani"
+ },
+ "nu-para-la-4.f": {
+  "hash": "8366c6547e7398b7",
+  "text": "Esto es para la cuatro.",
+  "voice": "carmen"
+ },
+ "nu-para-la-4.m": {
+  "hash": "e28f523bb65dbbaa",
+  "text": "Esto es para la cuatro.",
+  "voice": "javier"
+ },
+ "nu-para-la-6.f": {
+  "hash": "375abbb26e641414",
+  "text": "Esto es para la seis.",
+  "voice": "lucia"
+ },
+ "nu-para-la-6.m": {
+  "hash": "1498681ec7a5cee9",
+  "text": "Esto es para la seis.",
+  "voice": "dani"
+ },
+ "nu-para-la-8.f": {
+  "hash": "c215cf2392fe7ff8",
+  "text": "Esto es para la ocho.",
+  "voice": "marta"
+ },
+ "nu-para-la-8.m": {
+  "hash": "47e51ed76d5639bc",
+  "text": "Esto es para la ocho.",
+  "voice": "javier"
+ },
+ "nu-platos-2.f": {
+  "hash": "8194e50a2e86f6e0",
+  "text": "¿Me traes dos platos más?",
+  "voice": "lucia"
+ },
+ "nu-platos-2.m": {
+  "hash": "70e846b3121ef9ff",
+  "text": "¿Me traes dos platos más?",
+  "voice": "javier"
+ },
+ "nu-platos-3.f": {
+  "hash": "47b9c79d71f68937",
+  "text": "¿Me traes tres platos más?",
+  "voice": "carmen"
+ },
+ "nu-platos-3.m": {
+  "hash": "7f6ed2e17abe485d",
+  "text": "¿Me traes tres platos más?",
+  "voice": "dani"
+ },
+ "nu-platos-4.f": {
+  "hash": "c1408c24249ce16d",
+  "text": "¿Me traes cuatro platos más?",
+  "voice": "marta"
+ },
+ "nu-platos-4.m": {
+  "hash": "3ea862fdc95309ca",
+  "text": "¿Me traes cuatro platos más?",
+  "voice": "javier"
+ },
+ "nu-platos-5.f": {
+  "hash": "89915476347f7cce",
+  "text": "¿Me traes cinco platos más?",
+  "voice": "lucia"
+ },
+ "nu-platos-5.m": {
+  "hash": "23cd0a719f5cf4a1",
+  "text": "¿Me traes cinco platos más?",
+  "voice": "dani"
+ },
+ "nu-platos-6.f": {
+  "hash": "f1302629c976efd8",
+  "text": "¿Me traes seis platos más?",
+  "voice": "carmen"
+ },
+ "nu-platos-6.m": {
+  "hash": "c08a0aa6a5897b70",
+  "text": "¿Me traes seis platos más?",
+  "voice": "javier"
+ },
+ "nu-platos-7.f": {
+  "hash": "ad2a8b9e7baa9a78",
+  "text": "¿Me traes siete platos más?",
+  "voice": "marta"
+ },
+ "nu-platos-7.m": {
+  "hash": "0c84d01be6d8c13a",
+  "text": "¿Me traes siete platos más?",
+  "voice": "dani"
+ },
+ "nu-platos-8.f": {
+  "hash": "3ac015aa3247f3df",
+  "text": "¿Me traes ocho platos más?",
+  "voice": "lucia"
+ },
+ "nu-platos-8.m": {
+  "hash": "f35229789822adf8",
+  "text": "¿Me traes ocho platos más?",
+  "voice": "dani"
+ },
+ "nu-precio-con-1250.f": {
+  "hash": "167b3d506959cba8",
+  "text": "Son doce con cincuenta.",
+  "voice": "lucia"
+ },
+ "nu-precio-con-1250.m": {
+  "hash": "283b968fb90b0c49",
+  "text": "Son doce con cincuenta.",
+  "voice": "javier"
+ },
+ "nu-precio-con-1590.f": {
+  "hash": "0ba508d3434f0612",
+  "text": "Son quince con noventa.",
+  "voice": "carmen"
+ },
+ "nu-precio-con-1590.m": {
+  "hash": "6194b389ef315358",
+  "text": "Son quince con noventa.",
+  "voice": "dani"
+ },
+ "nu-precio-con-1640.f": {
+  "hash": "9188d2cb0d71bdeb",
+  "text": "Son dieciséis con cuarenta.",
+  "voice": "carmen"
+ },
+ "nu-precio-con-1640.m": {
+  "hash": "8d2a97d1a130e9f9",
+  "text": "Son dieciséis con cuarenta.",
+  "voice": "dani"
+ },
+ "nu-precio-con-2395.f": {
+  "hash": "1e9ccad657195c0c",
+  "text": "Son veintitrés con noventa y cinco.",
+  "voice": "lucia"
+ },
+ "nu-precio-con-2395.m": {
+  "hash": "c46604c9103b5dc6",
+  "text": "Son veintitrés con noventa y cinco.",
+  "voice": "dani"
+ },
+ "nu-precio-con-2760.f": {
+  "hash": "9c248da689293260",
+  "text": "Son veintisiete con sesenta.",
+  "voice": "marta"
+ },
+ "nu-precio-con-2760.m": {
+  "hash": "4f7c68d5ec1aa72f",
+  "text": "Son veintisiete con sesenta.",
+  "voice": "javier"
+ },
+ "nu-precio-con-3475.f": {
+  "hash": "99cc4b6ef2b7064c",
+  "text": "Son treinta y cuatro con setenta y cinco.",
+  "voice": "lucia"
+ },
+ "nu-precio-con-3475.m": {
+  "hash": "69ff196914fe00aa",
+  "text": "Son treinta y cuatro con setenta y cinco.",
+  "voice": "dani"
+ },
+ "nu-precio-con-350.f": {
+  "hash": "d58b85bd559090df",
+  "text": "Son tres con cincuenta.",
+  "voice": "lucia"
+ },
+ "nu-precio-con-350.m": {
+  "hash": "25d5c41c373d5e47",
+  "text": "Son tres con cincuenta.",
+  "voice": "javier"
+ },
+ "nu-precio-con-420.f": {
+  "hash": "04d6204596db5469",
+  "text": "Son cuatro con veinte.",
+  "voice": "carmen"
+ },
+ "nu-precio-con-420.m": {
+  "hash": "73357d3d69741702",
+  "text": "Son cuatro con veinte.",
+  "voice": "javier"
+ },
+ "nu-precio-con-4830.f": {
+  "hash": "5b9d338b25f3415b",
+  "text": "Son cuarenta y ocho con treinta.",
+  "voice": "lucia"
+ },
+ "nu-precio-con-4830.m": {
+  "hash": "b56b089cf3e8a576",
+  "text": "Son cuarenta y ocho con treinta.",
+  "voice": "dani"
+ },
+ "nu-precio-con-5990.f": {
+  "hash": "46c1a3e1ac166751",
+  "text": "Son cincuenta y nueve con noventa.",
+  "voice": "carmen"
+ },
+ "nu-precio-con-5990.m": {
+  "hash": "8fb5ecb75437a8d9",
+  "text": "Son cincuenta y nueve con noventa.",
+  "voice": "dani"
+ },
+ "nu-precio-con-6650.f": {
+  "hash": "3ace78dc1eddff4a",
+  "text": "Son sesenta y seis con cincuenta.",
+  "voice": "lucia"
+ },
+ "nu-precio-con-6650.m": {
+  "hash": "e04497a43de018d6",
+  "text": "Son sesenta y seis con cincuenta.",
+  "voice": "javier"
+ },
+ "nu-precio-con-780.f": {
+  "hash": "6353b478557e8b97",
+  "text": "Son siete con ochenta.",
+  "voice": "lucia"
+ },
+ "nu-precio-con-780.m": {
+  "hash": "fda9426f7afba3e5",
+  "text": "Son siete con ochenta.",
+  "voice": "javier"
+ },
+ "nu-precio-corto-1120.f": {
+  "hash": "4d7d6e1fc911922a",
+  "text": "Son once veinte.",
+  "voice": "lucia"
+ },
+ "nu-precio-corto-1120.m": {
+  "hash": "f76886c51e624aeb",
+  "text": "Son once veinte.",
+  "voice": "dani"
+ },
+ "nu-precio-corto-1475.f": {
+  "hash": "d6278df3e5070bf4",
+  "text": "Son catorce setenta y cinco.",
+  "voice": "marta"
+ },
+ "nu-precio-corto-1475.m": {
+  "hash": "4404afacc808eb64",
+  "text": "Son catorce setenta y cinco.",
+  "voice": "javier"
+ },
+ "nu-precio-corto-2560.f": {
+  "hash": "05e610406ea90c36",
+  "text": "Son veinticinco sesenta.",
+  "voice": "marta"
+ },
+ "nu-precio-corto-2560.m": {
+  "hash": "53c77975e8d6bc94",
+  "text": "Son veinticinco sesenta.",
+  "voice": "javier"
+ },
+ "nu-precio-corto-3290.f": {
+  "hash": "23acdfa2e0756a61",
+  "text": "Son treinta y dos noventa.",
+  "voice": "lucia"
+ },
+ "nu-precio-corto-3290.m": {
+  "hash": "5724c0772dc014ad",
+  "text": "Son treinta y dos noventa.",
+  "voice": "javier"
+ },
+ "nu-precio-corto-850.f": {
+  "hash": "f28f47d48cb9b82a",
+  "text": "Son ocho cincuenta.",
+  "voice": "carmen"
+ },
+ "nu-precio-corto-850.m": {
+  "hash": "b8ae5671971f46d5",
+  "text": "Son ocho cincuenta.",
+  "voice": "javier"
+ },
+ "nu-reserva-1000.f": {
+  "hash": "8f7d4b7ca98eae14",
+  "text": "La reserva es a las diez.",
+  "voice": "carmen"
+ },
+ "nu-reserva-1000.m": {
+  "hash": "82599ed8b158703b",
+  "text": "La reserva es a las diez.",
+  "voice": "dani"
+ },
+ "nu-reserva-115.f": {
+  "hash": "3cbb1f4f791b600b",
+  "text": "La reserva es a la una y cuarto.",
+  "voice": "carmen"
+ },
+ "nu-reserva-115.m": {
+  "hash": "7318d4c1e8173aac",
+  "text": "La reserva es a la una y cuarto.",
+  "voice": "javier"
+ },
+ "nu-reserva-145.f": {
+  "hash": "0b86ac472b237b76",
+  "text": "La reserva es a las dos menos cuarto.",
+  "voice": "carmen"
+ },
+ "nu-reserva-145.m": {
+  "hash": "eb41a7dab656f343",
+  "text": "La reserva es a las dos menos cuarto.",
+  "voice": "dani"
+ },
+ "nu-reserva-200.f": {
+  "hash": "f0039372eedd305f",
+  "text": "La reserva es a las dos.",
+  "voice": "carmen"
+ },
+ "nu-reserva-200.m": {
+  "hash": "027a87f81d1f6300",
+  "text": "La reserva es a las dos.",
+  "voice": "javier"
+ },
+ "nu-reserva-840.f": {
+  "hash": "ade3fb6d99943bd4",
+  "text": "La reserva es a las nueve menos veinte.",
+  "voice": "lucia"
+ },
+ "nu-reserva-840.m": {
+  "hash": "5dd40ea39afcac7c",
+  "text": "La reserva es a las nueve menos veinte.",
+  "voice": "javier"
+ },
+ "nu-reserva-910.f": {
+  "hash": "11ca7102d80e55ff",
+  "text": "La reserva es a las nueve y diez.",
+  "voice": "carmen"
+ },
+ "nu-reserva-910.m": {
+  "hash": "84307cc48a739c89",
+  "text": "La reserva es a las nueve y diez.",
+  "voice": "dani"
+ },
+ "nu-reserva-920.f": {
+  "hash": "e14c87f9d95dff65",
+  "text": "La reserva es a las nueve y veinte.",
+  "voice": "marta"
+ },
+ "nu-reserva-920.m": {
+  "hash": "983f54aad31f8d2f",
+  "text": "La reserva es a las nueve y veinte.",
+  "voice": "dani"
+ },
+ "nu-reserva-950.f": {
+  "hash": "ef4917652aa35ae3",
+  "text": "La reserva es a las diez menos diez.",
+  "voice": "marta"
+ },
+ "nu-reserva-950.m": {
+  "hash": "132896f89daeebb4",
+  "text": "La reserva es a las diez menos diez.",
+  "voice": "dani"
+ },
+ "nu-sales-1100.f": {
+  "hash": "b146ff1a4b8c6a47",
+  "text": "Hoy sales a las once.",
+  "voice": "marta"
+ },
+ "nu-sales-1100.m": {
+  "hash": "a84bd314947b77de",
+  "text": "Hoy sales a las once.",
+  "voice": "dani"
+ },
+ "nu-sales-1130.f": {
+  "hash": "c292e9e4744a1206",
+  "text": "Hoy sales a las once y media.",
+  "voice": "marta"
+ },
+ "nu-sales-1130.m": {
+  "hash": "84fa74a38d6c2c89",
+  "text": "Hoy sales a las once y media.",
+  "voice": "javier"
+ },
+ "nu-sales-1145.f": {
+  "hash": "b4d9203b0d9609ca",
+  "text": "Hoy sales a las doce menos cuarto.",
+  "voice": "lucia"
+ },
+ "nu-sales-1145.m": {
+  "hash": "2e85af02fbeb7c67",
+  "text": "Hoy sales a las doce menos cuarto.",
+  "voice": "javier"
+ },
+ "nu-sales-1215.f": {
+  "hash": "302127aa90c3b11a",
+  "text": "Hoy sales a las doce y cuarto.",
+  "voice": "marta"
+ },
+ "nu-sales-1215.m": {
+  "hash": "a8caa2f11ebeb7d8",
+  "text": "Hoy sales a las doce y cuarto.",
+  "voice": "javier"
+ },
+ "nu-sales-400.f": {
+  "hash": "d32ec9d17926ff99",
+  "text": "Hoy sales a las cuatro.",
+  "voice": "marta"
+ },
+ "nu-sales-400.m": {
+  "hash": "78e5db21abe32bed",
+  "text": "Hoy sales a las cuatro.",
+  "voice": "javier"
+ },
+ "nu-sales-430.f": {
+  "hash": "32616c0dd797384e",
+  "text": "Hoy sales a las cuatro y media.",
+  "voice": "carmen"
+ },
+ "nu-sales-430.m": {
+  "hash": "c0b9a08ecebed2ef",
+  "text": "Hoy sales a las cuatro y media.",
+  "voice": "dani"
+ },
+ "nu-somos-10.f": {
+  "hash": "4a8161411da7f845",
+  "text": "Somos diez.",
+  "voice": "carmen"
+ },
+ "nu-somos-10.m": {
+  "hash": "e6d6ad65097ba18d",
+  "text": "Somos diez.",
+  "voice": "javier"
+ },
+ "nu-somos-12.f": {
+  "hash": "8bbddfc79e883aef",
+  "text": "Somos doce.",
+  "voice": "lucia"
+ },
+ "nu-somos-12.m": {
+  "hash": "bb112ae9b2dcfef7",
+  "text": "Somos doce.",
+  "voice": "javier"
+ },
+ "nu-somos-2.f": {
+  "hash": "9494855ff9aad0fc",
+  "text": "Somos dos.",
+  "voice": "carmen"
+ },
+ "nu-somos-2.m": {
+  "hash": "4a62727310d72293",
+  "text": "Somos dos.",
+  "voice": "javier"
+ },
+ "nu-somos-3.f": {
+  "hash": "c8fce2bd023d560c",
+  "text": "Somos tres.",
+  "voice": "marta"
+ },
+ "nu-somos-3.m": {
+  "hash": "1590f8068a89d122",
+  "text": "Somos tres.",
+  "voice": "javier"
+ },
+ "nu-somos-4.f": {
+  "hash": "9cc2b588cd4631d7",
+  "text": "Somos cuatro.",
+  "voice": "carmen"
+ },
+ "nu-somos-4.m": {
+  "hash": "d75d39e0789becd4",
+  "text": "Somos cuatro.",
+  "voice": "javier"
+ },
+ "nu-somos-5.f": {
+  "hash": "e64e239632dafba7",
+  "text": "Somos cinco.",
+  "voice": "carmen"
+ },
+ "nu-somos-5.m": {
+  "hash": "bff3a08678db9a09",
+  "text": "Somos cinco.",
+  "voice": "javier"
+ },
+ "nu-somos-6.f": {
+  "hash": "0cdb69c7e6700a8b",
+  "text": "Somos seis.",
+  "voice": "carmen"
+ },
+ "nu-somos-6.m": {
+  "hash": "64b47543f99f2f3d",
+  "text": "Somos seis.",
+  "voice": "dani"
+ },
+ "nu-somos-7.f": {
+  "hash": "c7a2cfbd95b78839",
+  "text": "Somos siete.",
+  "voice": "lucia"
+ },
+ "nu-somos-7.m": {
+  "hash": "1af334ab228f650b",
+  "text": "Somos siete.",
+  "voice": "javier"
+ },
+ "nu-somos-8.f": {
+  "hash": "05573a9838e53a13",
+  "text": "Somos ocho.",
+  "voice": "lucia"
+ },
+ "nu-somos-8.m": {
+  "hash": "76cb0550f9c00878",
+  "text": "Somos ocho.",
+  "voice": "javier"
+ },
+ "nu-somos-9.f": {
+  "hash": "3bebc29d3e0272fa",
+  "text": "Somos nueve.",
+  "voice": "lucia"
+ },
+ "nu-somos-9.m": {
+  "hash": "5002244e5c1af52a",
+  "text": "Somos nueve.",
+  "voice": "dani"
+ },
+ "nu-son-euros-21.f": {
+  "hash": "67d6b67b5087f8a7",
+  "text": "Son veintiún euros.",
+  "voice": "marta"
+ },
+ "nu-son-euros-21.m": {
+  "hash": "50eb702acf41867c",
+  "text": "Son veintiún euros.",
+  "voice": "dani"
+ },
+ "nu-son-euros-25.f": {
+  "hash": "8602c772754d912d",
+  "text": "Son veinticinco euros.",
+  "voice": "marta"
+ },
+ "nu-son-euros-25.m": {
+  "hash": "44ed3073e2fadae9",
+  "text": "Son veinticinco euros.",
+  "voice": "dani"
+ },
+ "nu-son-euros-30.f": {
+  "hash": "46790d03cafd8911",
+  "text": "Son treinta euros.",
+  "voice": "carmen"
+ },
+ "nu-son-euros-30.m": {
+  "hash": "453341afdcd625d4",
+  "text": "Son treinta euros.",
+  "voice": "javier"
+ },
+ "nu-son-euros-34.f": {
+  "hash": "ebab4841b30f355b",
+  "text": "Son treinta y cuatro euros.",
+  "voice": "carmen"
+ },
+ "nu-son-euros-34.m": {
+  "hash": "0a2d1f41e388d858",
+  "text": "Son treinta y cuatro euros.",
+  "voice": "dani"
+ },
+ "nu-son-euros-39.f": {
+  "hash": "304dcff3cc56dea9",
+  "text": "Son treinta y nueve euros.",
+  "voice": "carmen"
+ },
+ "nu-son-euros-39.m": {
+  "hash": "65724138754436bd",
+  "text": "Son treinta y nueve euros.",
+  "voice": "javier"
+ },
+ "nu-son-euros-45.f": {
+  "hash": "80b327ba48497a7f",
+  "text": "Son cuarenta y cinco euros.",
+  "voice": "carmen"
+ },
+ "nu-son-euros-45.m": {
+  "hash": "aebf795cf51642de",
+  "text": "Son cuarenta y cinco euros.",
+  "voice": "javier"
+ },
+ "nu-son-euros-48.f": {
+  "hash": "2f0f61e65abf24fe",
+  "text": "Son cuarenta y ocho euros.",
+  "voice": "carmen"
+ },
+ "nu-son-euros-48.m": {
+  "hash": "508c150f22283652",
+  "text": "Son cuarenta y ocho euros.",
+  "voice": "dani"
+ },
+ "nu-son-euros-56.f": {
+  "hash": "a0e9bc03268d168c",
+  "text": "Son cincuenta y seis euros.",
+  "voice": "carmen"
+ },
+ "nu-son-euros-56.m": {
+  "hash": "d911d35860bd2397",
+  "text": "Son cincuenta y seis euros.",
+  "voice": "javier"
+ },
+ "nu-son-euros-61.f": {
+  "hash": "e18b8b01f0331342",
+  "text": "Son sesenta y un euros.",
+  "voice": "marta"
+ },
+ "nu-son-euros-61.m": {
+  "hash": "a1391ba01201cd04",
+  "text": "Son sesenta y un euros.",
+  "voice": "javier"
+ },
+ "nu-son-euros-67.f": {
+  "hash": "552128ae9c42f736",
+  "text": "Son sesenta y siete euros.",
+  "voice": "lucia"
+ },
+ "nu-son-euros-67.m": {
+  "hash": "b49815137fe75028",
+  "text": "Son sesenta y siete euros.",
+  "voice": "dani"
+ },
+ "nu-son-euros-73.f": {
+  "hash": "83044ece3998a64e",
+  "text": "Son setenta y tres euros.",
+  "voice": "lucia"
+ },
+ "nu-son-euros-73.m": {
+  "hash": "764a3ad653581f4d",
+  "text": "Son setenta y tres euros.",
+  "voice": "javier"
+ },
+ "nu-son-euros-80.f": {
+  "hash": "e94965760ba4c02e",
+  "text": "Son ochenta euros.",
+  "voice": "carmen"
+ },
+ "nu-son-euros-80.m": {
+  "hash": "8950b75deedf0965",
+  "text": "Son ochenta euros.",
+  "voice": "dani"
+ },
+ "nu-son-euros-85.f": {
+  "hash": "c4ee52e082db2718",
+  "text": "Son ochenta y cinco euros.",
+  "voice": "lucia"
+ },
+ "nu-son-euros-85.m": {
+  "hash": "a4539e135f5b411b",
+  "text": "Son ochenta y cinco euros.",
+  "voice": "dani"
+ },
+ "nu-son-euros-92.f": {
+  "hash": "e2886e2a026afe41",
+  "text": "Son noventa y dos euros.",
+  "voice": "marta"
+ },
+ "nu-son-euros-92.m": {
+  "hash": "adbbb8efbdbca532",
+  "text": "Son noventa y dos euros.",
+  "voice": "javier"
+ },
+ "nu-son-euros-99.f": {
+  "hash": "4970106669926b02",
+  "text": "Son noventa y nueve euros.",
+  "voice": "marta"
+ },
+ "nu-son-euros-99.m": {
+  "hash": "4438a4502d3831cb",
+  "text": "Son noventa y nueve euros.",
+  "voice": "dani"
+ },
+ "nu-total-104.f": {
+  "hash": "b8f5090e6eff7b3b",
+  "text": "En total son ciento cuatro euros.",
+  "voice": "lucia"
+ },
+ "nu-total-104.m": {
+  "hash": "8f4fd46465c6df57",
+  "text": "En total son ciento cuatro euros.",
+  "voice": "javier"
+ },
+ "nu-total-116.f": {
+  "hash": "0e4ec9b185c25cb4",
+  "text": "En total son ciento dieciséis euros.",
+  "voice": "lucia"
+ },
+ "nu-total-116.m": {
+  "hash": "982ec575c954a360",
+  "text": "En total son ciento dieciséis euros.",
+  "voice": "javier"
+ },
+ "nu-total-128.f": {
+  "hash": "af14752f42d7b3f0",
+  "text": "En total son ciento veintiocho euros.",
+  "voice": "marta"
+ },
+ "nu-total-128.m": {
+  "hash": "e0d8b35d73ad8786",
+  "text": "En total son ciento veintiocho euros.",
+  "voice": "javier"
+ },
+ "nu-total-135.f": {
+  "hash": "ccac921ac035d22b",
+  "text": "En total son ciento treinta y cinco euros.",
+  "voice": "marta"
+ },
+ "nu-total-135.m": {
+  "hash": "b0f8c31184cc6b78",
+  "text": "En total son ciento treinta y cinco euros.",
+  "voice": "javier"
+ },
+ "nu-total-150.f": {
+  "hash": "fd5bcb6d4992f640",
+  "text": "En total son ciento cincuenta euros.",
+  "voice": "carmen"
+ },
+ "nu-total-150.m": {
+  "hash": "9192a8d7ce8d4975",
+  "text": "En total son ciento cincuenta euros.",
+  "voice": "javier"
+ },
+ "nu-total-172.f": {
+  "hash": "1fed52ad6b7d810d",
+  "text": "En total son ciento setenta y dos euros.",
+  "voice": "lucia"
+ },
+ "nu-total-172.m": {
+  "hash": "c974d029e496ddb0",
+  "text": "En total son ciento setenta y dos euros.",
+  "voice": "javier"
+ },
+ "nu-total-199.f": {
+  "hash": "f0e150aa0b00dd58",
+  "text": "En total son ciento noventa y nueve euros.",
+  "voice": "lucia"
+ },
+ "nu-total-199.m": {
+  "hash": "dc6c21a3e5a432ad",
+  "text": "En total son ciento noventa y nueve euros.",
+  "voice": "dani"
+ },
+ "nu-total-215.f": {
+  "hash": "bdf68cf159f1fde1",
+  "text": "En total son doscientos quince euros.",
+  "voice": "carmen"
+ },
+ "nu-total-215.m": {
+  "hash": "27aed6bd1085c571",
+  "text": "En total son doscientos quince euros.",
+  "voice": "javier"
+ },
+ "nu-total-240.f": {
+  "hash": "cb696d3edc81fb92",
+  "text": "En total son doscientos cuarenta euros.",
+  "voice": "carmen"
+ },
+ "nu-total-240.m": {
+  "hash": "69fd1aba8051643e",
+  "text": "En total son doscientos cuarenta euros.",
+  "voice": "dani"
+ },
+ "nu-va-a-la-22.f": {
+  "hash": "9ed57eef5319841d",
+  "text": "Esto va a la veintidós.",
+  "voice": "lucia"
+ },
+ "nu-va-a-la-22.m": {
+  "hash": "9387f1a7a57dd42a",
+  "text": "Esto va a la veintidós.",
+  "voice": "dani"
+ },
+ "nu-va-a-la-28.f": {
+  "hash": "5cda5fa3e5620a18",
+  "text": "Esto va a la veintiocho.",
+  "voice": "carmen"
+ },
+ "nu-va-a-la-28.m": {
+  "hash": "2a5af1bcc9b460b2",
+  "text": "Esto va a la veintiocho.",
+  "voice": "dani"
+ },
+ "nu-va-a-la-33.f": {
+  "hash": "63603dc2480fe4bc",
+  "text": "Esto va a la treinta y tres.",
+  "voice": "lucia"
+ },
+ "nu-va-a-la-33.m": {
+  "hash": "e0aaf10e70fddc2d",
+  "text": "Esto va a la treinta y tres.",
+  "voice": "javier"
+ },
+ "nu-va-a-la-44.f": {
+  "hash": "2ddffe714a2045a1",
+  "text": "Esto va a la cuarenta y cuatro.",
+  "voice": "lucia"
+ },
+ "nu-va-a-la-44.m": {
+  "hash": "0e3106c966dcb6f0",
+  "text": "Esto va a la cuarenta y cuatro.",
+  "voice": "javier"
+ },
+ "nu-va-a-la-49.f": {
+  "hash": "7196fe80d208e15d",
+  "text": "Esto va a la cuarenta y nueve.",
+  "voice": "carmen"
+ },
+ "nu-va-a-la-49.m": {
+  "hash": "5fecea20bad5bb4a",
+  "text": "Esto va a la cuarenta y nueve.",
+  "voice": "javier"
+ },
+ "nu-va-a-la-55.f": {
+  "hash": "b83be2323abc124e",
+  "text": "Esto va a la cincuenta y cinco.",
+  "voice": "lucia"
+ },
+ "nu-va-a-la-55.m": {
+  "hash": "86590cf4eb46862e",
+  "text": "Esto va a la cincuenta y cinco.",
+  "voice": "javier"
+ },
+ "nu-va-a-la-62.f": {
+  "hash": "1aa12313c87d3abf",
+  "text": "Esto va a la sesenta y dos.",
+  "voice": "lucia"
+ },
+ "nu-va-a-la-62.m": {
+  "hash": "5279d90a66ae9e31",
+  "text": "Esto va a la sesenta y dos.",
+  "voice": "dani"
+ },
+ "nu-va-a-la-68.f": {
+  "hash": "0206b99d37ca581a",
+  "text": "Esto va a la sesenta y ocho.",
+  "voice": "lucia"
+ },
+ "nu-va-a-la-68.m": {
+  "hash": "388699fdf8c6086b",
+  "text": "Esto va a la sesenta y ocho.",
+  "voice": "javier"
  },
  "o1-agua-gas.f": {
   "hash": "379a831937e185b5",

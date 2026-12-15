@@ -89,6 +89,10 @@ def load_lines() -> list[dict]:
             for order in doc["comanda"].get("orders", []):
                 lines.append({"id": order["id"], "text": order["es"], "speaker": "customer"})
             continue
+        if "numbers" in doc:  # the numbers drill (content/numbers.yaml): es is already in words
+            for n in doc["numbers"].get("lines", []):
+                lines.append({"id": n["id"], "text": (n.get("say") or n["es"]).strip(), "speaker": "default"})
+            continue
         for item in doc.get("items", []):
             if "ca" in item or item.get("listen") is False:
                 continue  # Catalan and reading-only items are never played
@@ -433,10 +437,64 @@ def language_name(model, wanted: str) -> str:
 # ---------------------------------------------------------------------------
 
 
+_UNITS = ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis "
+          "diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco "
+          "veintiseis veintisiete veintiocho veintinueve").split()
+_TENS = {3: "treinta", 4: "cuarenta", 5: "cincuenta", 6: "sesenta", 7: "setenta", 8: "ochenta", 9: "noventa"}
+_HUNDREDS = {1: "ciento", 2: "doscientos", 3: "trescientos", 4: "cuatrocientos", 5: "quinientos",
+             6: "seiscientos", 7: "setecientos", 8: "ochocientos", 9: "novecientos"}
+
+
+def number_words(n: int) -> str:
+    """A whole number in Spanish words (without accents), as Whisper's digits would be said."""
+    if n < 30:
+        return _UNITS[n]
+    if n < 100:
+        tens, unit = divmod(n, 10)
+        return _TENS[tens] + (f" y {_UNITS[unit]}" if unit else "")
+    if n == 100:
+        return "cien"
+    if n < 1000:
+        hundreds, rest = divmod(n, 100)
+        return _HUNDREDS[hundreds] + (f" {number_words(rest)}" if rest else "")
+    if n < 1_000_000:
+        thousands, rest = divmod(n, 1000)
+        head = "mil" if thousands == 1 else f"{number_words(thousands)} mil"
+        return head + (f" {number_words(rest)}" if rest else "")
+    return str(n)
+
+
+def _time_words(m: re.Match) -> str:
+    """9:10 -> nueve y diez, 8:40 -> nueve menos veinte (the way times are said in Spain)."""
+    h, mm = int(m.group(1)), int(m.group(2))
+    clock = lambda hour: number_words((hour - 1) % 12 + 1)  # noqa: E731
+    if mm == 0:
+        return clock(h)
+    if mm <= 30:
+        return f"{clock(h)} y " + {15: "cuarto", 30: "media"}.get(mm, number_words(mm))
+    return f"{clock(h + 1)} menos " + ("cuarto" if mm == 45 else number_words(60 - mm))
+
+
+def spoken_numbers(text: str) -> str:
+    """Digits, prices, times and 2x1 written out in words, so Whisper's "15,50" matches "quince con cincuenta"."""
+    text = re.sub(r"(\d+)\s*[x×]\s*(\d+)", r"\1 por \2", text)
+    text = re.sub(r"\b(\d{1,2})[:h](\d{2})\b", _time_words, text)
+    text = re.sub(r"\b\d{1,3}(?:\.\d{3})+\b", lambda m: m.group(0).replace(".", ""), text)
+    text = re.sub(
+        r"\b(\d+)[.,](\d{1,2})\b",
+        lambda m: f"{number_words(int(m.group(1)))} con {number_words(int(m.group(2).ljust(2, '0')))}",
+        text,
+    )
+    text = re.sub(r"\d+", lambda m: f" {number_words(int(m.group(0)))} ", text)
+    return text.replace("€", " euros ").replace("%", " por ciento ")
+
+
 def normalize(text: str) -> list[str]:
-    text = unicodedata.normalize("NFC", text.lower())
-    text = re.sub(r"[^\w\sáéíóúüñ]", " ", text)
-    return text.split()
+    """Words to compare: numbers in words, no accents or punctuation."""
+    text = spoken_numbers(text.lower())
+    text = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+    text = re.sub(r"[^\w\s]", " ", text)
+    return ["veintiuno" if w == "veintiun" else w for w in text.split()]  # veintiún euros = 21
 
 
 WHISPER_RATE = 16000
@@ -543,7 +601,7 @@ def run_check(lines: list[dict], threshold: float) -> None:
     flagged.sort(key=lambda f: f[0])
     with REPORT_FILE.open("w", encoding="utf-8") as fh:
         fh.write("Lines Whisper heard differently. Listen to each; regenerate with --only <id> --force.\n")
-        fh.write("Numbers written as digits (2 instead of dos) can cause false alarms.\n\n")
+        fh.write("Digits Whisper writes (15,50 or 8:40) are compared as words, so the rest are worth a listen.\n\n")
         for score, line, heard in flagged:
             fh.write(f"{line['key']} ({line['voice']})  ({score:.2f})\n  text:  {line['text']}\n  heard: {heard}\n\n")
     print(f"{len(flagged)} line(s) to listen to. Details in {REPORT_FILE.relative_to(ROOT)}")
@@ -671,6 +729,18 @@ def main() -> None:
         lines = [l for l in lines if l["id"] in wanted]
 
     state: dict = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {}
+    # Audio for lines that are no longer in the app (deleted items, or entries from before the two voices).
+    all_keys = {f"{l['id']}.{g}" for l in load_lines() for g in GENDERS}
+    stale = sorted(set(state) - all_keys)
+
+    def prune() -> None:
+        if not stale:
+            return
+        for old in stale:
+            (AUDIO / f"{old}.mp3").unlink(missing_ok=True)
+            del state[old]
+        STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+        print(f"Removed {len(stale)} file(s) for lines no longer in the app: {', '.join(stale)}")
 
     def todo_lines() -> list[dict]:
         out = []
@@ -696,6 +766,9 @@ def main() -> None:
         print(f"Lines to generate: {len(todo)}")
         for line in todo:
             print(f"  {line['key']:<30} {line['voice']:<8} {line['text']}")
+        print(f"Files to remove (lines no longer in the app): {len(stale)}")
+        for old in stale:
+            print(f"  {old}")
         return
 
     import soundfile as sf
@@ -730,6 +803,7 @@ def main() -> None:
         run_benchmark(args, lines, voices, lang_wanted)
         return
 
+    prune()
     if not todo:
         print("Nothing to generate: every line is up to date.")
         if args.check:
@@ -800,14 +874,6 @@ def main() -> None:
     )
     if maybe_cut:
         print(f"These may be cut off at the length limit; listen to them: {', '.join(maybe_cut)}")
-
-    # Remove audio for items that no longer exist (and entries from before the two voices).
-    all_keys = {f"{l['id']}.{g}" for l in load_lines() for g in GENDERS}
-    if not args.only:
-        for old in sorted(set(state) - all_keys):
-            (AUDIO / f"{old}.mp3").unlink(missing_ok=True)
-            del state[old]
-        STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
 
     print(f"Done: {saved_count} file(s) in public/audio/. Listen to a few, then commit and push.")
     if args.check:
