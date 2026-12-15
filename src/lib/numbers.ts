@@ -1,0 +1,166 @@
+import { dayKey, lastDays } from './time';
+import type { EventRec, NumberAsk, NumberLine } from './types';
+
+/** "Numbers by ear": she hears a work sentence and types the number in it. */
+
+export const NUMBER_LEVELS = [
+  { n: 1, label: '1 to 20', hint: 'Tables and people' },
+  { n: 2, label: 'Up to 99', hint: 'Tables, prices, days' },
+  { n: 3, label: 'Harder', hint: 'Cents, times, sound-alikes' },
+] as const;
+
+export const ASK_TEXT: Record<NumberAsk, string> = {
+  table: 'Which table?',
+  count: 'How many?',
+  price: 'How much?',
+  time: 'What time?',
+  day: 'Which day?',
+};
+
+export const ROUND_SIZE = 10;
+
+/** Prices in cents, or null if it isn't one. Accepts "12,50", "12.50", "12,5", "12" and "12,50 €". */
+function cents(s: string): number | null {
+  const m = s
+    .replace(/€|euros?/gi, '')
+    .trim()
+    .match(/^(\d+)(?:[.,'](\d{1,2}))?$/);
+  if (!m) return null;
+  return Number(m[1]) * 100 + (m[2] ? Number(m[2].padEnd(2, '0')) : 0);
+}
+
+/** A time as [hour 0–11, minutes], or null. Accepts "8:30", "8.30", "8,30", "8 30", "830", "20:30" and "8". */
+function clock(s: string): [number, number] | null {
+  const t = s.trim();
+  let m = t.match(/^(\d{1,2})(?:\s*[:.,h\s]\s*(\d{2}))?$/i);
+  if (!m) {
+    const d = t.match(/^(\d{1,2})(\d{2})$/);
+    if (d) m = d;
+  }
+  if (!m) return null;
+  const h = Number(m[1]);
+  const min = m[2] ? Number(m[2]) : 0;
+  if (h > 24 || min > 59) return null;
+  return [h % 12, min];
+}
+
+/** Whether what she typed means the same number as the answer. Times count with or without the 12 hours. */
+export function isRight(line: Pick<NumberLine, 'ask' | 'answer'>, typed: string): boolean {
+  const t = typed.trim();
+  if (!t) return false;
+  if (line.ask === 'time') {
+    const a = clock(line.answer);
+    const b = clock(t);
+    return !!a && !!b && a[0] === b[0] && a[1] === b[1];
+  }
+  if (line.ask === 'price') {
+    const a = cents(line.answer);
+    return a !== null && a === cents(t);
+  }
+  return /^\d+$/.test(t) && Number(t) === Number(line.answer);
+}
+
+/** The answer the way it's shown: "12,50 €", "8:30", "23". */
+export function shownAnswer(line: Pick<NumberLine, 'ask' | 'answer'>): string {
+  return line.ask === 'price' ? `${line.answer} €` : line.answer;
+}
+
+export interface NumberStat {
+  tries: number;
+  misses: number;
+  lastOk: boolean;
+  lastTs: string;
+}
+
+export function numberStats(events: EventRec[]): Map<string, NumberStat> {
+  const out = new Map<string, NumberStat>();
+  for (const e of events) {
+    if (e.kind !== 'numbers' || !e.itemId) continue;
+    const ok = !!e.data.ok;
+    const s = out.get(e.itemId) ?? { tries: 0, misses: 0, lastOk: ok, lastTs: '' };
+    s.tries++;
+    if (!ok) s.misses++;
+    if (e.ts >= s.lastTs) {
+      s.lastOk = ok;
+      s.lastTs = e.ts;
+    }
+    out.set(e.itemId, s);
+  }
+  return out;
+}
+
+/**
+ * Ten lines for a round at a level: ones she got wrong last time come first, then ones she
+ * hasn't heard, then the rest, shuffled within each group. `rand` is for tests.
+ */
+export function pickRound(
+  lines: NumberLine[],
+  level: number,
+  stats: Map<string, NumberStat>,
+  size = ROUND_SIZE,
+  rand = Math.random,
+): NumberLine[] {
+  const pool = lines.filter((l) => l.level === level);
+  const rank = (l: NumberLine) => {
+    const s = stats.get(l.id);
+    if (s && !s.lastOk) return 0;
+    if (!s) return 1;
+    return 2;
+  };
+  const keyed = pool.map((l) => ({ l, k: rank(l), r: rand() }));
+  keyed.sort((a, b) => a.k - b.k || a.r - b.r);
+  // Keep a few known ones in even when there are many misses, so a round never feels like a test of failures.
+  const misses = keyed.filter((x) => x.k === 0).slice(0, Math.ceil(size / 2));
+  const rest = keyed.filter((x) => x.k !== 0);
+  const picked = [...misses, ...rest].slice(0, size);
+  return picked
+    .map((x) => ({ l: x.l, r: rand() }))
+    .sort((a, b) => a.r - b.r)
+    .map((x) => x.l);
+}
+
+/** Share of numbers typed right over the last `days` days. Null if none. */
+export function numbersRate(events: EventRec[], days: number, now = new Date()) {
+  const rows = numbersByLevel(events, days, now);
+  const total = rows.reduce((a, r) => a + r.n, 0);
+  return total ? { rate: rows.reduce((a, r) => a + r.rate * r.n, 0) / total, total } : null;
+}
+
+/** Right answers per level over the last `days` days (levels not tried are left out). */
+export function numbersByLevel(events: EventRec[], days: number, now = new Date()) {
+  const since = new Set(lastDays(days, now));
+  const rows = [1, 2, 3].map((level) => ({ level, n: 0, right: 0 }));
+  for (const e of events) {
+    if (e.kind !== 'numbers' || !since.has(dayKey(e.ts))) continue;
+    const row = rows[Number(e.data.level) - 1];
+    if (!row) continue;
+    row.n++;
+    if (e.data.ok) row.right++;
+  }
+  return rows.filter((r) => r.n).map((r) => ({ level: r.level, n: r.n, rate: r.right / r.n }));
+}
+
+export interface NumberMix {
+  answer: string;
+  typed: string;
+  count: number;
+  example: string;
+}
+
+/** What she typed instead of the right number, most frequent first ("70" heard as "60"). */
+export function numberMixUps(events: EventRec[], lines: NumberLine[], days: number, now = new Date()): NumberMix[] {
+  const since = new Set(lastDays(days, now));
+  const byId = new Map(lines.map((l) => [l.id, l]));
+  const out = new Map<string, NumberMix>();
+  for (const e of events) {
+    if (e.kind !== 'numbers' || e.data.ok || !e.itemId || !since.has(dayKey(e.ts))) continue;
+    const l = byId.get(e.itemId);
+    if (!l) continue;
+    const typed = String(e.data.typed ?? '').trim() || '(nothing)';
+    const key = `${l.answer}|${typed}`;
+    const m = out.get(key) ?? { answer: shownAnswer(l), typed, count: 0, example: l.es };
+    m.count++;
+    out.set(key, m);
+  }
+  return [...out.values()].sort((a, b) => b.count - a.count);
+}

@@ -42,12 +42,13 @@ export const audioById = groupAudio(audioFiles as string[]);
  * it refers to, or undefined for an ordinary note.
  */
 export function aboutText(context: string): string | undefined {
-  const m = /^(card|order):(.+)$/.exec(context);
+  const m = /^(card|order|number):(.+)$/.exec(context);
   if (!m) return undefined;
   if (m[1] === 'card') {
     const it = items[m[2]];
     return it ? (it.ca ?? plain(it.es)) : undefined;
   }
+  if (m[1] === 'number') return content.numbers.find((l) => l.id === m[2])?.es;
   return content.comanda.orders.find((o) => o.id === m[2])?.es;
 }
 

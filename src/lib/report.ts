@@ -3,6 +3,7 @@ import { aboutText, plain } from './content';
 import { byNeed, packInfo, reviewsByItem, type ItemInfo } from './learnerItems';
 import type { Snapshot } from './remote';
 import { comandaByLevel, learnedCount, packProgress, paperNotEar, streak } from './stats';
+import { numberMixUps, numbersByLevel } from './numbers';
 import { dayKey, lastDays } from './time';
 import type { CaptureRec, Content, EventRec } from './types';
 
@@ -88,7 +89,8 @@ export function buildReport({ name, snap, content, days, now = new Date() }: Rep
   const events = snap.events.filter((e) => inPeriod.has(dayKey(e.ts)));
   const reviews = events.filter((e) => e.kind === 'review');
   const orders = events.filter((e) => e.kind === 'comanda');
-  const practised = new Set([...reviews, ...orders].map((e) => dayKey(e.ts)));
+  const numberEvents = events.filter((e) => e.kind === 'numbers');
+  const practised = new Set([...reviews, ...orders, ...numberEvents].map((e) => dayKey(e.ts)));
   const byItem = reviewsByItem(snap.events);
   const out: string[] = [];
 
@@ -122,6 +124,10 @@ export function buildReport({ name, snap, content, days, now = new Date() }: Rep
   out.push(`| Marked mastered, now | ${mastered} |`);
   out.push(
     `| Order pad | ${orders.length ? `${orders.length} orders, average ${pct(scores.reduce((a, b) => a + b, 0) / scores.length)}` : 'not used'} |`,
+  );
+  const numbersRight = numberEvents.filter((e) => e.data.ok).length;
+  out.push(
+    `| Numbers by ear | ${numberEvents.length ? `${numberEvents.length} heard, ${pct(numbersRight / numberEvents.length)} right` : 'not used'} |`,
   );
 
   if (reviews.length + orders.length) {
@@ -197,15 +203,26 @@ export function buildReport({ name, snap, content, days, now = new Date() }: Rep
     }
   } else out.push('', 'Not used in this period.');
 
+  out.push('', '## Numbers by ear');
+  if (numberEvents.length) {
+    out.push('', '| Level | Numbers heard | Right |', '| --- | --- | --- |');
+    for (const l of numbersByLevel(snap.events, days, now)) out.push(`| ${l.level} | ${l.n} | ${pct(l.rate)} |`);
+    const mixes = numberMixUps(snap.events, content.numbers ?? [], days, now).slice(0, 10);
+    if (mixes.length) {
+      out.push('', 'Mixed up (right number, what she typed):', '');
+      for (const m of mixes) out.push(`- ${m.answer} typed as ${m.typed} (${m.count}×), e.g. "${cell(m.example)}"`);
+    }
+  } else out.push('', 'Not used in this period.');
+
   const active = keys.filter((k) => practised.has(k)).reverse();
   out.push('', '## Day by day');
   if (active.length) {
-    out.push('', '| Day | Reading | Listening | Orders |', '| --- | --- | --- | --- |');
+    out.push('', '| Day | Reading | Listening | Orders | Numbers |', '| --- | --- | --- | --- | --- |');
     for (const k of active) {
       const day = events.filter((e) => dayKey(e.ts) === k);
       const n = (f: (e: EventRec) => boolean) => day.filter(f).length;
       out.push(
-        `| ${date(k + 'T12:00:00')} | ${n((e) => e.kind === 'review' && e.skill === 'read')} | ${n((e) => e.kind === 'review' && e.skill === 'listen')} | ${n((e) => e.kind === 'comanda')} |`,
+        `| ${date(k + 'T12:00:00')} | ${n((e) => e.kind === 'review' && e.skill === 'read')} | ${n((e) => e.kind === 'review' && e.skill === 'listen')} | ${n((e) => e.kind === 'comanda')} | ${n((e) => e.kind === 'numbers')} |`,
       );
     }
   } else out.push('', 'No practice in this period.');

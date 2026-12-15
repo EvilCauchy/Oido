@@ -1,0 +1,165 @@
+# Numbers by ear: she hears a sentence and types the number.
+# MADE BY scripts/numbers/make_numbers.mjs: edit the templates there, not this file.
+# answer: digits as she should type them (prices with a comma, times as h:mm)
+# words: the part of the sentence that says the number
+
+numbers:
+  lines:
+    - { id: nu-mesa-cuenta-1, level: 1, ask: table, answer: "1", es: "La mesa uno pide la cuenta.", en: "Table 1 wants the bill.", words: "uno" }
+    - { id: nu-mesa-cuenta-3, level: 1, ask: table, answer: "3", es: "La mesa tres pide la cuenta.", en: "Table 3 wants the bill.", words: "tres" }
+    - { id: nu-mesa-cuenta-5, level: 1, ask: table, answer: "5", es: "La mesa cinco pide la cuenta.", en: "Table 5 wants the bill.", words: "cinco" }
+    - { id: nu-mesa-cuenta-7, level: 1, ask: table, answer: "7", es: "La mesa siete pide la cuenta.", en: "Table 7 wants the bill.", words: "siete" }
+    - { id: nu-mesa-cuenta-9, level: 1, ask: table, answer: "9", es: "La mesa nueve pide la cuenta.", en: "Table 9 wants the bill.", words: "nueve" }
+    - { id: nu-mesa-cuenta-11, level: 1, ask: table, answer: "11", es: "La mesa once pide la cuenta.", en: "Table 11 wants the bill.", words: "once" }
+    - { id: nu-mesa-cuenta-13, level: 1, ask: table, answer: "13", es: "La mesa trece pide la cuenta.", en: "Table 13 wants the bill.", words: "trece" }
+    - { id: nu-mesa-cuenta-15, level: 1, ask: table, answer: "15", es: "La mesa quince pide la cuenta.", en: "Table 15 wants the bill.", words: "quince" }
+    - { id: nu-mesa-cuenta-17, level: 1, ask: table, answer: "17", es: "La mesa diecisiete pide la cuenta.", en: "Table 17 wants the bill.", words: "diecisiete" }
+    - { id: nu-mesa-cuenta-19, level: 1, ask: table, answer: "19", es: "La mesa diecinueve pide la cuenta.", en: "Table 19 wants the bill.", words: "diecinueve" }
+    - { id: nu-para-la-2, level: 1, ask: table, answer: "2", es: "Esto es para la dos.", en: "This is for table 2.", words: "dos" }
+    - { id: nu-para-la-4, level: 1, ask: table, answer: "4", es: "Esto es para la cuatro.", en: "This is for table 4.", words: "cuatro" }
+    - { id: nu-para-la-6, level: 1, ask: table, answer: "6", es: "Esto es para la seis.", en: "This is for table 6.", words: "seis" }
+    - { id: nu-para-la-8, level: 1, ask: table, answer: "8", es: "Esto es para la ocho.", en: "This is for table 8.", words: "ocho" }
+    - { id: nu-para-la-10, level: 1, ask: table, answer: "10", es: "Esto es para la diez.", en: "This is for table 10.", words: "diez" }
+    - { id: nu-para-la-12, level: 1, ask: table, answer: "12", es: "Esto es para la doce.", en: "This is for table 12.", words: "doce" }
+    - { id: nu-para-la-14, level: 1, ask: table, answer: "14", es: "Esto es para la catorce.", en: "This is for table 14.", words: "catorce" }
+    - { id: nu-para-la-16, level: 1, ask: table, answer: "16", es: "Esto es para la dieciséis.", en: "This is for table 16.", words: "dieciséis" }
+    - { id: nu-para-la-18, level: 1, ask: table, answer: "18", es: "Esto es para la dieciocho.", en: "This is for table 18.", words: "dieciocho" }
+    - { id: nu-para-la-20, level: 1, ask: table, answer: "20", es: "Esto es para la veinte.", en: "This is for table 20.", words: "veinte" }
+    - { id: nu-somos-2, level: 1, ask: count, answer: "2", es: "Somos dos.", en: "There are 2 of us.", words: "dos" }
+    - { id: nu-somos-3, level: 1, ask: count, answer: "3", es: "Somos tres.", en: "There are 3 of us.", words: "tres" }
+    - { id: nu-somos-4, level: 1, ask: count, answer: "4", es: "Somos cuatro.", en: "There are 4 of us.", words: "cuatro" }
+    - { id: nu-somos-5, level: 1, ask: count, answer: "5", es: "Somos cinco.", en: "There are 5 of us.", words: "cinco" }
+    - { id: nu-somos-6, level: 1, ask: count, answer: "6", es: "Somos seis.", en: "There are 6 of us.", words: "seis" }
+    - { id: nu-somos-7, level: 1, ask: count, answer: "7", es: "Somos siete.", en: "There are 7 of us.", words: "siete" }
+    - { id: nu-somos-8, level: 1, ask: count, answer: "8", es: "Somos ocho.", en: "There are 8 of us.", words: "ocho" }
+    - { id: nu-somos-9, level: 1, ask: count, answer: "9", es: "Somos nueve.", en: "There are 9 of us.", words: "nueve" }
+    - { id: nu-somos-10, level: 1, ask: count, answer: "10", es: "Somos diez.", en: "There are 10 of us.", words: "diez" }
+    - { id: nu-somos-12, level: 1, ask: count, answer: "12", es: "Somos doce.", en: "There are 12 of us.", words: "doce" }
+    - { id: nu-mesa-para-2, level: 1, ask: count, answer: "2", es: "Una mesa para dos, por favor.", en: "A table for 2, please.", words: "dos" }
+    - { id: nu-mesa-para-3, level: 1, ask: count, answer: "3", es: "Una mesa para tres, por favor.", en: "A table for 3, please.", words: "tres" }
+    - { id: nu-mesa-para-4, level: 1, ask: count, answer: "4", es: "Una mesa para cuatro, por favor.", en: "A table for 4, please.", words: "cuatro" }
+    - { id: nu-mesa-para-5, level: 1, ask: count, answer: "5", es: "Una mesa para cinco, por favor.", en: "A table for 5, please.", words: "cinco" }
+    - { id: nu-mesa-para-6, level: 1, ask: count, answer: "6", es: "Una mesa para seis, por favor.", en: "A table for 6, please.", words: "seis" }
+    - { id: nu-mesa-para-8, level: 1, ask: count, answer: "8", es: "Una mesa para ocho, por favor.", en: "A table for 8, please.", words: "ocho" }
+    - { id: nu-platos-2, level: 1, ask: count, answer: "2", es: "¿Me traes dos platos más?", en: "Can you bring me 2 more plates?", words: "dos" }
+    - { id: nu-platos-3, level: 1, ask: count, answer: "3", es: "¿Me traes tres platos más?", en: "Can you bring me 3 more plates?", words: "tres" }
+    - { id: nu-platos-4, level: 1, ask: count, answer: "4", es: "¿Me traes cuatro platos más?", en: "Can you bring me 4 more plates?", words: "cuatro" }
+    - { id: nu-platos-5, level: 1, ask: count, answer: "5", es: "¿Me traes cinco platos más?", en: "Can you bring me 5 more plates?", words: "cinco" }
+    - { id: nu-platos-6, level: 1, ask: count, answer: "6", es: "¿Me traes seis platos más?", en: "Can you bring me 6 more plates?", words: "seis" }
+    - { id: nu-platos-7, level: 1, ask: count, answer: "7", es: "¿Me traes siete platos más?", en: "Can you bring me 7 more plates?", words: "siete" }
+    - { id: nu-platos-8, level: 1, ask: count, answer: "8", es: "¿Me traes ocho platos más?", en: "Can you bring me 8 more plates?", words: "ocho" }
+    - { id: nu-cervezas-2, level: 1, ask: count, answer: "2", es: "Dos cervezas más, por favor.", en: "2 more beers, please.", words: "Dos" }
+    - { id: nu-cervezas-3, level: 1, ask: count, answer: "3", es: "Tres cervezas más, por favor.", en: "3 more beers, please.", words: "Tres" }
+    - { id: nu-cervezas-4, level: 1, ask: count, answer: "4", es: "Cuatro cervezas más, por favor.", en: "4 more beers, please.", words: "Cuatro" }
+    - { id: nu-cervezas-5, level: 1, ask: count, answer: "5", es: "Cinco cervezas más, por favor.", en: "5 more beers, please.", words: "Cinco" }
+    - { id: nu-cervezas-6, level: 1, ask: count, answer: "6", es: "Seis cervezas más, por favor.", en: "6 more beers, please.", words: "Seis" }
+    - { id: nu-mesa-agua-21, level: 2, ask: table, answer: "21", es: "La mesa veintiuno quiere más agua.", en: "Table 21 wants more water.", words: "veintiuno" }
+    - { id: nu-mesa-agua-24, level: 2, ask: table, answer: "24", es: "La mesa veinticuatro quiere más agua.", en: "Table 24 wants more water.", words: "veinticuatro" }
+    - { id: nu-mesa-agua-27, level: 2, ask: table, answer: "27", es: "La mesa veintisiete quiere más agua.", en: "Table 27 wants more water.", words: "veintisiete" }
+    - { id: nu-mesa-agua-32, level: 2, ask: table, answer: "32", es: "La mesa treinta y dos quiere más agua.", en: "Table 32 wants more water.", words: "treinta y dos" }
+    - { id: nu-mesa-agua-35, level: 2, ask: table, answer: "35", es: "La mesa treinta y cinco quiere más agua.", en: "Table 35 wants more water.", words: "treinta y cinco" }
+    - { id: nu-mesa-agua-38, level: 2, ask: table, answer: "38", es: "La mesa treinta y ocho quiere más agua.", en: "Table 38 wants more water.", words: "treinta y ocho" }
+    - { id: nu-mesa-agua-41, level: 2, ask: table, answer: "41", es: "La mesa cuarenta y uno quiere más agua.", en: "Table 41 wants more water.", words: "cuarenta y uno" }
+    - { id: nu-mesa-agua-46, level: 2, ask: table, answer: "46", es: "La mesa cuarenta y seis quiere más agua.", en: "Table 46 wants more water.", words: "cuarenta y seis" }
+    - { id: nu-mesa-agua-53, level: 2, ask: table, answer: "53", es: "La mesa cincuenta y tres quiere más agua.", en: "Table 53 wants more water.", words: "cincuenta y tres" }
+    - { id: nu-mesa-agua-57, level: 2, ask: table, answer: "57", es: "La mesa cincuenta y siete quiere más agua.", en: "Table 57 wants more water.", words: "cincuenta y siete" }
+    - { id: nu-va-a-la-22, level: 2, ask: table, answer: "22", es: "Esto va a la veintidós.", en: "This goes to table 22.", words: "veintidós" }
+    - { id: nu-va-a-la-28, level: 2, ask: table, answer: "28", es: "Esto va a la veintiocho.", en: "This goes to table 28.", words: "veintiocho" }
+    - { id: nu-va-a-la-33, level: 2, ask: table, answer: "33", es: "Esto va a la treinta y tres.", en: "This goes to table 33.", words: "treinta y tres" }
+    - { id: nu-va-a-la-44, level: 2, ask: table, answer: "44", es: "Esto va a la cuarenta y cuatro.", en: "This goes to table 44.", words: "cuarenta y cuatro" }
+    - { id: nu-va-a-la-49, level: 2, ask: table, answer: "49", es: "Esto va a la cuarenta y nueve.", en: "This goes to table 49.", words: "cuarenta y nueve" }
+    - { id: nu-va-a-la-55, level: 2, ask: table, answer: "55", es: "Esto va a la cincuenta y cinco.", en: "This goes to table 55.", words: "cincuenta y cinco" }
+    - { id: nu-va-a-la-62, level: 2, ask: table, answer: "62", es: "Esto va a la sesenta y dos.", en: "This goes to table 62.", words: "sesenta y dos" }
+    - { id: nu-va-a-la-68, level: 2, ask: table, answer: "68", es: "Esto va a la sesenta y ocho.", en: "This goes to table 68.", words: "sesenta y ocho" }
+    - { id: nu-son-euros-21, level: 2, ask: price, answer: "21", es: "Son veintiún euros.", en: "That's 21 euros.", words: "veintiún" }
+    - { id: nu-son-euros-25, level: 2, ask: price, answer: "25", es: "Son veinticinco euros.", en: "That's 25 euros.", words: "veinticinco" }
+    - { id: nu-son-euros-30, level: 2, ask: price, answer: "30", es: "Son treinta euros.", en: "That's 30 euros.", words: "treinta" }
+    - { id: nu-son-euros-34, level: 2, ask: price, answer: "34", es: "Son treinta y cuatro euros.", en: "That's 34 euros.", words: "treinta y cuatro" }
+    - { id: nu-son-euros-39, level: 2, ask: price, answer: "39", es: "Son treinta y nueve euros.", en: "That's 39 euros.", words: "treinta y nueve" }
+    - { id: nu-son-euros-45, level: 2, ask: price, answer: "45", es: "Son cuarenta y cinco euros.", en: "That's 45 euros.", words: "cuarenta y cinco" }
+    - { id: nu-son-euros-48, level: 2, ask: price, answer: "48", es: "Son cuarenta y ocho euros.", en: "That's 48 euros.", words: "cuarenta y ocho" }
+    - { id: nu-son-euros-56, level: 2, ask: price, answer: "56", es: "Son cincuenta y seis euros.", en: "That's 56 euros.", words: "cincuenta y seis" }
+    - { id: nu-son-euros-61, level: 2, ask: price, answer: "61", es: "Son sesenta y un euros.", en: "That's 61 euros.", words: "sesenta y un" }
+    - { id: nu-son-euros-67, level: 2, ask: price, answer: "67", es: "Son sesenta y siete euros.", en: "That's 67 euros.", words: "sesenta y siete" }
+    - { id: nu-son-euros-73, level: 2, ask: price, answer: "73", es: "Son setenta y tres euros.", en: "That's 73 euros.", words: "setenta y tres" }
+    - { id: nu-son-euros-80, level: 2, ask: price, answer: "80", es: "Son ochenta euros.", en: "That's 80 euros.", words: "ochenta" }
+    - { id: nu-son-euros-85, level: 2, ask: price, answer: "85", es: "Son ochenta y cinco euros.", en: "That's 85 euros.", words: "ochenta y cinco" }
+    - { id: nu-son-euros-92, level: 2, ask: price, answer: "92", es: "Son noventa y dos euros.", en: "That's 92 euros.", words: "noventa y dos" }
+    - { id: nu-son-euros-99, level: 2, ask: price, answer: "99", es: "Son noventa y nueve euros.", en: "That's 99 euros.", words: "noventa y nueve" }
+    - { id: nu-buffet-16, level: 2, ask: price, answer: "16", es: "El buffet cuesta dieciséis euros por persona.", en: "The buffet is 16 euros per person.", words: "dieciséis" }
+    - { id: nu-buffet-18, level: 2, ask: price, answer: "18", es: "El buffet cuesta dieciocho euros por persona.", en: "The buffet is 18 euros per person.", words: "dieciocho" }
+    - { id: nu-buffet-19, level: 2, ask: price, answer: "19", es: "El buffet cuesta diecinueve euros por persona.", en: "The buffet is 19 euros per person.", words: "diecinueve" }
+    - { id: nu-buffet-22, level: 2, ask: price, answer: "22", es: "El buffet cuesta veintidós euros por persona.", en: "The buffet is 22 euros per person.", words: "veintidós" }
+    - { id: nu-buffet-24, level: 2, ask: price, answer: "24", es: "El buffet cuesta veinticuatro euros por persona.", en: "The buffet is 24 euros per person.", words: "veinticuatro" }
+    - { id: nu-buffet-26, level: 2, ask: price, answer: "26", es: "El buffet cuesta veintiséis euros por persona.", en: "The buffet is 26 euros per person.", words: "veintiséis" }
+    - { id: nu-buffet-29, level: 2, ask: price, answer: "29", es: "El buffet cuesta veintinueve euros por persona.", en: "The buffet is 29 euros per person.", words: "veintinueve" }
+    - { id: nu-librar-dia-3, level: 2, ask: day, answer: "3", es: "¿Puedo librar el día tres?", en: "Can I have the 3rd off?", words: "tres" }
+    - { id: nu-librar-dia-7, level: 2, ask: day, answer: "7", es: "¿Puedo librar el día siete?", en: "Can I have the 7th off?", words: "siete" }
+    - { id: nu-librar-dia-12, level: 2, ask: day, answer: "12", es: "¿Puedo librar el día doce?", en: "Can I have the 12th off?", words: "doce" }
+    - { id: nu-librar-dia-15, level: 2, ask: day, answer: "15", es: "¿Puedo librar el día quince?", en: "Can I have the 15th off?", words: "quince" }
+    - { id: nu-librar-dia-18, level: 2, ask: day, answer: "18", es: "¿Puedo librar el día dieciocho?", en: "Can I have the 18th off?", words: "dieciocho" }
+    - { id: nu-librar-dia-21, level: 2, ask: day, answer: "21", es: "¿Puedo librar el día veintiuno?", en: "Can I have the 21st off?", words: "veintiuno" }
+    - { id: nu-librar-dia-23, level: 2, ask: day, answer: "23", es: "¿Puedo librar el día veintitrés?", en: "Can I have the 23rd off?", words: "veintitrés" }
+    - { id: nu-librar-dia-26, level: 2, ask: day, answer: "26", es: "¿Puedo librar el día veintiséis?", en: "Can I have the 26th off?", words: "veintiséis" }
+    - { id: nu-librar-dia-28, level: 2, ask: day, answer: "28", es: "¿Puedo librar el día veintiocho?", en: "Can I have the 28th off?", words: "veintiocho" }
+    - { id: nu-librar-dia-30, level: 2, ask: day, answer: "30", es: "¿Puedo librar el día treinta?", en: "Can I have the 30th off?", words: "treinta" }
+    - { id: nu-librar-dia-31, level: 2, ask: day, answer: "31", es: "¿Puedo librar el día treinta y uno?", en: "Can I have the 31st off?", words: "treinta y uno" }
+    - { id: nu-precio-con-350, level: 3, ask: price, answer: "3,50", es: "Son tres con cincuenta.", en: "That's €3.50.", words: "tres con cincuenta" }
+    - { id: nu-precio-con-420, level: 3, ask: price, answer: "4,20", es: "Son cuatro con veinte.", en: "That's €4.20.", words: "cuatro con veinte" }
+    - { id: nu-precio-con-780, level: 3, ask: price, answer: "7,80", es: "Son siete con ochenta.", en: "That's €7.80.", words: "siete con ochenta" }
+    - { id: nu-precio-con-1250, level: 3, ask: price, answer: "12,50", es: "Son doce con cincuenta.", en: "That's €12.50.", words: "doce con cincuenta" }
+    - { id: nu-precio-con-1590, level: 3, ask: price, answer: "15,90", es: "Son quince con noventa.", en: "That's €15.90.", words: "quince con noventa" }
+    - { id: nu-precio-con-1640, level: 3, ask: price, answer: "16,40", es: "Son dieciséis con cuarenta.", en: "That's €16.40.", words: "dieciséis con cuarenta" }
+    - { id: nu-precio-con-2395, level: 3, ask: price, answer: "23,95", es: "Son veintitrés con noventa y cinco.", en: "That's €23.95.", words: "veintitrés con noventa y cinco" }
+    - { id: nu-precio-con-2760, level: 3, ask: price, answer: "27,60", es: "Son veintisiete con sesenta.", en: "That's €27.60.", words: "veintisiete con sesenta" }
+    - { id: nu-precio-con-3475, level: 3, ask: price, answer: "34,75", es: "Son treinta y cuatro con setenta y cinco.", en: "That's €34.75.", words: "treinta y cuatro con setenta y cinco" }
+    - { id: nu-precio-con-4830, level: 3, ask: price, answer: "48,30", es: "Son cuarenta y ocho con treinta.", en: "That's €48.30.", words: "cuarenta y ocho con treinta" }
+    - { id: nu-precio-con-5990, level: 3, ask: price, answer: "59,90", es: "Son cincuenta y nueve con noventa.", en: "That's €59.90.", words: "cincuenta y nueve con noventa" }
+    - { id: nu-precio-con-6650, level: 3, ask: price, answer: "66,50", es: "Son sesenta y seis con cincuenta.", en: "That's €66.50.", words: "sesenta y seis con cincuenta" }
+    - { id: nu-precio-corto-850, level: 3, ask: price, answer: "8,50", es: "Son ocho cincuenta.", en: "That's €8.50.", words: "ocho cincuenta" }
+    - { id: nu-precio-corto-1120, level: 3, ask: price, answer: "11,20", es: "Son once veinte.", en: "That's €11.20.", words: "once veinte" }
+    - { id: nu-precio-corto-1475, level: 3, ask: price, answer: "14,75", es: "Son catorce setenta y cinco.", en: "That's €14.75.", words: "catorce setenta y cinco" }
+    - { id: nu-precio-corto-2560, level: 3, ask: price, answer: "25,60", es: "Son veinticinco sesenta.", en: "That's €25.60.", words: "veinticinco sesenta" }
+    - { id: nu-precio-corto-3290, level: 3, ask: price, answer: "32,90", es: "Son treinta y dos noventa.", en: "That's €32.90.", words: "treinta y dos noventa" }
+    - { id: nu-total-104, level: 3, ask: price, answer: "104", es: "En total son ciento cuatro euros.", en: "That's 104 euros in total.", words: "ciento cuatro" }
+    - { id: nu-total-116, level: 3, ask: price, answer: "116", es: "En total son ciento dieciséis euros.", en: "That's 116 euros in total.", words: "ciento dieciséis" }
+    - { id: nu-total-128, level: 3, ask: price, answer: "128", es: "En total son ciento veintiocho euros.", en: "That's 128 euros in total.", words: "ciento veintiocho" }
+    - { id: nu-total-135, level: 3, ask: price, answer: "135", es: "En total son ciento treinta y cinco euros.", en: "That's 135 euros in total.", words: "ciento treinta y cinco" }
+    - { id: nu-total-150, level: 3, ask: price, answer: "150", es: "En total son ciento cincuenta euros.", en: "That's 150 euros in total.", words: "ciento cincuenta" }
+    - { id: nu-total-172, level: 3, ask: price, answer: "172", es: "En total son ciento setenta y dos euros.", en: "That's 172 euros in total.", words: "ciento setenta y dos" }
+    - { id: nu-total-199, level: 3, ask: price, answer: "199", es: "En total son ciento noventa y nueve euros.", en: "That's 199 euros in total.", words: "ciento noventa y nueve" }
+    - { id: nu-total-215, level: 3, ask: price, answer: "215", es: "En total son doscientos quince euros.", en: "That's 215 euros in total.", words: "doscientos quince" }
+    - { id: nu-total-240, level: 3, ask: price, answer: "240", es: "En total son doscientos cuarenta euros.", en: "That's 240 euros in total.", words: "doscientos cuarenta" }
+    - { id: nu-entras-1200, level: 3, ask: time, answer: "12:00", es: "Mañana entras a las doce.", en: "Tomorrow you start at 12:00.", words: "a las doce" }
+    - { id: nu-entras-1230, level: 3, ask: time, answer: "12:30", es: "Mañana entras a las doce y media.", en: "Tomorrow you start at 12:30.", words: "a las doce y media" }
+    - { id: nu-entras-100, level: 3, ask: time, answer: "1:00", es: "Mañana entras a la una.", en: "Tomorrow you start at 1:00.", words: "a la una" }
+    - { id: nu-entras-730, level: 3, ask: time, answer: "7:30", es: "Mañana entras a las siete y media.", en: "Tomorrow you start at 7:30.", words: "a las siete y media" }
+    - { id: nu-entras-745, level: 3, ask: time, answer: "7:45", es: "Mañana entras a las ocho menos cuarto.", en: "Tomorrow you start at 7:45.", words: "a las ocho menos cuarto" }
+    - { id: nu-entras-800, level: 3, ask: time, answer: "8:00", es: "Mañana entras a las ocho.", en: "Tomorrow you start at 8:00.", words: "a las ocho" }
+    - { id: nu-entras-815, level: 3, ask: time, answer: "8:15", es: "Mañana entras a las ocho y cuarto.", en: "Tomorrow you start at 8:15.", words: "a las ocho y cuarto" }
+    - { id: nu-sales-400, level: 3, ask: time, answer: "4:00", es: "Hoy sales a las cuatro.", en: "Today you finish at 4:00.", words: "a las cuatro" }
+    - { id: nu-sales-430, level: 3, ask: time, answer: "4:30", es: "Hoy sales a las cuatro y media.", en: "Today you finish at 4:30.", words: "a las cuatro y media" }
+    - { id: nu-sales-1100, level: 3, ask: time, answer: "11:00", es: "Hoy sales a las once.", en: "Today you finish at 11:00.", words: "a las once" }
+    - { id: nu-sales-1130, level: 3, ask: time, answer: "11:30", es: "Hoy sales a las once y media.", en: "Today you finish at 11:30.", words: "a las once y media" }
+    - { id: nu-sales-1145, level: 3, ask: time, answer: "11:45", es: "Hoy sales a las doce menos cuarto.", en: "Today you finish at 11:45.", words: "a las doce menos cuarto" }
+    - { id: nu-sales-1215, level: 3, ask: time, answer: "12:15", es: "Hoy sales a las doce y cuarto.", en: "Today you finish at 12:15.", words: "a las doce y cuarto" }
+    - { id: nu-reserva-115, level: 3, ask: time, answer: "1:15", es: "La reserva es a la una y cuarto.", en: "The booking is at 1:15.", words: "a la una y cuarto" }
+    - { id: nu-reserva-145, level: 3, ask: time, answer: "1:45", es: "La reserva es a las dos menos cuarto.", en: "The booking is at 1:45.", words: "a las dos menos cuarto" }
+    - { id: nu-reserva-200, level: 3, ask: time, answer: "2:00", es: "La reserva es a las dos.", en: "The booking is at 2:00.", words: "a las dos" }
+    - { id: nu-reserva-840, level: 3, ask: time, answer: "8:40", es: "La reserva es a las nueve menos veinte.", en: "The booking is at 8:40.", words: "a las nueve menos veinte" }
+    - { id: nu-reserva-910, level: 3, ask: time, answer: "9:10", es: "La reserva es a las nueve y diez.", en: "The booking is at 9:10.", words: "a las nueve y diez" }
+    - { id: nu-reserva-920, level: 3, ask: time, answer: "9:20", es: "La reserva es a las nueve y veinte.", en: "The booking is at 9:20.", words: "a las nueve y veinte" }
+    - { id: nu-reserva-950, level: 3, ask: time, answer: "9:50", es: "La reserva es a las diez menos diez.", en: "The booking is at 9:50.", words: "a las diez menos diez" }
+    - { id: nu-reserva-1000, level: 3, ask: time, answer: "10:00", es: "La reserva es a las diez.", en: "The booking is at 10:00.", words: "a las diez" }
+    - { id: nu-libre-13, level: 3, ask: table, answer: "13", es: "La mesa trece está libre.", en: "Table 13 is free.", words: "trece" }
+    - { id: nu-libre-30, level: 3, ask: table, answer: "30", es: "La mesa treinta está libre.", en: "Table 30 is free.", words: "treinta" }
+    - { id: nu-libre-14, level: 3, ask: table, answer: "14", es: "La mesa catorce está libre.", en: "Table 14 is free.", words: "catorce" }
+    - { id: nu-libre-40, level: 3, ask: table, answer: "40", es: "La mesa cuarenta está libre.", en: "Table 40 is free.", words: "cuarenta" }
+    - { id: nu-libre-15, level: 3, ask: table, answer: "15", es: "La mesa quince está libre.", en: "Table 15 is free.", words: "quince" }
+    - { id: nu-libre-50, level: 3, ask: table, answer: "50", es: "La mesa cincuenta está libre.", en: "Table 50 is free.", words: "cincuenta" }
+    - { id: nu-libre-16, level: 3, ask: table, answer: "16", es: "La mesa dieciséis está libre.", en: "Table 16 is free.", words: "dieciséis" }
+    - { id: nu-libre-60, level: 3, ask: table, answer: "60", es: "La mesa sesenta está libre.", en: "Table 60 is free.", words: "sesenta" }
+    - { id: nu-libre-17, level: 3, ask: table, answer: "17", es: "La mesa diecisiete está libre.", en: "Table 17 is free.", words: "diecisiete" }
+    - { id: nu-libre-70, level: 3, ask: table, answer: "70", es: "La mesa setenta está libre.", en: "Table 70 is free.", words: "setenta" }
+    - { id: nu-libre-66, level: 3, ask: table, answer: "66", es: "La mesa sesenta y seis está libre.", en: "Table 66 is free.", words: "sesenta y seis" }
+    - { id: nu-libre-76, level: 3, ask: table, answer: "76", es: "La mesa setenta y seis está libre.", en: "Table 76 is free.", words: "setenta y seis" }

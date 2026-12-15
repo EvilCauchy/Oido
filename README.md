@@ -43,6 +43,7 @@ All content is in [`content/`](content/), one YAML file per pack. You can edit i
 - **A new pack**: copy a file, change its `id`, `title`, `description` and `order`, and pick an `icon` (chat, coffee, plate, card, chef, briefcase, sign, cross, bag; new pictures go in `src/components/PackIcon.tsx`). Add `optional: true` for a pack about life outside work: it starts switched off and is listed under "Life outside work" until she turns it on. Lesson packs work the same way, for example `content/10-lesson-dec-20.yaml`.
 - **Catalan reading items** use `ca:` for the Catalan, plus `es:` and `en:` for the answer. They never appear in listening.
 - **Order-pad drill**: `content/comanda.yaml` has the menu, the extras, and the orders.
+- **Numbers by ear**: `content/numbers.yaml` is made by `node scripts/numbers/make_numbers.mjs`; change the sentences there, run it, and commit both. Ids are `nu-<template>-<number>`, so never rename a live template.
 - **Word help** (tap a word on a Read card, and the Verbs list under Packs) comes from `content/words/lexicon.yaml`: one entry per base word (meaning, gender, irregular), the forms that point back to it (`pones: { of: poner, tense: presente, person: tú }`), and per-card fixes when a word means something special in one card. A new word in a card shows a warning in the build until it has an entry. Verb tables are in `content/words/verbs.yaml`, made by `scripts/words/make_verbs.py` (Python with the `verbecc` package): run it again after adding a verb to the lexicon.
 - If you make a mistake (a duplicate id, a missing field, an unclosed brace), the **Deploy** run fails with a message naming the file and item, and the live app stays on the last good version.
 
@@ -71,7 +72,7 @@ Supabase pauses free projects after about a week of low activity. Daily use prev
 ## Structure
 
 ```
-content/          the Spanish: one YAML file per pack, plus comanda.yaml
+content/          the Spanish: one YAML file per pack, plus comanda.yaml and numbers.yaml
 scripts/          build-content.mjs checks and compiles content
 src/lib/          scheduling, sessions, sync, speech, stats (no UI)
 src/screens/      one file per screen

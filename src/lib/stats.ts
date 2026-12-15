@@ -2,7 +2,7 @@ import type { CardRec, EventRec, Item, Pack } from './types';
 import { cardKey, isLearned, State } from './srs';
 import { dayKey, lastDays } from './time';
 
-const isActivity = (e: EventRec) => e.kind === 'review' || e.kind === 'comanda';
+const isActivity = (e: EventRec) => e.kind === 'review' || e.kind === 'comanda' || e.kind === 'numbers';
 
 /** Consecutive study days, ending today (or yesterday if nothing yet today). */
 export function streak(events: EventRec[], now = new Date()): number {
@@ -19,17 +19,19 @@ export interface DayCount {
   read: number;
   listen: number;
   comanda: number;
+  numbers: number;
 }
 
 export function dailyCounts(events: EventRec[], days: number, now = new Date()): DayCount[] {
   const keys = lastDays(days, now);
-  const map = new Map(keys.map((k) => [k, { day: k, read: 0, listen: 0, comanda: 0 }]));
+  const map = new Map(keys.map((k) => [k, { day: k, read: 0, listen: 0, comanda: 0, numbers: 0 }]));
   for (const e of events) {
     const row = map.get(dayKey(e.ts));
     if (!row) continue;
     if (e.kind === 'review' && e.skill === 'read') row.read++;
     else if (e.kind === 'review' && e.skill === 'listen') row.listen++;
     else if (e.kind === 'comanda') row.comanda++;
+    else if (e.kind === 'numbers') row.numbers++;
   }
   return keys.map((k) => map.get(k)!);
 }

@@ -7,6 +7,7 @@ import { go } from '../lib/router';
 import { ProgressView } from '../components/Progress';
 import { hasAnswers, type AboutMe } from '../lib/about';
 import { comandaByLevel, streak } from '../lib/stats';
+import { numbersByLevel } from '../lib/numbers';
 import { buildReport, reportFileName, saveTextFile } from '../lib/report';
 import {
   ensureTeacherData,
@@ -218,7 +219,8 @@ function ReportSection({ snap, name }: { snap: Snapshot; name: string }) {
 export function TeacherHome() {
   const snap = useLearnerData();
   const name = learnerName.value;
-  const activity = snap?.events.filter((e) => e.kind === 'review' || e.kind === 'comanda') ?? [];
+  const activity =
+    snap?.events.filter((e) => e.kind === 'review' || e.kind === 'comanda' || e.kind === 'numbers') ?? [];
   const last = activity.length ? activity[activity.length - 1].ts : undefined;
   const week = new Set(lastDays(7));
   const thisWeek = activity.filter((e) => week.has(dayKey(e.ts)));
@@ -349,10 +351,11 @@ export function TeacherNotes() {
   );
 }
 
-/** Her progress page, plus the order pad by level. */
+/** Her progress page, plus the order pad and numbers by level. */
 export function TeacherProgress() {
   const snap = useLearnerData();
   const levels = snap ? comandaByLevel(snap.events, 30) : [];
+  const numberLevels = snap ? numbersByLevel(snap.events, 30) : [];
   return (
     <main class="page">
       <LearnerHeader title="Progress" />
@@ -372,6 +375,23 @@ export function TeacherProgress() {
                     <b>{Math.round(l.avg * 100)}%</b>
                     <span>
                       level {l.level}, {l.n} {l.n === 1 ? 'order' : 'orders'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+          <section class="section">
+            <h2>Numbers by ear by level, last 30 days</h2>
+            {numberLevels.length === 0 ? (
+              <p class="muted small">Not used in the last 30 days.</p>
+            ) : (
+              <div class="tiles" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+                {numberLevels.map((l) => (
+                  <div class="tile">
+                    <b>{Math.round(l.rate * 100)}%</b>
+                    <span>
+                      level {l.level}, {l.n} heard
                     </span>
                   </div>
                 ))}

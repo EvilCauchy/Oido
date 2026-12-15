@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
-import { items as allItemsById, packs, plain } from '../lib/content';
+import { items as allItemsById, content, packs, plain } from '../lib/content';
+import { numberMixUps, numbersRate } from '../lib/numbers';
 import {
   comandaAverage,
   dailyCounts,
@@ -61,7 +62,7 @@ export function PackLegend() {
 function ActivityChart({ events }: { events: EventRec[] }) {
   const days = dailyCounts(events, 14);
   const [sel, setSel] = useState<number>(days.length - 1);
-  const totals = days.map((d) => d.read + d.listen + d.comanda);
+  const totals = days.map((d) => d.read + d.listen + d.comanda + d.numbers);
   const max = Math.max(4, ...totals);
   const d = days[sel];
   return (
@@ -93,6 +94,7 @@ function ActivityChart({ events }: { events: EventRec[] }) {
               d.read && `${d.read} read`,
               d.listen && `${d.listen} listening`,
               d.comanda && `${d.comanda} ${d.comanda === 1 ? 'order' : 'orders'}`,
+              d.numbers && `${d.numbers} ${d.numbers === 1 ? 'number' : 'numbers'}`,
             ]
               .filter(Boolean)
               .join(', ')}
@@ -114,6 +116,8 @@ export function ProgressView({
   const read7 = passRate(events, 'read', 7);
   const listen7 = passRate(events, 'listen', 7);
   const orders7 = comandaAverage(events, 7);
+  const numbers7 = numbersRate(events, 7);
+  const mixUps = numberMixUps(events, content.numbers, 30).slice(0, 6);
   const trouble = troubleItems(events, allItemsById, 8);
   const gap = paperNotEar(events, cards, allItemsById, 8);
   return (
@@ -144,7 +148,7 @@ export function ProgressView({
 
       <section class="section">
         <h2>Remembered this week</h2>
-        <div class="tiles" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+        <div class="tiles" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
           <div class="tile">
             <b>{read7 ? pct(read7.rate) : 'n/a'}</b>
             <span>reading{read7 ? `, ${read7.total} ${read7.total === 1 ? 'review' : 'reviews'}` : ''}</span>
@@ -157,9 +161,13 @@ export function ProgressView({
             <b>{orders7 ? pct(orders7.avg) : 'n/a'}</b>
             <span>order pad{orders7 ? `, ${orders7.total} ${orders7.total === 1 ? 'order' : 'orders'}` : ''}</span>
           </div>
+          <div class="tile">
+            <b>{numbers7 ? pct(numbers7.rate) : 'n/a'}</b>
+            <span>numbers{numbers7 ? `, ${numbers7.total} heard` : ''}</span>
+          </div>
         </div>
         <p class="small muted" style={{ marginTop: '8px' }}>
-          Share of reviews not marked "Missed". Around 85–90% is healthy.
+          Reading and listening: share of reviews not marked "Missed". Around 85–90% is healthy.
         </p>
       </section>
 
@@ -186,6 +194,25 @@ export function ProgressView({
         </ul>
         <PackLegend />
       </section>
+
+      {mixUps.length > 0 && (
+        <section class="section">
+          <h2>Numbers mixed up, last 30 days</h2>
+          <ul class="list">
+            {mixUps.map((m) => (
+              <li class="list-row">
+                <span class="grow">
+                  <b>{m.answer}</b> typed as <b>{m.typed}</b>
+                  <span class="sub" lang="es">
+                    {m.example}
+                  </span>
+                </span>
+                <span class="status">{m.count}×</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section class="section">
         <h2>Known on paper, missed by ear</h2>

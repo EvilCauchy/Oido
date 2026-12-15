@@ -46,6 +46,7 @@ function checkBraces(file, id, text) {
 const packs = [];
 const items = {};
 let comanda = null;
+let numbers = null;
 
 const files = readdirSync(contentDir)
   .filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'))
@@ -67,6 +68,12 @@ for (const file of files) {
   if (doc.comanda) {
     if (comanda) err(file, 'only one file may contain "comanda:"');
     comanda = { file, ...doc.comanda };
+    continue;
+  }
+
+  if (doc.numbers) {
+    if (numbers) err(file, 'only one file may contain "numbers:"');
+    numbers = { file, lines: doc.numbers.lines ?? [] };
     continue;
   }
 
@@ -171,6 +178,27 @@ else {
   comanda = { menu, mods, orders };
 }
 
+// Numbers by ear (content/numbers.yaml, made by scripts/numbers/make_numbers.mjs).
+const ASKS = ['table', 'count', 'price', 'time', 'day'];
+const ANSWER_RE = { price: /^\d+(,\d\d)?$/, time: /^\d{1,2}:\d\d$/ };
+const numberLines = [];
+if (numbers) {
+  const f = numbers.file;
+  const ids = new Set();
+  for (const l of numbers.lines) {
+    const where = `line "${l.id}"`;
+    if (!l.id || !ID_RE.test(l.id)) err(f, `${where}: bad id`);
+    if (ids.has(l.id) || items[l.id]) err(f, `${where}: id already used`);
+    ids.add(l.id);
+    if (![1, 2, 3].includes(l.level)) err(f, `${where}: level must be 1, 2 or 3`);
+    if (!ASKS.includes(l.ask)) err(f, `${where}: ask must be ${ASKS.join(', ')}`);
+    if (!(ANSWER_RE[l.ask] ?? /^\d+$/).test(String(l.answer))) err(f, `${where}: answer "${l.answer}" doesn't fit "${l.ask}"`);
+    if (!l.es || !l.en || !l.words) err(f, `${where}: needs es, en and words`);
+    else if (!l.es.includes(l.words)) err(f, `${where}: "${l.words}" is not in the sentence`);
+    numberLines.push({ id: l.id, level: l.level, ask: l.ask, answer: String(l.answer), es: l.es, en: l.en, words: l.words });
+  }
+}
+
 // Word help (content/words/): meanings for the tap-a-word popup and verb tables.
 const wordsDir = join(contentDir, 'words');
 let words = { lemmas: {}, forms: {}, cards: {}, verbs: {} };
@@ -258,7 +286,7 @@ if (historyChanged) {
 }
 
 packs.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
-const body = { packs, items, comanda };
+const body = { packs, items, comanda, numbers: numberLines };
 const version = createHash('sha1').update(JSON.stringify(body)).digest('hex').slice(0, 8);
 
 const audio = existsSync(audioDir)
@@ -273,7 +301,7 @@ writeFileSync(join(outDir, 'audio.json'), JSON.stringify(audio));
 writeFileSync(join(outDir, 'words.json'), JSON.stringify(words));
 const nItems = Object.keys(items).length;
 console.log(
-  `Content OK: ${packs.length} packs, ${nItems} items, ${comanda.orders.length} orders, ${audio.length} audio files (v${version})`,
+  `Content OK: ${packs.length} packs, ${nItems} items, ${comanda.orders.length} orders, ${numberLines.length} number lines, ${audio.length} audio files (v${version})`,
 );
 console.log(
   `Word help: ${Object.keys(words.lemmas).length} words, ${Object.keys(words.forms).length} forms, ${Object.keys(words.verbs).length} verb tables`,

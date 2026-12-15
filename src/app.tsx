@@ -14,6 +14,7 @@ import { Home } from './screens/Home';
 import { Study } from './screens/Study';
 import { Sort } from './screens/Sort';
 import { PackDetail, PackList } from './screens/Packs';
+import { Numbers } from './screens/Numbers';
 import { VerbList, VerbScreen } from './screens/Verbs';
 import { Comanda } from './screens/Comanda';
 import { ProgressScreen } from './screens/ProgressScreen';
@@ -30,7 +31,7 @@ type Phase = 'loading' | 'signed-out' | 'ready';
 const phase = signal<Phase>('loading');
 let stopSync: (() => void) | null = null;
 
-const FOCUS = new Set(['study', 'sort', 'comanda']);
+const FOCUS = new Set(['study', 'sort', 'comanda', 'numbers']);
 
 /** "?demo" in the address runs the app without an account (nothing is saved online). */
 function demoRequested(): boolean {
@@ -143,6 +144,8 @@ function Screen() {
       return second ? <VerbScreen base={second} query={query} /> : <VerbList />;
     case 'comanda':
       return <Comanda />;
+    case 'numbers':
+      return <Numbers />;
     case 'progress':
       return <ProgressScreen />;
     case 'teacher':

@@ -80,6 +80,23 @@ export interface Content {
   packs: Pack[];
   items: Record<string, Item>;
   comanda: { menu: MenuItem[]; mods: Modifier[]; orders: Order[] };
+  numbers: NumberLine[];
+}
+
+/** What she is asked to type in Numbers by ear. */
+export type NumberAsk = 'table' | 'count' | 'price' | 'time' | 'day';
+
+/** One "Numbers by ear" sentence (content/numbers.yaml). */
+export interface NumberLine {
+  id: string;
+  level: number;
+  ask: NumberAsk;
+  /** Digits as typed: "23", "12,50" (price), "8:30" (time). */
+  answer: string;
+  es: string;
+  en: string;
+  /** The part of `es` that says the number. */
+  words: string;
 }
 
 export type Skill = 'read' | 'listen';
@@ -116,7 +133,7 @@ export interface CardRec extends CardState {
   dirty: 0 | 1;
 }
 
-export type EventKind = 'review' | 'triage' | 'mastered' | 'unmastered' | 'comanda' | 'about';
+export type EventKind = 'review' | 'triage' | 'mastered' | 'unmastered' | 'comanda' | 'about' | 'numbers';
 
 export interface EventRec {
   id: string;
