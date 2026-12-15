@@ -13,6 +13,7 @@ import {
   learnerId,
   learnerName,
   learners,
+  nameOf,
   pickLearner,
   refreshTeacherData,
   setPractising,
@@ -39,7 +40,7 @@ export function LearnerHeader({ title, picker = false }: { title: string; picker
         <div class="segmented" role="group" aria-label="Learner" style={{ marginTop: '12px' }}>
           {list.map((l) => (
             <button aria-pressed={learnerId.value === l.id} onClick={() => pickLearner(l.id)}>
-              {l.display_name ?? l.id.slice(0, 6)}
+              {nameOf(l)}
             </button>
           ))}
         </div>

@@ -34,7 +34,7 @@ function countText(c: ReturnType<typeof countsFor>) {
 
 export function Home() {
   const p = profile.value;
-  // The name she chose for her account.
+  // Learner accounts are always greeted as LEARNER_NAME (set at sign-in in app.tsx).
   const name = p?.displayName ?? '';
   const listen = countsFor('listen');
   const read = countsFor('read');

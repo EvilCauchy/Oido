@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { route } from '../lib/router';
 import { addCapture, captures } from '../lib/store';
 import { syncNow } from '../lib/sync';
@@ -8,6 +8,7 @@ import { aboutText } from '../lib/content';
 import { TEACHER_NAME } from '../config';
 import { about as aboutMe, hasAnswers } from '../lib/about';
 import { Next, Person } from '../components/icons';
+import { answeredSince, markNotesSeen, notesSeenAt } from '../lib/updates';
 
 const PLACES: Record<CaptureKind, string[]> = {
   heard: ['At work', 'Interview', 'Shop or café', 'Street', 'Other'],
@@ -87,7 +88,7 @@ function NoteForm({ kind }: { kind: CaptureKind }) {
   );
 }
 
-function NoteItem({ c }: { c: CaptureRec }) {
+function NoteItem({ c, fresh }: { c: CaptureRec; fresh?: boolean }) {
   const about = aboutText(c.context);
   return (
     <li class="list-row" style={{ alignItems: 'flex-start' }}>
@@ -104,7 +105,10 @@ function NoteItem({ c }: { c: CaptureRec }) {
           </span>
         )}
       </span>
-      <span class="status">{noteStatus(c)}</span>
+      <span class="row-tags">
+        {fresh && <span class="mark-tag">New answer</span>}
+        <span class="status">{noteStatus(c)}</span>
+      </span>
     </li>
   );
 }
@@ -115,6 +119,9 @@ export function Notes() {
   const all = captures.value;
   const answered = all.filter((c) => c.adminNote || c.status !== 'new');
   const waiting = all.filter((c) => !c.adminNote && c.status === 'new');
+  // Answers newer than her last visit are marked; opening Notes counts as seeing them.
+  const [since] = useState(notesSeenAt);
+  useEffect(() => markNotesSeen(), [all]);
 
   return (
     <main class="page">
@@ -152,7 +159,7 @@ export function Notes() {
           <h2>Answered</h2>
           <ul class="list">
             {answered.map((c) => (
-              <NoteItem c={c} key={c.id} />
+              <NoteItem c={c} key={c.id} fresh={answeredSince(c, since)} />
             ))}
           </ul>
         </section>

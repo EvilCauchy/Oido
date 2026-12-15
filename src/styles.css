@@ -2135,3 +2135,80 @@ table.conj .why {
   margin-bottom: 4px;
   font-size: 14px;
 }
+
+/* ---------- Update markers ("!") ---------- */
+
+.tab-icon,
+.pack-badge {
+  position: relative;
+}
+
+.tab-icon {
+  display: inline-flex;
+}
+
+.news-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--terra-bright);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.tab-icon .news-dot,
+.pack-badge .news-dot {
+  position: absolute;
+  top: -6px;
+  right: -9px;
+}
+
+.pack-badge .news-dot {
+  top: -5px;
+  right: -5px;
+}
+
+.news-text {
+  display: block;
+  color: var(--terra);
+  font-size: 14px;
+  font-weight: 650;
+  margin-top: 2px;
+}
+
+.news-notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 16px;
+  border-color: var(--terra-line);
+}
+
+.news-notice .news-dot {
+  margin-top: 1px;
+}
+
+.row-tags {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.mark-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--terra-soft);
+  color: var(--terra);
+  white-space: nowrap;
+}

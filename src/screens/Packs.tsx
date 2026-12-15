@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { isPackOn, items, packById, packs, plain, speakerLabel } from '../lib/content';
 import { go } from '../lib/router';
 import { cardKey, isLearned, markMastered, State, unmaster } from '../lib/srs';
@@ -13,6 +13,15 @@ import { PackIcon } from '../components/PackIcon';
 import { PacksSwitch } from './Verbs';
 import { lookup } from '../lib/words';
 import { TapHint, TappableSpanish, WordPopup, rememberWordHelpUsed, type Tapped } from '../components/WordHelp';
+import {
+  changesText,
+  itemMark,
+  markPackSeen,
+  packChanges,
+  packSeenAt,
+  updatedPacks,
+  type ItemMark,
+} from '../lib/updates';
 
 export function PackList() {
   return (
@@ -41,11 +50,17 @@ function PackRows({ list }: { list: Pack[] }) {
       {list.map((pk) => {
         const p = packProgress(pk, cards.value);
         const off = !isPackOn(pk.id, settings.value);
+        const news = updatedPacks.value.has(pk.id) ? changesText(packChanges(pk, packSeenAt(pk.id))) : '';
         return (
           <li>
             <a class="list-row" href={`#/packs/${pk.id}`}>
               <span class="pack-badge">
                 <PackIcon name={pk.icon} />
+                {news && (
+                  <span class="news-dot" aria-hidden="true">
+                    !
+                  </span>
+                )}
               </span>
               <span class="grow">
                 <span style={{ fontWeight: 650 }}>{pk.title}</span>
@@ -55,6 +70,7 @@ function PackRows({ list }: { list: Pack[] }) {
                   </span>
                 )}
                 <span class="sub">{pk.description}</span>
+                {news && <span class="news-text">{news}</span>}
                 <PackBar p={p} />
                 <span class="sub">
                   {p.mastered + p.learned} of {p.total} known
@@ -75,7 +91,7 @@ function statusOf(rec: CardRec | undefined): { cls: string; label: string } {
   return { cls: '', label: 'New' };
 }
 
-function ItemRow({ item }: { item: Item }) {
+function ItemRow({ item, mark }: { item: Item; mark?: ItemMark }) {
   const [open, setOpen] = useState(false);
   const [tapped, setTapped] = useState<Tapped | null>(null);
   const rec = cards.value.get(cardKey(item.id, 'read'));
@@ -98,7 +114,11 @@ function ItemRow({ item }: { item: Item }) {
           {!(open && !item.ca) && <span lang={item.ca ? 'ca' : 'es'}>{item.ca ?? plain(item.es)}</span>}
           <span class={open && !item.ca ? undefined : 'sub'}>{item.ca ? `${item.es}: ${item.en}` : item.en}</span>
         </span>
-        <span class={`status ${st.cls}`}>{st.label}</span>
+        <span class="row-tags">
+          {mark && <span class="mark-tag">{mark === 'new' ? 'Just added' : 'Changed'}</span>}
+          {/* A line just added is always unstarted, so "New" would only repeat it. */}
+          {!(mark === 'new' && !st.cls) && <span class={`status ${st.cls}`}>{st.label}</span>}
+        </span>
       </button>
       {open && (
         <div style={{ padding: '0 2px 16px' }} class="stack">
@@ -159,6 +179,12 @@ function ItemRow({ item }: { item: Item }) {
 
 export function PackDetail({ packId }: { packId: string }) {
   const pack = packById(packId);
+  // What's new is measured from the last visit, read once when the pack opens; the visit then counts as seen.
+  const [since] = useState(() => packSeenAt(packId));
+  const [onlyNew, setOnlyNew] = useState(false);
+  useEffect(() => {
+    if (pack) markPackSeen(packId);
+  }, [packId]);
   if (!pack) {
     return (
       <main class="page">
@@ -173,6 +199,9 @@ export function PackDetail({ packId }: { packId: string }) {
   const unsorted = unsortedIds(pack.id).length;
   const off = !isPackOn(pack.id, settings.value);
   const listenable = pack.items.some((id) => items[id].listen);
+  const changes = packChanges(pack, since);
+  const hasNews = changes.added + changes.changed > 0;
+  const shown = onlyNew && hasNews ? pack.items.filter((id) => itemMark(items[id], since)) : pack.items;
   const toggle = () => {
     // Optional packs are listed when switched on; the others when switched off.
     const key = pack.optional ? 'activePacks' : 'inactivePacks';
@@ -203,6 +232,20 @@ export function PackDetail({ packId }: { packId: string }) {
       <p class="small muted" style={{ marginTop: '6px' }}>
         {p.mastered} mastered, {p.learned} learned, {p.learning} learning, {p.fresh} new
       </p>
+
+      {hasNews && (
+        <div class="notice news-notice">
+          <span class="news-dot" aria-hidden="true">
+            !
+          </span>
+          <span class="grow">
+            <b>Since you last opened this pack:</b> {changesText(changes)}. They're marked below.{' '}
+            <button class="link" onClick={() => setOnlyNew(!onlyNew)}>
+              {onlyNew ? 'Show all' : 'Show only these'}
+            </button>
+          </span>
+        </div>
+      )}
 
       <div class="stack" style={{ marginTop: '20px' }}>
         {unsorted > 0 && (
@@ -239,10 +282,10 @@ export function PackDetail({ packId }: { packId: string }) {
       </div>
 
       <section class="section">
-        <h2>{pack.items.length} items</h2>
+        <h2>{shown === pack.items ? `${pack.items.length} items` : `${shown.length} added or changed items`}</h2>
         <ul class="list">
-          {pack.items.map((id) => (
-            <ItemRow item={items[id]} key={id} />
+          {shown.map((id) => (
+            <ItemRow item={items[id]} key={id} mark={itemMark(items[id], since)} />
           ))}
         </ul>
       </section>

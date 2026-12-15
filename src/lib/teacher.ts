@@ -1,6 +1,7 @@
 import { computed, signal } from '@preact/signals';
 import { fetchLearners, fetchSnapshot, type LearnerRow, type Snapshot } from './remote';
 import { profile } from './store';
+import { LEARNER_NAME } from '../config';
 
 /**
  * Teacher mode: on the admin account the tabs show the learner's data (her Today, Packs,
@@ -40,10 +41,10 @@ export const teacherState = signal<{ loading: boolean; error: string | null; loa
   error: null,
 });
 
-export const learnerName = computed(() => {
-  const l = learners.value?.find((x) => x.id === learnerId.value);
-  return l?.display_name?.trim() || 'Learner';
-});
+/** A learner's name as the teacher sees it: the account's display name, or LEARNER_NAME. */
+export const nameOf = (l: LearnerRow | undefined) => l?.display_name?.trim() || LEARNER_NAME;
+
+export const learnerName = computed(() => nameOf(learners.value?.find((x) => x.id === learnerId.value)));
 
 let pending: Promise<void> | null = null;
 

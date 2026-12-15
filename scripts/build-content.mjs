@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { execSync } from 'node:child_process';
 import * as yaml from 'js-yaml';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -210,6 +211,50 @@ if (errors.length) {
   for (const e of errors) console.error('  - ' + e);
   console.error('');
   process.exit(1);
+}
+
+// When each item was added and when its words last changed, so the app can mark new and
+// changed lines. Kept in content/history.json: commit it together with the content.
+// A file made from scratch dates every item to FIRST_DATE, so nothing shows as new.
+const historyFile = join(contentDir, 'history.json');
+const FIRST_DATE = '2026-12-13T00:00:00Z';
+const hadHistory = existsSync(historyFile);
+const history = hadHistory ? JSON.parse(readFileSync(historyFile, 'utf8')) : {};
+// On the deploy server the file can't be committed back, so a change missing from it is dated
+// to the commit (the same on every rebuild) rather than to the build.
+function nowStamp() {
+  if (process.env.CI) {
+    try {
+      return new Date(execSync('git log -1 --format=%cI', { encoding: 'utf8' }).trim()).toISOString().replace(/\.\d+Z$/, 'Z');
+    } catch {
+      /* fall through */
+    }
+  }
+  return new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+}
+const stamp = hadHistory ? nowStamp() : FIRST_DATE;
+const nextHistory = {};
+let historyChanged = !hadHistory;
+for (const id of Object.keys(items).sort()) {
+  const it = items[id];
+  const hash = createHash('sha1')
+    .update(JSON.stringify([it.es, it.en, it.ca ?? '']))
+    .digest('hex')
+    .slice(0, 10);
+  const old = history[id];
+  const entry = !old ? { added: stamp, changed: stamp, hash } : old.hash !== hash ? { ...old, changed: stamp, hash } : old;
+  if (entry !== old) historyChanged = true;
+  nextHistory[id] = entry;
+  it.added = entry.added;
+  it.changed = entry.changed;
+}
+if (Object.keys(history).some((id) => !nextHistory[id])) historyChanged = true;
+if (historyChanged && process.env.CI) {
+  console.warn('content/history.json is out of date: run `npm run content` and commit it with the content.');
+}
+if (historyChanged) {
+  const lines = Object.entries(nextHistory).map(([id, e]) => `  ${JSON.stringify(id)}: ${JSON.stringify(e)}`);
+  writeFileSync(historyFile, `{\n${lines.join(',\n')}\n}\n`);
 }
 
 packs.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));

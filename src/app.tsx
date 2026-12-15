@@ -7,6 +7,7 @@ import { closeUserData, openUserData, syncState } from './lib/store';
 import { supabase } from './lib/supabase';
 import { startAutoSync } from './lib/sync';
 import type { Profile } from './lib/types';
+import { LEARNER_NAME } from './config';
 import { TabBar } from './components/TabBar';
 import { UpdateBanner } from './components/UpdateBanner';
 import { Home } from './screens/Home';
@@ -19,6 +20,7 @@ import { ProgressScreen } from './screens/ProgressScreen';
 import { TeacherHome, TeacherNotes, TeacherProgress } from './screens/Teacher';
 import { TeacherPackDetail, TeacherPackList } from './screens/TeacherPacks';
 import { initTeacherMode, resetTeacherData, teacherMode } from './lib/teacher';
+import { loadSeen } from './lib/updates';
 import { Notes } from './screens/Notes';
 import { About } from './screens/About';
 import { Settings } from './screens/Settings';
@@ -64,7 +66,10 @@ async function enter(user: User): Promise<void> {
   } catch {
     /* offline: use the cached profile */
   }
+  // The app has one learner: every learner account is greeted by her name.
+  if (prof.role === 'learner') prof = { ...prof, displayName: LEARNER_NAME };
   await openUserData(prof);
+  loadSeen();
   initTeacherMode();
   phase.value = 'ready';
   stopSync?.();
@@ -74,7 +79,8 @@ async function enter(user: User): Promise<void> {
 async function boot(): Promise<void> {
   initSpeech();
   if (demoRequested()) {
-    await openUserData({ id: 'demo', email: 'Demo mode', displayName: '', role: 'learner' });
+    await openUserData({ id: 'demo', email: 'Demo mode', displayName: LEARNER_NAME, role: 'learner' });
+    loadSeen();
     syncState.value = { ...syncState.value, status: 'local' };
     phase.value = 'ready';
     return;
@@ -132,7 +138,7 @@ function Screen() {
     case 'sort':
       return <Sort key={second} packId={second ?? ''} />;
     case 'packs':
-      return second ? <PackDetail packId={second} /> : <PackList />;
+      return second ? <PackDetail packId={second} key={second} /> : <PackList />;
     case 'verbs':
       return second ? <VerbScreen base={second} query={query} /> : <VerbList />;
     case 'comanda':

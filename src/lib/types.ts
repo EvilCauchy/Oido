@@ -28,6 +28,9 @@ export interface Item {
   listen: boolean;
   cloze: boolean;
   idx: number;
+  /** When the item was added, and when its words last changed (ISO), from content/history.json. */
+  added?: string;
+  changed?: string;
 }
 
 export interface Pack {
