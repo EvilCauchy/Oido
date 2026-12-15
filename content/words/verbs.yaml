@@ -268,6 +268,14 @@ estar:
   participio: estado
   perfecto: [he estado, has estado, ha estado, hemos estado, habéis estado, han estado]
   presente: [estoy, estás, está, estamos, estáis, están]
+estudiar:
+  gerundio: estudiando
+  imperativo: [estudia, estudie, estudiad, estudien]
+  imperfecto: [estudiaba, estudiabas, estudiaba, estudiábamos, estudiabais, estudiaban]
+  indefinido: [estudié, estudiaste, estudió, estudiamos, estudiasteis, estudiaron]
+  participio: estudiado
+  perfecto: [he estudiado, has estudiado, ha estudiado, hemos estudiado, habéis estudiado, han estudiado]
+  presente: [estudio, estudias, estudia, estudiamos, estudiáis, estudian]
 faltar:
   gerundio: faltando
   imperativo: [falta, falte, faltad, falten]
@@ -348,6 +356,14 @@ ir:
   participio: ido
   perfecto: [he ido, has ido, ha ido, hemos ido, habéis ido, han ido]
   presente: [voy, vas, va, vamos, vais, van]
+librar:
+  gerundio: librando
+  imperativo: [libra, libre, librad, libren]
+  imperfecto: [libraba, librabas, libraba, librábamos, librabais, libraban]
+  indefinido: [libré, libraste, libró, libramos, librasteis, libraron]
+  participio: librado
+  perfecto: [he librado, has librado, ha librado, hemos librado, habéis librado, han librado]
+  presente: [libro, libras, libra, libramos, libráis, libran]
 limpiar:
   gerundio: limpiando
   imperativo: [limpia, limpie, limpiad, limpien]
@@ -452,6 +468,14 @@ pedir:
   participio: pedido
   perfecto: [he pedido, has pedido, ha pedido, hemos pedido, habéis pedido, han pedido]
   presente: [pido, pides, pide, pedimos, pedís, piden]
+pensar:
+  gerundio: pensando
+  imperativo: [piensa, piense, pensad, piensen]
+  imperfecto: [pensaba, pensabas, pensaba, pensábamos, pensabais, pensaban]
+  indefinido: [pensé, pensaste, pensó, pensamos, pensasteis, pensaron]
+  participio: pensado
+  perfecto: [he pensado, has pensado, ha pensado, hemos pensado, habéis pensado, han pensado]
+  presente: [pienso, piensas, piensa, pensamos, pensáis, piensan]
 perdonar:
   gerundio: perdonando
   imperativo: [perdona, perdone, perdonad, perdonen]
@@ -484,6 +508,14 @@ poner:
   participio: puesto
   perfecto: [he puesto, has puesto, ha puesto, hemos puesto, habéis puesto, han puesto]
   presente: [pongo, pones, pone, ponemos, ponéis, ponen]
+preferir:
+  gerundio: prefiriendo
+  imperativo: [prefiere, prefiera, preferid, prefieran]
+  imperfecto: [prefería, preferías, prefería, preferíamos, preferíais, preferían]
+  indefinido: [preferí, preferiste, prefirió, preferimos, preferisteis, prefirieron]
+  participio: preferido
+  perfecto: [he preferido, has preferido, ha preferido, hemos preferido, habéis preferido, han preferido]
+  presente: [prefiero, prefieres, prefiere, preferimos, preferís, prefieren]
 preguntar:
   gerundio: preguntando
   imperativo: [pregunta, pregunte, preguntad, pregunten]
@@ -500,6 +532,14 @@ preparar:
   participio: preparado
   perfecto: [he preparado, has preparado, ha preparado, hemos preparado, habéis preparado, han preparado]
   presente: [preparo, preparas, prepara, preparamos, preparáis, preparan]
+probar:
+  gerundio: probando
+  imperativo: [prueba, pruebe, probad, prueben]
+  imperfecto: [probaba, probabas, probaba, probábamos, probabais, probaban]
+  indefinido: [probé, probaste, probó, probamos, probasteis, probaron]
+  participio: probado
+  perfecto: [he probado, has probado, ha probado, hemos probado, habéis probado, han probado]
+  presente: [pruebo, pruebas, prueba, probamos, probáis, prueban]
 quedar:
   gerundio: quedando
   imperativo: [queda, quede, quedad, queden]

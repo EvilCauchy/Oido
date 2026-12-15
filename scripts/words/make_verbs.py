@@ -128,6 +128,7 @@ def main() -> int:
         full[verb] = {
             **{name: dict(zip(PERSONS, by_person(ind[key], PERSONS))) for name, key in INDICATIVE.items()},
             "subjuntivo": dict(zip(PERSONS, by_person(moods["subjuntivo"]["presente"], PERSONS))),
+            "condicional": dict(zip(PERSONS, by_person(moods["condicional"]["presente"], PERSONS))),
             "imperativo": dict(zip(IMPERATIVE, table["imperativo"])),
         }
         if "presente" in fix:

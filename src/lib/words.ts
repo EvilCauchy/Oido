@@ -12,6 +12,7 @@ export type Tense =
   | 'indefinido'
   | 'imperfecto'
   | 'futuro'
+  | 'condicional'
   | 'subjuntivo'
   | 'infinitivo'
   | 'gerundio'
@@ -112,6 +113,7 @@ export const TENSE_NAME: Record<Tense, string> = {
   indefinido: 'Preterite (simple past)',
   imperfecto: 'Imperfect',
   futuro: 'Future',
+  condicional: 'Conditional (would…)',
   subjuntivo: 'Present subjunctive',
   infinitivo: 'Infinitive',
   gerundio: 'Gerund (-ing form)',

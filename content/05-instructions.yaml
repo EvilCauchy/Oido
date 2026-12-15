@@ -232,3 +232,176 @@ items:
     en: "Check the weekly rota."
     speaker: manager
     note: "El cuadrante = the shift schedule."
+
+  # Days off and a five-day week (asking the boss)
+  - id: in-tienes-momento
+    es: "¿Tienes un {momento}?"
+    en: "Do you have a moment?"
+    speaker: you
+    priority: 1
+
+  - id: in-pedirte-cosa
+    es: "Quería {pedirte} una cosa."
+    en: "I wanted to ask you something."
+    speaker: you
+    priority: 1
+    note: "Quería (not quiero) sounds softer and more polite."
+
+  - id: in-seis-dias
+    es: "Ahora trabajo seis días a la {semana}."
+    en: "Right now I work six days a week."
+    speaker: you
+
+  - id: in-cinco-dias
+    es: "Me gustaría trabajar {cinco} días."
+    en: "I'd like to work five days."
+    speaker: you
+    priority: 1
+
+  - id: in-dos-libres
+    es: "¿Podría tener dos días {libres}?"
+    en: "Could I have two days off?"
+    speaker: you
+
+  - id: in-tiempo-estudiar
+    es: "Necesito tiempo para {estudiar}."
+    en: "I need time to study."
+    speaker: you
+
+  - id: in-gusta-aqui
+    es: "Me gusta mucho trabajar {aquí}."
+    en: "I really like working here."
+    speaker: you
+
+  - id: in-sabado-libre
+    es: "Me gustaría tener el {sábado} libre."
+    en: "I'd like to have Saturday off."
+    speaker: you
+
+  - id: in-cambia-sueldo
+    es: "¿Cambiaría mi {sueldo}?"
+    en: "Would my pay change?"
+    speaker: you
+
+  - id: in-lo-piensas
+    es: "¿Lo {piensas} y me dices?"
+    en: "Can you think about it and let me know?"
+    speaker: you
+
+  - id: in-lo-entiendo
+    es: "Vale, lo {entiendo}."
+    en: "OK, I understand."
+    speaker: you
+
+  - id: in-dejame-pensar
+    es: "Déjame que lo {piense}."
+    en: "Let me think about it."
+    speaker: manager
+    priority: 1
+
+  - id: in-no-posible
+    es: "Ahora mismo no es {posible}."
+    en: "It's not possible right now."
+    speaker: manager
+
+  - id: in-menos-horas
+    es: "Tendrías menos {horas} en el contrato."
+    en: "You'd have fewer hours on your contract."
+    speaker: manager
+
+  - id: in-alguien-cubra
+    es: "Necesito a alguien que te {cubra}."
+    en: "I need someone to cover for you."
+    speaker: manager
+
+  - id: in-que-dia-librar
+    es: "¿Qué día {prefieres} librar?"
+    en: "Which day would you rather have off?"
+    speaker: manager
+    priority: 1
+    note: "Librar = to have the day off (used a lot in restaurants)."
+
+  - id: in-probamos-mes
+    es: "Vale, {probamos} un mes."
+    en: "OK, we'll try it for a month."
+    speaker: manager
+
+  - id: in-mes-viene
+    es: "A partir del mes que {viene}."
+    en: "From next month."
+    speaker: manager
+    note: "El mes que viene = next month."
+
+  - id: in-librar-martes
+    es: "¿Puedo {librar} el martes?"
+    en: "Can I have Tuesday off?"
+    speaker: you
+    priority: 1
+
+  - id: in-dia-23-libre
+    es: "Necesito el día veintitrés {libre}."
+    en: "I need the 23rd off."
+    speaker: you
+
+  - id: in-tengo-medico
+    es: "Tengo {médico} el jueves por la mañana."
+    en: "I have a doctor's appointment on Thursday morning."
+    speaker: you
+    note: "Tengo médico = I have a doctor's appointment."
+
+  - id: in-cambiar-libre
+    es: "¿Me puedes cambiar el día {libre}?"
+    en: "Can you change my day off?"
+    speaker: you
+
+  - id: in-dias-seguidos
+    es: "Prefiero librar dos días {seguidos}."
+    en: "I'd rather have two days off in a row."
+    speaker: you
+
+  - id: in-cambiar-turno
+    es: "¿Puedo cambiar el turno con un {compañero}?"
+    en: "Can I swap shifts with a colleague?"
+    speaker: you
+
+  - id: in-con-tiempo
+    es: "Te lo digo con {tiempo}."
+    en: "I'm telling you early."
+    speaker: you
+    note: "Con tiempo = in good time, with notice."
+
+  - id: in-sale-cuadrante
+    es: "¿Cuándo sale el {cuadrante}?"
+    en: "When does the rota come out?"
+    speaker: you
+
+  - id: in-pedir-vacaciones
+    es: "Quería pedir {vacaciones} en enero."
+    en: "I'd like to ask for holiday in January."
+    speaker: you
+
+  - id: in-quedan-vacaciones
+    es: "¿Cuántos días de vacaciones me {quedan}?"
+    en: "How many days of holiday do I have left?"
+    speaker: you
+
+  - id: in-mucho-trabajo
+    es: "Ese día hay mucho {trabajo}."
+    en: "There's a lot of work that day."
+    speaker: manager
+
+  - id: in-si-te-cubre
+    es: "Si alguien te {cubre}, vale."
+    en: "If someone covers for you, that's fine."
+    speaker: manager
+
+  - id: in-apuntalo
+    es: "{Apúntalo} en el cuadrante."
+    en: "Write it on the rota."
+    speaker: manager
+
+  - id: in-libras-miercoles
+    es: "Esta semana {libras} el miércoles."
+    en: "This week your day off is Wednesday."
+    speaker: manager
+    priority: 1

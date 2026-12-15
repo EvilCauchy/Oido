@@ -14,7 +14,7 @@
 # forms: words in the cards that are not a base word, written in lowercase.
 #   of:     the base word
 #   tense:  presente, imperativo, perfecto, indefinido, imperfecto, futuro,
-#           subjuntivo, infinitivo, gerundio, participio
+#           condicional, subjuntivo, infinitivo, gerundio, participio
 #   person: yo, tú, él (shown as él / ella / usted), nosotros, vosotros,
 #           ellos (shown as ellos / ellas / ustedes), usted, ustedes
 #   parts:  for a word with pronouns joined on, e.g. "pon + me"
@@ -445,6 +445,26 @@ lemmas:
   volver: { pos: verb, en: "to come back", irr: true, note: "o → ue, and the participle is vuelto." }
   vomitar: { pos: verb, en: "to be sick, to throw up" }
 
+  # Days off and a five-day week (15 Dec)
+  cosa: { pos: noun, g: f, en: "thing" }
+  mes: { pos: noun, g: m, en: "month" }
+  martes: { pos: noun, g: m, en: "Tuesday" }
+  miércoles: { pos: noun, g: m, en: "Wednesday" }
+  jueves: { pos: noun, g: m, en: "Thursday" }
+  enero: { pos: noun, g: m, en: "January" }
+  vacaciones: { pos: noun, g: f, en: "holiday, vacation", note: "Always plural: las vacaciones." }
+  posible: { pos: adj, en: "possible" }
+  seguido: { pos: adj, en: "in a row", note: "dos días seguidos = two days in a row" }
+  menos: { pos: adv, en: "less, fewer" }
+  alguien: { pos: pron, en: "someone" }
+  ese: { pos: adj, en: "that" }
+  si: { pos: conj, en: "if", note: "si (if) has no accent; sí (yes) has one." }
+  estudiar: { pos: verb, en: "to study" }
+  librar: { pos: verb, en: "to have the day off", note: "Used a lot in restaurants and shops: ¿Qué día libras? = Which day do you have off?" }
+  pensar: { pos: verb, en: "to think", stem: "e → ie" }
+  preferir: { pos: verb, en: "to prefer", stem: "e → ie" }
+  probar: { pos: verb, en: "to try; to taste", stem: "o → ue" }
+
 forms:
   # Nouns and adjectives in another form
   alérgenos: { of: alérgeno, n: pl }
@@ -673,6 +693,32 @@ forms:
   trabajar: { of: trabajar, tense: infinitivo }
   usar: { of: usar, tense: infinitivo }
 
+  # Days off and a five-day week (15 Dec)
+  quería: { of: querer, tense: imperfecto, person: yo, en: "I wanted", note: "Softer than quiero: Quería pedirte… = I wanted to ask you…" }
+  pedirte: { of: pedir, tense: infinitivo, parts: "pedir + te", en: "to ask you" }
+  gustaría: { of: gustar, tense: condicional, person: él, en: "would please", note: "Me gustaría… = I'd like…" }
+  podría: { of: poder, tense: condicional, person: yo, en: "could I", note: "¿Podría…? is a polite way to ask." }
+  cambiaría: { of: cambiar, tense: condicional, person: él, en: "would (it) change" }
+  tendrías: { of: tener, tense: condicional, person: tú, en: "you would have" }
+  libres: { of: libre, n: pl, en: "free, off", note: "días libres = days off" }
+  seguidos: { of: seguido, n: pl }
+  estudiar: { of: estudiar, tense: infinitivo }
+  librar: { of: librar, tense: infinitivo }
+  libras: { of: librar, tense: presente, person: tú, en: "you have the day off" }
+  piensas: { of: pensar, tense: presente, person: tú }
+  piense: { of: pensar, tense: subjuntivo, person: yo, note: "Déjame que lo piense = Let me think about it." }
+  entiendo: { of: entender, tense: presente, person: yo }
+  déjame: { of: dejar, tense: imperativo, person: tú, parts: "deja + me", en: "let me" }
+  cubra: { of: cubrir, tense: subjuntivo, person: él, note: "alguien que te cubra = someone to cover for you" }
+  cubre: { of: cubrir, tense: presente, person: él }
+  prefieres: { of: preferir, tense: presente, person: tú }
+  prefiero: { of: preferir, tense: presente, person: yo }
+  probamos: { of: probar, tense: presente, person: nosotros, en: "we try, let's try" }
+  viene: { of: venir, tense: presente, person: él }
+  digo: { of: decir, tense: presente, person: yo }
+  quedan: { of: quedar, tense: presente, person: ellos, en: "are left", note: "me quedan = I have left" }
+  apúntalo: { of: apuntar, tense: imperativo, person: tú, parts: "apunta + lo", en: "write it down" }
+
 cards:
   sv-como: { cómo: { en: "pardon? sorry, what?" } }
   sv-apunto: { que: { en: "so (that)", note: "…que te lo apunto = …so I can write it down" } }
@@ -749,3 +795,7 @@ cards:
   sh-me-queda: { queda: { en: "fits (me)", note: "me queda pequeño = it's too small for me" } }
   sh-me-lo-llevo: { llevo: { en: "I'll take (it)" } }
   sh-necesitas-ticket: { cambiarlo: { en: "to exchange it" } }
+  in-mes-viene: { partir: { en: "a partir de = from (a time) on" }, viene: { en: "el mes que viene = next month" } }
+  in-tengo-medico: { médico: { en: "doctor; tengo médico = I have a doctor's appointment" } }
+  in-con-tiempo: { tiempo: { en: "time; con tiempo = in good time, early" } }
+  in-sale-cuadrante: { sale: { en: "comes out (is published)" } }
