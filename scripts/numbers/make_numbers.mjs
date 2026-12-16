@@ -357,6 +357,7 @@ const templates = [
     id: 'abrimos',
     level: 2,
     style: 'trad',
+    part: 'tarde',
     es: 'Abrimos a {w} de la tarde.',
     en: 'We open at {n} in the evening.',
     nums: ['7:30', '8:00', '8:30'],
@@ -399,7 +400,102 @@ const templates = [
     en: 'Your appointment is at {n}.',
     nums: ['16:30', '17:15', '18:40', '15:20', '16:45'],
   },
+
+  // ---------- Times with the part of the day (added 16 Dec): "de la mañana", "de la tarde", "de la noche". ----------
+  // part: 'auto' = values are 24-hour times; the clock is said on 12 hours and "de la mañana" (6–11),
+  // "de la tarde" (13–20) or "de la noche" (21–23) is added after it. She types the time and picks the part.
+  {
+    drill: 'times',
+    id: 'son-parte',
+    level: 1,
+    style: 'trad',
+    part: 'auto',
+    es: '{son} {w}.',
+    en: "It's {n}.",
+    nums: ['8:00', '10:15', '13:00', '15:30', '18:45', '21:00', '23:15'],
+  },
+  {
+    drill: 'times',
+    id: 'entras',
+    level: 1,
+    style: 'trad',
+    part: 'auto',
+    es: 'Entras a {w}.',
+    en: 'You start at {n}.',
+    nums: ['9:30', '11:00', '17:00', '19:30'],
+  },
+  {
+    drill: 'times',
+    id: 'sales',
+    level: 1,
+    style: 'trad',
+    part: 'auto',
+    es: 'Hoy sales a {w}.',
+    en: 'Today you finish at {n}.',
+    nums: ['16:30', '22:45', '23:00', '23:30'],
+  },
+  {
+    drill: 'times',
+    id: 'reserva',
+    level: 1,
+    style: 'trad',
+    part: 'auto',
+    es: 'Hay una reserva a {w}.',
+    en: "There's a booking at {n}.",
+    nums: ['13:30', '14:00', '20:00', '21:30', '22:00'],
+  },
+  {
+    drill: 'times',
+    id: 'son-parte-cinco',
+    level: 2,
+    style: 'trad',
+    part: 'auto',
+    es: '{son} {w}.',
+    en: "It's {n}.",
+    nums: ['7:50', '8:20', '10:40', '13:25', '16:10', '17:35', '19:05', '21:20', '22:50'],
+  },
+  {
+    drill: 'times',
+    id: 'grupo',
+    level: 2,
+    style: 'trad',
+    part: 'auto',
+    es: 'El grupo llega a {w}.',
+    en: 'The group arrives at {n}.',
+    nums: ['13:40', '14:10', '20:25', '21:05', '21:50'],
+  },
+  {
+    drill: 'times',
+    id: 'son-parte-minuto',
+    level: 3,
+    style: 'digital',
+    part: 'auto',
+    es: '{son} {w}.',
+    en: "It's {n}.",
+    nums: ['7:43', '19:43', '22:17', '9:26', '15:38', '23:28', '10:54', '17:21'],
+  },
+  {
+    drill: 'times',
+    id: 'autobus-parte',
+    level: 3,
+    style: 'digital',
+    part: 'auto',
+    es: 'El autobús pasa a {w}.',
+    en: 'The bus comes at {n}.',
+    nums: ['6:52', '8:17', '14:36', '18:48', '21:34', '23:41'],
+  },
 ];
+
+/** The part of the day said after a 24-hour time: 6–11 mañana, 13–20 tarde, 21–23 noche (noon and the small hours are left out). */
+function partOf(h) {
+  if (h >= 6 && h <= 11) return 'mañana';
+  if (h >= 13 && h <= 20) return 'tarde';
+  if (h >= 21 && h <= 23) return 'noche';
+  throw new Error(`partOf: ${h} h is left out (noon and the small hours are said in other ways)`);
+}
+const EN_PART = (part, h) =>
+  part === 'mañana' ? 'in the morning' : part === 'noche' ? 'at night' : h < 18 ? 'in the afternoon' : 'in the evening';
+const hm = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
 
 const euro = (cents) => `${Math.floor(cents / 100)},${String(cents % 100).padStart(2, '0')}`;
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -411,7 +507,20 @@ for (const t of templates) {
     let words;
     let answer;
     let shown;
-    if (t.drill === 'times') {
+    let part;
+    let clock;
+    if (t.drill === 'times' && t.part) {
+      // answer is the 24-hour time; the part of the day goes into the bold words.
+      const [h0, m] = v.split(':').map(Number);
+      const h = t.part === 'auto' ? h0 : h0 + 12;
+      if (t.part !== 'auto' && (h0 < 1 || h0 > 11)) throw new Error(`${t.id} ${v}: a fixed part needs a 12-hour value`);
+      part = partOf(h);
+      if (t.part !== 'auto' && part !== t.part) throw new Error(`${t.id} ${v}: ${h} h is not "de la ${t.part}"`);
+      clock = clockWords(h % 12 || 12, m, t.style);
+      words = `${clock} de la ${part}`;
+      answer = hm(h, m);
+      shown = t.part === 'auto' ? `${hm(h % 12 || 12, m)} ${EN_PART(part, h)}` : v;
+    } else if (t.drill === 'times') {
       const [h, m] = v.split(':').map(Number);
       words = clockWords(h, m, t.style);
       if (t.bare) {
@@ -437,16 +546,20 @@ for (const t of templates) {
     const id = `${t.drill === 'times' ? 'ti' : 'nu'}-${t.id}-${String(v).replace(':', '')}`;
     if (seen.has(id)) throw new Error(`duplicate id ${id}`);
     seen.add(id);
+    // A fixed part is already written in the template ("Abrimos a {w} de la tarde.").
+    const said = t.part && t.part !== 'auto' ? clock : words;
     const es = t.es
       .replace('{son}', words.startsWith('la una') ? 'Es' : 'Son')
-      .replace('{W}', cap(words))
-      .replace('{w}', words);
+      .replace('{W}', cap(said))
+      .replace('{w}', said);
+    if (part && !es.includes(`de la ${part}`)) throw new Error(`${t.id} ${v}: "${es}" doesn't say "de la ${part}"`);
     const en = t.en.replace('{nth}', ordinal(Number(v))).replace('{n}', shown);
     lines.push({
       id,
       drill: t.drill,
       level: t.level,
       ask: t.drill === 'times' ? 'time' : t.ask,
+      part,
       answer,
       es,
       en,
@@ -460,17 +573,19 @@ const out = [
   '# Numbers by ear: she hears a sentence and types the number. drill: times = the Times side.',
   '# MADE BY scripts/numbers/make_numbers.mjs: edit the templates there, not this file.',
   '# answer: digits as she should type them (prices with a comma, times as h:mm)',
+  '# part: mañana, tarde or noche when the time is said with "de la …"; answer is then the 24-hour time',
   '# words: the part of the sentence that says the number',
   '',
   'numbers:',
   '  lines:',
   ...lines.map(
     (l) =>
-      `    - { id: ${l.id}, ${l.drill ? `drill: ${l.drill}, ` : ''}level: ${l.level}, ask: ${l.ask}, answer: ${q(l.answer)}, es: ${q(l.es)}, en: ${q(l.en)}, words: ${q(l.words)} }`,
+      `    - { id: ${l.id}, ${l.drill ? `drill: ${l.drill}, ` : ''}level: ${l.level}, ask: ${l.ask}, ${l.part ? `part: ${l.part}, ` : ''}answer: ${q(l.answer)}, es: ${q(l.es)}, en: ${q(l.en)}, words: ${q(l.words)} }`,
   ),
   '',
 ];
 writeFileSync(join(root, 'content', 'numbers.yaml'), out.join('\n'));
 const by = (drill, lv) => lines.filter((l) => (l.drill ?? 'numbers') === drill && l.level === lv).length;
 for (const d of ['numbers', 'times']) console.log(`${d}: level 1: ${by(d, 1)}, 2: ${by(d, 2)}, 3: ${by(d, 3)}`);
+console.log(`times with the part of the day: ${lines.filter((l) => l.part).length}`);
 console.log(`Wrote ${lines.length} lines`);

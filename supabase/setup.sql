@@ -4,7 +4,7 @@
 --
 -- Who can see what:
 --   * each person reads and writes only their own progress
---   * an "admin" (the teacher) can also read everyone's progress and reply to notes
+--   * an "admin" (the teacher) can also read everyone's progress, reply to notes and send a startup message
 --   * nobody can make themselves admin from the app
 
 -- ---------------------------------------------------------------------------
@@ -137,6 +137,21 @@ alter table public.captures add column if not exists kind text not null default 
 create index if not exists captures_user on public.captures (user_id, created_at desc);
 
 -- ---------------------------------------------------------------------------
+-- Startup messages (added 16 Dec): the teacher writes one, and she sees it at the
+-- top of Today the first time she opens the app after that; then seen_at is set.
+-- ---------------------------------------------------------------------------
+create table if not exists public.messages (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  from_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  text text not null check (length(text) between 1 and 2000),
+  seen_at timestamptz
+);
+
+create index if not exists messages_user on public.messages (user_id, created_at desc);
+
+-- ---------------------------------------------------------------------------
 -- Keep-alive: a tiny query the scheduled GitHub workflow calls, so the free
 -- project isn't paused during a quiet week.
 -- ---------------------------------------------------------------------------
@@ -155,6 +170,7 @@ alter table public.profiles enable row level security;
 alter table public.card_states enable row level security;
 alter table public.events enable row level security;
 alter table public.captures enable row level security;
+alter table public.messages enable row level security;
 
 drop policy if exists "profiles read" on public.profiles;
 create policy "profiles read" on public.profiles
@@ -214,9 +230,31 @@ create policy "captures teacher reply" on public.captures
   using (public.is_admin())
   with check (public.is_admin());
 
+drop policy if exists "messages read" on public.messages;
+create policy "messages read" on public.messages
+  for select to authenticated
+  using (user_id = auth.uid() or public.is_admin());
+
+drop policy if exists "messages teacher send" on public.messages;
+create policy "messages teacher send" on public.messages
+  for insert to authenticated
+  with check (public.is_admin() and from_id = auth.uid());
+
+drop policy if exists "messages teacher delete" on public.messages;
+create policy "messages teacher delete" on public.messages
+  for delete to authenticated
+  using (public.is_admin());
+
+-- She can only mark her own messages as seen (the grant below allows seen_at alone).
+drop policy if exists "messages mark seen" on public.messages;
+create policy "messages mark seen" on public.messages
+  for update to authenticated
+  using (user_id = auth.uid())
+  with check (user_id = auth.uid());
+
 -- Table privileges. Row-level security above still decides which rows.
 grant usage on schema public to anon, authenticated;
-revoke all on public.profiles, public.card_states, public.events, public.captures from anon;
+revoke all on public.profiles, public.card_states, public.events, public.captures, public.messages from anon;
 grant select on public.profiles to authenticated;
 revoke update on public.profiles from authenticated;
 grant update (display_name) on public.profiles to authenticated;
@@ -226,6 +264,9 @@ revoke update, delete on public.events from authenticated;
 grant select, insert on public.captures to authenticated;
 revoke update on public.captures from authenticated;
 grant update (status, admin_note, updated_at) on public.captures to authenticated;
+grant select, insert, delete on public.messages to authenticated;
+revoke update on public.messages from authenticated;
+grant update (seen_at) on public.messages to authenticated;
 grant execute on function public.ping() to anon, authenticated;
 grant execute on function public.is_admin() to authenticated;
 revoke execute on function public.handle_new_user() from public, anon, authenticated;

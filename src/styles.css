@@ -2315,3 +2315,114 @@ table.conj .why {
 .said-number {
   color: var(--terra);
 }
+
+/* Times said with "de la mañana/tarde/noche": she picks the part of the day too. */
+.day-parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.day-parts button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.day-parts button .sub {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.2;
+}
+
+.day-parts button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.day-parts button[aria-pressed='true'] .sub {
+  color: var(--surface);
+}
+
+.day-parts button:disabled {
+  cursor: default;
+}
+
+.day-parts button.right {
+  border-color: var(--oliva);
+  background: var(--oliva-soft);
+  color: var(--ink);
+}
+
+.day-parts button.right .sub {
+  color: var(--ink-2);
+}
+
+.day-parts button.wrong {
+  border-color: var(--vermut);
+  background: var(--vermut-soft);
+  color: var(--ink);
+}
+
+.day-parts button.wrong .sub {
+  color: var(--ink-2);
+}
+
+/* ---------- Startup message (Today, shown once) ---------- */
+
+.startup-message {
+  margin: 4px 0 18px;
+  padding: 14px 16px 16px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--terra);
+  background: var(--terra-soft);
+  color: var(--ink);
+}
+
+.startup-message-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--terra);
+  margin-bottom: 8px;
+}
+
+.startup-message-text {
+  font-size: 17px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+
+.startup-message .btn {
+  min-width: 96px;
+}
+
+/* Teacher: writing the message */
+.message-box textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+}
+
+.message-sent {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

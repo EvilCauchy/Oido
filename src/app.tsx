@@ -22,6 +22,7 @@ import { TeacherHome, TeacherNotes, TeacherProgress } from './screens/Teacher';
 import { TeacherPackDetail, TeacherPackList } from './screens/TeacherPacks';
 import { initTeacherMode, resetTeacherData, teacherMode } from './lib/teacher';
 import { loadSeen } from './lib/updates';
+import { closeStartupMessages } from './lib/messages';
 import { Notes } from './screens/Notes';
 import { About } from './screens/About';
 import { Settings } from './screens/Settings';
@@ -96,6 +97,7 @@ async function boot(): Promise<void> {
       stopSync = null;
       closeUserData();
       resetTeacherData();
+      closeStartupMessages();
       phase.value = 'signed-out';
     }
   });

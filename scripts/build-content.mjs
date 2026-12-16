@@ -181,6 +181,7 @@ else {
 // Numbers by ear (content/numbers.yaml, made by scripts/numbers/make_numbers.mjs).
 const ASKS = ['table', 'count', 'price', 'time', 'day', 'minutes'];
 const DRILLS = [undefined, 'times'];
+const PARTS = [undefined, 'mañana', 'tarde', 'noche'];
 const ANSWER_RE = { price: /^\d+(,\d\d)?$/, time: /^\d{1,2}:\d\d$/ };
 const numberLines = [];
 if (numbers) {
@@ -195,10 +196,13 @@ if (numbers) {
     if (!DRILLS.includes(l.drill)) err(f, `${where}: drill must be left out or be "times"`);
     if (l.drill === 'times' && l.ask !== 'time') err(f, `${where}: a times line asks for a time`);
     if (!ASKS.includes(l.ask)) err(f, `${where}: ask must be ${ASKS.join(', ')}`);
+    if (!PARTS.includes(l.part)) err(f, `${where}: part must be left out or be mañana, tarde or noche`);
+    if (l.part && (l.drill !== 'times' || !String(l.es).includes(`de la ${l.part}`)))
+      err(f, `${where}: part "${l.part}" needs a times line that says "de la ${l.part}"`);
     if (!(ANSWER_RE[l.ask] ?? /^\d+$/).test(String(l.answer))) err(f, `${where}: answer "${l.answer}" doesn't fit "${l.ask}"`);
     if (!l.es || !l.en || !l.words) err(f, `${where}: needs es, en and words`);
     else if (!l.es.includes(l.words)) err(f, `${where}: "${l.words}" is not in the sentence`);
-    numberLines.push({ id: l.id, ...(l.drill ? { drill: l.drill } : {}), level: l.level, ask: l.ask, answer: String(l.answer), es: l.es, en: l.en, words: l.words });
+    numberLines.push({ id: l.id, ...(l.drill ? { drill: l.drill } : {}), level: l.level, ask: l.ask, ...(l.part ? { part: l.part } : {}), answer: String(l.answer), es: l.es, en: l.en, words: l.words });
   }
 }
 

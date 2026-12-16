@@ -9,6 +9,7 @@ import { hasAnswers, type AboutMe } from '../lib/about';
 import { comandaByLevel, streak } from '../lib/stats';
 import { numbersByLevel } from '../lib/numbers';
 import { buildReport, reportFileName, saveTextFile } from '../lib/report';
+import { deleteMessage, fetchMessages, MESSAGE_MAX, sendMessage, type MessageRow } from '../lib/messages';
 import {
   ensureTeacherData,
   learnerId,
@@ -156,6 +157,104 @@ function CaptureRow({
   );
 }
 
+/** A startup message: she sees it at the top of Today the first time she opens the app after it was sent. */
+function MessageSection({ userId }: { userId: string }) {
+  const [rows, setRows] = useState<MessageRow[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const loadedAt = teacherState.value.loadedAt;
+  const load = async () => {
+    const r = await fetchMessages(userId);
+    setRows(r.rows);
+    setError(r.error);
+  };
+  useEffect(() => {
+    void load();
+  }, [userId, loadedAt]);
+  const run = async (f: () => Promise<void>) => {
+    setBusy(true);
+    setError(null);
+    try {
+      await f();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const send = () =>
+    run(async () => {
+      const row = await sendMessage(userId, text);
+      setRows([row, ...(rows ?? [])]);
+      setText('');
+    });
+  const remove = (id: string) =>
+    run(async () => {
+      await deleteMessage(id);
+      setRows((rows ?? []).filter((m) => m.id !== id));
+    });
+  const waiting = rows?.filter((m) => !m.seen_at) ?? [];
+  const seen = rows?.filter((m) => m.seen_at).slice(0, 3) ?? [];
+  return (
+    <section class="section stack message-box">
+      <h2>Startup message</h2>
+      <p class="small muted">
+        She sees it at the top of Today the first time she opens the app after you send it, and only once. With no new
+        message, the app opens as usual.
+      </p>
+      {error === 'not set up' ? (
+        <p class="small error">
+          Messages need one more step in Supabase: open SQL Editor, New query, paste all of supabase/setup.sql and press
+          Run. It is safe to run again.
+        </p>
+      ) : (
+        <>
+          <textarea
+            class="input"
+            placeholder="Write a short message for her"
+            maxLength={MESSAGE_MAX}
+            value={text}
+            onInput={(e) => setText(e.currentTarget.value)}
+          />
+          <div class="row">
+            <button class="btn small" disabled={busy || !text.trim()} onClick={() => void send()}>
+              Send
+            </button>
+            {waiting.length > 0 && text.trim() && (
+              <span class="small muted">She hasn't seen the last one yet: both will show.</span>
+            )}
+          </div>
+          {error && <p class="small error">{error}</p>}
+          {(waiting.length > 0 || seen.length > 0) && (
+            <ul class="list">
+              {waiting.map((m) => (
+                <li class="list-row">
+                  <span class="grow">
+                    <span class="message-sent">{m.text}</span>
+                    <span class="sub">Sent {relativeTime(m.created_at)}. Not seen yet.</span>
+                  </span>
+                  <button class="btn quiet small" disabled={busy} onClick={() => void remove(m.id)}>
+                    Delete
+                  </button>
+                </li>
+              ))}
+              {seen.map((m) => (
+                <li class="list-row">
+                  <span class="grow">
+                    <span class="message-sent">{m.text}</span>
+                    <span class="sub">Seen {relativeTime(m.seen_at ?? m.created_at)}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
 function ReportSection({ snap, name }: { snap: Snapshot; name: string }) {
   const [days, setDays] = useState(30);
   const [msg, setMsg] = useState<string | null>(null);
@@ -251,6 +350,8 @@ export function TeacherHome() {
               <span>cards this week</span>
             </div>
           </div>
+
+          {learnerId.value && <MessageSection key={learnerId.value} userId={learnerId.value} />}
 
           <section class="section">
             <h2>Waiting for an answer{waiting.length ? ` (${waiting.length})` : ''}</h2>

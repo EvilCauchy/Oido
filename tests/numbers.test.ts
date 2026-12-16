@@ -8,6 +8,7 @@ import {
   numbersByLevel,
   pickRound,
   shownAnswer,
+  shownTyped,
 } from '../src/lib/numbers';
 import content from '../src/generated/content.json';
 import type { Content, EventRec, NumberLine } from '../src/lib/types';
@@ -122,5 +123,32 @@ describe('numbers by ear', () => {
     const events = [ev(true, 'times'), ev(false, 'times'), ev(true)];
     expect(numbersByLevel(events, 7, now, 'times')).toEqual([{ level: 1, n: 2, rate: 0.5 }]);
     expect(numbersByLevel(events, 7, now)).toEqual([{ level: 1, n: 1, rate: 1 }]);
+  });
+
+  it('has times with "de la mañana/tarde/noche" that need the part of the day', () => {
+    const parted = linesOf(C.numbers, 'times').filter((l) => l.part);
+    expect(parted.length).toBeGreaterThan(40);
+    for (const p of ['mañana', 'tarde', 'noche'] as const) {
+      for (const lv of [1, 2, 3]) expect(parted.some((l) => l.part === p && l.level === lv)).toBe(true);
+    }
+    for (const l of parted) {
+      expect(l.es).toContain(`de la ${l.part}`);
+      expect(l.words).toContain(`de la ${l.part}`);
+      const h = Number(l.answer.split(':')[0]);
+      expect(l.part === 'mañana' ? h < 12 : h > 12).toBe(true);
+    }
+    const line = parted.find((l) => l.es === 'Son las siete menos cuarto de la tarde.');
+    expect(line?.answer).toBe('18:45');
+    if (!line) return;
+    expect(isRight(line, '6.45', 'tarde')).toBe(true);
+    expect(isRight(line, '18:45', 'tarde')).toBe(true);
+    expect(isRight(line, '6.45', 'mañana')).toBe(false);
+    expect(isRight(line, '6.45')).toBe(false);
+    expect(isRight(line, '7.45', 'tarde')).toBe(false);
+    expect(shownAnswer(line)).toBe('6:45 de la tarde (18:45)');
+    expect(shownAnswer({ ask: 'time', answer: '9:30', part: 'mañana' })).toBe('9:30 de la mañana');
+    expect(shownTyped('6.45', 'mañana')).toBe('6.45 de la mañana');
+    // The old lines without a part are unchanged: the time alone is enough.
+    expect(isRight({ ask: 'time', answer: '8:30' }, '20:30')).toBe(true);
   });
 });

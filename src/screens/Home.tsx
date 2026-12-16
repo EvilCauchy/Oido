@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { allItems, optionalPacks, packOrder } from '../lib/content';
 import { go } from '../lib/router';
 import { dueCounts, newCountToday } from '../lib/session';
@@ -10,6 +10,36 @@ import { Book, Headphones, Note, Plus } from '../components/icons';
 import { unlockSpeech } from '../lib/speech';
 import { Welcome, welcomeSeen } from '../components/Welcome';
 import { isAdmin, setPractising } from '../lib/teacher';
+import { closeStartupMessages, markSeen, startupMessages } from '../lib/messages';
+
+/** A message the teacher wrote, shown once: the first time Today opens after it was sent. */
+function StartupMessage() {
+  const list = startupMessages.value;
+  const userId = profile.value?.id;
+  const ids = list.map((m) => m.id).join(',');
+  useEffect(() => {
+    if (userId && list.length)
+      void markSeen(
+        userId,
+        list.map((m) => m.id),
+      );
+  }, [ids, userId]);
+  if (!list.length) return null;
+  return (
+    <section class="startup-message" aria-label="Message">
+      <p class="startup-message-head">
+        <Note width={18} height={18} />
+        <span>{list.length === 1 ? 'A message for you' : `${list.length} messages for you`}</span>
+      </p>
+      {list.map((m) => (
+        <p class="startup-message-text">{m.text}</p>
+      ))}
+      <button class="btn small" onClick={closeStartupMessages}>
+        OK
+      </button>
+    </section>
+  );
+}
 
 function countsFor(skill: Skill) {
   return dueCounts({
@@ -61,6 +91,7 @@ export function Home() {
       )}
       <p class="today-date">{date}</p>
       <h1>Hola{name ? `, ${name}` : ''}</h1>
+      <StartupMessage />
 
       <div class="modes">
         <button

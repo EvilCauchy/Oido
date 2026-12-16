@@ -1,6 +1,7 @@
 # Numbers by ear: she hears a sentence and types the number. drill: times = the Times side.
 # MADE BY scripts/numbers/make_numbers.mjs: edit the templates there, not this file.
 # answer: digits as she should type them (prices with a comma, times as h:mm)
+# part: mañana, tarde or noche when the time is said with "de la …"; answer is then the 24-hour time
 # words: the part of the sentence that says the number
 
 numbers:
@@ -301,9 +302,9 @@ numbers:
     - { id: ti-autobus-1035, drill: times, level: 2, ask: time, answer: "10:35", es: "El autobús pasa a las diez treinta y cinco.", en: "The bus comes at 10:35.", words: "las diez treinta y cinco" }
     - { id: ti-autobus-1120, drill: times, level: 2, ask: time, answer: "11:20", es: "El autobús pasa a las once veinte.", en: "The bus comes at 11:20.", words: "las once veinte" }
     - { id: ti-autobus-1245, drill: times, level: 2, ask: time, answer: "12:45", es: "El autobús pasa a las doce cuarenta y cinco.", en: "The bus comes at 12:45.", words: "las doce cuarenta y cinco" }
-    - { id: ti-abrimos-730, drill: times, level: 2, ask: time, answer: "7:30", es: "Abrimos a las siete y media de la tarde.", en: "We open at 7:30 in the evening.", words: "las siete y media" }
-    - { id: ti-abrimos-800, drill: times, level: 2, ask: time, answer: "8:00", es: "Abrimos a las ocho de la tarde.", en: "We open at 8:00 in the evening.", words: "las ocho" }
-    - { id: ti-abrimos-830, drill: times, level: 2, ask: time, answer: "8:30", es: "Abrimos a las ocho y media de la tarde.", en: "We open at 8:30 in the evening.", words: "las ocho y media" }
+    - { id: ti-abrimos-730, drill: times, level: 2, ask: time, part: tarde, answer: "19:30", es: "Abrimos a las siete y media de la tarde.", en: "We open at 7:30 in the evening.", words: "las siete y media de la tarde" }
+    - { id: ti-abrimos-800, drill: times, level: 2, ask: time, part: tarde, answer: "20:00", es: "Abrimos a las ocho de la tarde.", en: "We open at 8:00 in the evening.", words: "las ocho de la tarde" }
+    - { id: ti-abrimos-830, drill: times, level: 2, ask: time, part: tarde, answer: "20:30", es: "Abrimos a las ocho y media de la tarde.", en: "We open at 8:30 in the evening.", words: "las ocho y media de la tarde" }
     - { id: ti-solo-minuto-543, drill: times, level: 3, ask: time, answer: "5:43", es: "Cinco cuarenta y tres.", en: "5:43.", words: "Cinco cuarenta y tres" }
     - { id: ti-solo-minuto-1017, drill: times, level: 3, ask: time, answer: "10:17", es: "Diez diecisiete.", en: "10:17.", words: "Diez diecisiete" }
     - { id: ti-solo-minuto-852, drill: times, level: 3, ask: time, answer: "8:52", es: "Ocho cincuenta y dos.", en: "8:52.", words: "Ocho cincuenta y dos" }
@@ -331,3 +332,51 @@ numbers:
     - { id: ti-su-cita-1840, drill: times, level: 3, ask: time, answer: "18:40", es: "Su cita es a las dieciocho cuarenta.", en: "Your appointment is at 18:40.", words: "las dieciocho cuarenta" }
     - { id: ti-su-cita-1520, drill: times, level: 3, ask: time, answer: "15:20", es: "Su cita es a las quince veinte.", en: "Your appointment is at 15:20.", words: "las quince veinte" }
     - { id: ti-su-cita-1645, drill: times, level: 3, ask: time, answer: "16:45", es: "Su cita es a las dieciséis cuarenta y cinco.", en: "Your appointment is at 16:45.", words: "las dieciséis cuarenta y cinco" }
+    - { id: ti-son-parte-800, drill: times, level: 1, ask: time, part: mañana, answer: "8:00", es: "Son las ocho de la mañana.", en: "It's 8:00 in the morning.", words: "las ocho de la mañana" }
+    - { id: ti-son-parte-1015, drill: times, level: 1, ask: time, part: mañana, answer: "10:15", es: "Son las diez y cuarto de la mañana.", en: "It's 10:15 in the morning.", words: "las diez y cuarto de la mañana" }
+    - { id: ti-son-parte-1300, drill: times, level: 1, ask: time, part: tarde, answer: "13:00", es: "Es la una de la tarde.", en: "It's 1:00 in the afternoon.", words: "la una de la tarde" }
+    - { id: ti-son-parte-1530, drill: times, level: 1, ask: time, part: tarde, answer: "15:30", es: "Son las tres y media de la tarde.", en: "It's 3:30 in the afternoon.", words: "las tres y media de la tarde" }
+    - { id: ti-son-parte-1845, drill: times, level: 1, ask: time, part: tarde, answer: "18:45", es: "Son las siete menos cuarto de la tarde.", en: "It's 6:45 in the evening.", words: "las siete menos cuarto de la tarde" }
+    - { id: ti-son-parte-2100, drill: times, level: 1, ask: time, part: noche, answer: "21:00", es: "Son las nueve de la noche.", en: "It's 9:00 at night.", words: "las nueve de la noche" }
+    - { id: ti-son-parte-2315, drill: times, level: 1, ask: time, part: noche, answer: "23:15", es: "Son las once y cuarto de la noche.", en: "It's 11:15 at night.", words: "las once y cuarto de la noche" }
+    - { id: ti-entras-930, drill: times, level: 1, ask: time, part: mañana, answer: "9:30", es: "Entras a las nueve y media de la mañana.", en: "You start at 9:30 in the morning.", words: "las nueve y media de la mañana" }
+    - { id: ti-entras-1100, drill: times, level: 1, ask: time, part: mañana, answer: "11:00", es: "Entras a las once de la mañana.", en: "You start at 11:00 in the morning.", words: "las once de la mañana" }
+    - { id: ti-entras-1700, drill: times, level: 1, ask: time, part: tarde, answer: "17:00", es: "Entras a las cinco de la tarde.", en: "You start at 5:00 in the afternoon.", words: "las cinco de la tarde" }
+    - { id: ti-entras-1930, drill: times, level: 1, ask: time, part: tarde, answer: "19:30", es: "Entras a las siete y media de la tarde.", en: "You start at 7:30 in the evening.", words: "las siete y media de la tarde" }
+    - { id: ti-sales-1630, drill: times, level: 1, ask: time, part: tarde, answer: "16:30", es: "Hoy sales a las cuatro y media de la tarde.", en: "Today you finish at 4:30 in the afternoon.", words: "las cuatro y media de la tarde" }
+    - { id: ti-sales-2245, drill: times, level: 1, ask: time, part: noche, answer: "22:45", es: "Hoy sales a las once menos cuarto de la noche.", en: "Today you finish at 10:45 at night.", words: "las once menos cuarto de la noche" }
+    - { id: ti-sales-2300, drill: times, level: 1, ask: time, part: noche, answer: "23:00", es: "Hoy sales a las once de la noche.", en: "Today you finish at 11:00 at night.", words: "las once de la noche" }
+    - { id: ti-sales-2330, drill: times, level: 1, ask: time, part: noche, answer: "23:30", es: "Hoy sales a las once y media de la noche.", en: "Today you finish at 11:30 at night.", words: "las once y media de la noche" }
+    - { id: ti-reserva-1330, drill: times, level: 1, ask: time, part: tarde, answer: "13:30", es: "Hay una reserva a la una y media de la tarde.", en: "There's a booking at 1:30 in the afternoon.", words: "la una y media de la tarde" }
+    - { id: ti-reserva-1400, drill: times, level: 1, ask: time, part: tarde, answer: "14:00", es: "Hay una reserva a las dos de la tarde.", en: "There's a booking at 2:00 in the afternoon.", words: "las dos de la tarde" }
+    - { id: ti-reserva-2000, drill: times, level: 1, ask: time, part: tarde, answer: "20:00", es: "Hay una reserva a las ocho de la tarde.", en: "There's a booking at 8:00 in the evening.", words: "las ocho de la tarde" }
+    - { id: ti-reserva-2130, drill: times, level: 1, ask: time, part: noche, answer: "21:30", es: "Hay una reserva a las nueve y media de la noche.", en: "There's a booking at 9:30 at night.", words: "las nueve y media de la noche" }
+    - { id: ti-reserva-2200, drill: times, level: 1, ask: time, part: noche, answer: "22:00", es: "Hay una reserva a las diez de la noche.", en: "There's a booking at 10:00 at night.", words: "las diez de la noche" }
+    - { id: ti-son-parte-cinco-750, drill: times, level: 2, ask: time, part: mañana, answer: "7:50", es: "Son las ocho menos diez de la mañana.", en: "It's 7:50 in the morning.", words: "las ocho menos diez de la mañana" }
+    - { id: ti-son-parte-cinco-820, drill: times, level: 2, ask: time, part: mañana, answer: "8:20", es: "Son las ocho y veinte de la mañana.", en: "It's 8:20 in the morning.", words: "las ocho y veinte de la mañana" }
+    - { id: ti-son-parte-cinco-1040, drill: times, level: 2, ask: time, part: mañana, answer: "10:40", es: "Son las once menos veinte de la mañana.", en: "It's 10:40 in the morning.", words: "las once menos veinte de la mañana" }
+    - { id: ti-son-parte-cinco-1325, drill: times, level: 2, ask: time, part: tarde, answer: "13:25", es: "Es la una y veinticinco de la tarde.", en: "It's 1:25 in the afternoon.", words: "la una y veinticinco de la tarde" }
+    - { id: ti-son-parte-cinco-1610, drill: times, level: 2, ask: time, part: tarde, answer: "16:10", es: "Son las cuatro y diez de la tarde.", en: "It's 4:10 in the afternoon.", words: "las cuatro y diez de la tarde" }
+    - { id: ti-son-parte-cinco-1735, drill: times, level: 2, ask: time, part: tarde, answer: "17:35", es: "Son las seis menos veinticinco de la tarde.", en: "It's 5:35 in the afternoon.", words: "las seis menos veinticinco de la tarde" }
+    - { id: ti-son-parte-cinco-1905, drill: times, level: 2, ask: time, part: tarde, answer: "19:05", es: "Son las siete y cinco de la tarde.", en: "It's 7:05 in the evening.", words: "las siete y cinco de la tarde" }
+    - { id: ti-son-parte-cinco-2120, drill: times, level: 2, ask: time, part: noche, answer: "21:20", es: "Son las nueve y veinte de la noche.", en: "It's 9:20 at night.", words: "las nueve y veinte de la noche" }
+    - { id: ti-son-parte-cinco-2250, drill: times, level: 2, ask: time, part: noche, answer: "22:50", es: "Son las once menos diez de la noche.", en: "It's 10:50 at night.", words: "las once menos diez de la noche" }
+    - { id: ti-grupo-1340, drill: times, level: 2, ask: time, part: tarde, answer: "13:40", es: "El grupo llega a las dos menos veinte de la tarde.", en: "The group arrives at 1:40 in the afternoon.", words: "las dos menos veinte de la tarde" }
+    - { id: ti-grupo-1410, drill: times, level: 2, ask: time, part: tarde, answer: "14:10", es: "El grupo llega a las dos y diez de la tarde.", en: "The group arrives at 2:10 in the afternoon.", words: "las dos y diez de la tarde" }
+    - { id: ti-grupo-2025, drill: times, level: 2, ask: time, part: tarde, answer: "20:25", es: "El grupo llega a las ocho y veinticinco de la tarde.", en: "The group arrives at 8:25 in the evening.", words: "las ocho y veinticinco de la tarde" }
+    - { id: ti-grupo-2105, drill: times, level: 2, ask: time, part: noche, answer: "21:05", es: "El grupo llega a las nueve y cinco de la noche.", en: "The group arrives at 9:05 at night.", words: "las nueve y cinco de la noche" }
+    - { id: ti-grupo-2150, drill: times, level: 2, ask: time, part: noche, answer: "21:50", es: "El grupo llega a las diez menos diez de la noche.", en: "The group arrives at 9:50 at night.", words: "las diez menos diez de la noche" }
+    - { id: ti-son-parte-minuto-743, drill: times, level: 3, ask: time, part: mañana, answer: "7:43", es: "Son las siete cuarenta y tres de la mañana.", en: "It's 7:43 in the morning.", words: "las siete cuarenta y tres de la mañana" }
+    - { id: ti-son-parte-minuto-1943, drill: times, level: 3, ask: time, part: tarde, answer: "19:43", es: "Son las siete cuarenta y tres de la tarde.", en: "It's 7:43 in the evening.", words: "las siete cuarenta y tres de la tarde" }
+    - { id: ti-son-parte-minuto-2217, drill: times, level: 3, ask: time, part: noche, answer: "22:17", es: "Son las diez diecisiete de la noche.", en: "It's 10:17 at night.", words: "las diez diecisiete de la noche" }
+    - { id: ti-son-parte-minuto-926, drill: times, level: 3, ask: time, part: mañana, answer: "9:26", es: "Son las nueve veintiséis de la mañana.", en: "It's 9:26 in the morning.", words: "las nueve veintiséis de la mañana" }
+    - { id: ti-son-parte-minuto-1538, drill: times, level: 3, ask: time, part: tarde, answer: "15:38", es: "Son las tres treinta y ocho de la tarde.", en: "It's 3:38 in the afternoon.", words: "las tres treinta y ocho de la tarde" }
+    - { id: ti-son-parte-minuto-2328, drill: times, level: 3, ask: time, part: noche, answer: "23:28", es: "Son las once veintiocho de la noche.", en: "It's 11:28 at night.", words: "las once veintiocho de la noche" }
+    - { id: ti-son-parte-minuto-1054, drill: times, level: 3, ask: time, part: mañana, answer: "10:54", es: "Son las diez cincuenta y cuatro de la mañana.", en: "It's 10:54 in the morning.", words: "las diez cincuenta y cuatro de la mañana" }
+    - { id: ti-son-parte-minuto-1721, drill: times, level: 3, ask: time, part: tarde, answer: "17:21", es: "Son las cinco veintiuno de la tarde.", en: "It's 5:21 in the afternoon.", words: "las cinco veintiuno de la tarde" }
+    - { id: ti-autobus-parte-652, drill: times, level: 3, ask: time, part: mañana, answer: "6:52", es: "El autobús pasa a las seis cincuenta y dos de la mañana.", en: "The bus comes at 6:52 in the morning.", words: "las seis cincuenta y dos de la mañana" }
+    - { id: ti-autobus-parte-817, drill: times, level: 3, ask: time, part: mañana, answer: "8:17", es: "El autobús pasa a las ocho diecisiete de la mañana.", en: "The bus comes at 8:17 in the morning.", words: "las ocho diecisiete de la mañana" }
+    - { id: ti-autobus-parte-1436, drill: times, level: 3, ask: time, part: tarde, answer: "14:36", es: "El autobús pasa a las dos treinta y seis de la tarde.", en: "The bus comes at 2:36 in the afternoon.", words: "las dos treinta y seis de la tarde" }
+    - { id: ti-autobus-parte-1848, drill: times, level: 3, ask: time, part: tarde, answer: "18:48", es: "El autobús pasa a las seis cuarenta y ocho de la tarde.", en: "The bus comes at 6:48 in the evening.", words: "las seis cuarenta y ocho de la tarde" }
+    - { id: ti-autobus-parte-2134, drill: times, level: 3, ask: time, part: noche, answer: "21:34", es: "El autobús pasa a las nueve treinta y cuatro de la noche.", en: "The bus comes at 9:34 at night.", words: "las nueve treinta y cuatro de la noche" }
+    - { id: ti-autobus-parte-2341, drill: times, level: 3, ask: time, part: noche, answer: "23:41", es: "El autobús pasa a las once cuarenta y uno de la noche.", en: "The bus comes at 11:41 at night.", words: "las once cuarenta y uno de la noche" }

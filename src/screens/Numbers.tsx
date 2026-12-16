@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { content } from '../lib/content';
 import {
   ASK_TEXT,
+  DAY_PARTS,
   DRILL_NAME,
   LEVELS,
   isRight,
@@ -10,6 +11,7 @@ import {
   pickRound,
   ROUND_SIZE,
   shownAnswer,
+  shownTyped,
   type NumberStat,
 } from '../lib/numbers';
 import { hasBothVoices, nextGender, otherGender, say, stopSpeech, type Gender } from '../lib/speech';
@@ -19,7 +21,7 @@ import { go, route } from '../lib/router';
 import { BackButton } from '../components/BackButton';
 import { AskButton } from '../components/Ask';
 import { Speaker } from '../components/icons';
-import type { NumberAsk, NumberDrill, NumberLine } from '../lib/types';
+import type { DayPart, NumberAsk, NumberDrill, NumberLine } from '../lib/types';
 
 const LEVEL_KEY: Record<NumberDrill, string> = { numbers: 'oido-numbers-level', times: 'oido-times-level' };
 
@@ -35,6 +37,7 @@ const PLACEHOLDER: Record<NumberAsk, string> = {
 interface Answer {
   line: NumberLine;
   typed: string;
+  part?: DayPart;
   ok: boolean;
 }
 
@@ -73,6 +76,7 @@ export function Numbers() {
   const [round, setRound] = useState<NumberLine[]>(() => pickRound(pool, level, stats));
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState('');
+  const [part, setPart] = useState<DayPart | undefined>(undefined);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [speaking, setSpeaking] = useState(false);
   const [switched, setSwitched] = useState(false);
@@ -112,6 +116,7 @@ export function Numbers() {
     setIndex(0);
     setAnswers([]);
     setTyped('');
+    setPart(undefined);
   };
 
   const chooseLevel = (n: number) => {
@@ -124,14 +129,16 @@ export function Numbers() {
     e?.preventDefault();
     if (!line || answer) return;
     const given = gaveUp ? '' : typed.trim();
-    if (!gaveUp && !given) return;
-    const ok = isRight(line, given);
-    setAnswers([...answers, { line, typed: given, ok }]);
+    if (!gaveUp && (!given || (line.part && !part))) return;
+    const picked = gaveUp || !line.part ? undefined : part;
+    const ok = isRight(line, given, picked);
+    setAnswers([...answers, { line, typed: given, part: picked, ok }]);
     await addEvent('numbers', {
       itemId: line.id,
       data: {
         ok,
         typed: given,
+        ...(picked ? { part: picked } : {}),
         drill,
         level: line.level,
         plays: plays.current.normal,
@@ -143,6 +150,7 @@ export function Numbers() {
 
   const next = () => {
     setTyped('');
+    setPart(undefined);
     setIndex(index + 1);
     if (index + 1 >= round.length) {
       stopSpeech();
@@ -188,7 +196,7 @@ export function Numbers() {
                     </span>
                     <span class="sub">
                       {shownAnswer(a.line)}
-                      {a.typed ? `, you typed ${a.typed}` : ''}
+                      {a.typed ? `, you ${a.part ? 'answered' : 'typed'} ${shownTyped(a.typed, a.part)}` : ''}
                     </span>
                   </span>
                 </li>
@@ -274,13 +282,34 @@ export function Numbers() {
             onInput={(e) => setTyped(e.currentTarget.value)}
           />
         </label>
-        {line.ask === 'time' && !answer && (
+        {line.ask === 'time' && !answer && !line.part && (
           <p class="small muted">Type the time like 8.30. Morning or evening doesn't matter.</p>
+        )}
+        {line.part && (
+          <>
+            <p class="small muted" style={{ marginTop: '6px' }}>
+              {answer ? 'Part of the day' : 'Type the time like 8.30, then choose the part of the day.'}
+            </p>
+            <div class="day-parts" role="group" aria-label="Part of the day">
+              {DAY_PARTS.map((p) => (
+                <button
+                  type="button"
+                  aria-pressed={part === p.part}
+                  class={answer ? (p.part === line.part ? 'right' : part === p.part ? 'wrong' : '') : ''}
+                  disabled={!!answer}
+                  onClick={() => setPart(p.part)}
+                >
+                  <span lang="es">de la {p.part}</span>
+                  <span class="sub">{p.en}</span>
+                </button>
+              ))}
+            </div>
+          </>
         )}
         {line.ask === 'price' && !answer && <p class="small muted">Euros, with a comma for cents: 12,50.</p>}
         {!answer && (
           <div class="row" style={{ marginTop: '12px' }}>
-            <button class="btn" style={{ flex: 1 }} type="submit" disabled={!typed.trim()}>
+            <button class="btn" style={{ flex: 1 }} type="submit" disabled={!typed.trim() || (!!line.part && !part)}>
               Check
             </button>
             <button class="btn quiet" type="button" onClick={() => void check(undefined, true)}>
@@ -296,7 +325,7 @@ export function Numbers() {
             {answer.ok
               ? '✓ Right'
               : answer.typed
-                ? `✗ You typed ${answer.typed}. It was ${shownAnswer(line)}.`
+                ? `✗ You ${answer.part ? 'answered' : 'typed'} ${shownTyped(answer.typed, answer.part)}. It was ${shownAnswer(line)}.`
                 : `It was ${shownAnswer(line)}.`}
           </p>
           <p class="es" lang="es" style={{ fontSize: '21px' }}>

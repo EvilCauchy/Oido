@@ -14,6 +14,7 @@ import {
   type EventRow,
 } from './remote';
 import { addDays } from './time';
+import { pullStartupMessages } from './messages';
 import type { CaptureRec, CardRec } from './types';
 
 const CHUNK = 500;
@@ -174,6 +175,9 @@ async function doSync(): Promise<void> {
       await Promise.all([...[...merged.values()].map((c) => tx.store.put(c)), tx.done]);
       captures.value = [...merged.values()].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
     }
+
+    // 7. A startup message from the teacher, shown on Today (quiet if the table isn't set up yet).
+    if (p.role !== 'admin') await pullStartupMessages(p.id).catch(() => undefined);
 
     const last = new Date().toISOString();
     await db.put('meta', last, 'lastSync');

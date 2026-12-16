@@ -89,6 +89,9 @@ export type NumberAsk = 'table' | 'count' | 'price' | 'time' | 'day' | 'minutes'
 /** Which side of the drill: numbers (the default) or times. */
 export type NumberDrill = 'numbers' | 'times';
 
+/** The part of the day said after a time: "de la mañana", "de la tarde", "de la noche". */
+export type DayPart = 'mañana' | 'tarde' | 'noche';
+
 /** One "Numbers by ear" sentence (content/numbers.yaml). */
 export interface NumberLine {
   id: string;
@@ -96,6 +99,8 @@ export interface NumberLine {
   drill?: 'times';
   level: number;
   ask: NumberAsk;
+  /** Times said with "de la mañana/tarde/noche": she also picks the part of the day, and answer is the 24-hour time. */
+  part?: DayPart;
   /** Digits as typed: "23", "12,50" (price), "8:30" (time). */
   answer: string;
   es: string;

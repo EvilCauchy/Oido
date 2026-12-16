@@ -1,5 +1,5 @@
 import { dayKey, lastDays } from './time';
-import type { EventRec, NumberAsk, NumberDrill, NumberLine } from './types';
+import type { DayPart, EventRec, NumberAsk, NumberDrill, NumberLine } from './types';
 
 /** "Numbers by ear": she hears a work sentence and types the number in it. Its Times side does the same with clock times. */
 
@@ -34,6 +34,14 @@ export const ASK_TEXT: Record<NumberAsk, string> = {
 
 export const ROUND_SIZE = 10;
 
+/** The three parts of the day she picks from, in order, with a plain English hint. */
+export const DAY_PARTS: readonly { part: DayPart; en: string }[] = [
+  { part: 'mañana', en: 'morning' },
+  { part: 'tarde', en: 'afternoon, evening' },
+  { part: 'noche', en: 'night' },
+];
+export const isDayPart = (s: unknown): s is DayPart => s === 'mañana' || s === 'tarde' || s === 'noche';
+
 /** Prices in cents, or null if it isn't one. Accepts "12,50", "12.50", "12,5", "12" and "12,50 €". */
 function cents(s: string): number | null {
   const m = s
@@ -59,14 +67,17 @@ function clock(s: string): [number, number] | null {
   return [h % 12, min];
 }
 
-/** Whether what she typed means the same number as the answer. Times count with or without the 12 hours. */
-export function isRight(line: Pick<NumberLine, 'ask' | 'answer'>, typed: string): boolean {
+/**
+ * Whether what she typed means the same number as the answer. Times count with or without the 12 hours;
+ * a time said with "de la tarde" etc. also needs the part of the day she picked.
+ */
+export function isRight(line: Pick<NumberLine, 'ask' | 'answer' | 'part'>, typed: string, part?: DayPart): boolean {
   const t = typed.trim();
   if (!t) return false;
   if (line.ask === 'time') {
     const a = clock(line.answer);
     const b = clock(t);
-    return !!a && !!b && a[0] === b[0] && a[1] === b[1];
+    return !!a && !!b && a[0] === b[0] && a[1] === b[1] && (!line.part || part === line.part);
   }
   if (line.ask === 'price') {
     const a = cents(line.answer);
@@ -75,11 +86,18 @@ export function isRight(line: Pick<NumberLine, 'ask' | 'answer'>, typed: string)
   return /^\d+$/.test(t) && Number(t) === Number(line.answer);
 }
 
-/** The answer the way it's shown: "12,50 €", "8:30", "17:43 (5:43 pm)", "23". */
-export function shownAnswer(line: Pick<NumberLine, 'ask' | 'answer'>): string {
+/** The answer the way it's shown: "12,50 €", "8:30", "17:43 (5:43 pm)", "7:30 de la tarde (19:30)", "23". */
+export function shownAnswer(line: Pick<NumberLine, 'ask' | 'answer' | 'part'>): string {
   if (line.ask === 'price') return `${line.answer} €`;
   const h = line.ask === 'time' ? Number(line.answer.split(':')[0]) : 0;
-  return h > 12 ? `${line.answer} (${h - 12}:${line.answer.split(':')[1]} pm)` : line.answer;
+  const m = line.answer.split(':')[1];
+  if (line.part) return `${h > 12 ? h - 12 : h}:${m} de la ${line.part}${h > 12 ? ` (${line.answer})` : ''}`;
+  return h > 12 ? `${line.answer} (${h - 12}:${m} pm)` : line.answer;
+}
+
+/** What she answered, as shown back to her: "7:30", "7:30 de la mañana". */
+export function shownTyped(typed: string, part?: DayPart): string {
+  return part && typed ? `${typed} de la ${part}` : typed;
 }
 
 export interface NumberStat {
@@ -173,7 +191,8 @@ export function numberMixUps(events: EventRec[], lines: NumberLine[], days: numb
     if (e.kind !== 'numbers' || e.data.ok || !e.itemId || !since.has(dayKey(e.ts))) continue;
     const l = byId.get(e.itemId);
     if (!l) continue;
-    const typed = String(e.data.typed ?? '').trim() || '(nothing)';
+    const typed =
+      shownTyped(String(e.data.typed ?? '').trim(), isDayPart(e.data.part) ? e.data.part : undefined) || '(nothing)';
     const key = `${l.answer}|${typed}`;
     const m = out.get(key) ?? { answer: shownAnswer(l), typed, count: 0, example: l.es };
     m.count++;
