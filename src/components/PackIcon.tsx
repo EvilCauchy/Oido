@@ -46,6 +46,15 @@ const PICTURES: Record<string, JSX.Element> = {
       <path d="M7 17h10" />
     </>
   ),
+  // Sushi buffet: a maki roll and chopsticks
+  sushi: (
+    <>
+      <ellipse cx="10" cy="12.5" rx="7.5" ry="3.3" />
+      <ellipse cx="10" cy="12.5" rx="3.2" ry="1.4" />
+      <path d="M2.5 12.5v5c0 1.9 3.4 3.4 7.5 3.4s7.5-1.5 7.5-3.4v-5" />
+      <path d="M12 7.5 21.5 2.5M14.5 8.8l7.5-3.6" />
+    </>
+  ),
   // Job hunting: briefcase
   briefcase: (
     <>

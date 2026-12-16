@@ -92,6 +92,14 @@ buscar:
   participio: buscado
   perfecto: [he buscado, has buscado, ha buscado, hemos buscado, habéis buscado, han buscado]
   presente: [busco, buscas, busca, buscamos, buscáis, buscan]
+caer:
+  gerundio: cayendo
+  imperativo: [cae, caiga, caed, caigan]
+  imperfecto: [caía, caías, caía, caíamos, caíais, caían]
+  indefinido: [caí, caíste, cayó, caímos, caísteis, cayeron]
+  participio: caído
+  perfecto: [he caído, has caído, ha caído, hemos caído, habéis caído, han caído]
+  presente: [caigo, caes, cae, caemos, caéis, caen]
 cambiar:
   gerundio: cambiando
   imperativo: [cambia, cambie, cambiad, cambien]
@@ -252,6 +260,14 @@ entrar:
   participio: entrado
   perfecto: [he entrado, has entrado, ha entrado, hemos entrado, habéis entrado, han entrado]
   presente: [entro, entras, entra, entramos, entráis, entran]
+enviar:
+  gerundio: enviando
+  imperativo: [envía, envíe, enviad, envíen]
+  imperfecto: [enviaba, enviabas, enviaba, enviábamos, enviabais, enviaban]
+  indefinido: [envié, enviaste, envió, enviamos, enviasteis, enviaron]
+  participio: enviado
+  perfecto: [he enviado, has enviado, ha enviado, hemos enviado, habéis enviado, han enviado]
+  presente: [envío, envías, envía, enviamos, enviáis, envían]
 esperar:
   gerundio: esperando
   imperativo: [espera, espere, esperad, esperen]
@@ -276,6 +292,14 @@ estudiar:
   participio: estudiado
   perfecto: [he estudiado, has estudiado, ha estudiado, hemos estudiado, habéis estudiado, han estudiado]
   presente: [estudio, estudias, estudia, estudiamos, estudiáis, estudian]
+explicar:
+  gerundio: explicando
+  imperativo: [explica, explique, explicad, expliquen]
+  imperfecto: [explicaba, explicabas, explicaba, explicábamos, explicabais, explicaban]
+  indefinido: [expliqué, explicaste, explicó, explicamos, explicasteis, explicaron]
+  participio: explicado
+  perfecto: [he explicado, has explicado, ha explicado, hemos explicado, habéis explicado, han explicado]
+  presente: [explico, explicas, explica, explicamos, explicáis, explican]
 faltar:
   gerundio: faltando
   imperativo: [falta, falte, faltad, falten]
@@ -300,6 +324,14 @@ fregar:
   participio: fregado
   perfecto: [he fregado, has fregado, ha fregado, hemos fregado, habéis fregado, han fregado]
   presente: [friego, friegas, friega, fregamos, fregáis, friegan]
+funcionar:
+  gerundio: funcionando
+  imperativo: [funciona, funcione, funcionad, funcionen]
+  imperfecto: [funcionaba, funcionabas, funcionaba, funcionábamos, funcionabais, funcionaban]
+  indefinido: [funcioné, funcionaste, funcionó, funcionamos, funcionasteis, funcionaron]
+  participio: funcionado
+  perfecto: [he funcionado, has funcionado, ha funcionado, hemos funcionado, habéis funcionado, han funcionado]
+  presente: [funciono, funcionas, funciona, funcionamos, funcionáis, funcionan]
 gustar:
   gerundio: gustando
   imperativo: [gusta, guste, gustad, gusten]
@@ -380,6 +412,14 @@ llamar:
   participio: llamado
   perfecto: [he llamado, has llamado, ha llamado, hemos llamado, habéis llamado, han llamado]
   presente: [llamo, llamas, llama, llamamos, llamáis, llaman]
+llegar:
+  gerundio: llegando
+  imperativo: [llega, llegue, llegad, lleguen]
+  imperfecto: [llegaba, llegabas, llegaba, llegábamos, llegabais, llegaban]
+  indefinido: [llegué, llegaste, llegó, llegamos, llegasteis, llegaron]
+  participio: llegado
+  perfecto: [he llegado, has llegado, ha llegado, hemos llegado, habéis llegado, han llegado]
+  presente: [llego, llegas, llega, llegamos, llegáis, llegan]
 llevar:
   gerundio: llevando
   imperativo: [lleva, lleve, llevad, lleven]
@@ -540,6 +580,14 @@ probar:
   participio: probado
   perfecto: [he probado, has probado, ha probado, hemos probado, habéis probado, han probado]
   presente: [pruebo, pruebas, prueba, probamos, probáis, prueban]
+pulsar:
+  gerundio: pulsando
+  imperativo: [pulsa, pulse, pulsad, pulsen]
+  imperfecto: [pulsaba, pulsabas, pulsaba, pulsábamos, pulsabais, pulsaban]
+  indefinido: [pulsé, pulsaste, pulsó, pulsamos, pulsasteis, pulsaron]
+  participio: pulsado
+  perfecto: [he pulsado, has pulsado, ha pulsado, hemos pulsado, habéis pulsado, han pulsado]
+  presente: [pulso, pulsas, pulsa, pulsamos, pulsáis, pulsan]
 quedar:
   gerundio: quedando
   imperativo: [queda, quede, quedad, queden]
@@ -572,6 +620,14 @@ recetar:
   participio: recetado
   perfecto: [he recetado, has recetado, ha recetado, hemos recetado, habéis recetado, han recetado]
   presente: [receto, recetas, receta, recetamos, recetáis, recetan]
+reclamar:
+  gerundio: reclamando
+  imperativo: [reclama, reclame, reclamad, reclamen]
+  imperfecto: [reclamaba, reclamabas, reclamaba, reclamábamos, reclamabais, reclamaban]
+  indefinido: [reclamé, reclamaste, reclamó, reclamamos, reclamasteis, reclamaron]
+  participio: reclamado
+  perfecto: [he reclamado, has reclamado, ha reclamado, hemos reclamado, habéis reclamado, han reclamado]
+  presente: [reclamo, reclamas, reclama, reclamamos, reclamáis, reclaman]
 recoger:
   gerundio: recogiendo
   imperativo: [recoge, recoja, recoged, recojan]
@@ -692,6 +748,14 @@ señalar:
   participio: señalado
   perfecto: [he señalado, has señalado, ha señalado, hemos señalado, habéis señalado, han señalado]
   presente: [señalo, señalas, señala, señalamos, señaláis, señalan]
+sobrar:
+  gerundio: sobrando
+  imperativo: [sobra, sobre, sobrad, sobren]
+  imperfecto: [sobraba, sobrabas, sobraba, sobrábamos, sobrabais, sobraban]
+  indefinido: [sobré, sobraste, sobró, sobramos, sobrasteis, sobraron]
+  participio: sobrado
+  perfecto: [he sobrado, has sobrado, ha sobrado, hemos sobrado, habéis sobrado, han sobrado]
+  presente: [sobro, sobras, sobra, sobramos, sobráis, sobran]
 solucionar:
   gerundio: solucionando
   imperativo: [soluciona, solucione, solucionad, solucionen]
@@ -756,6 +820,14 @@ traer:
   participio: traído
   perfecto: [he traído, has traído, ha traído, hemos traído, habéis traído, han traído]
   presente: [traigo, traes, trae, traemos, traéis, traen]
+tramitar:
+  gerundio: tramitando
+  imperativo: [tramita, tramite, tramitad, tramiten]
+  imperfecto: [tramitaba, tramitabas, tramitaba, tramitábamos, tramitabais, tramitaban]
+  indefinido: [tramité, tramitaste, tramitó, tramitamos, tramitasteis, tramitaron]
+  participio: tramitado
+  perfecto: [he tramitado, has tramitado, ha tramitado, hemos tramitado, habéis tramitado, han tramitado]
+  presente: [tramito, tramitas, tramita, tramitamos, tramitáis, tramitan]
 usar:
   gerundio: usando
   imperativo: [usa, use, usad, usen]

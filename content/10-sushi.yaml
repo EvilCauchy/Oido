@@ -1,0 +1,374 @@
+id: sushi
+title: Sushi buffet
+description: Requests, sauces, missing dishes and how the buffet works.
+order: 1.5
+icon: sushi
+items:
+  # Asking for things at the table
+  - id: su-tenedores
+    es: "¿Nos traes unos {tenedores}?"
+    en: "Can you bring us some forks?"
+    speaker: customer
+    priority: 1
+
+  - id: su-palillos
+    es: "¿Me traes otros {palillos}? Se me han caído."
+    en: "Can you bring me another pair of chopsticks? I dropped mine."
+    speaker: customer
+    priority: 1
+
+  - id: su-cuchara
+    es: "¿Tienes una {cuchara} para la sopa?"
+    en: "Do you have a spoon for the soup?"
+    speaker: customer
+
+  - id: su-servilletas
+    es: "¿Nos traes más {servilletas}?"
+    en: "Can you bring us more napkins?"
+    speaker: customer
+    priority: 1
+
+  - id: su-cambias-platos
+    es: "¿Nos cambias los {platos}?"
+    en: "Can you change our plates?"
+    speaker: customer
+
+  - id: su-platos-limpios
+    es: "Ahora os traigo platos {limpios}."
+    en: "I'll bring you clean plates now."
+    speaker: you
+
+  - id: su-jarra-agua
+    es: "¿Nos traes una {jarra} de agua?"
+    en: "Can you bring us a jug of water?"
+    speaker: customer
+
+  - id: su-trona
+    es: "¿Tenéis {trona}?"
+    en: "Do you have a high chair?"
+    speaker: customer
+    note: "trona = a high chair for a baby or small child."
+
+  - id: su-ahora-traigo
+    es: "Ahora mismo te lo {traigo}."
+    en: "I'll bring it to you right away."
+    speaker: you
+    priority: 1
+
+
+  # Sauces and extras (she already knows sal, soja and wasabi)
+  - id: su-jengibre
+    es: "¿Me traes un poco más de {jengibre}?"
+    en: "Can you bring me a bit more ginger?"
+    speaker: customer
+    priority: 1
+    note: "The pink pickled ginger that comes with sushi."
+
+  - id: su-pimienta
+    es: "¿Tenéis {pimienta}?"
+    en: "Do you have pepper?"
+    speaker: customer
+    priority: 1
+
+  - id: su-salsa-picante
+    es: "¿Hay alguna salsa {picante}?"
+    en: "Is there a spicy sauce?"
+    speaker: customer
+    priority: 1
+
+  - id: su-mayonesa
+    es: "¿Tenéis {mayonesa} picante?"
+    en: "Do you have spicy mayo?"
+    speaker: customer
+
+  - id: su-agridulce
+    es: "¿Nos traes salsa {agridulce}?"
+    en: "Can you bring us sweet and sour sauce?"
+    speaker: customer
+
+  - id: su-teriyaki
+    es: "Un poco más de salsa {teriyaki}, por favor."
+    en: "A bit more teriyaki sauce, please."
+    speaker: customer
+
+  - id: su-aceite-picante
+    es: "¿Hay {aceite} picante?"
+    en: "Is there chilli oil?"
+    speaker: customer
+
+  - id: su-vinagre
+    es: "¿Tenéis {vinagre} para los dim sum?"
+    en: "Do you have vinegar for the dim sum?"
+    speaker: customer
+
+  - id: su-limon-ostras
+    es: "¿Nos traes {limón} para las ostras?"
+    en: "Can you bring us lemon for the oysters?"
+    speaker: customer
+
+  - id: su-sesamo
+    es: "¿Me pones un poco de {sésamo}?"
+    en: "Can I have a few sesame seeds?"
+    speaker: customer
+
+  - id: su-salsa-carne
+    es: "¿Hay alguna salsa para la {carne}?"
+    en: "Is there a sauce for the meat?"
+    speaker: customer
+
+  - id: su-cuenco
+    es: "¿Me das un {cuenco} para la soja?"
+    en: "Can you give me a small bowl for the soy sauce?"
+    speaker: customer
+
+  - id: su-no-tenemos
+    es: "Lo siento, de eso no {tenemos}."
+    en: "Sorry, we don't have that."
+    speaker: you
+    priority: 1
+
+
+  # A dish is missing, or late
+  - id: su-falta-plato
+    es: "Nos {falta} un plato."
+    en: "We're missing a dish."
+    speaker: customer
+    priority: 1
+
+  - id: su-faltan-gyozas
+    es: "Faltan las {gyozas}."
+    en: "The gyozas haven't come."
+    speaker: customer
+    priority: 1
+
+  - id: su-no-han-llegado
+    es: "Hemos pedido las gyozas y no han {llegado}."
+    en: "We ordered the gyozas and they haven't arrived."
+    speaker: customer
+    priority: 1
+
+  - id: su-llevamos-esperando
+    es: "Llevamos veinte minutos {esperando}."
+    en: "We've been waiting for twenty minutes."
+    speaker: customer
+    priority: 1
+    note: "llevar + time + -ando/-iendo = to have been doing something for that long."
+
+  - id: su-tarda-sopa
+    es: "¿Va a tardar mucho la {sopa}?"
+    en: "Is the soup going to take long?"
+    speaker: customer
+
+  - id: su-solo-tres
+    es: "De la última ronda solo han llegado tres {platos}."
+    en: "Only three dishes from the last round have arrived."
+    speaker: customer
+
+  - id: su-no-es-nuestro
+    es: "Esto no es {nuestro}."
+    en: "This isn't ours."
+    speaker: customer
+    priority: 1
+
+  - id: su-lo-miro
+    es: "Ahora lo {miro} en cocina."
+    en: "I'll check in the kitchen now."
+    speaker: you
+    priority: 1
+
+  - id: su-ya-viene
+    es: "Ya {viene}, perdonad."
+    en: "It's on its way, sorry."
+    speaker: you
+    priority: 1
+
+  - id: su-lo-reclamo
+    es: "Lo {reclamo} ahora mismo."
+    en: "I'll chase it up right now."
+    speaker: you
+    note: "reclamar = to chase up an order with the kitchen."
+
+  - id: su-perdonad-espera
+    es: "Perdonad la {espera}."
+    en: "Sorry for the wait."
+    speaker: you
+    priority: 1
+
+  - id: su-pedir-otra-vez
+    es: "¿Lo podéis pedir otra vez en la {tablet}?"
+    en: "Can you order it again on the tablet?"
+    speaker: you
+
+
+  # How the buffet works
+  - id: su-buffet-libre
+    es: "Es buffet {libre}: pedís con la tablet."
+    en: "It's all-you-can-eat: you order on the tablet."
+    speaker: you
+    priority: 1
+
+  - id: su-bebidas-aparte
+    es: "Las bebidas se pagan {aparte}."
+    en: "Drinks are paid for separately."
+    speaker: you
+    priority: 1
+
+  - id: su-sobra-cobra
+    es: "La comida que {sobra} se cobra aparte."
+    en: "Food that is left over is charged extra."
+    speaker: you
+    priority: 1
+
+  - id: su-no-pidais
+    es: "No pidáis más de lo que vais a {comer}."
+    en: "Don't order more than you're going to eat."
+    speaker: you
+
+  - id: su-llevar-sobras
+    es: "¿Nos podemos llevar lo que ha {sobrado}?"
+    en: "Can we take the leftovers with us?"
+    speaker: customer
+
+  - id: su-taper
+    es: "Sí, pero el {táper} se paga."
+    en: "Yes, but you pay for the container."
+    speaker: you
+    note: "táper = a plastic takeaway box (from Tupperware)."
+
+  - id: su-cuantas-rondas
+    es: "¿Cuántas {rondas} podemos pedir?"
+    en: "How many rounds can we order?"
+    speaker: customer
+
+  - id: su-postre-incluido
+    es: "¿El {postre} está incluido?"
+    en: "Is dessert included?"
+    speaker: customer
+
+  - id: su-ostras-incluidas
+    es: "¿Las {ostras} están incluidas?"
+    en: "Are the oysters included?"
+    speaker: customer
+
+  - id: su-ultima-ronda
+    es: "Es la {última} ronda."
+    en: "It's the last round."
+    speaker: you
+
+
+  # The tablet
+  - id: su-tablet-no-funciona
+    es: "La tablet no {funciona}."
+    en: "The tablet isn't working."
+    speaker: customer
+    priority: 1
+
+  - id: su-como-se-pide
+    es: "¿Cómo se {pide}?"
+    en: "How do you order?"
+    speaker: customer
+    priority: 1
+
+  - id: su-os-lo-explico
+    es: "Ahora os lo {explico}."
+    en: "I'll explain it to you now."
+    speaker: you
+    priority: 1
+
+  - id: su-pulsad
+    es: "{Pulsad} aquí y luego en enviar."
+    en: "Press here and then on send."
+    speaker: you
+
+
+  # Bringing dishes, the grill, drinks
+  - id: su-para-quien
+    es: "¿Para quién es la {sopa}?"
+    en: "Who is the soup for?"
+    speaker: you
+
+  - id: su-cuidado-quema
+    es: "Cuidado, que {quema}."
+    en: "Careful, it's hot."
+    speaker: you
+    priority: 1
+
+  - id: su-aqui-nigiris
+    es: "Aquí tenéis los {nigiris} de salmón."
+    en: "Here are your salmon nigiris."
+    speaker: you
+
+  - id: su-platos-vacios
+    es: "¿Me llevo los platos {vacíos}?"
+    en: "Shall I take the empty plates?"
+    speaker: you
+
+  - id: su-de-que-es
+    es: "¿De qué es este {rollo}?"
+    en: "What's in this roll?"
+    speaker: customer
+
+  - id: su-crudo
+    es: "¿Esto está {crudo}?"
+    en: "Is this raw?"
+    speaker: customer
+
+  - id: su-cambias-parrilla
+    es: "¿Nos cambias la {parrilla}?"
+    en: "Can you change our grill?"
+    speaker: customer
+
+  - id: su-mucho-humo
+    es: "Hay mucho {humo}."
+    en: "There's a lot of smoke."
+    speaker: customer
+
+  - id: su-plancha-caliente
+    es: "Cuidado, la plancha está muy {caliente}."
+    en: "Careful, the hotplate is very hot."
+    speaker: you
+
+  - id: su-sake-caliente
+    es: "¿Nos traes un {sake} caliente?"
+    en: "Can you bring us a warm sake?"
+    speaker: customer
+
+  - id: su-te-verde
+    es: "¿Tenéis té {verde}?"
+    en: "Do you have green tea?"
+    speaker: customer
+
+
+  # The team and the kitchen
+  - id: su-lleva-doce
+    es: "Lleva esto a la {doce}."
+    en: "Take this to table twelve."
+    speaker: colleague
+    priority: 1
+
+  - id: su-para-que-mesa
+    es: "¿Para qué {mesa}?"
+    en: "Which table is it for?"
+    speaker: you
+    priority: 1
+
+  - id: su-sale-ocho
+    es: "¡Sale la {ocho}!"
+    en: "Table eight's food is ready!"
+    speaker: kitchen
+    priority: 1
+
+  - id: su-repon
+    es: "{Repón} palillos y servilletas."
+    en: "Restock the chopsticks and napkins."
+    speaker: manager
+
+  - id: su-zona-ventana
+    es: "Hoy te toca la {zona} de la ventana."
+    en: "Today you have the window section."
+    speaker: manager
+
+  - id: su-reclama-diez
+    es: "{Reclama} la diez, que llevan un rato esperando."
+    en: "Chase up table ten, they've been waiting a while."
+    speaker: manager

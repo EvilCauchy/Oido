@@ -405,3 +405,73 @@ items:
     en: "This week your day off is Wednesday."
     speaker: manager
     priority: 1
+
+  # Days off: Christmas, appointments, "just this once" (added 16 Dec)
+  - id: in-saber-viernes
+    es: "Me gustaría saber si podría tener el {viernes} libre."
+    en: "I'd like to know if I could have Friday off."
+    speaker: you
+    priority: 1
+
+  - id: in-hace-falta-gente
+    es: "No sé, nos hace {falta} gente ese día."
+    en: "I don't know, we need people that day."
+    speaker: manager
+    priority: 1
+    note: "hacer falta = to be needed."
+
+  - id: in-primera-navidad
+    es: "Entiendo, pero es mi primera {Navidad} en Barcelona."
+    en: "I understand, but it's my first Christmas in Barcelona."
+    speaker: you
+    priority: 1
+
+  - id: in-empadronamiento
+    es: "Entiendo, pero tengo que tramitar el {empadronamiento}."
+    en: "I understand, but I have to sort out my registration at the town hall."
+    speaker: you
+    note: "empadronamiento = registering your address with the town hall (the padrón)."
+
+  - id: in-cita-ayuntamiento
+    es: "Tengo {cita} en el ayuntamiento por la mañana."
+    en: "I have an appointment at the town hall in the morning."
+    speaker: you
+
+  - id: in-cita-medico
+    es: "Mañana tengo una cita con el {médico}."
+    en: "Tomorrow I have a doctor's appointment."
+    speaker: you
+    priority: 1
+    note: "In Spain people usually say el médico; el doctor is understood too."
+
+  - id: in-solo-esta-vez
+    es: "{Solo} esta vez."
+    en: "Just this once."
+    speaker: you
+    priority: 1
+
+  - id: in-solo-te-lo-pido
+    es: "Solo te lo {pido} esta vez."
+    en: "I'm only asking you this once."
+    speaker: you
+
+  - id: in-dia-navidad
+    es: "Me gustaría librar el día de {Navidad}."
+    en: "I'd like to have Christmas Day off."
+    speaker: you
+
+  - id: in-nochevieja
+    es: "Puedo trabajar en {Nochevieja} a cambio."
+    en: "I can work on New Year's Eve instead."
+    speaker: you
+    note: "a cambio = in exchange."
+
+  - id: in-navidad-todo-mundo
+    es: "En Navidad todo el {mundo} quiere librar."
+    en: "At Christmas everyone wants time off."
+    speaker: manager
+
+  - id: in-por-esta-vez
+    es: "Vale, por esta {vez}, sí."
+    en: "OK, just this once, yes."
+    speaker: manager

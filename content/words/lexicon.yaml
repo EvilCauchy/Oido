@@ -465,6 +465,65 @@ lemmas:
   preferir: { pos: verb, en: "to prefer", stem: "e → ie" }
   probar: { pos: verb, en: "to try; to taste", stem: "o → ue" }
 
+  # Sushi buffet, and days off at Christmas (16 Dec)
+  aceite: { pos: noun, g: m, en: "oil", note: "aceite picante = chilli oil" }
+  ayuntamiento: { pos: noun, g: m, en: "town hall" }
+  buffet: { pos: noun, g: m, en: "buffet", note: "buffet libre = all-you-can-eat" }
+  comida: { pos: noun, g: f, en: "food; meal" }
+  cuchara: { pos: noun, g: f, en: "spoon" }
+  cuenco: { pos: noun, g: m, en: "small bowl" }
+  dim: { pos: noun, g: m, en: "dim sum (Chinese dumplings)", note: "Said as in English: dim sum." }
+  sum: { pos: noun, g: m, en: "dim sum (Chinese dumplings)", note: "Said as in English: dim sum." }
+  empadronamiento: { pos: noun, g: m, en: "registering your address at the town hall", note: "You get it at the ayuntamiento; the list is called el padrón." }
+  gyoza: { pos: noun, g: f, en: "gyoza (Japanese dumpling)" }
+  jarra: { pos: noun, g: f, en: "jug" }
+  jengibre: { pos: noun, g: m, en: "ginger" }
+  limón: { pos: noun, g: m, en: "lemon" }
+  mayonesa: { pos: noun, g: f, en: "mayonnaise" }
+  mundo: { pos: noun, g: m, en: "world", note: "todo el mundo = everyone" }
+  navidad: { pos: noun, g: f, en: "Christmas", note: "Written with a capital: la Navidad (also las Navidades)." }
+  nigiri: { pos: noun, g: m, en: "nigiri (rice with fish on top)" }
+  nochevieja: { pos: noun, g: f, en: "New Year's Eve (31 December)", note: "Written with a capital: Nochevieja." }
+  ostra: { pos: noun, g: f, en: "oyster" }
+  palillo: { pos: noun, g: m, en: "chopstick; toothpick", note: "los palillos = chopsticks" }
+  parrilla: { pos: noun, g: f, en: "grill" }
+  pimienta: { pos: noun, g: f, en: "pepper (the spice)" }
+  plancha: { pos: noun, g: f, en: "hotplate, griddle" }
+  plato: { pos: noun, g: m, en: "plate; dish" }
+  rato: { pos: noun, g: m, en: "a while", note: "un rato = a while" }
+  rollo: { pos: noun, g: m, en: "roll (sushi roll)" }
+  sake: { pos: noun, g: m, en: "sake (Japanese rice wine)" }
+  salmón: { pos: noun, g: m, en: "salmon" }
+  sopa: { pos: noun, g: f, en: "soup" }
+  sésamo: { pos: noun, g: m, en: "sesame seeds" }
+  tablet: { pos: noun, g: f, en: "tablet (the screen for ordering)", note: "Said as in English. Also la tableta." }
+  teriyaki: { pos: noun, g: m, en: "teriyaki (a sweet soy sauce)" }
+  trona: { pos: noun, g: f, en: "high chair (for a baby)" }
+  táper: { pos: noun, g: m, en: "plastic takeaway box", note: "From Tupperware." }
+  té: { pos: noun, g: m, en: "tea", note: "té (tea) has an accent; te (you) has none." }
+  ventana: { pos: noun, g: f, en: "window" }
+  vinagre: { pos: noun, g: m, en: "vinegar" }
+  zona: { pos: noun, g: f, en: "area, section (of the restaurant)" }
+  humo: { pos: noun, g: m, en: "smoke" }
+  agridulce: { pos: adj, en: "sweet and sour" }
+  caliente: { pos: adj, en: "hot, warm (temperature)", note: "For spicy food, say picante." }
+  crudo: { pos: adj, en: "raw" }
+  limpio: { pos: adj, en: "clean" }
+  picante: { pos: adj, en: "spicy, hot (food)" }
+  vacío: { pos: adj, en: "empty" }
+  verde: { pos: adj, en: "green", note: "té verde = green tea" }
+  pero: { pos: conj, en: "but" }
+  sí: { pos: adv, en: "yes", note: "sí (yes) has an accent; si (if) has none." }
+  caer: { pos: verb, en: "to fall; to drop", irr: true, note: "Se me ha caído = I dropped it (word for word: it fell from me)." }
+  enviar: { pos: verb, en: "to send" }
+  explicar: { pos: verb, en: "to explain" }
+  funcionar: { pos: verb, en: "to work (a machine)" }
+  llegar: { pos: verb, en: "to arrive, to come" }
+  pulsar: { pos: verb, en: "to press (a button)" }
+  reclamar: { pos: verb, en: "to chase up (an order); to complain", note: "In a restaurant: reclamar una mesa = ask the kitchen again for a table's food." }
+  sobrar: { pos: verb, en: "to be left over" }
+  tramitar: { pos: verb, en: "to sort out (paperwork)" }
+
 forms:
   # Nouns and adjectives in another form
   alérgenos: { of: alérgeno, n: pl }
@@ -719,6 +778,56 @@ forms:
   quedan: { of: quedar, tense: presente, person: ellos, en: "are left", note: "me quedan = I have left" }
   apúntalo: { of: apuntar, tense: imperativo, person: tú, parts: "apunta + lo", en: "write it down" }
 
+  # Sushi buffet, and days off at Christmas (16 Dec)
+  alguna: { of: alguno, g: f, en: "any" }
+  bebidas: { of: bebida, n: pl }
+  gyozas: { of: gyoza, n: pl }
+  incluidas: { of: incluir, g: f, n: pl, en: "included" }
+  limpios: { of: limpio, n: pl }
+  nigiris: { of: nigiri, n: pl }
+  ostras: { of: ostra, n: pl }
+  otros: { of: otro, n: pl, en: "other, another (pair)" }
+  palillos: { of: palillo, n: pl, en: "chopsticks" }
+  platos: { of: plato, n: pl }
+  primera: { of: primero, g: f, en: "first" }
+  rondas: { of: ronda, n: pl }
+  tenedores: { of: tenedor, n: pl }
+  vacíos: { of: vacío, n: pl }
+  última: { of: último, g: f }
+  cuántas: { of: cuánto, g: f, n: pl, en: "how many?" }
+  caído: { of: caer, tense: participio, note: "Se me han caído = I dropped them." }
+  cambias: { of: cambiar, tense: presente, person: tú, note: "¿Nos cambias…? = Can you change… for us?" }
+  cobra: { of: cobrar, tense: presente, person: él, note: "se cobra = you pay for it, it is charged" }
+  enviar: { of: enviar, tense: infinitivo, en: "send (the button on the tablet)" }
+  explico: { of: explicar, tense: presente, person: yo }
+  faltan: { of: faltar, tense: presente, person: ellos, en: "are missing, haven't come" }
+  funciona: { of: funcionar, tense: presente, person: él }
+  han: { of: haber, tense: presente, person: ellos, en: "have (helping verb)" }
+  hemos: { of: haber, tense: presente, person: nosotros, en: "we have (helping verb)" }
+  llegado: { of: llegar, tense: participio, note: "no han llegado = they haven't arrived" }
+  llevamos: { of: llevar, tense: presente, person: nosotros, note: "Llevamos veinte minutos esperando = We've been waiting for twenty minutes." }
+  llevan: { of: llevar, tense: presente, person: ellos, note: "llevan un rato esperando = they've been waiting a while" }
+  miro: { of: mirar, tense: presente, person: yo, en: "I check, I look" }
+  paga: { of: pagar, tense: presente, person: él, note: "se paga = you pay for it" }
+  pagan: { of: pagar, tense: presente, person: ellos, note: "se pagan aparte = they are paid for separately" }
+  pedís: { of: pedir, tense: presente, person: vosotros, en: "you order (all of you)" }
+  perdonad: { of: perdonar, tense: imperativo, person: vosotros, en: "sorry (to a group)" }
+  pide: { of: pedir, tense: presente, person: él, note: "¿Cómo se pide? = How do you order?" }
+  pido: { of: pedir, tense: presente, person: yo, en: "I ask (for)" }
+  pidáis: { of: pedir, tense: subjuntivo, person: vosotros, note: "No pidáis… = Don't order… (a 'don't' command uses this form)" }
+  podemos: { of: poder, tense: presente, person: nosotros }
+  podéis: { of: poder, tense: presente, person: vosotros }
+  pulsad: { of: pulsar, tense: imperativo, person: vosotros, en: "press (to a group)" }
+  quiere: { of: querer, tense: presente, person: él }
+  reclama: { of: reclamar, tense: imperativo, person: tú, en: "chase up" }
+  reclamo: { of: reclamar, tense: presente, person: yo, en: "I chase up" }
+  sobra: { of: sobrar, tense: presente, person: él, en: "is left over" }
+  sobrado: { of: sobrar, tense: participio, note: "lo que ha sobrado = what is left over" }
+  sé: { of: saber, tense: presente, person: yo, note: "No sé = I don't know" }
+  toca: { of: tocar, tense: presente, person: él, note: "te toca = it's your turn; you get (a task)" }
+  tramitar: { of: tramitar, tense: infinitivo }
+  va: { of: ir, tense: presente, person: él, note: "va a + verb = is going to" }
+
 cards:
   sv-como: { cómo: { en: "pardon? sorry, what?" } }
   sv-apunto: { que: { en: "so (that)", note: "…que te lo apunto = …so I can write it down" } }
@@ -799,3 +908,23 @@ cards:
   in-tengo-medico: { médico: { en: "doctor; tengo médico = I have a doctor's appointment" } }
   in-con-tiempo: { tiempo: { en: "time; con tiempo = in good time, early" } }
   in-sale-cuadrante: { sale: { en: "comes out (is published)" } }
+
+  # 16 Dec
+  in-hace-falta-gente: { hace: { note: "hacer falta = to be needed; nos hace falta = we need" }, falta: { en: "(part of hace falta)" } }
+  in-por-esta-vez: { por: { en: "for", note: "por esta vez = just this once" } }
+  in-nochevieja: { cambio: { en: "exchange", note: "a cambio = in exchange, instead" } }
+  su-palillos: { se: { en: "(se me han caído = I dropped them)" }, me: { en: "(se me han caído = I dropped them)" } }
+  su-ahora-traigo: { mismo: { en: "right (ahora mismo = right now)" } }
+  su-ya-viene: { ya: { en: "now, right now" } }
+  su-perdonad-espera: { espera: { pos: noun, g: f, en: "wait, waiting" } }
+  su-buffet-libre: { libre: { en: "all-you-can-eat (buffet libre)" } }
+  su-sobra-cobra: { que: { en: "that, which" }, se: { en: "(se cobra = it is charged)" } }
+  su-bebidas-aparte: { se: { en: "(se pagan = are paid)" } }
+  su-taper: { se: { en: "(se paga = you pay for it)" } }
+  su-como-se-pide: { se: { en: "(se pide = you order, people order)" } }
+  su-no-pidais: { lo: { pos: art, en: "what (lo que = what, the thing that)" }, que: { en: "(part of lo que)" } }
+  su-llevar-sobras: { lo: { pos: art, en: "what (lo que = what, the thing that)" }, que: { en: "(part of lo que)" } }
+  su-reclama-diez: { que: { en: "because, as" } }
+  su-sale-ocho: { la: { en: "the (table)", note: "la ocho = table eight" } }
+  su-lleva-doce: { lleva: { tense: imperativo, person: tú, en: "take" }, la: { en: "the (table)", note: "la doce = table twelve" } }
+  su-zona-ventana: { te: { en: "(te toca = you get, it's yours)" } }
