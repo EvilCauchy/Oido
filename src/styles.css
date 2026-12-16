@@ -2226,9 +2226,16 @@ table.conj .why {
   border: 1.5px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  text-align: left;
-  font: inherit;
-  cursor: pointer;
+}
+
+.numbers-go {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.numbers-go .btn {
+  flex: 1;
 }
 
 .numbers-sample {

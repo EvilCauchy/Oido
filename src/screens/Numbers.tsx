@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { content } from '../lib/content';
 import {
   ASK_TEXT,
-  NUMBER_LEVELS,
+  DRILL_NAME,
+  LEVELS,
   isRight,
+  linesOf,
   numberStats,
   pickRound,
   ROUND_SIZE,
@@ -13,13 +15,13 @@ import {
 import { hasBothVoices, nextGender, otherGender, say, stopSpeech, type Gender } from '../lib/speech';
 import { addEvent, events } from '../lib/store';
 import { syncNow } from '../lib/sync';
-import { go } from '../lib/router';
+import { go, route } from '../lib/router';
 import { BackButton } from '../components/BackButton';
 import { AskButton } from '../components/Ask';
 import { Speaker } from '../components/icons';
-import type { NumberAsk, NumberLine } from '../lib/types';
+import type { NumberAsk, NumberDrill, NumberLine } from '../lib/types';
 
-const LEVEL_KEY = 'oido-numbers-level';
+const LEVEL_KEY: Record<NumberDrill, string> = { numbers: 'oido-numbers-level', times: 'oido-times-level' };
 
 const PLACEHOLDER: Record<NumberAsk, string> = {
   table: 'Type the number',
@@ -27,6 +29,7 @@ const PLACEHOLDER: Record<NumberAsk, string> = {
   price: 'Type the price',
   time: 'Type the time',
   day: 'Type the number',
+  minutes: 'Type the number',
 };
 
 interface Answer {
@@ -48,10 +51,26 @@ function Sentence({ line }: { line: NumberLine }) {
   );
 }
 
+/** Numbers or Times, the two sides of the drill. */
+function DrillSwitch({ drill }: { drill: NumberDrill }) {
+  return (
+    <div class="segmented" role="group" aria-label="Practise" style={{ marginBottom: '12px' }}>
+      <button aria-pressed={drill === 'numbers'} onClick={() => go('numbers')}>
+        Numbers
+      </button>
+      <button aria-pressed={drill === 'times'} onClick={() => go('numbers?drill=times')}>
+        Times
+      </button>
+    </div>
+  );
+}
+
 export function Numbers() {
-  const [level, setLevel] = useState<number>(() => Number(localStorage.getItem(LEVEL_KEY)) || 1);
+  const drill: NumberDrill = route.value.query.get('drill') === 'times' ? 'times' : 'numbers';
+  const pool = useMemo(() => linesOf(content.numbers, drill), [drill]);
+  const [level, setLevel] = useState<number>(() => Number(localStorage.getItem(LEVEL_KEY[drill])) || 1);
   const stats = useMemo<Map<string, NumberStat>>(() => numberStats(events.value), []);
-  const [round, setRound] = useState<NumberLine[]>(() => pickRound(content.numbers, level, stats));
+  const [round, setRound] = useState<NumberLine[]>(() => pickRound(pool, level, stats));
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState('');
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -89,14 +108,14 @@ export function Numbers() {
 
   const newRound = (lv = level, only?: NumberLine[]) => {
     const fresh = numberStats(events.value);
-    setRound(only ?? pickRound(content.numbers, lv, fresh));
+    setRound(only ?? pickRound(pool, lv, fresh));
     setIndex(0);
     setAnswers([]);
     setTyped('');
   };
 
   const chooseLevel = (n: number) => {
-    localStorage.setItem(LEVEL_KEY, String(n));
+    localStorage.setItem(LEVEL_KEY[drill], String(n));
     setLevel(n);
     newRound(n);
   };
@@ -113,6 +132,7 @@ export function Numbers() {
       data: {
         ok,
         typed: given,
+        drill,
         level: line.level,
         plays: plays.current.normal,
         slow: plays.current.slow,
@@ -132,7 +152,7 @@ export function Numbers() {
 
   const levelPicker = (
     <div class="levels" role="group" aria-label="Difficulty">
-      {NUMBER_LEVELS.map((l) => (
+      {LEVELS[drill].map((l) => (
         <button aria-pressed={level === l.n} onClick={() => chooseLevel(l.n)}>
           {l.label}
         </button>
@@ -147,8 +167,9 @@ export function Numbers() {
       <main class="page focus">
         <div class="study-top">
           <BackButton to="" />
-          <h2 style={{ flex: 1 }}>Numbers by ear</h2>
+          <h2 style={{ flex: 1 }}>{DRILL_NAME[drill]}</h2>
         </div>
+        <DrillSwitch drill={drill} />
         <p class="score-line" style={{ marginTop: '12px' }}>
           {right === answers.length ? `¡Perfecto! All ${right} right.` : `${right} of ${answers.length} right.`}
         </p>
@@ -158,11 +179,7 @@ export function Numbers() {
             <ul class="list">
               {missed.map((a) => (
                 <li class="list-row">
-                  <button
-                    class="icon-btn"
-                    aria-label="Hear it"
-                    onClick={() => void say(a.line.es, { id: a.line.id })}
-                  >
+                  <button class="icon-btn" aria-label="Hear it" onClick={() => void say(a.line.es, { id: a.line.id })}>
                     <Speaker width={20} height={20} />
                   </button>
                   <span class="grow">
@@ -184,7 +201,15 @@ export function Numbers() {
             Another {ROUND_SIZE}
           </button>
           {missed.length > 0 && (
-            <button class="btn quiet block" onClick={() => newRound(level, missed.map((a) => a.line))}>
+            <button
+              class="btn quiet block"
+              onClick={() =>
+                newRound(
+                  level,
+                  missed.map((a) => a.line),
+                )
+              }
+            >
               Only the ones I missed ({missed.length})
             </button>
           )}
@@ -205,12 +230,13 @@ export function Numbers() {
       <AskButton key={line.id} about={`number:${line.id}`} text={line.es} hideText={!answer} bottom={20} />
       <div class="study-top">
         <BackButton to="" />
-        <h2 style={{ flex: 1 }}>Numbers by ear</h2>
+        <h2 style={{ flex: 1 }}>{DRILL_NAME[drill]}</h2>
         <span class="small muted">
           {index + 1} of {round.length}
         </span>
       </div>
 
+      <DrillSwitch drill={drill} />
       {levelPicker}
 
       <div class="order-audio">

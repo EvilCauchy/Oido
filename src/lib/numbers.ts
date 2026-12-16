@@ -1,13 +1,27 @@
 import { dayKey, lastDays } from './time';
-import type { EventRec, NumberAsk, NumberLine } from './types';
+import type { EventRec, NumberAsk, NumberDrill, NumberLine } from './types';
 
-/** "Numbers by ear": she hears a work sentence and types the number in it. */
+/** "Numbers by ear": she hears a work sentence and types the number in it. Its Times side does the same with clock times. */
 
-export const NUMBER_LEVELS = [
-  { n: 1, label: '1 to 20', hint: 'Tables and people' },
-  { n: 2, label: 'Up to 99', hint: 'Tables, prices, days' },
-  { n: 3, label: 'Harder', hint: 'Cents, times, sound-alikes' },
-] as const;
+export const drillOf = (l: Pick<NumberLine, 'drill'>): NumberDrill => l.drill ?? 'numbers';
+export const linesOf = (lines: NumberLine[], drill: NumberDrill) => lines.filter((l) => drillOf(l) === drill);
+/** Which drill an answer was for (answers saved before Times existed have none). */
+const eventDrill = (e: EventRec): NumberDrill => (e.data.drill === 'times' ? 'times' : 'numbers');
+
+export const DRILL_NAME: Record<NumberDrill, string> = { numbers: 'Numbers by ear', times: 'Times by ear' };
+
+export const LEVELS: Record<NumberDrill, readonly { n: number; label: string }[]> = {
+  numbers: [
+    { n: 1, label: '1 to 20' },
+    { n: 2, label: 'Up to 99' },
+    { n: 3, label: 'Harder' },
+  ],
+  times: [
+    { n: 1, label: 'Easy' },
+    { n: 2, label: 'Every 5 min' },
+    { n: 3, label: 'Any minute' },
+  ],
+};
 
 export const ASK_TEXT: Record<NumberAsk, string> = {
   table: 'Which table?',
@@ -15,6 +29,7 @@ export const ASK_TEXT: Record<NumberAsk, string> = {
   price: 'How much?',
   time: 'What time?',
   day: 'Which day?',
+  minutes: 'How many minutes?',
 };
 
 export const ROUND_SIZE = 10;
@@ -60,9 +75,11 @@ export function isRight(line: Pick<NumberLine, 'ask' | 'answer'>, typed: string)
   return /^\d+$/.test(t) && Number(t) === Number(line.answer);
 }
 
-/** The answer the way it's shown: "12,50 €", "8:30", "23". */
+/** The answer the way it's shown: "12,50 €", "8:30", "17:43 (5:43 pm)", "23". */
 export function shownAnswer(line: Pick<NumberLine, 'ask' | 'answer'>): string {
-  return line.ask === 'price' ? `${line.answer} €` : line.answer;
+  if (line.ask === 'price') return `${line.answer} €`;
+  const h = line.ask === 'time' ? Number(line.answer.split(':')[0]) : 0;
+  return h > 12 ? `${line.answer} (${h - 12}:${line.answer.split(':')[1]} pm)` : line.answer;
 }
 
 export interface NumberStat {
@@ -119,19 +136,19 @@ export function pickRound(
     .map((x) => x.l);
 }
 
-/** Share of numbers typed right over the last `days` days. Null if none. */
+/** Share of numbers and times typed right over the last `days` days. Null if none. */
 export function numbersRate(events: EventRec[], days: number, now = new Date()) {
-  const rows = numbersByLevel(events, days, now);
+  const rows = [...numbersByLevel(events, days, now, 'numbers'), ...numbersByLevel(events, days, now, 'times')];
   const total = rows.reduce((a, r) => a + r.n, 0);
   return total ? { rate: rows.reduce((a, r) => a + r.rate * r.n, 0) / total, total } : null;
 }
 
-/** Right answers per level over the last `days` days (levels not tried are left out). */
-export function numbersByLevel(events: EventRec[], days: number, now = new Date()) {
+/** Right answers per level over the last `days` days, for one drill (levels not tried are left out). */
+export function numbersByLevel(events: EventRec[], days: number, now = new Date(), drill: NumberDrill = 'numbers') {
   const since = new Set(lastDays(days, now));
   const rows = [1, 2, 3].map((level) => ({ level, n: 0, right: 0 }));
   for (const e of events) {
-    if (e.kind !== 'numbers' || !since.has(dayKey(e.ts))) continue;
+    if (e.kind !== 'numbers' || eventDrill(e) !== drill || !since.has(dayKey(e.ts))) continue;
     const row = rows[Number(e.data.level) - 1];
     if (!row) continue;
     row.n++;

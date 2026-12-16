@@ -105,25 +105,39 @@ export function Home() {
         <span class="pad-cta">Take an order: listen, then write the ticket</span>
       </button>
 
-      <button
-        class="numbers-teaser"
-        onClick={() => {
-          unlockSpeech();
-          go('numbers');
-        }}
-      >
+      <div class="numbers-teaser">
         <span class="numbers-sample" aria-hidden="true">
           <span>23</span>
           <span>12,50</span>
           <span>8:30</span>
         </span>
         <span class="grow">
-          <b>Numbers by ear</b>
+          <b>By ear: numbers and times</b>
           <span class="sub small muted" style={{ display: 'block' }}>
             Hear a table, a price or a time, then type it.
           </span>
+          <span class="numbers-go">
+            <button
+              class="btn quiet small"
+              onClick={() => {
+                unlockSpeech();
+                go('numbers');
+              }}
+            >
+              Numbers
+            </button>
+            <button
+              class="btn quiet small"
+              onClick={() => {
+                unlockSpeech();
+                go('numbers?drill=times');
+              }}
+            >
+              Times
+            </button>
+          </span>
         </span>
-      </button>
+      </div>
 
       <button class="capture-link" onClick={() => go('notes?kind=heard')}>
         <Note />

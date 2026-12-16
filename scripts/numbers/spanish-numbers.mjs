@@ -75,8 +75,25 @@ export function priceWords(cents, style = 'con') {
   return style === 'short' ? `${numberWords(e)} ${numberWords(c)}` : `${numberWords(e)} con ${numberWords(c)}`;
 }
 
-/** "a las ocho y media", "a la una", "a las nueve menos cuarto" (hour 1–12, minutes in 5s). */
-export function timeWords(h, m) {
+/** The hour as said before the minutes: "la una", "las cinco", "las diecisiete". */
+function hourWords(h) {
+  return h === 1 ? 'la una' : `las ${numberWords(h, 'f')}`;
+}
+
+/**
+ * A clock time, without "a":
+ * - 'trad': the usual way, by quarters and five minutes ("las ocho y media", "las nueve menos veinte");
+ *   hour 1–12, minutes in 5s.
+ * - 'digital': hour then minutes, as read off a clock ("las cinco cuarenta y tres"); hour 1–12, minutes 10–59.
+ * - '24h': the same with a 24-hour clock, as in timetables ("las diecisiete cuarenta y tres"); minutes 10–59.
+ */
+export function clockWords(h, m, style = 'trad') {
+  if (style !== 'trad') {
+    if (m < 10) throw new Error(`clockWords: ${h}:${m} would be unclear read as digits`);
+    if (style === 'digital' && (h < 1 || h > 12)) throw new Error(`clockWords: ${h} is not a 12-hour hour`);
+    return `${hourWords(h)} ${numberWords(m)}`;
+  }
+  if (m % 5) throw new Error(`clockWords: ${h}:${m} is not said this way; use 'digital'`);
   let hour = h;
   let rest = '';
   if (m === 15) rest = ' y cuarto';
@@ -88,8 +105,12 @@ export function timeWords(h, m) {
     hour = (h % 12) + 1;
     rest = ` menos ${numberWords(60 - m)}`;
   } else if (m > 0) rest = ` y ${numberWords(m)}`;
-  const said = hour === 1 ? 'la una' : `las ${numberWords(hour, 'f')}`;
-  return `a ${said}${rest}`;
+  return `${hourWords(hour)}${rest}`;
+}
+
+/** "a las ocho y media", "a la una", "a las nueve menos cuarto" (hour 1–12, minutes in 5s). */
+export function timeWords(h, m) {
+  return `a ${clockWords(h, m, 'trad')}`;
 }
 
 /** 1st, 2nd, 3rd, 4th… */

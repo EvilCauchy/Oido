@@ -1,4 +1,4 @@
-# Numbers by ear: she hears a sentence and types the number.
+# Numbers by ear: she hears a sentence and types the number. drill: times = the Times side.
 # MADE BY scripts/numbers/make_numbers.mjs: edit the templates there, not this file.
 # answer: digits as she should type them (prices with a comma, times as h:mm)
 # words: the part of the sentence that says the number
@@ -163,3 +163,171 @@ numbers:
     - { id: nu-libre-70, level: 3, ask: table, answer: "70", es: "La mesa setenta está libre.", en: "Table 70 is free.", words: "setenta" }
     - { id: nu-libre-66, level: 3, ask: table, answer: "66", es: "La mesa sesenta y seis está libre.", en: "Table 66 is free.", words: "sesenta y seis" }
     - { id: nu-libre-76, level: 3, ask: table, answer: "76", es: "La mesa setenta y seis está libre.", en: "Table 76 is free.", words: "setenta y seis" }
+    - { id: nu-tenedores-2, level: 1, ask: count, answer: "2", es: "¿Nos traes dos tenedores?", en: "Can you bring us 2 forks?", words: "dos" }
+    - { id: nu-tenedores-3, level: 1, ask: count, answer: "3", es: "¿Nos traes tres tenedores?", en: "Can you bring us 3 forks?", words: "tres" }
+    - { id: nu-tenedores-4, level: 1, ask: count, answer: "4", es: "¿Nos traes cuatro tenedores?", en: "Can you bring us 4 forks?", words: "cuatro" }
+    - { id: nu-tenedores-5, level: 1, ask: count, answer: "5", es: "¿Nos traes cinco tenedores?", en: "Can you bring us 5 forks?", words: "cinco" }
+    - { id: nu-tenedores-6, level: 1, ask: count, answer: "6", es: "¿Nos traes seis tenedores?", en: "Can you bring us 6 forks?", words: "seis" }
+    - { id: nu-faltan-platos-2, level: 1, ask: count, answer: "2", es: "Nos faltan dos platos.", en: "We're missing 2 dishes.", words: "dos" }
+    - { id: nu-faltan-platos-3, level: 1, ask: count, answer: "3", es: "Nos faltan tres platos.", en: "We're missing 3 dishes.", words: "tres" }
+    - { id: nu-faltan-platos-4, level: 1, ask: count, answer: "4", es: "Nos faltan cuatro platos.", en: "We're missing 4 dishes.", words: "cuatro" }
+    - { id: nu-faltan-platos-5, level: 1, ask: count, answer: "5", es: "Nos faltan cinco platos.", en: "We're missing 5 dishes.", words: "cinco" }
+    - { id: nu-sale-la-1, level: 1, ask: table, answer: "1", es: "¡Sale la uno!", en: "Table 1's food is ready!", words: "uno" }
+    - { id: nu-sale-la-4, level: 1, ask: table, answer: "4", es: "¡Sale la cuatro!", en: "Table 4's food is ready!", words: "cuatro" }
+    - { id: nu-sale-la-6, level: 1, ask: table, answer: "6", es: "¡Sale la seis!", en: "Table 6's food is ready!", words: "seis" }
+    - { id: nu-sale-la-8, level: 1, ask: table, answer: "8", es: "¡Sale la ocho!", en: "Table 8's food is ready!", words: "ocho" }
+    - { id: nu-sale-la-11, level: 1, ask: table, answer: "11", es: "¡Sale la once!", en: "Table 11's food is ready!", words: "once" }
+    - { id: nu-sale-la-12, level: 1, ask: table, answer: "12", es: "¡Sale la doce!", en: "Table 12's food is ready!", words: "doce" }
+    - { id: nu-sale-la-14, level: 1, ask: table, answer: "14", es: "¡Sale la catorce!", en: "Table 14's food is ready!", words: "catorce" }
+    - { id: nu-sale-la-17, level: 1, ask: table, answer: "17", es: "¡Sale la diecisiete!", en: "Table 17's food is ready!", words: "diecisiete" }
+    - { id: nu-sale-la-19, level: 1, ask: table, answer: "19", es: "¡Sale la diecinueve!", en: "Table 19's food is ready!", words: "diecinueve" }
+    - { id: nu-sale-la-20, level: 1, ask: table, answer: "20", es: "¡Sale la veinte!", en: "Table 20's food is ready!", words: "veinte" }
+    - { id: nu-minutos-5, level: 1, ask: minutes, answer: "5", es: "Llevamos cinco minutos esperando.", en: "We've been waiting for 5 minutes.", words: "cinco" }
+    - { id: nu-minutos-10, level: 1, ask: minutes, answer: "10", es: "Llevamos diez minutos esperando.", en: "We've been waiting for 10 minutes.", words: "diez" }
+    - { id: nu-minutos-15, level: 1, ask: minutes, answer: "15", es: "Llevamos quince minutos esperando.", en: "We've been waiting for 15 minutes.", words: "quince" }
+    - { id: nu-minutos-20, level: 1, ask: minutes, answer: "20", es: "Llevamos veinte minutos esperando.", en: "We've been waiting for 20 minutes.", words: "veinte" }
+    - { id: nu-hace-minutos-25, level: 2, ask: minutes, answer: "25", es: "Hace veinticinco minutos que hemos pedido.", en: "We ordered 25 minutes ago.", words: "veinticinco" }
+    - { id: nu-hace-minutos-30, level: 2, ask: minutes, answer: "30", es: "Hace treinta minutos que hemos pedido.", en: "We ordered 30 minutes ago.", words: "treinta" }
+    - { id: nu-hace-minutos-35, level: 2, ask: minutes, answer: "35", es: "Hace treinta y cinco minutos que hemos pedido.", en: "We ordered 35 minutes ago.", words: "treinta y cinco" }
+    - { id: nu-hace-minutos-40, level: 2, ask: minutes, answer: "40", es: "Hace cuarenta minutos que hemos pedido.", en: "We ordered 40 minutes ago.", words: "cuarenta" }
+    - { id: nu-hace-minutos-45, level: 2, ask: minutes, answer: "45", es: "Hace cuarenta y cinco minutos que hemos pedido.", en: "We ordered 45 minutes ago.", words: "cuarenta y cinco" }
+    - { id: nu-recoge-la-23, level: 2, ask: table, answer: "23", es: "Recoge la veintitrés, por favor.", en: "Clear table 23, please.", words: "veintitrés" }
+    - { id: nu-recoge-la-26, level: 2, ask: table, answer: "26", es: "Recoge la veintiséis, por favor.", en: "Clear table 26, please.", words: "veintiséis" }
+    - { id: nu-recoge-la-31, level: 2, ask: table, answer: "31", es: "Recoge la treinta y uno, por favor.", en: "Clear table 31, please.", words: "treinta y uno" }
+    - { id: nu-recoge-la-34, level: 2, ask: table, answer: "34", es: "Recoge la treinta y cuatro, por favor.", en: "Clear table 34, please.", words: "treinta y cuatro" }
+    - { id: nu-recoge-la-42, level: 2, ask: table, answer: "42", es: "Recoge la cuarenta y dos, por favor.", en: "Clear table 42, please.", words: "cuarenta y dos" }
+    - { id: nu-recoge-la-47, level: 2, ask: table, answer: "47", es: "Recoge la cuarenta y siete, por favor.", en: "Clear table 47, please.", words: "cuarenta y siete" }
+    - { id: nu-recoge-la-51, level: 2, ask: table, answer: "51", es: "Recoge la cincuenta y uno, por favor.", en: "Clear table 51, please.", words: "cincuenta y uno" }
+    - { id: nu-recoge-la-58, level: 2, ask: table, answer: "58", es: "Recoge la cincuenta y ocho, por favor.", en: "Clear table 58, please.", words: "cincuenta y ocho" }
+    - { id: nu-recoge-la-63, level: 2, ask: table, answer: "63", es: "Recoge la sesenta y tres, por favor.", en: "Clear table 63, please.", words: "sesenta y tres" }
+    - { id: nu-recoge-la-65, level: 2, ask: table, answer: "65", es: "Recoge la sesenta y cinco, por favor.", en: "Clear table 65, please.", words: "sesenta y cinco" }
+    - { id: nu-trabajas-dia-2, level: 2, ask: day, answer: "2", es: "¿Trabajas el día dos?", en: "Are you working on the 2nd?", words: "dos" }
+    - { id: nu-trabajas-dia-5, level: 2, ask: day, answer: "5", es: "¿Trabajas el día cinco?", en: "Are you working on the 5th?", words: "cinco" }
+    - { id: nu-trabajas-dia-8, level: 2, ask: day, answer: "8", es: "¿Trabajas el día ocho?", en: "Are you working on the 8th?", words: "ocho" }
+    - { id: nu-trabajas-dia-13, level: 2, ask: day, answer: "13", es: "¿Trabajas el día trece?", en: "Are you working on the 13th?", words: "trece" }
+    - { id: nu-trabajas-dia-19, level: 2, ask: day, answer: "19", es: "¿Trabajas el día diecinueve?", en: "Are you working on the 19th?", words: "diecinueve" }
+    - { id: nu-trabajas-dia-22, level: 2, ask: day, answer: "22", es: "¿Trabajas el día veintidós?", en: "Are you working on the 22nd?", words: "veintidós" }
+    - { id: nu-trabajas-dia-24, level: 2, ask: day, answer: "24", es: "¿Trabajas el día veinticuatro?", en: "Are you working on the 24th?", words: "veinticuatro" }
+    - { id: nu-trabajas-dia-27, level: 2, ask: day, answer: "27", es: "¿Trabajas el día veintisiete?", en: "Are you working on the 27th?", words: "veintisiete" }
+    - { id: nu-trabajas-dia-29, level: 2, ask: day, answer: "29", es: "¿Trabajas el día veintinueve?", en: "Are you working on the 29th?", words: "veintinueve" }
+    - { id: nu-fin-semana-22, level: 2, ask: price, answer: "22", es: "El fin de semana son veintidós euros.", en: "At the weekend it is 22 euros.", words: "veintidós" }
+    - { id: nu-fin-semana-24, level: 2, ask: price, answer: "24", es: "El fin de semana son veinticuatro euros.", en: "At the weekend it is 24 euros.", words: "veinticuatro" }
+    - { id: nu-fin-semana-26, level: 2, ask: price, answer: "26", es: "El fin de semana son veintiséis euros.", en: "At the weekend it is 26 euros.", words: "veintiséis" }
+    - { id: nu-fin-semana-28, level: 2, ask: price, answer: "28", es: "El fin de semana son veintiocho euros.", en: "At the weekend it is 28 euros.", words: "veintiocho" }
+    - { id: nu-fin-semana-32, level: 2, ask: price, answer: "32", es: "El fin de semana son treinta y dos euros.", en: "At the weekend it is 32 euros.", words: "treinta y dos" }
+    - { id: nu-cuenta-de-la-2, level: 3, ask: table, answer: "2", es: "La cuenta de la dos, por favor.", en: "The bill for table 2, please.", words: "dos" }
+    - { id: nu-cuenta-de-la-12, level: 3, ask: table, answer: "12", es: "La cuenta de la doce, por favor.", en: "The bill for table 12, please.", words: "doce" }
+    - { id: nu-cuenta-de-la-3, level: 3, ask: table, answer: "3", es: "La cuenta de la tres, por favor.", en: "The bill for table 3, please.", words: "tres" }
+    - { id: nu-cuenta-de-la-13, level: 3, ask: table, answer: "13", es: "La cuenta de la trece, por favor.", en: "The bill for table 13, please.", words: "trece" }
+    - { id: nu-cuenta-de-la-6, level: 3, ask: table, answer: "6", es: "La cuenta de la seis, por favor.", en: "The bill for table 6, please.", words: "seis" }
+    - { id: nu-cuenta-de-la-16, level: 3, ask: table, answer: "16", es: "La cuenta de la dieciséis, por favor.", en: "The bill for table 16, please.", words: "dieciséis" }
+    - { id: nu-cuenta-de-la-7, level: 3, ask: table, answer: "7", es: "La cuenta de la siete, por favor.", en: "The bill for table 7, please.", words: "siete" }
+    - { id: nu-cuenta-de-la-17, level: 3, ask: table, answer: "17", es: "La cuenta de la diecisiete, por favor.", en: "The bill for table 17, please.", words: "diecisiete" }
+    - { id: nu-cuenta-de-la-60, level: 3, ask: table, answer: "60", es: "La cuenta de la sesenta, por favor.", en: "The bill for table 60, please.", words: "sesenta" }
+    - { id: nu-cuenta-de-la-70, level: 3, ask: table, answer: "70", es: "La cuenta de la setenta, por favor.", en: "The bill for table 70, please.", words: "setenta" }
+    - { id: nu-taper-150, level: 3, ask: price, answer: "1,50", es: "El táper son uno cincuenta.", en: "The takeaway box is €1.50.", words: "uno cincuenta" }
+    - { id: nu-taper-250, level: 3, ask: price, answer: "2,50", es: "El táper son dos cincuenta.", en: "The takeaway box is €2.50.", words: "dos cincuenta" }
+    - { id: nu-taper-350, level: 3, ask: price, answer: "3,50", es: "El táper son tres cincuenta.", en: "The takeaway box is €3.50.", words: "tres cincuenta" }
+    - { id: nu-mesa-ocho-176, level: 3, ask: price, answer: "176", es: "La mesa de ocho son ciento setenta y seis euros.", en: "The table of eight comes to 176 euros.", words: "ciento setenta y seis" }
+    - { id: nu-mesa-ocho-184, level: 3, ask: price, answer: "184", es: "La mesa de ocho son ciento ochenta y cuatro euros.", en: "The table of eight comes to 184 euros.", words: "ciento ochenta y cuatro" }
+    - { id: nu-mesa-ocho-208, level: 3, ask: price, answer: "208", es: "La mesa de ocho son doscientos ocho euros.", en: "The table of eight comes to 208 euros.", words: "doscientos ocho" }
+    - { id: nu-mesa-ocho-232, level: 3, ask: price, answer: "232", es: "La mesa de ocho son doscientos treinta y dos euros.", en: "The table of eight comes to 232 euros.", words: "doscientos treinta y dos" }
+    - { id: nu-mesa-ocho-256, level: 3, ask: price, answer: "256", es: "La mesa de ocho son doscientos cincuenta y seis euros.", en: "The table of eight comes to 256 euros.", words: "doscientos cincuenta y seis" }
+    - { id: ti-son-100, drill: times, level: 1, ask: time, answer: "1:00", es: "Es la una.", en: "It's 1:00.", words: "la una" }
+    - { id: ti-son-230, drill: times, level: 1, ask: time, answer: "2:30", es: "Son las dos y media.", en: "It's 2:30.", words: "las dos y media" }
+    - { id: ti-son-315, drill: times, level: 1, ask: time, answer: "3:15", es: "Son las tres y cuarto.", en: "It's 3:15.", words: "las tres y cuarto" }
+    - { id: ti-son-445, drill: times, level: 1, ask: time, answer: "4:45", es: "Son las cinco menos cuarto.", en: "It's 4:45.", words: "las cinco menos cuarto" }
+    - { id: ti-son-500, drill: times, level: 1, ask: time, answer: "5:00", es: "Son las cinco.", en: "It's 5:00.", words: "las cinco" }
+    - { id: ti-son-630, drill: times, level: 1, ask: time, answer: "6:30", es: "Son las seis y media.", en: "It's 6:30.", words: "las seis y media" }
+    - { id: ti-son-715, drill: times, level: 1, ask: time, answer: "7:15", es: "Son las siete y cuarto.", en: "It's 7:15.", words: "las siete y cuarto" }
+    - { id: ti-son-845, drill: times, level: 1, ask: time, answer: "8:45", es: "Son las nueve menos cuarto.", en: "It's 8:45.", words: "las nueve menos cuarto" }
+    - { id: ti-son-930, drill: times, level: 1, ask: time, answer: "9:30", es: "Son las nueve y media.", en: "It's 9:30.", words: "las nueve y media" }
+    - { id: ti-son-1000, drill: times, level: 1, ask: time, answer: "10:00", es: "Son las diez.", en: "It's 10:00.", words: "las diez" }
+    - { id: ti-son-1115, drill: times, level: 1, ask: time, answer: "11:15", es: "Son las once y cuarto.", en: "It's 11:15.", words: "las once y cuarto" }
+    - { id: ti-son-1230, drill: times, level: 1, ask: time, answer: "12:30", es: "Son las doce y media.", en: "It's 12:30.", words: "las doce y media" }
+    - { id: ti-solo-1030, drill: times, level: 1, ask: time, answer: "10:30", es: "Diez y media.", en: "10:30.", words: "Diez y media" }
+    - { id: ti-solo-915, drill: times, level: 1, ask: time, answer: "9:15", es: "Nueve y cuarto.", en: "9:15.", words: "Nueve y cuarto" }
+    - { id: ti-solo-645, drill: times, level: 1, ask: time, answer: "6:45", es: "Siete menos cuarto.", en: "6:45.", words: "Siete menos cuarto" }
+    - { id: ti-solo-1130, drill: times, level: 1, ask: time, answer: "11:30", es: "Once y media.", en: "11:30.", words: "Once y media" }
+    - { id: ti-solo-330, drill: times, level: 1, ask: time, answer: "3:30", es: "Tres y media.", en: "3:30.", words: "Tres y media" }
+    - { id: ti-solo-815, drill: times, level: 1, ask: time, answer: "8:15", es: "Ocho y cuarto.", en: "8:15.", words: "Ocho y cuarto" }
+    - { id: ti-solo-245, drill: times, level: 1, ask: time, answer: "2:45", es: "Tres menos cuarto.", en: "2:45.", words: "Tres menos cuarto" }
+    - { id: ti-solo-730, drill: times, level: 1, ask: time, answer: "7:30", es: "Siete y media.", en: "7:30.", words: "Siete y media" }
+    - { id: ti-descanso-400, drill: times, level: 1, ask: time, answer: "4:00", es: "El descanso es a las cuatro.", en: "The break is at 4:00.", words: "las cuatro" }
+    - { id: ti-descanso-430, drill: times, level: 1, ask: time, answer: "4:30", es: "El descanso es a las cuatro y media.", en: "The break is at 4:30.", words: "las cuatro y media" }
+    - { id: ti-descanso-515, drill: times, level: 1, ask: time, answer: "5:15", es: "El descanso es a las cinco y cuarto.", en: "The break is at 5:15.", words: "las cinco y cuarto" }
+    - { id: ti-descanso-545, drill: times, level: 1, ask: time, answer: "5:45", es: "El descanso es a las seis menos cuarto.", en: "The break is at 5:45.", words: "las seis menos cuarto" }
+    - { id: ti-descanso-600, drill: times, level: 1, ask: time, answer: "6:00", es: "El descanso es a las seis.", en: "The break is at 6:00.", words: "las seis" }
+    - { id: ti-descanso-630, drill: times, level: 1, ask: time, answer: "6:30", es: "El descanso es a las seis y media.", en: "The break is at 6:30.", words: "las seis y media" }
+    - { id: ti-cierra-330, drill: times, level: 1, ask: time, answer: "3:30", es: "La cocina cierra a las tres y media.", en: "The kitchen closes at 3:30.", words: "las tres y media" }
+    - { id: ti-cierra-400, drill: times, level: 1, ask: time, answer: "4:00", es: "La cocina cierra a las cuatro.", en: "The kitchen closes at 4:00.", words: "las cuatro" }
+    - { id: ti-cierra-1045, drill: times, level: 1, ask: time, answer: "10:45", es: "La cocina cierra a las once menos cuarto.", en: "The kitchen closes at 10:45.", words: "las once menos cuarto" }
+    - { id: ti-cierra-1100, drill: times, level: 1, ask: time, answer: "11:00", es: "La cocina cierra a las once.", en: "The kitchen closes at 11:00.", words: "las once" }
+    - { id: ti-cierra-1130, drill: times, level: 1, ask: time, answer: "11:30", es: "La cocina cierra a las once y media.", en: "The kitchen closes at 11:30.", words: "las once y media" }
+    - { id: ti-quedamos-530, drill: times, level: 1, ask: time, answer: "5:30", es: "¿Quedamos a las cinco y media?", en: "Shall we meet at 5:30?", words: "las cinco y media" }
+    - { id: ti-quedamos-600, drill: times, level: 1, ask: time, answer: "6:00", es: "¿Quedamos a las seis?", en: "Shall we meet at 6:00?", words: "las seis" }
+    - { id: ti-quedamos-745, drill: times, level: 1, ask: time, answer: "7:45", es: "¿Quedamos a las ocho menos cuarto?", en: "Shall we meet at 7:45?", words: "las ocho menos cuarto" }
+    - { id: ti-quedamos-815, drill: times, level: 1, ask: time, answer: "8:15", es: "¿Quedamos a las ocho y cuarto?", en: "Shall we meet at 8:15?", words: "las ocho y cuarto" }
+    - { id: ti-quedamos-900, drill: times, level: 1, ask: time, answer: "9:00", es: "¿Quedamos a las nueve?", en: "Shall we meet at 9:00?", words: "las nueve" }
+    - { id: ti-son-cinco-120, drill: times, level: 2, ask: time, answer: "1:20", es: "Es la una y veinte.", en: "It's 1:20.", words: "la una y veinte" }
+    - { id: ti-son-cinco-210, drill: times, level: 2, ask: time, answer: "2:10", es: "Son las dos y diez.", en: "It's 2:10.", words: "las dos y diez" }
+    - { id: ti-son-cinco-325, drill: times, level: 2, ask: time, answer: "3:25", es: "Son las tres y veinticinco.", en: "It's 3:25.", words: "las tres y veinticinco" }
+    - { id: ti-son-cinco-435, drill: times, level: 2, ask: time, answer: "4:35", es: "Son las cinco menos veinticinco.", en: "It's 4:35.", words: "las cinco menos veinticinco" }
+    - { id: ti-son-cinco-540, drill: times, level: 2, ask: time, answer: "5:40", es: "Son las seis menos veinte.", en: "It's 5:40.", words: "las seis menos veinte" }
+    - { id: ti-son-cinco-650, drill: times, level: 2, ask: time, answer: "6:50", es: "Son las siete menos diez.", en: "It's 6:50.", words: "las siete menos diez" }
+    - { id: ti-son-cinco-705, drill: times, level: 2, ask: time, answer: "7:05", es: "Son las siete y cinco.", en: "It's 7:05.", words: "las siete y cinco" }
+    - { id: ti-son-cinco-855, drill: times, level: 2, ask: time, answer: "8:55", es: "Son las nueve menos cinco.", en: "It's 8:55.", words: "las nueve menos cinco" }
+    - { id: ti-son-cinco-920, drill: times, level: 2, ask: time, answer: "9:20", es: "Son las nueve y veinte.", en: "It's 9:20.", words: "las nueve y veinte" }
+    - { id: ti-son-cinco-1010, drill: times, level: 2, ask: time, answer: "10:10", es: "Son las diez y diez.", en: "It's 10:10.", words: "las diez y diez" }
+    - { id: ti-son-cinco-1135, drill: times, level: 2, ask: time, answer: "11:35", es: "Son las doce menos veinticinco.", en: "It's 11:35.", words: "las doce menos veinticinco" }
+    - { id: ti-son-cinco-1225, drill: times, level: 2, ask: time, answer: "12:25", es: "Son las doce y veinticinco.", en: "It's 12:25.", words: "las doce y veinticinco" }
+    - { id: ti-solo-cinco-1020, drill: times, level: 2, ask: time, answer: "10:20", es: "Diez y veinte.", en: "10:20.", words: "Diez y veinte" }
+    - { id: ti-solo-cinco-940, drill: times, level: 2, ask: time, answer: "9:40", es: "Diez menos veinte.", en: "9:40.", words: "Diez menos veinte" }
+    - { id: ti-solo-cinco-650, drill: times, level: 2, ask: time, answer: "6:50", es: "Siete menos diez.", en: "6:50.", words: "Siete menos diez" }
+    - { id: ti-solo-cinco-1125, drill: times, level: 2, ask: time, answer: "11:25", es: "Once y veinticinco.", en: "11:25.", words: "Once y veinticinco" }
+    - { id: ti-solo-cinco-335, drill: times, level: 2, ask: time, answer: "3:35", es: "Cuatro menos veinticinco.", en: "3:35.", words: "Cuatro menos veinticinco" }
+    - { id: ti-solo-cinco-805, drill: times, level: 2, ask: time, answer: "8:05", es: "Ocho y cinco.", en: "8:05.", words: "Ocho y cinco" }
+    - { id: ti-solo-cinco-255, drill: times, level: 2, ask: time, answer: "2:55", es: "Tres menos cinco.", en: "2:55.", words: "Tres menos cinco" }
+    - { id: ti-solo-cinco-710, drill: times, level: 2, ask: time, answer: "7:10", es: "Siete y diez.", en: "7:10.", words: "Siete y diez" }
+    - { id: ti-cita-910, drill: times, level: 2, ask: time, answer: "9:10", es: "Tu cita es a las nueve y diez.", en: "Your appointment is at 9:10.", words: "las nueve y diez" }
+    - { id: ti-cita-920, drill: times, level: 2, ask: time, answer: "9:20", es: "Tu cita es a las nueve y veinte.", en: "Your appointment is at 9:20.", words: "las nueve y veinte" }
+    - { id: ti-cita-1040, drill: times, level: 2, ask: time, answer: "10:40", es: "Tu cita es a las once menos veinte.", en: "Your appointment is at 10:40.", words: "las once menos veinte" }
+    - { id: ti-cita-1150, drill: times, level: 2, ask: time, answer: "11:50", es: "Tu cita es a las doce menos diez.", en: "Your appointment is at 11:50.", words: "las doce menos diez" }
+    - { id: ti-cita-1210, drill: times, level: 2, ask: time, answer: "12:10", es: "Tu cita es a las doce y diez.", en: "Your appointment is at 12:10.", words: "las doce y diez" }
+    - { id: ti-cita-425, drill: times, level: 2, ask: time, answer: "4:25", es: "Tu cita es a las cuatro y veinticinco.", en: "Your appointment is at 4:25.", words: "las cuatro y veinticinco" }
+    - { id: ti-autobus-740, drill: times, level: 2, ask: time, answer: "7:40", es: "El autobús pasa a las siete cuarenta.", en: "The bus comes at 7:40.", words: "las siete cuarenta" }
+    - { id: ti-autobus-825, drill: times, level: 2, ask: time, answer: "8:25", es: "El autobús pasa a las ocho veinticinco.", en: "The bus comes at 8:25.", words: "las ocho veinticinco" }
+    - { id: ti-autobus-950, drill: times, level: 2, ask: time, answer: "9:50", es: "El autobús pasa a las nueve cincuenta.", en: "The bus comes at 9:50.", words: "las nueve cincuenta" }
+    - { id: ti-autobus-1035, drill: times, level: 2, ask: time, answer: "10:35", es: "El autobús pasa a las diez treinta y cinco.", en: "The bus comes at 10:35.", words: "las diez treinta y cinco" }
+    - { id: ti-autobus-1120, drill: times, level: 2, ask: time, answer: "11:20", es: "El autobús pasa a las once veinte.", en: "The bus comes at 11:20.", words: "las once veinte" }
+    - { id: ti-autobus-1245, drill: times, level: 2, ask: time, answer: "12:45", es: "El autobús pasa a las doce cuarenta y cinco.", en: "The bus comes at 12:45.", words: "las doce cuarenta y cinco" }
+    - { id: ti-abrimos-730, drill: times, level: 2, ask: time, answer: "7:30", es: "Abrimos a las siete y media de la tarde.", en: "We open at 7:30 in the evening.", words: "las siete y media" }
+    - { id: ti-abrimos-800, drill: times, level: 2, ask: time, answer: "8:00", es: "Abrimos a las ocho de la tarde.", en: "We open at 8:00 in the evening.", words: "las ocho" }
+    - { id: ti-abrimos-830, drill: times, level: 2, ask: time, answer: "8:30", es: "Abrimos a las ocho y media de la tarde.", en: "We open at 8:30 in the evening.", words: "las ocho y media" }
+    - { id: ti-solo-minuto-543, drill: times, level: 3, ask: time, answer: "5:43", es: "Cinco cuarenta y tres.", en: "5:43.", words: "Cinco cuarenta y tres" }
+    - { id: ti-solo-minuto-1017, drill: times, level: 3, ask: time, answer: "10:17", es: "Diez diecisiete.", en: "10:17.", words: "Diez diecisiete" }
+    - { id: ti-solo-minuto-852, drill: times, level: 3, ask: time, answer: "8:52", es: "Ocho cincuenta y dos.", en: "8:52.", words: "Ocho cincuenta y dos" }
+    - { id: ti-solo-minuto-638, drill: times, level: 3, ask: time, answer: "6:38", es: "Seis treinta y ocho.", en: "6:38.", words: "Seis treinta y ocho" }
+    - { id: ti-solo-minuto-1129, drill: times, level: 3, ask: time, answer: "11:29", es: "Once veintinueve.", en: "11:29.", words: "Once veintinueve" }
+    - { id: ti-solo-minuto-714, drill: times, level: 3, ask: time, answer: "7:14", es: "Siete catorce.", en: "7:14.", words: "Siete catorce" }
+    - { id: ti-solo-minuto-946, drill: times, level: 3, ask: time, answer: "9:46", es: "Nueve cuarenta y seis.", en: "9:46.", words: "Nueve cuarenta y seis" }
+    - { id: ti-solo-minuto-424, drill: times, level: 3, ask: time, answer: "4:24", es: "Cuatro veinticuatro.", en: "4:24.", words: "Cuatro veinticuatro" }
+    - { id: ti-son-minuto-137, drill: times, level: 3, ask: time, answer: "1:37", es: "Es la una treinta y siete.", en: "It's 1:37.", words: "la una treinta y siete" }
+    - { id: ti-son-minuto-248, drill: times, level: 3, ask: time, answer: "2:48", es: "Son las dos cuarenta y ocho.", en: "It's 2:48.", words: "las dos cuarenta y ocho" }
+    - { id: ti-son-minuto-313, drill: times, level: 3, ask: time, answer: "3:13", es: "Son las tres trece.", en: "It's 3:13.", words: "las tres trece" }
+    - { id: ti-son-minuto-1258, drill: times, level: 3, ask: time, answer: "12:58", es: "Son las doce cincuenta y ocho.", en: "It's 12:58.", words: "las doce cincuenta y ocho" }
+    - { id: ti-son-minuto-616, drill: times, level: 3, ask: time, answer: "6:16", es: "Son las seis dieciséis.", en: "It's 6:16.", words: "las seis dieciséis" }
+    - { id: ti-son-minuto-833, drill: times, level: 3, ask: time, answer: "8:33", es: "Son las ocho treinta y tres.", en: "It's 8:33.", words: "las ocho treinta y tres" }
+    - { id: ti-tren-1743, drill: times, level: 3, ask: time, answer: "17:43", es: "El tren sale a las diecisiete cuarenta y tres.", en: "The train leaves at 17:43.", words: "las diecisiete cuarenta y tres" }
+    - { id: ti-tren-1825, drill: times, level: 3, ask: time, answer: "18:25", es: "El tren sale a las dieciocho veinticinco.", en: "The train leaves at 18:25.", words: "las dieciocho veinticinco" }
+    - { id: ti-tren-1952, drill: times, level: 3, ask: time, answer: "19:52", es: "El tren sale a las diecinueve cincuenta y dos.", en: "The train leaves at 19:52.", words: "las diecinueve cincuenta y dos" }
+    - { id: ti-tren-2016, drill: times, level: 3, ask: time, answer: "20:16", es: "El tren sale a las veinte dieciséis.", en: "The train leaves at 20:16.", words: "las veinte dieciséis" }
+    - { id: ti-tren-2235, drill: times, level: 3, ask: time, answer: "22:35", es: "El tren sale a las veintidós treinta y cinco.", en: "The train leaves at 22:35.", words: "las veintidós treinta y cinco" }
+    - { id: ti-tren-1348, drill: times, level: 3, ask: time, answer: "13:48", es: "El tren sale a las trece cuarenta y ocho.", en: "The train leaves at 13:48.", words: "las trece cuarenta y ocho" }
+    - { id: ti-tren-1412, drill: times, level: 3, ask: time, answer: "14:12", es: "El tren sale a las catorce doce.", en: "The train leaves at 14:12.", words: "las catorce doce" }
+    - { id: ti-tren-2310, drill: times, level: 3, ask: time, answer: "23:10", es: "El tren sale a las veintitrés diez.", en: "The train leaves at 23:10.", words: "las veintitrés diez" }
+    - { id: ti-su-cita-1630, drill: times, level: 3, ask: time, answer: "16:30", es: "Su cita es a las dieciséis treinta.", en: "Your appointment is at 16:30.", words: "las dieciséis treinta" }
+    - { id: ti-su-cita-1715, drill: times, level: 3, ask: time, answer: "17:15", es: "Su cita es a las diecisiete quince.", en: "Your appointment is at 17:15.", words: "las diecisiete quince" }
+    - { id: ti-su-cita-1840, drill: times, level: 3, ask: time, answer: "18:40", es: "Su cita es a las dieciocho cuarenta.", en: "Your appointment is at 18:40.", words: "las dieciocho cuarenta" }
+    - { id: ti-su-cita-1520, drill: times, level: 3, ask: time, answer: "15:20", es: "Su cita es a las quince veinte.", en: "Your appointment is at 15:20.", words: "las quince veinte" }
+    - { id: ti-su-cita-1645, drill: times, level: 3, ask: time, answer: "16:45", es: "Su cita es a las dieciséis cuarenta y cinco.", en: "Your appointment is at 16:45.", words: "las dieciséis cuarenta y cinco" }

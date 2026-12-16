@@ -356,6 +356,7 @@ export function TeacherProgress() {
   const snap = useLearnerData();
   const levels = snap ? comandaByLevel(snap.events, 30) : [];
   const numberLevels = snap ? numbersByLevel(snap.events, 30) : [];
+  const timeLevels = snap ? numbersByLevel(snap.events, 30, new Date(), 'times') : [];
   return (
     <main class="page">
       <LearnerHeader title="Progress" />
@@ -388,6 +389,23 @@ export function TeacherProgress() {
             ) : (
               <div class="tiles" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
                 {numberLevels.map((l) => (
+                  <div class="tile">
+                    <b>{Math.round(l.rate * 100)}%</b>
+                    <span>
+                      level {l.level}, {l.n} heard
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+          <section class="section">
+            <h2>Times by ear by level, last 30 days</h2>
+            {timeLevels.length === 0 ? (
+              <p class="muted small">Not used in the last 30 days.</p>
+            ) : (
+              <div class="tiles" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+                {timeLevels.map((l) => (
                   <div class="tile">
                     <b>{Math.round(l.rate * 100)}%</b>
                     <span>

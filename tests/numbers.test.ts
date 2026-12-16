@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { numberWords, priceWords, timeWords, ordinal } from '../scripts/numbers/spanish-numbers.mjs';
-import { isRight, numberMixUps, numberStats, numbersByLevel, pickRound } from '../src/lib/numbers';
+import { clockWords, numberWords, priceWords, timeWords, ordinal } from '../scripts/numbers/spanish-numbers.mjs';
+import {
+  isRight,
+  linesOf,
+  numberMixUps,
+  numberStats,
+  numbersByLevel,
+  pickRound,
+  shownAnswer,
+} from '../src/lib/numbers';
 import content from '../src/generated/content.json';
 import type { Content, EventRec, NumberLine } from '../src/lib/types';
 
@@ -24,6 +32,12 @@ describe('Spanish number words', () => {
     expect(timeWords(8, 45)).toBe('a las nueve menos cuarto');
     expect(timeWords(8, 40)).toBe('a las nueve menos veinte');
     expect(timeWords(12, 45)).toBe('a la una menos cuarto');
+    expect(clockWords(10, 30)).toBe('las diez y media');
+    expect(clockWords(5, 43, 'digital')).toBe('las cinco cuarenta y tres');
+    expect(clockWords(17, 43, '24h')).toBe('las diecisiete cuarenta y tres');
+    expect(clockWords(12, 35)).toBe('la una menos veinticinco');
+    expect(() => clockWords(5, 43)).toThrow();
+    expect(() => clockWords(5, 5, 'digital')).toThrow();
     expect(ordinal(21)).toBe('21st');
     expect(ordinal(12)).toBe('12th');
   });
@@ -57,7 +71,7 @@ describe('numbers by ear', () => {
   });
 
   it('brings back what she got wrong, and reports what she mixed up', () => {
-    const lines = C.numbers.filter((l) => l.level === 3);
+    const lines = linesOf(C.numbers, 'numbers').filter((l) => l.level === 3);
     const wrong = lines.find((l) => l.answer === '70')!;
     const ev = (id: string, ok: boolean, typed: string, ts: string): EventRec => ({
       id: Math.random().toString(36),
@@ -74,7 +88,7 @@ describe('numbers by ear', () => {
     const stats = numberStats(events);
     expect(stats.get(wrong.id)).toMatchObject({ tries: 1, misses: 1, lastOk: false });
     for (let i = 0; i < 5; i++) {
-      const round = pickRound(C.numbers, 3, stats);
+      const round = pickRound(linesOf(C.numbers, 'numbers'), 3, stats);
       expect(round).toHaveLength(10);
       expect(round.map((l) => l.id)).toContain(wrong.id);
       expect(new Set(round.map((l) => l.id)).size).toBe(10);
@@ -83,5 +97,30 @@ describe('numbers by ear', () => {
     const now = new Date('2026-12-15T10:00:00');
     expect(numbersByLevel(events, 7, now)).toEqual([{ level: 3, n: 2, rate: 0.5 }]);
     expect(numberMixUps(events, C.numbers, 7, now)[0]).toMatchObject({ answer: '70', typed: '60', count: 1 });
+  });
+
+  it('has a Times side whose lines all ask for a time, and counts it apart', () => {
+    const times = linesOf(C.numbers, 'times');
+    expect(times.length).toBeGreaterThan(80);
+    for (const l of times) {
+      expect(l.ask).toBe('time');
+      expect(l.id.startsWith('ti-')).toBe(true);
+    }
+    expect(times.some((l) => l.es === 'Cinco cuarenta y tres.')).toBe(true);
+    expect(times.some((l) => l.es === 'Diez y media.')).toBe(true);
+    expect(isRight({ ask: 'time', answer: '17:43' }, '5.43')).toBe(true);
+    expect(shownAnswer({ ask: 'time', answer: '17:43' })).toBe('17:43 (5:43 pm)');
+    const ev = (ok: boolean, drill?: string): EventRec => ({
+      id: Math.random().toString(36),
+      ts: '2026-12-14T10:00:00',
+      kind: 'numbers',
+      itemId: times[0].id,
+      data: { ok, level: 1, ...(drill ? { drill } : {}) },
+      synced: 1,
+    });
+    const now = new Date('2026-12-15T10:00:00');
+    const events = [ev(true, 'times'), ev(false, 'times'), ev(true)];
+    expect(numbersByLevel(events, 7, now, 'times')).toEqual([{ level: 1, n: 2, rate: 0.5 }]);
+    expect(numbersByLevel(events, 7, now)).toEqual([{ level: 1, n: 1, rate: 1 }]);
   });
 });

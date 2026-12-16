@@ -179,7 +179,8 @@ else {
 }
 
 // Numbers by ear (content/numbers.yaml, made by scripts/numbers/make_numbers.mjs).
-const ASKS = ['table', 'count', 'price', 'time', 'day'];
+const ASKS = ['table', 'count', 'price', 'time', 'day', 'minutes'];
+const DRILLS = [undefined, 'times'];
 const ANSWER_RE = { price: /^\d+(,\d\d)?$/, time: /^\d{1,2}:\d\d$/ };
 const numberLines = [];
 if (numbers) {
@@ -191,11 +192,13 @@ if (numbers) {
     if (ids.has(l.id) || items[l.id]) err(f, `${where}: id already used`);
     ids.add(l.id);
     if (![1, 2, 3].includes(l.level)) err(f, `${where}: level must be 1, 2 or 3`);
+    if (!DRILLS.includes(l.drill)) err(f, `${where}: drill must be left out or be "times"`);
+    if (l.drill === 'times' && l.ask !== 'time') err(f, `${where}: a times line asks for a time`);
     if (!ASKS.includes(l.ask)) err(f, `${where}: ask must be ${ASKS.join(', ')}`);
     if (!(ANSWER_RE[l.ask] ?? /^\d+$/).test(String(l.answer))) err(f, `${where}: answer "${l.answer}" doesn't fit "${l.ask}"`);
     if (!l.es || !l.en || !l.words) err(f, `${where}: needs es, en and words`);
     else if (!l.es.includes(l.words)) err(f, `${where}: "${l.words}" is not in the sentence`);
-    numberLines.push({ id: l.id, level: l.level, ask: l.ask, answer: String(l.answer), es: l.es, en: l.en, words: l.words });
+    numberLines.push({ id: l.id, ...(l.drill ? { drill: l.drill } : {}), level: l.level, ask: l.ask, answer: String(l.answer), es: l.es, en: l.en, words: l.words });
   }
 }
 
@@ -306,4 +309,4 @@ console.log(
 console.log(
   `Word help: ${Object.keys(words.lemmas).length} words, ${Object.keys(words.forms).length} forms, ${Object.keys(words.verbs).length} verb tables`,
 );
-if (wordWarnings.length) console.log(`  No word help yet for: ${[...new Set(wordWarnings)].slice(0, 40).join(', ')}`);
+if (wordWarnings.length) console.log(`  No word help yet for: ${[...new Set(wordWarnings)].slice(0, process.env.WORDS_ALL ? undefined : 40).join(', ')}`);

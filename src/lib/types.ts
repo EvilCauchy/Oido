@@ -84,11 +84,16 @@ export interface Content {
 }
 
 /** What she is asked to type in Numbers by ear. */
-export type NumberAsk = 'table' | 'count' | 'price' | 'time' | 'day';
+export type NumberAsk = 'table' | 'count' | 'price' | 'time' | 'day' | 'minutes';
+
+/** Which side of the drill: numbers (the default) or times. */
+export type NumberDrill = 'numbers' | 'times';
 
 /** One "Numbers by ear" sentence (content/numbers.yaml). */
 export interface NumberLine {
   id: string;
+  /** Left out for numbers; 'times' for the Times side. */
+  drill?: 'times';
   level: number;
   ask: NumberAsk;
   /** Digits as typed: "23", "12,50" (price), "8:30" (time). */

@@ -127,7 +127,7 @@ export function buildReport({ name, snap, content, days, now = new Date() }: Rep
   );
   const numbersRight = numberEvents.filter((e) => e.data.ok).length;
   out.push(
-    `| Numbers by ear | ${numberEvents.length ? `${numberEvents.length} heard, ${pct(numbersRight / numberEvents.length)} right` : 'not used'} |`,
+    `| Numbers and times by ear | ${numberEvents.length ? `${numberEvents.length} heard, ${pct(numbersRight / numberEvents.length)} right` : 'not used'} |`,
   );
 
   if (reviews.length + orders.length) {
@@ -203,10 +203,14 @@ export function buildReport({ name, snap, content, days, now = new Date() }: Rep
     }
   } else out.push('', 'Not used in this period.');
 
-  out.push('', '## Numbers by ear');
+  out.push('', '## Numbers and times by ear');
   if (numberEvents.length) {
-    out.push('', '| Level | Numbers heard | Right |', '| --- | --- | --- |');
-    for (const l of numbersByLevel(snap.events, days, now)) out.push(`| ${l.level} | ${l.n} | ${pct(l.rate)} |`);
+    for (const drill of ['numbers', 'times'] as const) {
+      const rows = numbersByLevel(snap.events, days, now, drill);
+      if (!rows.length) continue;
+      out.push('', `${drill === 'numbers' ? 'Numbers' : 'Times'}:`, '', '| Level | Heard | Right |', '| --- | --- | --- |');
+      for (const l of rows) out.push(`| ${l.level} | ${l.n} | ${pct(l.rate)} |`);
+    }
     const mixes = numberMixUps(snap.events, content.numbers ?? [], days, now).slice(0, 10);
     if (mixes.length) {
       out.push('', 'Mixed up (right number, what she typed):', '');

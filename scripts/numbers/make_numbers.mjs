@@ -1,16 +1,17 @@
-// Writes content/numbers.yaml: the sentences for the "Numbers by ear" drill.
+// Writes content/numbers.yaml: the sentences for the "Numbers by ear" drill and its
+// "Times" side (drill: times).
 // Edit the templates here, then run `node scripts/numbers/make_numbers.mjs` and commit both files.
-// Ids are <template id>-<value> (nu-mesa-cuenta-13): never rename a template that is live,
+// Ids are nu-<template id>-<value> (nu-mesa-cuenta-13), or ti-… for times: never rename a template that is live,
 // because her results and the audio files are saved against those ids.
 
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { numberWords, ordinal, priceWords, timeWords } from './spanish-numbers.mjs';
+import { clockWords, numberWords, ordinal, priceWords, timeWords } from './spanish-numbers.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-// ask: what she is asked to type (table, count, price, time, day).
+// ask: what she is asked to type (table, count, price, time, day, minutes).
 // {w} = the number in words, {n} = the number in digits (for the English).
 const templates = [
   // Level 1: 1 to 20, tables and people
@@ -169,6 +170,235 @@ const templates = [
     en: 'Table {n} is free.',
     nums: [13, 30, 14, 40, 15, 50, 16, 60, 17, 70, 66, 76],
   },
+  // Added 16 Dec, from her answers: forks, missing dishes, waiting, kitchen calls, leftovers.
+  {
+    id: 'tenedores',
+    level: 1,
+    ask: 'count',
+    form: 'm',
+    es: '¿Nos traes {w} tenedores?',
+    en: 'Can you bring us {n} forks?',
+    nums: [2, 3, 4, 5, 6],
+  },
+  {
+    id: 'faltan-platos',
+    level: 1,
+    ask: 'count',
+    form: 'm',
+    es: 'Nos faltan {w} platos.',
+    en: "We're missing {n} dishes.",
+    nums: [2, 3, 4, 5],
+  },
+  {
+    id: 'sale-la',
+    level: 1,
+    ask: 'table',
+    es: '¡Sale la {w}!',
+    en: "Table {n}'s food is ready!",
+    nums: [1, 4, 6, 8, 11, 12, 14, 17, 19, 20],
+  },
+  {
+    id: 'minutos',
+    level: 1,
+    ask: 'minutes',
+    es: 'Llevamos {w} minutos esperando.',
+    en: "We've been waiting for {n} minutes.",
+    nums: [5, 10, 15, 20],
+  },
+  {
+    id: 'hace-minutos',
+    level: 2,
+    ask: 'minutes',
+    es: 'Hace {w} minutos que hemos pedido.',
+    en: 'We ordered {n} minutes ago.',
+    nums: [25, 30, 35, 40, 45],
+  },
+  {
+    id: 'recoge-la',
+    level: 2,
+    ask: 'table',
+    es: 'Recoge la {w}, por favor.',
+    en: 'Clear table {n}, please.',
+    nums: [23, 26, 31, 34, 42, 47, 51, 58, 63, 65],
+  },
+  {
+    id: 'trabajas-dia',
+    level: 2,
+    ask: 'day',
+    es: '¿Trabajas el día {w}?',
+    en: 'Are you working on the {nth}?',
+    nums: [2, 5, 8, 13, 19, 22, 24, 27, 29],
+  },
+  {
+    id: 'fin-semana',
+    level: 2,
+    ask: 'price',
+    form: 'm',
+    es: 'El fin de semana son {w} euros.',
+    en: 'At the weekend it is {n} euros.',
+    nums: [22, 24, 26, 28, 32],
+  },
+  {
+    id: 'cuenta-de-la',
+    level: 3,
+    ask: 'table',
+    es: 'La cuenta de la {w}, por favor.',
+    en: 'The bill for table {n}, please.',
+    nums: [2, 12, 3, 13, 6, 16, 7, 17, 60, 70],
+  },
+  {
+    id: 'taper',
+    level: 3,
+    ask: 'price',
+    price: 'short',
+    es: 'El táper son {w}.',
+    en: 'The takeaway box is €{n}.',
+    nums: [150, 250, 350],
+  },
+  {
+    id: 'mesa-ocho',
+    level: 3,
+    ask: 'price',
+    form: 'm',
+    es: 'La mesa de ocho son {w} euros.',
+    en: 'The table of eight comes to {n} euros.',
+    nums: [176, 184, 208, 232, 256],
+  },
+
+  // ---------- Times (drill: times). Values are h:mm; style says how the time is read. ----------
+  // {son} = "Son" ("Es" before la una). {W} = the time with a capital letter and no "las".
+  // Level 1: o'clock, quarter past, half past, quarter to
+  {
+    drill: 'times',
+    id: 'son',
+    level: 1,
+    style: 'trad',
+    es: '{son} {w}.',
+    en: "It's {n}.",
+    nums: ['1:00', '2:30', '3:15', '4:45', '5:00', '6:30', '7:15', '8:45', '9:30', '10:00', '11:15', '12:30'],
+  },
+  {
+    drill: 'times',
+    id: 'solo',
+    level: 1,
+    style: 'trad',
+    bare: true,
+    es: '{W}.',
+    en: '{n}.',
+    nums: ['10:30', '9:15', '6:45', '11:30', '3:30', '8:15', '2:45', '7:30'],
+  },
+  {
+    drill: 'times',
+    id: 'descanso',
+    level: 1,
+    style: 'trad',
+    es: 'El descanso es a {w}.',
+    en: 'The break is at {n}.',
+    nums: ['4:00', '4:30', '5:15', '5:45', '6:00', '6:30'],
+  },
+  {
+    drill: 'times',
+    id: 'cierra',
+    level: 1,
+    style: 'trad',
+    es: 'La cocina cierra a {w}.',
+    en: 'The kitchen closes at {n}.',
+    nums: ['3:30', '4:00', '10:45', '11:00', '11:30'],
+  },
+  {
+    drill: 'times',
+    id: 'quedamos',
+    level: 1,
+    style: 'trad',
+    es: '¿Quedamos a {w}?',
+    en: 'Shall we meet at {n}?',
+    nums: ['5:30', '6:00', '7:45', '8:15', '9:00'],
+  },
+  // Level 2: every five minutes (y veinte, menos diez), and a clock read in fives
+  {
+    drill: 'times',
+    id: 'son-cinco',
+    level: 2,
+    style: 'trad',
+    es: '{son} {w}.',
+    en: "It's {n}.",
+    nums: ['1:20', '2:10', '3:25', '4:35', '5:40', '6:50', '7:05', '8:55', '9:20', '10:10', '11:35', '12:25'],
+  },
+  {
+    drill: 'times',
+    id: 'solo-cinco',
+    level: 2,
+    style: 'trad',
+    bare: true,
+    es: '{W}.',
+    en: '{n}.',
+    nums: ['10:20', '9:40', '6:50', '11:25', '3:35', '8:05', '2:55', '7:10'],
+  },
+  {
+    drill: 'times',
+    id: 'cita',
+    level: 2,
+    style: 'trad',
+    es: 'Tu cita es a {w}.',
+    en: 'Your appointment is at {n}.',
+    nums: ['9:10', '9:20', '10:40', '11:50', '12:10', '4:25'],
+  },
+  {
+    drill: 'times',
+    id: 'autobus',
+    level: 2,
+    style: 'digital',
+    es: 'El autobús pasa a {w}.',
+    en: 'The bus comes at {n}.',
+    nums: ['7:40', '8:25', '9:50', '10:35', '11:20', '12:45'],
+  },
+  {
+    drill: 'times',
+    id: 'abrimos',
+    level: 2,
+    style: 'trad',
+    es: 'Abrimos a {w} de la tarde.',
+    en: 'We open at {n} in the evening.',
+    nums: ['7:30', '8:00', '8:30'],
+  },
+  // Level 3: any minute, read off a clock, and the 24-hour clock of timetables
+  {
+    drill: 'times',
+    id: 'solo-minuto',
+    level: 3,
+    style: 'digital',
+    bare: true,
+    es: '{W}.',
+    en: '{n}.',
+    nums: ['5:43', '10:17', '8:52', '6:38', '11:29', '7:14', '9:46', '4:24'],
+  },
+  {
+    drill: 'times',
+    id: 'son-minuto',
+    level: 3,
+    style: 'digital',
+    es: '{son} {w}.',
+    en: "It's {n}.",
+    nums: ['1:37', '2:48', '3:13', '12:58', '6:16', '8:33'],
+  },
+  {
+    drill: 'times',
+    id: 'tren',
+    level: 3,
+    style: '24h',
+    es: 'El tren sale a {w}.',
+    en: 'The train leaves at {n}.',
+    nums: ['17:43', '18:25', '19:52', '20:16', '22:35', '13:48', '14:12', '23:10'],
+  },
+  {
+    drill: 'times',
+    id: 'su-cita',
+    level: 3,
+    style: '24h',
+    es: 'Su cita es a {w}.',
+    en: 'Your appointment is at {n}.',
+    nums: ['16:30', '17:15', '18:40', '15:20', '16:45'],
+  },
 ];
 
 const euro = (cents) => `${Math.floor(cents / 100)},${String(cents % 100).padStart(2, '0')}`;
@@ -181,7 +411,16 @@ for (const t of templates) {
     let words;
     let answer;
     let shown;
-    if (t.ask === 'time') {
+    if (t.drill === 'times') {
+      const [h, m] = v.split(':').map(Number);
+      words = clockWords(h, m, t.style);
+      if (t.bare) {
+        if (words.startsWith('la una')) throw new Error(`${t.id} ${v}: "la una" needs its article`);
+        words = words.replace(/^las /, '');
+      }
+      answer = v;
+      shown = v;
+    } else if (t.ask === 'time') {
       const [h, m] = v.split(':').map(Number);
       words = timeWords(h, m);
       answer = v;
@@ -195,18 +434,30 @@ for (const t of templates) {
       answer = String(v);
       shown = String(v);
     }
-    const id = `nu-${t.id}-${String(v).replace(':', '')}`;
+    const id = `${t.drill === 'times' ? 'ti' : 'nu'}-${t.id}-${String(v).replace(':', '')}`;
     if (seen.has(id)) throw new Error(`duplicate id ${id}`);
     seen.add(id);
-    const es = t.es.replace('{W}', cap(words)).replace('{w}', words);
+    const es = t.es
+      .replace('{son}', words.startsWith('la una') ? 'Es' : 'Son')
+      .replace('{W}', cap(words))
+      .replace('{w}', words);
     const en = t.en.replace('{nth}', ordinal(Number(v))).replace('{n}', shown);
-    lines.push({ id, level: t.level, ask: t.ask, answer, es, en, words: es.includes(words) ? words : cap(words) });
+    lines.push({
+      id,
+      drill: t.drill,
+      level: t.level,
+      ask: t.drill === 'times' ? 'time' : t.ask,
+      answer,
+      es,
+      en,
+      words: es.includes(words) ? words : cap(words),
+    });
   }
 }
 
 const q = (s) => JSON.stringify(s);
 const out = [
-  '# Numbers by ear: she hears a sentence and types the number.',
+  '# Numbers by ear: she hears a sentence and types the number. drill: times = the Times side.',
   '# MADE BY scripts/numbers/make_numbers.mjs: edit the templates there, not this file.',
   '# answer: digits as she should type them (prices with a comma, times as h:mm)',
   '# words: the part of the sentence that says the number',
@@ -215,10 +466,11 @@ const out = [
   '  lines:',
   ...lines.map(
     (l) =>
-      `    - { id: ${l.id}, level: ${l.level}, ask: ${l.ask}, answer: ${q(l.answer)}, es: ${q(l.es)}, en: ${q(l.en)}, words: ${q(l.words)} }`,
+      `    - { id: ${l.id}, ${l.drill ? `drill: ${l.drill}, ` : ''}level: ${l.level}, ask: ${l.ask}, answer: ${q(l.answer)}, es: ${q(l.es)}, en: ${q(l.en)}, words: ${q(l.words)} }`,
   ),
   '',
 ];
 writeFileSync(join(root, 'content', 'numbers.yaml'), out.join('\n'));
-const by = (lv) => lines.filter((l) => l.level === lv).length;
-console.log(`Wrote ${lines.length} number lines (level 1: ${by(1)}, 2: ${by(2)}, 3: ${by(3)})`);
+const by = (drill, lv) => lines.filter((l) => (l.drill ?? 'numbers') === drill && l.level === lv).length;
+for (const d of ['numbers', 'times']) console.log(`${d}: level 1: ${by(d, 1)}, 2: ${by(d, 2)}, 3: ${by(d, 3)}`);
+console.log(`Wrote ${lines.length} lines`);

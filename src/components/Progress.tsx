@@ -163,7 +163,7 @@ export function ProgressView({
           </div>
           <div class="tile">
             <b>{numbers7 ? pct(numbers7.rate) : 'n/a'}</b>
-            <span>numbers{numbers7 ? `, ${numbers7.total} heard` : ''}</span>
+            <span>numbers and times{numbers7 ? `, ${numbers7.total} heard` : ''}</span>
           </div>
         </div>
         <p class="small muted" style={{ marginTop: '8px' }}>
@@ -197,7 +197,7 @@ export function ProgressView({
 
       {mixUps.length > 0 && (
         <section class="section">
-          <h2>Numbers mixed up, last 30 days</h2>
+          <h2>Numbers and times mixed up, last 30 days</h2>
           <ul class="list">
             {mixUps.map((m) => (
               <li class="list-row">

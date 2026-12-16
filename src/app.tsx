@@ -145,7 +145,7 @@ function Screen() {
     case 'comanda':
       return <Comanda />;
     case 'numbers':
-      return <Numbers />;
+      return <Numbers key={query.get('drill') ?? 'numbers'} />;
     case 'progress':
       return <ProgressScreen />;
     case 'teacher':
