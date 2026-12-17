@@ -91,7 +91,8 @@ def load_lines() -> list[dict]:
             continue
         if "numbers" in doc:  # the numbers drill (content/numbers.yaml): es is already in words
             for n in doc["numbers"].get("lines", []):
-                lines.append({"id": n["id"], "text": (n.get("say") or n["es"]).strip(), "speaker": "default"})
+                # strict: in a numbers drill one wrong number matters, so --check is stricter.
+                lines.append({"id": n["id"], "text": (n.get("say") or n["es"]).strip(), "speaker": "default", "strict": True})
             continue
         for item in doc.get("items", []):
             if "ca" in item or item.get("listen") is False:
@@ -464,21 +465,64 @@ def number_words(n: int) -> str:
     return str(n)
 
 
-def _time_words(m: re.Match) -> str:
-    """9:10 -> nueve y diez, 8:40 -> nueve menos veinte (the way times are said in Spain)."""
+def _hour_words(hour: int) -> str:
+    return "una" if hour == 1 else number_words(hour)
+
+
+def _part_of_day(hour: int) -> str:
+    """The "de la ..." for a 24-hour hour, as said in Spain: mañana to 12, tarde to 20, then noche."""
+    hour %= 24
+    return "manana" if 5 <= hour < 13 else "tarde" if 13 <= hour < 21 else "noche"
+
+
+def _time_words(m: re.Match, clock: str) -> str:
+    """A time Whisper wrote as digits, in one of the ways it is said in Spain:
+    "spain": 8:40 -> nueve menos veinte, 9:10 -> nueve y diez (12-hour)
+    "plain": 17:43 -> diecisiete cuarenta y tres, 5:43 -> cinco cuarenta y tres (as on a timetable)
+    "spain+part" / "plain+part": an afternoon or evening 24-hour time said in 12-hour form with
+    its part of the day: 19:05 -> siete y cinco de la tarde, 19:43 -> siete cuarenta y tres de la tarde
+    """
     h, mm = int(m.group(1)), int(m.group(2))
-    clock = lambda hour: number_words((hour - 1) % 12 + 1)  # noqa: E731
-    if mm == 0:
-        return clock(h)
-    if mm <= 30:
-        return f"{clock(h)} y " + {15: "cuarto", 30: "media"}.get(mm, number_words(mm))
-    return f"{clock(h + 1)} menos " + ("cuarto" if mm == 45 else number_words(60 - mm))
+    if h > 24 or mm > 59:
+        return m.group(0)
+    style, _, with_part = clock.partition("+")
+    part = bool(with_part) and (h >= 13 or h == 0)
+    twelve = lambda hour: _hour_words((hour - 1) % 12 + 1)  # noqa: E731
+    if style == "plain":
+        words = (twelve(h) if part else _hour_words(h)) + (f" {number_words(mm)}" if mm else "")
+        spoken_hour = h
+    elif mm == 0:
+        words, spoken_hour = twelve(h), h
+    elif mm <= 30:
+        words, spoken_hour = f"{twelve(h)} y " + {15: "cuarto", 30: "media"}.get(mm, number_words(mm)), h
+    else:
+        words, spoken_hour = f"{twelve(h + 1)} menos " + ("cuarto" if mm == 45 else number_words(60 - mm)), h + 1
+    return f"{words} de la {_part_of_day(spoken_hour)}" if part else words
 
 
-def spoken_numbers(text: str) -> str:
-    """Digits, prices, times and 2x1 written out in words, so Whisper's "15,50" matches "quince con cincuenta"."""
+# Numbers-drill lines must match almost exactly: one wrong number in a sentence is a real error.
+STRICT_THRESHOLD = 0.95
+
+# Ways to read the digits Whisper writes; a line is compared with each and the best one counts.
+CLOCKS = ("spain", "plain", "spain+part", "plain+part", "price")
+
+
+def spoken_numbers(text: str, clock: str = "spain") -> str:
+    """Digits, prices, times and 2x1 written out in words, so Whisper's "15,50" matches "quince con cincuenta".
+
+    With clock "price", 9.10 is read as a price (nueve con diez); otherwise as a time.
+    """
     text = re.sub(r"(\d+)\s*[x×]\s*(\d+)", r"\1 por \2", text)
-    text = re.sub(r"\b(\d{1,2})[:h](\d{2})\b", _time_words, text)
+    sep = "[:h]" if clock == "price" else "[:h.]" if clock.startswith("spain") else "[:h.,]"
+    text = re.sub(rf"\b(\d{{1,2}}){sep}(\d{{2}})\b", lambda m: _time_words(m, "spain" if clock == "price" else clock), text)
+    if clock.startswith("plain"):  # "424" for "cuatro veinticuatro", "1520" for "quince veinte"
+        text = re.sub(r"(?<![\d.,])\b(\d{1,2})([0-5]\d)\b(?![.,]\d)", lambda m: _time_words(m, clock), text)
+    if clock.endswith("+part"):  # "a las 20 h" / "a las 20" said as "a las ocho de la tarde"
+        text = re.sub(
+            r"\b(las?) (1[3-9]|2[0-3])(?:\s*h\b)?(?!\s*(?:[:h.,]\d|de la))",
+            lambda m: f"{m.group(1)} {_hour_words(int(m.group(2)) - 12)} de la {_part_of_day(int(m.group(2)))}",
+            text,
+        )
     text = re.sub(r"\b\d{1,3}(?:\.\d{3})+\b", lambda m: m.group(0).replace(".", ""), text)
     text = re.sub(
         r"\b(\d+)[.,](\d{1,2})\b",
@@ -489,12 +533,23 @@ def spoken_numbers(text: str) -> str:
     return text.replace("€", " euros ").replace("%", " por ciento ")
 
 
-def normalize(text: str) -> list[str]:
+# Words Whisper spells its own way: un/una/uno and veintiún/veintiuna/veintiuno are the same number,
+# and "tupper" is how Whisper writes "táper".
+_SAME = {"un": "uno", "una": "uno", "veintiun": "veintiuno", "veintiuna": "veintiuno", "tupper": "taper"}
+
+
+def normalize(text: str, clock: str = "spain") -> list[str]:
     """Words to compare: numbers in words, no accents or punctuation."""
-    text = spoken_numbers(text.lower())
+    text = spoken_numbers(text.lower(), clock)
     text = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
-    text = re.sub(r"[^\w\s]", " ", text)
-    return ["veintiuno" if w == "veintiun" else w for w in text.split()]  # veintiún euros = 21
+    text = re.sub(r"[^\w\s]", " ", text).replace("dim sum", "dimsum")
+    return [_SAME.get(w, w) for w in text.split()]
+
+
+def match_score(text: str, heard: str) -> float:
+    """How closely what Whisper heard matches the line (1.0 = the same words), trying each way of reading digits."""
+    want = normalize(text)
+    return max(difflib.SequenceMatcher(None, want, normalize(heard, c)).ratio() for c in CLOCKS)
 
 
 WHISPER_RATE = 16000
@@ -595,8 +650,8 @@ def run_check(lines: list[dict], threshold: float) -> None:
         if not path.exists():
             continue
         heard = whisper.transcribe(str(path))
-        score = difflib.SequenceMatcher(None, normalize(line["text"]), normalize(heard)).ratio()
-        if score < threshold:
+        score = match_score(line["text"], heard)
+        if score < (STRICT_THRESHOLD if line.get("strict") else threshold):
             flagged.append((score, line, heard))
     flagged.sort(key=lambda f: f[0])
     with REPORT_FILE.open("w", encoding="utf-8") as fh:
