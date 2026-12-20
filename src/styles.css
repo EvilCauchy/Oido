@@ -2426,3 +2426,8 @@ table.conj .why {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Teacher Notes: an answered note shows the answer as text, with "Edit answer". */
+.answer-sent {
+  display: block;
+}

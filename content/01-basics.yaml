@@ -4,7 +4,8 @@
 #   id:       never change it once published; progress is saved against it
 #   es:       Spanish. Put the key word in {braces} for fill-the-gap cards
 #   en:       English meaning
-#   speaker:  who says it: you, customer, manager, kitchen, colleague, interviewer, sign, menu
+#   speaker:  who says it: you, customer, manager, kitchen, colleague, interviewer, pharmacist,
+#             doctor, receptionist, shop, official, sign, menu
 #   note:     optional short tip shown after the answer
 #   priority: 1 (learn first), 2 (default) or 3 (later)
 #   listen:   false to keep an item out of listening practice

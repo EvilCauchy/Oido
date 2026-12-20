@@ -87,6 +87,7 @@ export const speakerLabel: Record<Speaker, string> = {
   doctor: 'Doctor',
   receptionist: 'Receptionist',
   shop: 'Shop assistant',
+  official: 'At the desk',
   sign: 'Sign',
   menu: 'Menu',
 };

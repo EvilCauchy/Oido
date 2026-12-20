@@ -113,12 +113,24 @@ function CaptureRow({
   c: CaptureRec;
   onChange: (status: CaptureStatus, note?: string) => Promise<void>;
 }) {
+  const answered = c.status !== 'new';
   const [note, setNote] = useState(c.adminNote ?? '');
+  // Answered notes show the answer as text; "Edit answer" opens the box again.
+  const [editing, setEditing] = useState(!answered);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    setNote(c.adminNote ?? '');
+    setEditing(c.status === 'new');
+  }, [c.status, c.adminNote, c.updatedAt]);
   const act = async (status: CaptureStatus) => {
     setBusy(true);
+    setError(null);
     try {
       await onChange(status, note.trim() || undefined);
+      setEditing(false);
+    } catch (e) {
+      setError((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -135,29 +147,61 @@ function CaptureRow({
         </span>
         <span class="status">{c.status === 'new' ? 'New' : c.status === 'added' ? 'In the app' : 'Answered'}</span>
       </div>
-      <textarea
-        class="input"
-        style={{ minHeight: '64px' }}
-        lang="es"
-        placeholder={
-          c.kind === 'request' ? 'Your answer, e.g. "El datáfono no funciona."' : 'What it meant, or a note for her'
-        }
-        value={note}
-        onInput={(e) => setNote(e.currentTarget.value)}
-      />
-      <div class="row">
-        <button class="btn small" disabled={busy} onClick={() => void act('dismissed')}>
-          Save answer
-        </button>
-        <button class="btn quiet small" disabled={busy} onClick={() => void act('added')}>
-          Save, and it's in the app
-        </button>
-      </div>
+      {editing ? (
+        <>
+          <textarea
+            class="input"
+            style={{ minHeight: '64px' }}
+            lang="es"
+            placeholder={
+              c.kind === 'request' ? 'Your answer, e.g. "El datáfono no funciona."' : 'What it meant, or a note for her'
+            }
+            value={note}
+            onInput={(e) => setNote(e.currentTarget.value)}
+          />
+          <div class="row" style={{ flexWrap: 'wrap' }}>
+            <button class="btn small" disabled={busy} onClick={() => void act('dismissed')}>
+              Save answer
+            </button>
+            <button class="btn quiet small" disabled={busy} onClick={() => void act('added')}>
+              Save, and it's in the app
+            </button>
+            {answered && (
+              <button
+                class="btn quiet small"
+                disabled={busy}
+                onClick={() => {
+                  setNote(c.adminNote ?? '');
+                  setEditing(false);
+                }}
+              >
+                Cancel
+              </button>
+            )}
+          </div>
+        </>
+      ) : (
+        <div class="answer-sent">
+          {c.adminNote ? (
+            <span class="note answer-note" lang="es">
+              {c.adminNote}
+            </span>
+          ) : (
+            <span class="small muted">Marked as done, with no answer.</span>
+          )}
+          <span class="sub small muted" style={{ display: 'block', marginTop: '6px' }}>
+            Sent {relativeTime(c.updatedAt)}
+          </span>
+          <button class="btn quiet small" style={{ marginTop: '8px' }} onClick={() => setEditing(true)}>
+            {c.adminNote ? 'Edit answer' : 'Write an answer'}
+          </button>
+        </div>
+      )}
+      {error && <p class="small error">{error}</p>}
     </li>
   );
 }
 
-/** A startup message: she sees it at the top of Today the first time she opens the app after it was sent. */
 function MessageSection({ userId }: { userId: string }) {
   const [rows, setRows] = useState<MessageRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);

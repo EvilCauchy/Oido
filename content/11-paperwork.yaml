@@ -1,0 +1,366 @@
+# Paperwork in Barcelona: registering her address (el padrón, at an OAC of the
+# Ajuntament) and the foreigner's ID card (the TIE, which people call "el NIE"
+# or "la tarjeta"): asking about it, booking, and what she hears at the desk.
+# Officials and she use usted with each other. Added 20 Dec.
+
+id: paperwork
+title: "Paperwork: padrón and NIE card"
+description: Registering your address, getting your ID card, and what they say at the desk.
+order: 6.5
+icon: id
+items:
+  # Asking what you need
+  - id: pa-empadronarme
+    es: "Quiero {empadronarme}."
+    en: "I want to register my address (on the padrón)."
+    speaker: you
+    priority: 1
+    note: "Empadronarse = to register your address at the town hall. You need it for the NIE card and much more."
+
+  - id: pa-que-documentos
+    es: "¿Qué {documentos} necesito para empadronarme?"
+    en: "What documents do I need to register?"
+    speaker: you
+    priority: 1
+
+  - id: pa-hace-falta-cita
+    es: "¿Hace falta {cita} previa?"
+    en: "Do I need an appointment?"
+    speaker: you
+    priority: 1
+    note: "Cita previa = an appointment you book before you go."
+
+  - id: pa-donde-cita
+    es: "¿Dónde puedo pedir {cita}?"
+    en: "Where can I book an appointment?"
+    speaker: you
+    priority: 1
+
+  - id: pa-por-internet
+    es: "¿Se puede hacer por {internet}?"
+    en: "Can it be done online?"
+    speaker: you
+
+  - id: pa-hay-que-pagar
+    es: "¿Hay que {pagar} algo?"
+    en: "Do I have to pay anything?"
+    speaker: you
+
+  - id: pa-gratis
+    es: "No, el padrón es {gratis}."
+    en: "No, the padrón is free."
+    speaker: official
+
+  - id: pa-cuanto-tarda
+    es: "¿Cuánto {tarda}?"
+    en: "How long does it take?"
+    speaker: you
+
+  - id: pa-en-el-acto
+    es: "Se hace en el {acto}."
+    en: "It's done on the spot."
+    speaker: official
+    priority: 3
+    note: "En el acto = right away, while you wait."
+
+  - id: pa-piso-compartido
+    es: "Vivo en un piso {compartido}."
+    en: "I live in a shared flat."
+    speaker: you
+
+  - id: pa-alquilo-habitacion
+    es: "Alquilo una {habitación}."
+    en: "I rent a room."
+    speaker: you
+
+  - id: pa-contrato-nombre
+    es: "El contrato no está a mi {nombre}."
+    en: "The contract isn't in my name."
+    speaker: you
+
+  - id: pa-propietario-firmar
+    es: "¿El propietario tiene que {firmar} algo?"
+    en: "Does the owner have to sign something?"
+    speaker: you
+
+  # Booking the appointment
+  - id: pa-no-hay-citas
+    es: "No hay citas {disponibles}."
+    en: "There are no appointments available."
+    speaker: official
+    priority: 1
+    note: "You will see this a lot on the booking website. New appointments often appear early in the morning."
+
+  - id: pa-vuelva-intentarlo
+    es: "Vuelva a {intentarlo} mañana."
+    en: "Try again tomorrow."
+    speaker: official
+
+  - id: pa-cita-internet
+    es: "La cita se pide por {internet}."
+    en: "You book the appointment online."
+    speaker: official
+    priority: 1
+
+  - id: pa-llamar-telefono
+    es: "También puede {llamar} por teléfono."
+    en: "You can also call by phone."
+    speaker: official
+
+  - id: pa-cita-padron
+    es: "Tengo cita para el {padrón}."
+    en: "I have an appointment for the padrón."
+    speaker: you
+    priority: 1
+
+  - id: pa-cita-huellas
+    es: "Tengo cita para la toma de {huellas}."
+    en: "I have an appointment for my fingerprints."
+    speaker: you
+    priority: 1
+    note: "La toma de huellas = the appointment where the police take your fingerprints for the NIE card (TIE)."
+
+  - id: pa-cambiar-cita
+    es: "¿Puedo {cambiar} la cita?"
+    en: "Can I change the appointment?"
+    speaker: you
+
+  - id: pa-llegado-tarde
+    es: "Perdone, he llegado {tarde}."
+    en: "Sorry, I'm late."
+    speaker: you
+
+  # At the desk: what they say and ask
+  - id: pa-coja-numero
+    es: "Coja {número} y espere."
+    en: "Take a number and wait."
+    speaker: official
+    priority: 1
+
+  - id: pa-siguiente
+    es: "¡{Siguiente}!"
+    en: "Next!"
+    speaker: official
+    priority: 1
+
+  - id: pa-pasaporte
+    es: "¿Me deja su {pasaporte}?"
+    en: "Can I have your passport?"
+    speaker: official
+    priority: 1
+    note: "¿Me deja…? = Can I have / see…? (polite)."
+
+  - id: pa-contrato
+    es: "¿Tiene el contrato de {alquiler}?"
+    en: "Do you have the rental contract?"
+    speaker: official
+    priority: 1
+
+  - id: pa-direccion
+    es: "¿Cuál es su {dirección}?"
+    en: "What's your address?"
+    speaker: official
+    priority: 1
+
+  - id: pa-codigo-postal
+    es: "¿Y el código {postal}?"
+    en: "And the postcode?"
+    speaker: official
+
+  - id: pa-cuantas-personas
+    es: "¿Cuántas personas viven en el {piso}?"
+    en: "How many people live in the flat?"
+    speaker: official
+
+  - id: pa-autorizacion
+    es: "Necesita una {autorización} del propietario."
+    en: "You need a signed permission from the owner."
+    speaker: official
+    priority: 1
+    note: "When the rental contract isn't in your name, the owner (or the main tenant) signs a paper that says you live there."
+
+  - id: pa-fotocopia
+    es: "Traiga una {fotocopia} del pasaporte."
+    en: "Bring a photocopy of your passport."
+    speaker: official
+
+  - id: pa-rellene
+    es: "{Rellene} este formulario."
+    en: "Fill in this form."
+    speaker: official
+    priority: 1
+
+  - id: pa-firme
+    es: "{Firme} aquí, por favor."
+    en: "Sign here, please."
+    speaker: official
+    priority: 1
+
+  - id: pa-ya-esta
+    es: "Ya está {empadronada}."
+    en: "You're registered now."
+    speaker: official
+    priority: 1
+    note: "Empadronada for a woman; a man hears empadronado."
+
+  - id: pa-volante
+    es: "Aquí tiene el {volante} de empadronamiento."
+    en: "Here's your proof of registration."
+    speaker: official
+    note: "Volante = a simple paper that shows you are on the padrón. The certificado is the official version."
+
+  - id: pa-necesito-certificado
+    es: "Necesito un {certificado} de empadronamiento."
+    en: "I need a certificate of registration."
+    speaker: you
+
+  # The NIE card (TIE)
+  - id: pa-tarjeta-extranjero
+    es: "Necesito la {tarjeta} de extranjero."
+    en: "I need the foreigner's ID card."
+    speaker: you
+    priority: 1
+    note: "People say el NIE, la TIE or la tarjeta. The NIE is your number; the TIE is the card with your photo."
+
+  - id: pa-ya-tengo-numero
+    es: "Ya tengo el número de {NIE}."
+    en: "I already have my NIE number."
+    speaker: you
+
+  - id: pa-vengo-huellas
+    es: "Vengo a hacer la toma de {huellas}."
+    en: "I'm here to have my fingerprints taken."
+    speaker: you
+
+  - id: pa-ha-pagado
+    es: "¿Ha pagado la {tasa}?"
+    en: "Have you paid the fee?"
+    speaker: official
+    priority: 1
+    note: "La tasa = the fee. For the card it is form 790, code 012, paid at a bank before the appointment."
+
+  - id: pa-tasa-banco
+    es: "La tasa se paga en el {banco}."
+    en: "You pay the fee at the bank."
+    speaker: official
+
+  - id: pa-justificante-pago
+    es: "¿Tiene el {justificante} de pago?"
+    en: "Do you have the proof of payment?"
+    speaker: official
+
+  - id: pa-foto
+    es: "Necesita una {foto} de carnet."
+    en: "You need a passport-size photo."
+    speaker: official
+    priority: 1
+    note: "Foto de carnet = a small ID photo with a white background."
+
+  - id: pa-duplicado
+    es: "El formulario, por {duplicado}."
+    en: "The form, in two copies."
+    speaker: official
+    priority: 3
+
+  - id: pa-falta-certificado
+    es: "Falta el certificado de {empadronamiento}."
+    en: "The padrón certificate is missing."
+    speaker: official
+
+  - id: pa-dedo
+    es: "Ponga el {dedo} aquí."
+    en: "Put your finger here."
+    speaker: official
+    priority: 1
+
+  - id: pa-otra-mano
+    es: "Ahora la otra {mano}."
+    en: "Now the other hand."
+    speaker: official
+
+  - id: pa-resguardo
+    es: "Este es su {resguardo}. No lo pierda."
+    en: "This is your receipt. Don't lose it."
+    speaker: official
+    priority: 1
+    note: "Resguardo = the slip you need to pick up the card."
+
+  - id: pa-cuarenta-dias
+    es: "La tarjeta tarda unos cuarenta {días}."
+    en: "The card takes about forty days."
+    speaker: official
+
+  - id: pa-esta-lista
+    es: "¿Está {lista} mi tarjeta?"
+    en: "Is my card ready?"
+    speaker: you
+    priority: 1
+
+  - id: pa-todavia-no
+    es: "Todavía no está {lista}."
+    en: "It isn't ready yet."
+    speaker: official
+
+  - id: pa-vengo-recoger
+    es: "Vengo a {recoger} mi tarjeta."
+    en: "I'm here to pick up my card."
+    speaker: you
+    priority: 1
+
+  - id: pa-aqui-resguardo
+    es: "Aquí tiene el {resguardo} y el pasaporte."
+    en: "Here's the receipt and my passport."
+    speaker: you
+
+  # When something goes wrong
+  - id: pa-falta-documento
+    es: "Le falta un {documento}."
+    en: "You're missing a document."
+    speaker: official
+    priority: 1
+
+  - id: pa-caducado
+    es: "Este documento está {caducado}."
+    en: "This document has expired."
+    speaker: official
+
+  - id: pa-ventanilla
+    es: "Eso es en la {ventanilla} tres."
+    en: "That's at window three."
+    speaker: official
+
+  - id: pa-volver-otro-dia
+    es: "Tiene que {volver} otro día."
+    en: "You have to come back another day."
+    speaker: official
+    priority: 1
+
+  - id: pa-original
+    es: "Necesito el {original}, no la copia."
+    en: "I need the original, not the copy."
+    speaker: official
+
+  - id: pa-escribir
+    es: "Perdone, no entiendo. ¿Me lo puede {escribir}?"
+    en: "Sorry, I don't understand. Can you write it down for me?"
+    speaker: you
+    priority: 1
+
+  - id: pa-solo-pasaporte
+    es: "Solo tengo el {pasaporte}."
+    en: "I only have my passport."
+    speaker: you
+
+  - id: pa-justificante-estado
+    es: "Necesito un {justificante} de que he estado aquí."
+    en: "I need a paper that shows I was here."
+    speaker: you
+    note: "Justificante = proof. Your boss may ask for one after an appointment."
+
+  # Catalan signs at the town hall office (reading only)
+  - { id: pa-ca-oac, ca: "Oficina d'Atenció Ciutadana", es: "Oficina de Atención Ciudadana", en: "Town hall service office (OAC)", speaker: sign }
+  - { id: pa-ca-cita, ca: "Cita prèvia", es: "Cita previa", en: "By appointment", speaker: sign, priority: 1 }
+  - { id: pa-ca-agafeu, ca: "Agafeu número", es: "Coja número", en: "Take a number", speaker: sign, priority: 1 }
+  - { id: pa-ca-torn, ca: "Torn", es: "Turno", en: "Number being served", speaker: sign }
+  - { id: pa-ca-padro, ca: "Padró d'habitants", es: "Padrón de habitantes", en: "Register of residents (the padrón)", speaker: sign }
+  - { id: pa-ca-finestreta, ca: "Finestreta", es: "Ventanilla", en: "Window, desk", speaker: sign }

@@ -9,6 +9,7 @@ export type Speaker =
   | 'doctor'
   | 'receptionist'
   | 'shop'
+  | 'official'
   | 'sign'
   | 'menu';
 

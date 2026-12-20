@@ -24,6 +24,7 @@ const SPEAKERS = [
   'doctor',
   'receptionist',
   'shop',
+  'official',
   'sign',
   'menu',
 ];

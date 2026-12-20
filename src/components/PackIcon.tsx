@@ -76,6 +76,15 @@ const PICTURES: Record<string, JSX.Element> = {
       <path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" />
     </>
   ),
+  // Paperwork: an ID card
+  id: (
+    <>
+      <rect x="2.5" y="5.5" width="19" height="13" rx="2" />
+      <circle cx="8" cy="10.5" r="2" />
+      <path d="M4.8 15.8c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4" />
+      <path d="M14 10h5M14 13.5h4" />
+    </>
+  ),
   // Catalan you'll see: a street sign
   sign: (
     <>

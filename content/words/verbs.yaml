@@ -28,6 +28,14 @@ acercar:
   participio: acercado
   perfecto: [he acercado, has acercado, ha acercado, hemos acercado, habéis acercado, han acercado]
   presente: [acerco, acercas, acerca, acercamos, acercáis, acercan]
+alquilar:
+  gerundio: alquilando
+  imperativo: [alquila, alquile, alquilad, alquilen]
+  imperfecto: [alquilaba, alquilabas, alquilaba, alquilábamos, alquilabais, alquilaban]
+  indefinido: [alquilé, alquilaste, alquiló, alquilamos, alquilasteis, alquilaron]
+  participio: alquilado
+  perfecto: [he alquilado, has alquilado, ha alquilado, hemos alquilado, habéis alquilado, han alquilado]
+  presente: [alquilo, alquilas, alquila, alquilamos, alquiláis, alquilan]
 aprender:
   gerundio: aprendiendo
   imperativo: [aprende, aprenda, aprended, aprendan]
@@ -124,6 +132,14 @@ cobrar:
   participio: cobrado
   perfecto: [he cobrado, has cobrado, ha cobrado, hemos cobrado, habéis cobrado, han cobrado]
   presente: [cobro, cobras, cobra, cobramos, cobráis, cobran]
+coger:
+  gerundio: cogiendo
+  imperativo: [coge, coja, coged, cojan]
+  imperfecto: [cogía, cogías, cogía, cogíamos, cogíais, cogían]
+  indefinido: [cogí, cogiste, cogió, cogimos, cogisteis, cogieron]
+  participio: cogido
+  perfecto: [he cogido, has cogido, ha cogido, hemos cogido, habéis cogido, han cogido]
+  presente: [cojo, coges, coge, cogemos, cogéis, cogen]
 comer:
   gerundio: comiendo
   imperativo: [come, coma, comed, coman]
@@ -236,6 +252,14 @@ doler:
   participio: dolido
   perfecto: [he dolido, has dolido, ha dolido, hemos dolido, habéis dolido, han dolido]
   presente: [duelo, dueles, duele, dolemos, doléis, duelen]
+empadronar:
+  gerundio: empadronando
+  imperativo: [empadrona, empadrone, empadronad, empadronen]
+  imperfecto: [empadronaba, empadronabas, empadronaba, empadronábamos, empadronabais, empadronaban]
+  indefinido: [empadroné, empadronaste, empadronó, empadronamos, empadronasteis, empadronaron]
+  participio: empadronado
+  perfecto: [he empadronado, has empadronado, ha empadronado, hemos empadronado, habéis empadronado, han empadronado]
+  presente: [empadrono, empadronas, empadrona, empadronamos, empadronáis, empadronan]
 empezar:
   gerundio: empezando
   imperativo: [empieza, empiece, empezad, empiecen]
@@ -268,6 +292,14 @@ enviar:
   participio: enviado
   perfecto: [he enviado, has enviado, ha enviado, hemos enviado, habéis enviado, han enviado]
   presente: [envío, envías, envía, enviamos, enviáis, envían]
+escribir:
+  gerundio: escribiendo
+  imperativo: [escribe, escriba, escribid, escriban]
+  imperfecto: [escribía, escribías, escribía, escribíamos, escribíais, escribían]
+  indefinido: [escribí, escribiste, escribió, escribimos, escribisteis, escribieron]
+  participio: escrito
+  perfecto: [he escrito, has escrito, ha escrito, hemos escrito, habéis escrito, han escrito]
+  presente: [escribo, escribes, escribe, escribimos, escribís, escriben]
 esperar:
   gerundio: esperando
   imperativo: [espera, espere, esperad, esperen]
@@ -316,6 +348,14 @@ fichar:
   participio: fichado
   perfecto: [he fichado, has fichado, ha fichado, hemos fichado, habéis fichado, han fichado]
   presente: [ficho, fichas, ficha, fichamos, ficháis, fichan]
+firmar:
+  gerundio: firmando
+  imperativo: [firma, firme, firmad, firmen]
+  imperfecto: [firmaba, firmabas, firmaba, firmábamos, firmabais, firmaban]
+  indefinido: [firmé, firmaste, firmó, firmamos, firmasteis, firmaron]
+  participio: firmado
+  perfecto: [he firmado, has firmado, ha firmado, hemos firmado, habéis firmado, han firmado]
+  presente: [firmo, firmas, firma, firmamos, firmáis, firman]
 fregar:
   gerundio: fregando
   imperativo: [friega, friegue, fregad, frieguen]
@@ -372,6 +412,14 @@ incluir:
   participio: incluido
   perfecto: [he incluido, has incluido, ha incluido, hemos incluido, habéis incluido, han incluido]
   presente: [incluyo, incluyes, incluye, incluimos, incluís, incluyen]
+intentar:
+  gerundio: intentando
+  imperativo: [intenta, intente, intentad, intenten]
+  imperfecto: [intentaba, intentabas, intentaba, intentábamos, intentabais, intentaban]
+  indefinido: [intenté, intentaste, intentó, intentamos, intentasteis, intentaron]
+  participio: intentado
+  perfecto: [he intentado, has intentado, ha intentado, hemos intentado, habéis intentado, han intentado]
+  presente: [intento, intentas, intenta, intentamos, intentáis, intentan]
 invitar:
   gerundio: invitando
   imperativo: [invita, invite, invitad, inviten]
@@ -516,6 +564,14 @@ pensar:
   participio: pensado
   perfecto: [he pensado, has pensado, ha pensado, hemos pensado, habéis pensado, han pensado]
   presente: [pienso, piensas, piensa, pensamos, pensáis, piensan]
+perder:
+  gerundio: perdiendo
+  imperativo: [pierde, pierda, perded, pierdan]
+  imperfecto: [perdía, perdías, perdía, perdíamos, perdíais, perdían]
+  indefinido: [perdí, perdiste, perdió, perdimos, perdisteis, perdieron]
+  participio: perdido
+  perfecto: [he perdido, has perdido, ha perdido, hemos perdido, habéis perdido, han perdido]
+  presente: [pierdo, pierdes, pierde, perdemos, perdéis, pierden]
 perdonar:
   gerundio: perdonando
   imperativo: [perdona, perdone, perdonad, perdonen]
@@ -652,6 +708,14 @@ referir:
   participio: referido
   perfecto: [he referido, has referido, ha referido, hemos referido, habéis referido, han referido]
   presente: [refiero, refieres, refiere, referimos, referís, refieren]
+rellenar:
+  gerundio: rellenando
+  imperativo: [rellena, rellene, rellenad, rellenen]
+  imperfecto: [rellenaba, rellenabas, rellenaba, rellenábamos, rellenabais, rellenaban]
+  indefinido: [rellené, rellenaste, rellenó, rellenamos, rellenasteis, rellenaron]
+  participio: rellenado
+  perfecto: [he rellenado, has rellenado, ha rellenado, hemos rellenado, habéis rellenado, han rellenado]
+  presente: [relleno, rellenas, rellena, rellenamos, rellenáis, rellenan]
 repartir:
   gerundio: repartiendo
   imperativo: [reparte, reparta, repartid, repartan]
@@ -852,6 +916,14 @@ venir:
   participio: venido
   perfecto: [he venido, has venido, ha venido, hemos venido, habéis venido, han venido]
   presente: [vengo, vienes, viene, venimos, venís, vienen]
+vivir:
+  gerundio: viviendo
+  imperativo: [vive, viva, vivid, vivan]
+  imperfecto: [vivía, vivías, vivía, vivíamos, vivíais, vivían]
+  indefinido: [viví, viviste, vivió, vivimos, vivisteis, vivieron]
+  participio: vivido
+  perfecto: [he vivido, has vivido, ha vivido, hemos vivido, habéis vivido, han vivido]
+  presente: [vivo, vives, vive, vivimos, vivís, viven]
 volver:
   gerundio: volviendo
   imperativo: [vuelve, vuelva, volved, vuelvan]

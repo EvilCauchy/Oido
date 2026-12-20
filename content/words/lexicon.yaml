@@ -524,6 +524,58 @@ lemmas:
   sobrar: { pos: verb, en: "to be left over" }
   tramitar: { pos: verb, en: "to sort out (paperwork)" }
 
+  # Paperwork: padrón and NIE card (20 Dec)
+  acto: { pos: noun, g: m, en: "act", note: "en el acto = on the spot, while you wait" }
+  alquilar: { pos: verb, en: "to rent" }
+  alquiler: { pos: noun, g: m, en: "rent; renting", note: "contrato de alquiler = rental contract" }
+  autorización: { pos: noun, g: f, en: "written permission" }
+  banco: { pos: noun, g: m, en: "bank" }
+  caducado: { pos: adj, en: "expired, out of date" }
+  carnet: { pos: noun, g: m, en: "ID card; licence", note: "foto de carnet = small ID photo" }
+  certificado: { pos: noun, g: m, en: "certificate" }
+  código: { pos: noun, g: m, en: "code", note: "código postal = postcode" }
+  coger: { pos: verb, en: "to take, to pick up", note: "Coja número = take a number (usted)." }
+  compartido: { pos: adj, en: "shared", note: "piso compartido = shared flat" }
+  copia: { pos: noun, g: f, en: "copy" }
+  dedo: { pos: noun, g: m, en: "finger" }
+  dirección: { pos: noun, g: f, en: "address; direction" }
+  disponible: { pos: adj, en: "available" }
+  documento: { pos: noun, g: m, en: "document" }
+  duplicado: { pos: noun, g: m, en: "copy", note: "por duplicado = in two copies" }
+  empadronar: { pos: verb, en: "to register (someone's address at the town hall)", note: "empadronarse = to register yourself" }
+  escribir: { pos: verb, en: "to write" }
+  extranjero: { pos: noun, g: m, en: "foreigner", note: "tarjeta de extranjero = foreigner's ID card (TIE)" }
+  firmar: { pos: verb, en: "to sign" }
+  formulario: { pos: noun, g: m, en: "form (to fill in)" }
+  fotocopia: { pos: noun, g: f, en: "photocopy" }
+  foto: { pos: noun, g: f, en: "photo", note: "la foto (feminine: short for la fotografía)" }
+  gratis: { pos: adj, en: "free (no cost)" }
+  habitación: { pos: noun, g: f, en: "room; bedroom" }
+  huella: { pos: noun, g: f, en: "fingerprint; footprint", note: "la toma de huellas = taking your fingerprints" }
+  intentar: { pos: verb, en: "to try" }
+  internet: { pos: noun, g: m, en: "the internet", note: "por internet = online" }
+  listo: { pos: adj, en: "ready; clever" }
+  mano: { pos: noun, g: f, en: "hand", note: "la mano is feminine, although it ends in -o." }
+  original: { pos: noun, g: m, en: "original (not a copy)" }
+  padrón: { pos: noun, g: m, en: "the town hall's list of residents", note: "Being on it = estar empadronado/a." }
+  pago: { pos: noun, g: m, en: "payment", note: "justificante de pago = proof of payment" }
+  pasaporte: { pos: noun, g: m, en: "passport" }
+  perder: { pos: verb, en: "to lose; to miss (a bus)", note: "e → ie" }
+  piso: { pos: noun, g: m, en: "flat, apartment; floor" }
+  postal: { pos: adj, en: "postal", note: "código postal = postcode" }
+  previo: { pos: adj, en: "earlier, in advance", note: "cita previa = an appointment you book before you go" }
+  propietario: { pos: noun, g: m, en: "owner (of the flat)" }
+  rellenar: { pos: verb, en: "to fill in (a form); to refill" }
+  resguardo: { pos: noun, g: m, en: "receipt, slip (to show later)" }
+  siguiente: { pos: adj, en: "next", note: "¡Siguiente! = Next! (the next person)" }
+  su: { pos: adj, en: "your (usted); his, her, their" }
+  también: { pos: adv, en: "also, too" }
+  tasa: { pos: noun, g: f, en: "fee (for an official paper)" }
+  teléfono: { pos: noun, g: m, en: "phone" }
+  ventanilla: { pos: noun, g: f, en: "window, desk (at an office)" }
+  vivir: { pos: verb, en: "to live" }
+  volante: { pos: noun, g: m, en: "simple proof of registration (a paper)", note: "Also: steering wheel." }
+
 forms:
   # Nouns and adjectives in another form
   alérgenos: { of: alérgeno, n: pl }
@@ -827,6 +879,33 @@ forms:
   toca: { of: tocar, tense: presente, person: él, note: "te toca = it's your turn; you get (a task)" }
   tramitar: { of: tramitar, tense: infinitivo }
   va: { of: ir, tense: presente, person: él, note: "va a + verb = is going to" }
+
+  # Paperwork: padrón and NIE card (20 Dec)
+  alquilo: { of: alquilar, tense: presente, person: yo }
+  citas: { of: cita, n: pl }
+  coja: { of: coger, tense: imperativo, person: usted, en: "take" }
+  disponibles: { of: disponible, n: pl }
+  documentos: { of: documento, n: pl }
+  deja: { of: dejar, tense: presente, person: usted, note: "¿Me deja…? = Can I have / see…? (polite)" }
+  empadronada: { of: empadronar, tense: participio, g: f, en: "registered (at the town hall)" }
+  empadronarme: { of: empadronar, tense: infinitivo, parts: "empadronar + me", en: "to register (myself)" }
+  espere: { of: esperar, tense: imperativo, person: usted }
+  estado: { of: estar, tense: participio, en: "been", note: "he estado = I have been" }
+  firme: { of: firmar, tense: imperativo, person: usted }
+  huellas: { of: huella, n: pl, en: "fingerprints" }
+  intentarlo: { of: intentar, tense: infinitivo, parts: "intentar + lo", en: "to try (it)" }
+  lista: { of: listo, g: f, en: "ready" }
+  necesita: { of: necesitar, tense: presente, person: usted }
+  pagado: { of: pagar, tense: participio, en: "paid" }
+  perdone: { of: perdonar, tense: imperativo, person: usted, en: "sorry, excuse me (polite)" }
+  pierda: { of: perder, tense: imperativo, person: usted, note: "No lo pierda = Don't lose it." }
+  ponga: { of: poner, tense: imperativo, person: usted }
+  previa: { of: previo, g: f }
+  rellene: { of: rellenar, tense: imperativo, person: usted, en: "fill in" }
+  traiga: { of: traer, tense: imperativo, person: usted }
+  viven: { of: vivir, tense: presente, person: ellos }
+  vivo: { of: vivir, tense: presente, person: yo }
+  vuelva: { of: volver, tense: imperativo, person: usted, note: "Vuelva a + verb = do it again" }
 
 cards:
   sv-como: { cómo: { en: "pardon? sorry, what?" } }
