@@ -4809,6 +4809,606 @@
   "text": "A ver... dos cafés con leche, uno de ellos descafeinado, y un zumo de naranja.",
   "voice": "javier"
  },
+ "pa-alquilo-habitacion.f": {
+  "hash": "f3da537320ae4d18",
+  "text": "Alquilo una habitación.",
+  "voice": "lucia"
+ },
+ "pa-alquilo-habitacion.m": {
+  "hash": "96fe208025f396cc",
+  "text": "Alquilo una habitación.",
+  "voice": "dani"
+ },
+ "pa-aqui-resguardo.f": {
+  "hash": "bb74f3dc3027b81d",
+  "text": "Aquí tiene el resguardo y el pasaporte.",
+  "voice": "marta"
+ },
+ "pa-aqui-resguardo.m": {
+  "hash": "59589b4a1464c6c0",
+  "text": "Aquí tiene el resguardo y el pasaporte.",
+  "voice": "dani"
+ },
+ "pa-autorizacion.f": {
+  "hash": "f6e5f306feb7fc9b",
+  "text": "Necesita una autorización del propietario.",
+  "voice": "lucia"
+ },
+ "pa-autorizacion.m": {
+  "hash": "0bb3361021bc83f2",
+  "text": "Necesita una autorización del propietario.",
+  "voice": "dani"
+ },
+ "pa-caducado.f": {
+  "hash": "05019b0ea09cb6b5",
+  "text": "Este documento está caducado.",
+  "voice": "lucia"
+ },
+ "pa-caducado.m": {
+  "hash": "f8472590b34fdfb9",
+  "text": "Este documento está caducado.",
+  "voice": "javier"
+ },
+ "pa-cambiar-cita.f": {
+  "hash": "e9db72f8390336e9",
+  "text": "¿Puedo cambiar la cita?",
+  "voice": "carmen"
+ },
+ "pa-cambiar-cita.m": {
+  "hash": "dce821d462e58622",
+  "text": "¿Puedo cambiar la cita?",
+  "voice": "javier"
+ },
+ "pa-cita-huellas.f": {
+  "hash": "68f4c6e2137e0a62",
+  "text": "Tengo cita para la toma de huellas.",
+  "voice": "carmen"
+ },
+ "pa-cita-huellas.m": {
+  "hash": "363b1e653d47b657",
+  "text": "Tengo cita para la toma de huellas.",
+  "voice": "javier"
+ },
+ "pa-cita-internet.f": {
+  "hash": "324b8e8a70e65501",
+  "text": "La cita se pide por internet.",
+  "voice": "carmen"
+ },
+ "pa-cita-internet.m": {
+  "hash": "ff52556eda3325aa",
+  "text": "La cita se pide por internet.",
+  "voice": "dani"
+ },
+ "pa-cita-padron.f": {
+  "hash": "fb3909cdeae7277f",
+  "text": "Tengo cita para el padrón.",
+  "voice": "carmen"
+ },
+ "pa-cita-padron.m": {
+  "hash": "0f7df6315c122cb7",
+  "text": "Tengo cita para el padrón.",
+  "voice": "javier"
+ },
+ "pa-codigo-postal.f": {
+  "hash": "47a1e2fd882cf054",
+  "text": "¿Y el código postal?",
+  "voice": "marta"
+ },
+ "pa-codigo-postal.m": {
+  "hash": "6dee3857f4b66d03",
+  "text": "¿Y el código postal?",
+  "voice": "javier"
+ },
+ "pa-coja-numero.f": {
+  "hash": "2efdf7197b07e59b",
+  "text": "Coja número y espere.",
+  "voice": "lucia"
+ },
+ "pa-coja-numero.m": {
+  "hash": "8ea7debecdfc6e48",
+  "text": "Coja número y espere.",
+  "voice": "dani"
+ },
+ "pa-contrato-nombre.f": {
+  "hash": "9eae540d7f1f15e7",
+  "text": "El contrato no está a mi nombre.",
+  "voice": "lucia"
+ },
+ "pa-contrato-nombre.m": {
+  "hash": "cd1b826d4369544a",
+  "text": "El contrato no está a mi nombre.",
+  "voice": "dani"
+ },
+ "pa-contrato.f": {
+  "hash": "ce523ea6bf273752",
+  "text": "¿Tiene el contrato de alquiler?",
+  "voice": "lucia"
+ },
+ "pa-contrato.m": {
+  "hash": "247860e09dae0249",
+  "text": "¿Tiene el contrato de alquiler?",
+  "voice": "javier"
+ },
+ "pa-cuantas-personas.f": {
+  "hash": "83d7630c7e1d9db2",
+  "text": "¿Cuántas personas viven en el piso?",
+  "voice": "carmen"
+ },
+ "pa-cuantas-personas.m": {
+  "hash": "b5021402af4386c9",
+  "text": "¿Cuántas personas viven en el piso?",
+  "voice": "javier"
+ },
+ "pa-cuanto-tarda.f": {
+  "hash": "ac4856f103800fbd",
+  "text": "¿Cuánto tarda?",
+  "voice": "carmen"
+ },
+ "pa-cuanto-tarda.m": {
+  "hash": "f72060986250d680",
+  "text": "¿Cuánto tarda?",
+  "voice": "dani"
+ },
+ "pa-cuarenta-dias.f": {
+  "hash": "f07238b30a290ed2",
+  "text": "La tarjeta tarda unos cuarenta días.",
+  "voice": "marta"
+ },
+ "pa-cuarenta-dias.m": {
+  "hash": "794023524820687e",
+  "text": "La tarjeta tarda unos cuarenta días.",
+  "voice": "javier"
+ },
+ "pa-dedo.f": {
+  "hash": "234455704b62dd07",
+  "text": "Ponga el dedo aquí.",
+  "voice": "carmen"
+ },
+ "pa-dedo.m": {
+  "hash": "5a2bfcee99fdc9a9",
+  "text": "Ponga el dedo aquí.",
+  "voice": "dani"
+ },
+ "pa-direccion.f": {
+  "hash": "13dddcae72c56894",
+  "text": "¿Cuál es su dirección?",
+  "voice": "lucia"
+ },
+ "pa-direccion.m": {
+  "hash": "393706ddfb11142e",
+  "text": "¿Cuál es su dirección?",
+  "voice": "javier"
+ },
+ "pa-donde-cita.f": {
+  "hash": "61d9d5d94af52e9a",
+  "text": "¿Dónde puedo pedir cita?",
+  "voice": "marta"
+ },
+ "pa-donde-cita.m": {
+  "hash": "8726c0b6c466837d",
+  "text": "¿Dónde puedo pedir cita?",
+  "voice": "javier"
+ },
+ "pa-duplicado.f": {
+  "hash": "12908b59616968c5",
+  "text": "El formulario, por duplicado.",
+  "voice": "carmen"
+ },
+ "pa-duplicado.m": {
+  "hash": "165a90f374c2d006",
+  "text": "El formulario, por duplicado.",
+  "voice": "javier"
+ },
+ "pa-empadronarme.f": {
+  "hash": "a0d815ff0d599aa9",
+  "text": "Quiero empadronarme.",
+  "voice": "lucia"
+ },
+ "pa-empadronarme.m": {
+  "hash": "bb897b53097f677c",
+  "text": "Quiero empadronarme.",
+  "voice": "dani"
+ },
+ "pa-en-el-acto.f": {
+  "hash": "c7f26382c8285d04",
+  "text": "Se hace en el acto.",
+  "voice": "lucia"
+ },
+ "pa-en-el-acto.m": {
+  "hash": "545757825e0c9d74",
+  "text": "Se hace en el acto.",
+  "voice": "javier"
+ },
+ "pa-escribir.f": {
+  "hash": "4f122cb248237207",
+  "text": "Perdone, no entiendo. ¿Me lo puede escribir?",
+  "voice": "carmen"
+ },
+ "pa-escribir.m": {
+  "hash": "63bf857664311ef5",
+  "text": "Perdone, no entiendo. ¿Me lo puede escribir?",
+  "voice": "javier"
+ },
+ "pa-esta-lista.f": {
+  "hash": "97399072ea51780c",
+  "text": "¿Está lista mi tarjeta?",
+  "voice": "carmen"
+ },
+ "pa-esta-lista.m": {
+  "hash": "0b417560e62573fe",
+  "text": "¿Está lista mi tarjeta?",
+  "voice": "javier"
+ },
+ "pa-falta-certificado.f": {
+  "hash": "1090dc7950665240",
+  "text": "Falta el certificado de empadronamiento.",
+  "voice": "carmen"
+ },
+ "pa-falta-certificado.m": {
+  "hash": "0eb97ff92261a8d1",
+  "text": "Falta el certificado de empadronamiento.",
+  "voice": "dani"
+ },
+ "pa-falta-documento.f": {
+  "hash": "0eeb0b65963f5d50",
+  "text": "Le falta un documento.",
+  "voice": "carmen"
+ },
+ "pa-falta-documento.m": {
+  "hash": "ed48ee416e639480",
+  "text": "Le falta un documento.",
+  "voice": "javier"
+ },
+ "pa-firme.f": {
+  "hash": "0d0a3c13f1e8f312",
+  "text": "Firme aquí, por favor.",
+  "voice": "carmen"
+ },
+ "pa-firme.m": {
+  "hash": "b8d09bd1c40652d1",
+  "text": "Firme aquí, por favor.",
+  "voice": "javier"
+ },
+ "pa-foto.f": {
+  "hash": "3c7b39f5dc21493e",
+  "text": "Necesita una foto de carnet.",
+  "voice": "carmen"
+ },
+ "pa-foto.m": {
+  "hash": "0d61ceebd74bf54c",
+  "text": "Necesita una foto de carnet.",
+  "voice": "javier"
+ },
+ "pa-fotocopia.f": {
+  "hash": "fb3fd006e901482d",
+  "text": "Traiga una fotocopia del pasaporte.",
+  "voice": "lucia"
+ },
+ "pa-fotocopia.m": {
+  "hash": "9dbc50116a4ac2d9",
+  "text": "Traiga una fotocopia del pasaporte.",
+  "voice": "dani"
+ },
+ "pa-gratis.f": {
+  "hash": "ba65a2984ef43d0a",
+  "text": "No, el padrón es gratis.",
+  "voice": "lucia"
+ },
+ "pa-gratis.m": {
+  "hash": "ba8de7d4da324c3c",
+  "text": "No, el padrón es gratis.",
+  "voice": "dani"
+ },
+ "pa-ha-pagado.f": {
+  "hash": "d63117408be1e5f8",
+  "text": "¿Ha pagado la tasa?",
+  "voice": "carmen"
+ },
+ "pa-ha-pagado.m": {
+  "hash": "dd8d2e8ece5bce9e",
+  "text": "¿Ha pagado la tasa?",
+  "voice": "javier"
+ },
+ "pa-hace-falta-cita.f": {
+  "hash": "ca29f52640d10f74",
+  "text": "¿Hace falta cita previa?",
+  "voice": "carmen"
+ },
+ "pa-hace-falta-cita.m": {
+  "hash": "9edc9da7e8c54241",
+  "text": "¿Hace falta cita previa?",
+  "voice": "dani"
+ },
+ "pa-hay-que-pagar.f": {
+  "hash": "d9993b97fed02c60",
+  "text": "¿Hay que pagar algo?",
+  "voice": "marta"
+ },
+ "pa-hay-que-pagar.m": {
+  "hash": "b1d729234f5bb5d6",
+  "text": "¿Hay que pagar algo?",
+  "voice": "javier"
+ },
+ "pa-justificante-estado.f": {
+  "hash": "a20798b8a70fa6e3",
+  "text": "Necesito un justificante de que he estado aquí.",
+  "voice": "lucia"
+ },
+ "pa-justificante-estado.m": {
+  "hash": "7d4d088d610146be",
+  "text": "Necesito un justificante de que he estado aquí.",
+  "voice": "javier"
+ },
+ "pa-justificante-pago.f": {
+  "hash": "8085221bee4ea1c0",
+  "text": "¿Tiene el justificante de pago?",
+  "voice": "carmen"
+ },
+ "pa-justificante-pago.m": {
+  "hash": "967b1d5770091535",
+  "text": "¿Tiene el justificante de pago?",
+  "voice": "dani"
+ },
+ "pa-llamar-telefono.f": {
+  "hash": "4e7b66c4e4e57ba9",
+  "text": "También puede llamar por teléfono.",
+  "voice": "lucia"
+ },
+ "pa-llamar-telefono.m": {
+  "hash": "40be03577d0413f1",
+  "text": "También puede llamar por teléfono.",
+  "voice": "javier"
+ },
+ "pa-llegado-tarde.f": {
+  "hash": "b67c33b536a8a919",
+  "text": "Perdone, he llegado tarde.",
+  "voice": "lucia"
+ },
+ "pa-llegado-tarde.m": {
+  "hash": "30dadd39c84db8b6",
+  "text": "Perdone, he llegado tarde.",
+  "voice": "javier"
+ },
+ "pa-necesito-certificado.f": {
+  "hash": "226a9d0999dd4a1f",
+  "text": "Necesito un certificado de empadronamiento.",
+  "voice": "carmen"
+ },
+ "pa-necesito-certificado.m": {
+  "hash": "9a43d4447d7c17f4",
+  "text": "Necesito un certificado de empadronamiento.",
+  "voice": "javier"
+ },
+ "pa-no-hay-citas.f": {
+  "hash": "7e2845ed85cc762a",
+  "text": "No hay citas disponibles.",
+  "voice": "carmen"
+ },
+ "pa-no-hay-citas.m": {
+  "hash": "eda2f770bc198217",
+  "text": "No hay citas disponibles.",
+  "voice": "dani"
+ },
+ "pa-original.f": {
+  "hash": "451409563500a08c",
+  "text": "Necesito el original, no la copia.",
+  "voice": "carmen"
+ },
+ "pa-original.m": {
+  "hash": "2457115c5355164c",
+  "text": "Necesito el original, no la copia.",
+  "voice": "javier"
+ },
+ "pa-otra-mano.f": {
+  "hash": "96d689ffd0fb9fe8",
+  "text": "Ahora la otra mano.",
+  "voice": "marta"
+ },
+ "pa-otra-mano.m": {
+  "hash": "f092b47a30d5c29a",
+  "text": "Ahora la otra mano.",
+  "voice": "dani"
+ },
+ "pa-pasaporte.f": {
+  "hash": "42214955aab9ff9d",
+  "text": "¿Me deja su pasaporte?",
+  "voice": "marta"
+ },
+ "pa-pasaporte.m": {
+  "hash": "9fc529e7a5fb5daa",
+  "text": "¿Me deja su pasaporte?",
+  "voice": "javier"
+ },
+ "pa-piso-compartido.f": {
+  "hash": "4bfb601745cbc68c",
+  "text": "Vivo en un piso compartido.",
+  "voice": "carmen"
+ },
+ "pa-piso-compartido.m": {
+  "hash": "1bc8b7a499ee2521",
+  "text": "Vivo en un piso compartido.",
+  "voice": "dani"
+ },
+ "pa-por-internet.f": {
+  "hash": "87b783dc84e0fdff",
+  "text": "¿Se puede hacer por internet?",
+  "voice": "carmen"
+ },
+ "pa-por-internet.m": {
+  "hash": "96c5f7ca6b7ee678",
+  "text": "¿Se puede hacer por internet?",
+  "voice": "dani"
+ },
+ "pa-propietario-firmar.f": {
+  "hash": "0e3983ce7013be9e",
+  "text": "¿El propietario tiene que firmar algo?",
+  "voice": "lucia"
+ },
+ "pa-propietario-firmar.m": {
+  "hash": "e2be206c81f64efa",
+  "text": "¿El propietario tiene que firmar algo?",
+  "voice": "javier"
+ },
+ "pa-que-documentos.f": {
+  "hash": "71c9c914ca4c812f",
+  "text": "¿Qué documentos necesito para empadronarme?",
+  "voice": "carmen"
+ },
+ "pa-que-documentos.m": {
+  "hash": "f25c2b95ea5d87c9",
+  "text": "¿Qué documentos necesito para empadronarme?",
+  "voice": "javier"
+ },
+ "pa-rellene.f": {
+  "hash": "2a6ae35c3af87a40",
+  "text": "Rellene este formulario.",
+  "voice": "marta"
+ },
+ "pa-rellene.m": {
+  "hash": "84623fc746aed718",
+  "text": "Rellene este formulario.",
+  "voice": "dani"
+ },
+ "pa-resguardo.f": {
+  "hash": "f1f42412ca78ca82",
+  "text": "Este es su resguardo. No lo pierda.",
+  "voice": "carmen"
+ },
+ "pa-resguardo.m": {
+  "hash": "7a32c6d2821d72e0",
+  "text": "Este es su resguardo. No lo pierda.",
+  "voice": "dani"
+ },
+ "pa-siguiente.f": {
+  "hash": "f094c36114055d8b",
+  "text": "¡Siguiente!",
+  "voice": "marta"
+ },
+ "pa-siguiente.m": {
+  "hash": "d98bfce67d812ccf",
+  "text": "¡Siguiente!",
+  "voice": "dani"
+ },
+ "pa-solo-pasaporte.f": {
+  "hash": "028f57e433c9f958",
+  "text": "Solo tengo el pasaporte.",
+  "voice": "lucia"
+ },
+ "pa-solo-pasaporte.m": {
+  "hash": "c05f060c8157708a",
+  "text": "Solo tengo el pasaporte.",
+  "voice": "javier"
+ },
+ "pa-tarjeta-extranjero.f": {
+  "hash": "560bac572a844799",
+  "text": "Necesito la tarjeta de extranjero.",
+  "voice": "carmen"
+ },
+ "pa-tarjeta-extranjero.m": {
+  "hash": "359669e843b90740",
+  "text": "Necesito la tarjeta de extranjero.",
+  "voice": "dani"
+ },
+ "pa-tasa-banco.f": {
+  "hash": "a2bdfb7ca531af0a",
+  "text": "La tasa se paga en el banco.",
+  "voice": "lucia"
+ },
+ "pa-tasa-banco.m": {
+  "hash": "cd14cb92841ae00e",
+  "text": "La tasa se paga en el banco.",
+  "voice": "javier"
+ },
+ "pa-todavia-no.f": {
+  "hash": "0038df50ce761426",
+  "text": "Todavía no está lista.",
+  "voice": "carmen"
+ },
+ "pa-todavia-no.m": {
+  "hash": "57d70ded1ee1cc0d",
+  "text": "Todavía no está lista.",
+  "voice": "dani"
+ },
+ "pa-vengo-huellas.f": {
+  "hash": "96db35c78ee9a239",
+  "text": "Vengo a hacer la toma de huellas.",
+  "voice": "carmen"
+ },
+ "pa-vengo-huellas.m": {
+  "hash": "e41edebe78f99d47",
+  "text": "Vengo a hacer la toma de huellas.",
+  "voice": "dani"
+ },
+ "pa-vengo-recoger.f": {
+  "hash": "60c523174dc46fa6",
+  "text": "Vengo a recoger mi tarjeta.",
+  "voice": "carmen"
+ },
+ "pa-vengo-recoger.m": {
+  "hash": "985bd82895f410fb",
+  "text": "Vengo a recoger mi tarjeta.",
+  "voice": "dani"
+ },
+ "pa-ventanilla.f": {
+  "hash": "0e398ec2ae9b885f",
+  "text": "Eso es en la ventanilla tres.",
+  "voice": "lucia"
+ },
+ "pa-ventanilla.m": {
+  "hash": "c81637a8a42ca8ff",
+  "text": "Eso es en la ventanilla tres.",
+  "voice": "javier"
+ },
+ "pa-volante.f": {
+  "hash": "8b1a331e34324a08",
+  "text": "Aquí tiene el volante de empadronamiento.",
+  "voice": "carmen"
+ },
+ "pa-volante.m": {
+  "hash": "e8326f99684522e7",
+  "text": "Aquí tiene el volante de empadronamiento.",
+  "voice": "javier"
+ },
+ "pa-volver-otro-dia.f": {
+  "hash": "16d27eddfed223ca",
+  "text": "Tiene que volver otro día.",
+  "voice": "carmen"
+ },
+ "pa-volver-otro-dia.m": {
+  "hash": "8fe6f1a6b0f84f6c",
+  "text": "Tiene que volver otro día.",
+  "voice": "javier"
+ },
+ "pa-vuelva-intentarlo.f": {
+  "hash": "5c958d6cdc91db5d",
+  "text": "Vuelva a intentarlo mañana.",
+  "voice": "carmen"
+ },
+ "pa-vuelva-intentarlo.m": {
+  "hash": "96ebc8923cf7bd76",
+  "text": "Vuelva a intentarlo mañana.",
+  "voice": "javier"
+ },
+ "pa-ya-esta.f": {
+  "hash": "80a5aec7710f0754",
+  "text": "Ya está empadronada.",
+  "voice": "lucia"
+ },
+ "pa-ya-esta.m": {
+  "hash": "fd93ce67d77ffc2f",
+  "text": "Ya está empadronada.",
+  "voice": "javier"
+ },
+ "pa-ya-tengo-numero.f": {
+  "hash": "427bf61bf5dc79cc",
+  "text": "Ya tengo el número de NIE.",
+  "voice": "marta"
+ },
+ "pa-ya-tengo-numero.m": {
+  "hash": "8444a9aa566297c8",
+  "text": "Ya tengo el número de NIE.",
+  "voice": "javier"
+ },
  "sh-a-que-hora.f": {
   "hash": "222cb05820726d86",
   "text": "¿A qué hora cerráis?",
