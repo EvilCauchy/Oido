@@ -24,19 +24,47 @@ import {
   type ItemMark,
 } from '../lib/updates';
 
+/** Switches a pack in or out of daily practice. Optional packs are listed when on; the others when off. */
+export function setPackOn(pack: Pack, on: boolean): void {
+  const key = pack.optional ? 'activePacks' : 'inactivePacks';
+  const list = (settings.value[key] ?? []).filter((x) => x !== pack.id);
+  const add = pack.optional ? on : !on;
+  saveSettings({ [key]: add ? [...list, pack.id] : list });
+}
+
+/** An on/off switch for one pack. */
+export function PackSwitch({ pack }: { pack: Pack }) {
+  const on = isPackOn(pack.id, settings.value);
+  return (
+    <button
+      class="switch"
+      role="switch"
+      aria-checked={on}
+      aria-label={`${pack.title}: in daily practice`}
+      onClick={() => setPackOn(pack, !on)}
+    >
+      <span class="switch-knob" />
+    </button>
+  );
+}
+
 export function PackList() {
+  const onCount = packs.filter((pk) => isPackOn(pk.id, settings.value)).length;
   return (
     <main class="page">
       <h1>Packs</h1>
       <PacksSwitch on="packs" />
       <p class="muted" style={{ marginTop: '12px' }}>
-        Your daily practice mixes in every pack that's switched on.
+        Daily practice uses the packs that are switched on:{' '}
+        <b>
+          {onCount} of {packs.length}
+        </b>
+        .
       </p>
       <PackRows list={packs.filter((pk) => !pk.optional)} />
       {packs.some((pk) => pk.optional) && (
         <section class="section">
           <h2>Life outside work</h2>
-          <p class="small muted">These start switched off. Open one to add it to your daily practice.</p>
           <PackRows list={packs.filter((pk) => pk.optional)} />
         </section>
       )}
@@ -47,13 +75,13 @@ export function PackList() {
 
 function PackRows({ list }: { list: Pack[] }) {
   return (
-    <ul class="list" style={{ marginTop: '20px' }}>
+    <ul class="list" style={{ marginTop: '12px' }}>
       {list.map((pk) => {
         const p = packProgress(pk, cards.value);
         const off = !isPackOn(pk.id, settings.value);
         const news = updatedPacks.value.has(pk.id) ? changesText(packChanges(pk, packSeenAt(pk.id))) : '';
         return (
-          <li>
+          <li class={`pack-row${off ? ' off' : ''}`}>
             <a class="list-row" href={`#/packs/${pk.id}`}>
               <span class="pack-badge">
                 <PackIcon name={pk.icon} />
@@ -65,19 +93,15 @@ function PackRows({ list }: { list: Pack[] }) {
               </span>
               <span class="grow">
                 <span style={{ fontWeight: 650 }}>{pk.title}</span>
-                {off && (
-                  <span class="status" style={{ marginLeft: '8px' }}>
-                    Off
-                  </span>
-                )}
                 <span class="sub">{pk.description}</span>
                 {news && <span class="news-text">{news}</span>}
                 <PackBar p={p} />
                 <span class="sub">
-                  {p.mastered + p.learned} of {p.total} known
+                  {p.mastered + p.learned} of {p.total} known{off ? ' · Off' : ''}
                 </span>
               </span>
             </a>
+            <PackSwitch pack={pk} />
           </li>
         );
       })}
@@ -203,13 +227,6 @@ export function PackDetail({ packId }: { packId: string }) {
   const changes = packChanges(pack, since);
   const hasNews = changes.added + changes.changed > 0;
   const shown = onlyNew && hasNews ? pack.items.filter((id) => itemMark(items[id], since)) : pack.items;
-  const toggle = () => {
-    // Optional packs are listed when switched on; the others when switched off.
-    const key = pack.optional ? 'activePacks' : 'inactivePacks';
-    const list = (settings.value[key] ?? []).filter((x) => x !== pack.id);
-    const add = pack.optional ? off : !off;
-    saveSettings({ [key]: add ? [...list, pack.id] : list });
-  };
   return (
     <main class="page">
       <button
@@ -271,15 +288,10 @@ export function PackDetail({ packId }: { packId: string }) {
             </button>
           )}
         </div>
-        <label class="toggle">
-          <input type="checkbox" checked={!off} onChange={toggle} />
-          <span>Include in daily practice</span>
-        </label>
-        {pack.optional && off && (
-          <p class="small muted">
-            This pack is for life outside work, so it stays out of daily practice until you switch it on.
-          </p>
-        )}
+        <div class="toggle">
+          <PackSwitch pack={pack} />
+          <span>{off ? 'Not in daily practice' : 'In daily practice'}</span>
+        </div>
       </div>
 
       <section class="section">

@@ -2471,3 +2471,70 @@ table.conj .why {
 .answer-sent {
   display: block;
 }
+
+/* ---------- Packs tab: an on/off switch on every pack ---------- */
+
+.pack-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pack-row .list-row {
+  flex: 1;
+  min-width: 0;
+}
+
+.pack-row.off .list-row {
+  opacity: 0.55;
+}
+
+.switch {
+  flex: none;
+  position: relative;
+  width: 50px;
+  height: 30px;
+  padding: 0;
+  border-radius: 15px;
+  border: 1.5px solid var(--line);
+  background: var(--line-soft);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 0.15s;
+}
+
+.switch[aria-checked='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.switch[aria-checked='true'] .switch-knob {
+  transform: translateX(20px);
+}
+
+/* In dark mode the knob of a switch that is off needs to stand out from its dark track. */
+@media (prefers-color-scheme: dark) {
+  .switch[aria-checked='false'] .switch-knob {
+    background: var(--ink-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch-knob {
+    transition: none;
+  }
+}
