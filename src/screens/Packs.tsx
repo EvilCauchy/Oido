@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { isPackOn, items, packById, packs, plain, speakerLabel } from '../lib/content';
+import { isPackOn, items, packById, packs, plain } from '../lib/content';
 import { go } from '../lib/router';
 import { cardKey, isLearned, markMastered, State, unmaster } from '../lib/srs';
 import { say, unlockSpeech } from '../lib/speech';
@@ -10,6 +10,7 @@ import { PackBar, PackLegend } from '../components/Progress';
 import { Back, Speaker } from '../components/icons';
 import { unsortedIds } from './Sort';
 import { PackIcon } from '../components/PackIcon';
+import { WhoLine } from '../components/Who';
 import { PacksSwitch } from './Verbs';
 import { lookup } from '../lib/words';
 import { TapHint, TappableSpanish, WordPopup, rememberWordHelpUsed, type Tapped } from '../components/WordHelp';
@@ -110,6 +111,7 @@ function ItemRow({ item, mark }: { item: Item; mark?: ItemMark }) {
     <li>
       <button class="list-row" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span class="grow">
+          <WhoLine speaker={item.speaker} />
           {/* Open, the Spanish moves below, where each word can be tapped. */}
           {!(open && !item.ca) && <span lang={item.ca ? 'ca' : 'es'}>{item.ca ?? plain(item.es)}</span>}
           <span class={open && !item.ca ? undefined : 'sub'}>{item.ca ? `${item.es}: ${item.en}` : item.en}</span>
@@ -152,7 +154,6 @@ function ItemRow({ item, mark }: { item: Item; mark?: ItemMark }) {
               }}
             />
           )}
-          {item.speaker && <p class="small muted">{speakerLabel[item.speaker]}</p>}
           {item.note && <p class="note">{item.note}</p>}
           <div class="row">
             {!item.ca && (

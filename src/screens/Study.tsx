@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { allItems, items, optionalPacks, packById, packOrder, parts, plain, speakerLabel } from '../lib/content';
+import { allItems, isHeard, items, optionalPacks, packById, packOrder, parts, plain } from '../lib/content';
 import { go } from '../lib/router';
 import { buildQueue, newCountToday, pickVariant, requeueAt, type QueueEntry, type Variant } from '../lib/session';
 import { applyCheck, applyGrade, cardKey, isNew, markMastered, previewDue, Rating, type Grade } from '../lib/srs';
@@ -11,6 +11,7 @@ import type { Item, Skill } from '../lib/types';
 import { Back, Speaker } from '../components/icons';
 import { BackButton } from '../components/BackButton';
 import { AskButton } from '../components/Ask';
+import { WhoChip } from '../components/Who';
 import { rememberWordHelpUsed, TapHint, TappableSpanish, WordPopup, type Tapped } from '../components/WordHelp';
 import { VerbView, type FromWord } from '../components/VerbTable';
 import { lookup, tableTarget, type Person, type Tense } from '../lib/words';
@@ -327,9 +328,9 @@ export function Study({ skill, packId }: Props) {
         bottom={revealed && !isCheck ? (skill === 'read' ? 200 : 160) : 150}
       />
 
-      <div class="card" key={pos}>
+      <div class={`card${isHeard(item.speaker) ? ' heard' : ''}`} key={pos}>
         <div class="chips">
-          {item.speaker && <span class="chip">{speakerLabel[item.speaker]}</span>}
+          <WhoChip speaker={item.speaker} />
           {isFresh && <span class="chip new">New</span>}
           {isCheck && <span class="chip check">Spot check</span>}
         </div>

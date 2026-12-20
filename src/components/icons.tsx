@@ -64,6 +64,13 @@ export const Person = (p: P) => (
   </svg>
 );
 
+/** A speech bubble: someone else is talking. */
+export const Bubble = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M5 4.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-8l-4.5 3.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z" />
+  </svg>
+);
+
 export const Speaker = (p: P) => (
   <svg {...base} {...p}>
     <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
