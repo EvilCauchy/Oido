@@ -7,6 +7,7 @@ import { relativeTime } from '../lib/time';
 import { go } from '../lib/router';
 import { resetWelcome } from '../components/Welcome';
 import { isAdmin, learnerName, setPractising, teacherMode } from '../lib/teacher';
+import { isChristmas } from '../lib/season';
 
 function Choice<T extends number | string>({
   label,
@@ -59,6 +60,18 @@ export function Settings() {
             {teacher
               ? `Off: the tabs show ${learnerName.value}'s data. On: the app looks the way she sees it, with your own test progress.`
               : `On: you see the app the way she does, with your own test progress. Switch it off to see ${learnerName.value}'s data again.`}
+          </p>
+          <label class="toggle">
+            <input
+              type="checkbox"
+              checked={!!s.previewChristmas}
+              onChange={(e) => saveSettings({ previewChristmas: e.currentTarget.checked })}
+            />
+            <span>Preview the Christmas look</span>
+          </label>
+          <p class="small muted">
+            Only on your account. {learnerName.value} sees it from 24 December to 1 January, unless she turns it off in
+            her Settings.
           </p>
         </section>
       )}
@@ -159,6 +172,21 @@ export function Settings() {
           <p class="small muted">
             Plays the recording as soon as the whole Spanish line is on the screen, so you hear it while you read.
           </p>
+        </section>
+      )}
+
+      {(isChristmas() || (isAdmin.value && s.previewChristmas)) && (
+        <section class="section stack">
+          <h2>Christmas</h2>
+          <label class="toggle">
+            <input
+              type="checkbox"
+              checked={s.christmasLook !== false}
+              onChange={(e) => saveSettings({ christmasLook: e.currentTarget.checked })}
+            />
+            <span>Christmas look</span>
+          </label>
+          <p class="small muted">Red colours, lights and a greeting on Today, from 24 December to 1 January.</p>
         </section>
       )}
 

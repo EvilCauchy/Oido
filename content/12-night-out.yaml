@@ -1,10 +1,10 @@
 # Just for fun: a night out at a bar or a club. Starts switched off.
-# Drinks, toasts, dancing, saying no with a smile, and a few lines for safety.
-# DRAFT for Jorge's review (20 Dec).
+# Drinks, toasts, the club, saying no (with a smile first, then firmly), and getting home.
+# Jorge cut 5 draft lines on 20 Dec.
 
 id: night-out
 title: Night out
-description: Drinks, toasts, dancing, and saying no with a smile.
+description: Drinks, toasts, the club, and saying no with a smile.
 order: 20
 icon: glass
 fun: true
@@ -96,22 +96,6 @@ items:
     speaker: friend
     note: "Petado = really full (slang)."
 
-  - id: fi-cancion
-    es: "¡Me encanta esta {canción}!"
-    en: "I love this song!"
-    speaker: you
-    priority: 1
-
-  - id: fi-bailamos
-    es: "¿{Bailamos}?"
-    en: "Shall we dance?"
-    speaker: friend
-
-  - id: fi-no-se-bailar
-    es: "No sé {bailar}, pero lo intento."
-    en: "I can't dance, but I'll try."
-    speaker: you
-
   - id: fi-que-guay
     es: "¡Qué {guay}!"
     en: "How cool!"
@@ -159,19 +143,6 @@ items:
     en: "I already have one, thanks."
     speaker: you
 
-  - id: fi-de-donde-eres
-    es: "¿De dónde {eres}?"
-    en: "Where are you from?"
-    speaker: stranger
-    priority: 1
-
-  - id: fi-soy-de-japon
-    es: "Soy de {Japón}."
-    en: "I'm from Japan."
-    speaker: you
-    priority: 1
-
-  # When a smile isn't enough
   - id: fi-no-me-interesa
     es: "No, en serio. No me {interesa}."
     en: "No, really. I'm not interested."
@@ -191,12 +162,12 @@ items:
     priority: 1
     note: "Say it to the bar staff or the security staff."
 
+  # Going home
   - id: fi-he-perdido-amigas
     es: "He perdido a mis {amigas}."
     en: "I've lost my friends."
     speaker: you
 
-  # Going home
   - id: fi-reventada
     es: "Estoy {reventada}. Me voy a casa."
     en: "I'm exhausted. I'm going home."

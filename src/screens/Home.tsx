@@ -11,15 +11,16 @@ import { unlockSpeech } from '../lib/speech';
 import { Welcome, welcomeSeen } from '../components/Welcome';
 import { isAdmin, setPractising } from '../lib/teacher';
 import { closeStartupMessages, markSeen, startupMessages } from '../lib/messages';
-import { christmasGreeting, isNochevieja } from '../lib/season';
+import { christmasDay, christmasGreeting, isNochevieja } from '../lib/season';
 import { packById } from '../lib/content';
 import { PackIcon } from '../components/PackIcon';
 
 /** Christmas look: a card for the Christmas pack, or the twelve grapes on New Year's Eve. */
 function SeasonCard() {
-  if (!christmasGreeting()) return null;
+  const day = christmasDay();
+  if (!day) return null;
   const pack = packById('christmas');
-  if (isNochevieja())
+  if (isNochevieja(day))
     return (
       <div class="season-card" style={{ cursor: 'default' }}>
         <span class="pack-badge fun">
@@ -111,7 +112,8 @@ export function Home() {
   const raw = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   const date = raw.charAt(0).toUpperCase() + raw.slice(1);
   const [welcome, setWelcome] = useState(() => !welcomeSeen());
-  const greeting = christmasGreeting();
+  const day = christmasDay();
+  const greeting = day && christmasGreeting(day);
 
   if (welcome) return <Welcome name={name} onDone={() => setWelcome(false)} />;
 

@@ -1,6 +1,6 @@
 # Just for fun: Christmas and New Year. Starts switched off.
 # Greetings, presents, the twelve grapes, and the jokes everyone makes.
-# DRAFT for Jorge's review (20 Dec).
+# Jorge cut 4 draft lines on 20 Dec.
 
 id: christmas
 title: Christmas and New Year
@@ -27,13 +27,6 @@ items:
     en: "Happy New Year!"
     speaker: you
     priority: 1
-
-  - id: nv-igualmente
-    es: "¡Gracias, {igualmente}!"
-    en: "Thanks, you too!"
-    speaker: you
-    priority: 1
-    note: "The answer to any good wish."
 
   - id: nv-que-tal-fiestas
     es: "¿Qué tal las {fiestas}?"
@@ -68,11 +61,6 @@ items:
     en: "What did you get for Christmas?"
     speaker: friend
 
-  - id: nv-calcetines
-    es: "Calcetines. Otra {vez}."
-    en: "Socks. Again."
-    speaker: you
-
   - id: nv-justo-lo-que-queria
     es: "¡Es justo lo que {quería}!"
     en: "It's just what I wanted!"
@@ -100,11 +88,6 @@ items:
     en: "Ten euros at most."
     speaker: colleague
 
-  - id: nv-me-ha-tocado-jefe
-    es: "Me ha tocado el {jefe}. ¿Qué le regalo?"
-    en: "I got the boss. What do I give him?"
-    speaker: you
-
   - id: nv-reyes
     es: "¿Qué les has pedido a los {Reyes}?"
     en: "What did you ask the Three Kings for?"
@@ -123,12 +106,6 @@ items:
     en: "Hard or soft turrón?"
     speaker: friend
     note: "Turrón = Christmas nougat. Duro has whole almonds; blando is soft."
-
-  - id: nv-polvoron
-    es: "No puedo hablar, tengo un {polvorón} en la boca."
-    en: "I can't talk, I've got a polvorón in my mouth."
-    speaker: you
-    note: "Polvorón = a crumbly Christmas biscuit. Trying to talk with one in your mouth is a classic game."
 
   - id: nv-loteria
     es: "¿Juegas a la {lotería}?"

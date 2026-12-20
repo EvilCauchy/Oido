@@ -76,24 +76,28 @@ export function parts(es: string): { text: string; key: boolean }[] {
   return out;
 }
 
+/** Who says a line, in plain English. */
 export const speakerLabel: Record<Speaker, string> = {
   you: 'You say',
-  customer: 'Customer',
-  manager: 'Manager',
-  kitchen: 'Kitchen',
-  colleague: 'Colleague',
-  interviewer: 'Interviewer',
-  pharmacist: 'Pharmacist',
-  doctor: 'Doctor',
-  receptionist: 'Receptionist',
-  shop: 'Shop assistant',
-  official: 'At the desk',
-  friend: 'Friend',
-  bartender: 'Bar staff',
-  stranger: "Someone you don't know",
-  sign: 'Sign',
-  menu: 'Menu',
+  customer: 'A customer says',
+  manager: 'The manager says',
+  kitchen: 'A cook says',
+  colleague: 'A colleague says',
+  interviewer: 'The interviewer says',
+  pharmacist: 'The pharmacist says',
+  doctor: 'The doctor says',
+  receptionist: 'The receptionist says',
+  shop: 'The shop assistant says',
+  official: 'The person at the desk says',
+  friend: 'A friend says',
+  bartender: 'The bartender says',
+  stranger: 'A stranger says',
+  sign: 'On a sign',
+  menu: 'On the menu',
 };
+
+/** A line someone else says to her: she needs to understand it, but rarely says it herself. */
+export const isHeard = (s?: Speaker) => !!s && s !== 'you' && s !== 'sign' && s !== 'menu';
 
 /** Whether a pack is part of daily practice with these settings. */
 export const isPackOn = (packId: string, s: Settings) => packIsOn(packId, s, optionalPacks);

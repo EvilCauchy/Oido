@@ -22,6 +22,7 @@ import { learnerName } from '../lib/teacher';
 import type { Snapshot } from '../lib/remote';
 import { PackBar, PackLegend } from '../components/Progress';
 import { PackIcon } from '../components/PackIcon';
+import { WhoLine } from '../components/Who';
 import { Back, Speaker } from '../components/icons';
 import { LearnerHeader, useLearnerData } from './Teacher';
 
@@ -125,6 +126,7 @@ function TeacherItemRow({ info, notes }: { info: ItemInfo; notes: CaptureRec[] }
     <li>
       <button class="list-row" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span class="grow">
+          <WhoLine speaker={item.speaker} />
           <span lang={item.ca ? 'ca' : 'es'}>{item.ca ?? plain(item.es)}</span>
           <span class="sub">{item.ca ? `${item.es}: ${item.en}` : item.en}</span>
           <span class="sub small">{summary(info)}</span>

@@ -597,6 +597,46 @@ p {
   color: var(--oliva);
 }
 
+/* Who says the line. Her own lines: "You say" in ink. Lines she hears: a speech bubble. */
+.chip.who {
+  gap: 6px;
+}
+
+.chip.who.you {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.chip.who.heard {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+}
+
+/* The Spanish of a line she hears sits in a speech bubble, like a message in a chat. */
+.card.heard .es {
+  display: inline-block;
+  max-width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 6px 22px 22px 22px;
+  padding: 10px 18px 12px;
+}
+
+.who-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink-3);
+}
+
+.who-line.heard {
+  color: var(--ink-2);
+}
+
 .prompt {
   margin-top: 28px;
 }
