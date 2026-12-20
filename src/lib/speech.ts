@@ -10,6 +10,10 @@ export const hasCatalanVoice = signal(false);
 const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
 let allVoices: SpeechSynthesisVoice[] = [];
 let current: HTMLAudioElement | null = null;
+/** Bumped by every stop, so a sound that was stopped can't start the device voice later. */
+let playToken = 0;
+let pendingSynth: ReturnType<typeof setTimeout> | null = null;
+let finishCurrent: (() => void) | null = null;
 
 function refresh() {
   if (!synth) return;
@@ -40,11 +44,22 @@ function voiceFor(lang: 'es' | 'ca'): SpeechSynthesisVoice | undefined {
 }
 
 export function stopSpeech(): void {
+  playToken++;
+  if (pendingSynth) {
+    clearTimeout(pendingSynth);
+    pendingSynth = null;
+  }
   if (current) {
+    current.onended = null;
+    current.onerror = null;
     current.pause();
     current = null;
   }
   synth?.cancel();
+  // Let anyone waiting on the stopped sound carry on.
+  const finish = finishCurrent;
+  finishCurrent = null;
+  finish?.();
 }
 
 /** iOS only allows speech after a tap. Call this inside the first tap of a session. */
@@ -96,14 +111,29 @@ export function say(text: string, opts: SayOptions = {}): Promise<void> {
   stopSpeech();
   const rate = settings.value.rate * (opts.slow ? 0.7 : 1);
   const file = opts.id ? recordingFor(opts.id, opts.gender ?? nextGender()) : undefined;
+  const token = playToken;
   if (file) {
     const a = new Audio(audioUrl(file));
     a.playbackRate = rate;
     current = a;
     return new Promise((resolve) => {
-      a.onended = () => resolve();
-      a.onerror = () => resolve(speakSynth(text, opts.lang ?? 'es', rate));
-      a.play().catch(() => resolve(speakSynth(text, opts.lang ?? 'es', rate)));
+      finishCurrent = resolve;
+      // Only fall back to the device voice if this sound is still the one playing.
+      // A stopped sound also rejects play() (AbortError); that must not start a second voice.
+      const fallBack = (err?: unknown) => {
+        if (token !== playToken || current !== a) return;
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        current = null;
+        finishCurrent = null;
+        resolve(speakSynth(text, opts.lang ?? 'es', rate));
+      };
+      a.onended = () => {
+        if (current === a) current = null;
+        if (finishCurrent === resolve) finishCurrent = null;
+        resolve();
+      };
+      a.onerror = () => fallBack();
+      a.play().catch(fallBack);
     });
   }
   return speakSynth(text, opts.lang ?? 'es', rate);
@@ -111,6 +141,7 @@ export function say(text: string, opts: SayOptions = {}): Promise<void> {
 
 function speakSynth(text: string, lang: 'es' | 'ca', rate: number): Promise<void> {
   if (!synth) return Promise.resolve();
+  const token = playToken;
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
     const v = voiceFor(lang);
@@ -119,13 +150,19 @@ function speakSynth(text: string, lang: 'es' | 'ca', rate: number): Promise<void
     u.rate = rate;
     const done = () => {
       clearTimeout(timer);
+      if (finishCurrent === done) finishCurrent = null;
       resolve();
     };
+    finishCurrent = done;
     // Some browsers occasionally never fire "end".
     const timer = setTimeout(done, 2000 + (text.length * 110) / rate);
     u.onend = done;
     u.onerror = done;
     // A short pause after cancel() avoids a Safari bug where the new utterance is dropped.
-    setTimeout(() => synth.speak(u), 60);
+    // stopSpeech() clears this, so a stopped line is never spoken late.
+    pendingSynth = setTimeout(() => {
+      pendingSynth = null;
+      if (token === playToken) synth.speak(u);
+    }, 60);
   });
 }
