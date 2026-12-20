@@ -23,6 +23,7 @@ import { TeacherPackDetail, TeacherPackList } from './screens/TeacherPacks';
 import { initTeacherMode, resetTeacherData, teacherMode } from './lib/teacher';
 import { loadSeen } from './lib/updates';
 import { closeStartupMessages } from './lib/messages';
+import { isChristmas } from './lib/season';
 import { Notes } from './screens/Notes';
 import { About } from './screens/About';
 import { Settings } from './screens/Settings';
@@ -182,7 +183,7 @@ export function App() {
 
   const focus = FOCUS.has(route.value.parts[0] ?? '');
   return (
-    <div class="app">
+    <div class={`app${isChristmas() ? ' xmas' : ''}`}>
       <Screen />
       {!focus && <TabBar />}
       {!focus && <UpdateBanner />}

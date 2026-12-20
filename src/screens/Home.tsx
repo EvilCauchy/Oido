@@ -11,6 +11,39 @@ import { unlockSpeech } from '../lib/speech';
 import { Welcome, welcomeSeen } from '../components/Welcome';
 import { isAdmin, setPractising } from '../lib/teacher';
 import { closeStartupMessages, markSeen, startupMessages } from '../lib/messages';
+import { christmasGreeting, isNochevieja } from '../lib/season';
+import { packById } from '../lib/content';
+import { PackIcon } from '../components/PackIcon';
+
+/** Christmas look: a card for the Christmas pack, or the twelve grapes on New Year's Eve. */
+function SeasonCard() {
+  if (!christmasGreeting()) return null;
+  const pack = packById('christmas');
+  if (isNochevieja())
+    return (
+      <div class="season-card" style={{ cursor: 'default' }}>
+        <span class="pack-badge fun">
+          <PackIcon name="gift" />
+        </span>
+        <span class="grow">
+          <b lang="es">Esta noche: las doce uvas</b>
+          <span class="sub">At midnight, eat one grape with each of the 12 bells. ¡Suerte!</span>
+        </span>
+      </div>
+    );
+  if (!pack) return null;
+  return (
+    <button class="season-card" onClick={() => go(`packs/${pack.id}`)}>
+      <span class="pack-badge fun">
+        <PackIcon name={pack.icon} />
+      </span>
+      <span class="grow">
+        <b>{pack.title}</b>
+        <span class="sub">{pack.description}</span>
+      </span>
+    </button>
+  );
+}
 
 /** A message the teacher wrote, shown once: the first time Today opens after it was sent. */
 function StartupMessage() {
@@ -78,6 +111,7 @@ export function Home() {
   const raw = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   const date = raw.charAt(0).toUpperCase() + raw.slice(1);
   const [welcome, setWelcome] = useState(() => !welcomeSeen());
+  const greeting = christmasGreeting();
 
   if (welcome) return <Welcome name={name} onDone={() => setWelcome(false)} />;
 
@@ -90,8 +124,9 @@ export function Home() {
         </button>
       )}
       <p class="today-date">{date}</p>
-      <h1>Hola{name ? `, ${name}` : ''}</h1>
+      <h1>{greeting ? `${greeting}${name ? `, ${name}` : ''}!` : `Hola${name ? `, ${name}` : ''}`}</h1>
       <StartupMessage />
+      <SeasonCard />
 
       <div class="modes">
         <button

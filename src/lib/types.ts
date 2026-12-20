@@ -10,6 +10,9 @@ export type Speaker =
   | 'receptionist'
   | 'shop'
   | 'official'
+  | 'friend'
+  | 'bartender'
+  | 'stranger'
   | 'sign'
   | 'menu';
 
@@ -43,6 +46,8 @@ export interface Pack {
   icon: string;
   /** Optional packs (life outside work) start switched off until she turns them on. */
   optional?: boolean;
+  /** Fun packs (night out, Christmas): start off like optional ones, listed apart in their own colour. */
+  fun?: boolean;
   items: string[];
 }
 

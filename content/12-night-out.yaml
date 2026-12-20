@@ -1,0 +1,227 @@
+# Just for fun: a night out at a bar or a club. Starts switched off.
+# Drinks, toasts, dancing, saying no with a smile, and a few lines for safety.
+# DRAFT for Jorge's review (20 Dec).
+
+id: night-out
+title: Night out
+description: Drinks, toasts, dancing, and saying no with a smile.
+order: 20
+icon: glass
+fun: true
+items:
+  # Getting drinks
+  - id: fi-que-te-pongo
+    es: "¿Qué te {pongo}?"
+    en: "What can I get you?"
+    speaker: bartender
+    priority: 1
+    note: "Bar staff in Spain say this all the time."
+
+  - id: fi-gin-tonic
+    es: "Un {gin-tonic}, por favor."
+    en: "A gin and tonic, please."
+    speaker: you
+
+  - id: fi-chupitos
+    es: "¿Nos pones dos {chupitos}?"
+    en: "Can you give us two shots?"
+    speaker: you
+
+  - id: fi-sin-alcohol
+    es: "Algo sin {alcohol}, por favor."
+    en: "Something without alcohol, please."
+    speaker: you
+    priority: 1
+
+  - id: fi-agua-trabajo
+    es: "Para mí, agua, que mañana {trabajo}."
+    en: "Water for me, I work tomorrow."
+    speaker: you
+    note: "Que here means because. Very common when you chat."
+
+  - id: fi-esta-ronda
+    es: "Esta {ronda} la pago yo."
+    en: "This round is on me."
+    speaker: you
+
+  - id: fi-te-invito
+    es: "¡Te {invito}!"
+    en: "It's on me!"
+    speaker: friend
+    note: "Te invito = I'm paying for you."
+
+  - id: fi-cuanto-copa
+    es: "¿Cuánto cuesta una {copa}?"
+    en: "How much is a drink?"
+    speaker: you
+    note: "Una copa = a mixed drink (gin-tonic, ron-cola), not only a glass."
+
+  - id: fi-salud
+    es: "¡{Salud}!"
+    en: "Cheers!"
+    speaker: you
+    priority: 1
+    note: "Also: ¡Chinchín!"
+
+  - id: fi-la-ultima
+    es: "Venga, la {última} y nos vamos."
+    en: "Come on, one last one and we're off."
+    speaker: friend
+    note: "The joke: it is never the last one."
+
+  - id: fi-hace-dos-horas
+    es: "Eso dijiste hace dos {horas}."
+    en: "You said that two hours ago."
+    speaker: you
+
+  # At the club
+  - id: fi-entrada
+    es: "¿Cuánto es la {entrada}?"
+    en: "How much is it to get in?"
+    speaker: you
+
+  - id: fi-copa-incluida
+    es: "La entrada incluye una {copa}."
+    en: "Entry includes a drink."
+    speaker: bartender
+
+  - id: fi-guardarropa
+    es: "¿Dónde está el {guardarropa}?"
+    en: "Where's the cloakroom?"
+    speaker: you
+
+  - id: fi-petado
+    es: "¡Esto está {petado}!"
+    en: "This place is packed!"
+    speaker: friend
+    note: "Petado = really full (slang)."
+
+  - id: fi-cancion
+    es: "¡Me encanta esta {canción}!"
+    en: "I love this song!"
+    speaker: you
+    priority: 1
+
+  - id: fi-bailamos
+    es: "¿{Bailamos}?"
+    en: "Shall we dance?"
+    speaker: friend
+
+  - id: fi-no-se-bailar
+    es: "No sé {bailar}, pero lo intento."
+    en: "I can't dance, but I'll try."
+    speaker: you
+
+  - id: fi-que-guay
+    es: "¡Qué {guay}!"
+    en: "How cool!"
+    speaker: you
+
+  # Saying no, with a smile
+  - id: fi-bailas
+    es: "Hola, guapa. ¿{Bailas}?"
+    en: "Hi, gorgeous. Do you want to dance?"
+    speaker: stranger
+
+  - id: fi-con-mis-amigas
+    es: "Gracias, pero he venido a bailar con mis {amigas}."
+    en: "Thanks, but I came to dance with my friends."
+    speaker: you
+    priority: 1
+
+  - id: fi-novio-imaginario
+    es: "Tengo {novio}. Imaginario, pero muy celoso."
+    en: "I have a boyfriend. An imaginary one, but very jealous."
+    speaker: you
+
+  - id: fi-hoy-no
+    es: "Hoy no. Mañana {tampoco}."
+    en: "Not today. Not tomorrow either."
+    speaker: you
+
+  - id: fi-pensarlo
+    es: "Déjame pensarlo… Ya está: {no}."
+    en: "Let me think about it… Done: no."
+    speaker: you
+
+  - id: fi-muy-bien-sola
+    es: "Estoy muy bien {sola}, gracias."
+    en: "I'm very happy on my own, thanks."
+    speaker: you
+
+  - id: fi-te-invito-copa
+    es: "¿Te {invito} a una copa?"
+    en: "Can I buy you a drink?"
+    speaker: stranger
+
+  - id: fi-ya-tengo
+    es: "Ya tengo una, {gracias}."
+    en: "I already have one, thanks."
+    speaker: you
+
+  - id: fi-de-donde-eres
+    es: "¿De dónde {eres}?"
+    en: "Where are you from?"
+    speaker: stranger
+    priority: 1
+
+  - id: fi-soy-de-japon
+    es: "Soy de {Japón}."
+    en: "I'm from Japan."
+    speaker: you
+    priority: 1
+
+  # When a smile isn't enough
+  - id: fi-no-me-interesa
+    es: "No, en serio. No me {interesa}."
+    en: "No, really. I'm not interested."
+    speaker: you
+    priority: 1
+
+  - id: fi-dejame-en-paz
+    es: "Déjame en {paz}."
+    en: "Leave me alone."
+    speaker: you
+    priority: 1
+
+  - id: fi-me-esta-molestando
+    es: "Ese chico me está {molestando}."
+    en: "That guy is bothering me."
+    speaker: you
+    priority: 1
+    note: "Say it to the bar staff or the security staff."
+
+  - id: fi-he-perdido-amigas
+    es: "He perdido a mis {amigas}."
+    en: "I've lost my friends."
+    speaker: you
+
+  # Going home
+  - id: fi-reventada
+    es: "Estoy {reventada}. Me voy a casa."
+    en: "I'm exhausted. I'm going home."
+    speaker: you
+    note: "Reventada = dead tired (informal). A man says reventado."
+
+  - id: fi-pillamos-taxi
+    es: "¿Pillamos un {taxi}?"
+    en: "Shall we get a taxi?"
+    speaker: you
+    note: "Pillar = to catch, to get (informal)."
+
+  - id: fi-avisame
+    es: "Avísame cuando {llegues}."
+    en: "Text me when you get home."
+    speaker: friend
+    priority: 1
+    note: "Friends say this every time."
+
+  - id: fi-ya-he-llegado
+    es: "Ya he {llegado} a casa."
+    en: "I'm home now."
+    speaker: you
+
+  - id: fi-resaca
+    es: "Mañana tengo {resaca} seguro."
+    en: "I'll have a hangover tomorrow for sure."
+    speaker: you
