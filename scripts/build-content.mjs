@@ -25,6 +25,7 @@ const SPEAKERS = [
   'receptionist',
   'shop',
   'official',
+  'friend',
   'sign',
   'menu',
 ];
@@ -78,10 +79,11 @@ for (const file of files) {
     continue;
   }
 
-  const { id, title, description = '', order = 99, icon = 'pack', optional = false, items: list } = doc;
+  const { id, title, description = '', order = 99, icon = 'pack', optional = false, fun = false, items: list } = doc;
   if (!id || !ID_RE.test(id)) err(file, `pack needs an "id" in lowercase-with-dashes (got "${id}")`);
   if (!title) err(file, 'pack needs a "title"');
   if (typeof optional !== 'boolean') err(file, '"optional" must be true or false');
+  if (typeof fun !== 'boolean') err(file, '"fun" must be true or false');
   if (!Array.isArray(list) || list.length === 0) {
     err(file, 'pack needs a list of "items"');
     continue;
@@ -129,7 +131,9 @@ for (const file of files) {
     description,
     order,
     icon: String(icon),
-    ...(optional ? { optional: true } : {}),
+    // Fun packs start switched off too, and are shown apart in their own colour.
+    ...(optional || fun ? { optional: true } : {}),
+    ...(fun ? { fun: true } : {}),
     items: ids,
   });
 }

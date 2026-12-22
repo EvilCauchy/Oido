@@ -576,6 +576,74 @@ lemmas:
   vivir: { pos: verb, en: "to live" }
   volante: { pos: noun, g: m, en: "simple proof of registration (a paper)", note: "Also: steering wheel." }
 
+  # Night out (20 Dec; the pack itself is on hold, and Christmas uses some of these)
+  alcohol: { pos: noun, g: m, en: "alcohol" }
+  amigo: { pos: noun, g: m, en: "friend", note: "A woman friend = amiga." }
+  avisar: { pos: verb, en: "to let (someone) know" }
+  bailar: { pos: verb, en: "to dance" }
+  celoso: { pos: adj, en: "jealous" }
+  chico: { pos: noun, g: m, en: "boy, guy", note: "A girl = chica." }
+  chupito: { pos: noun, g: m, en: "shot (a small glass of a strong drink)" }
+  entrada: { pos: noun, g: f, en: "ticket to get in; entrance" }
+  gin: { pos: noun, g: m, en: "gin", note: "un gin-tonic = a gin and tonic" }
+  guapo: { pos: adj, en: "good-looking", note: "Hola, guapa = Hi, gorgeous (to a woman)." }
+  guardarropa: { pos: noun, g: m, en: "cloakroom" }
+  guay: { pos: adj, en: "cool, great (informal)" }
+  imaginario: { pos: adj, en: "imaginary" }
+  interesar: { pos: verb, en: "to interest", note: "No me interesa = I'm not interested (word for word: it doesn't interest me)." }
+  molestar: { pos: verb, en: "to bother, to annoy" }
+  novio: { pos: noun, g: m, en: "boyfriend", note: "A girlfriend = novia." }
+  paz: { pos: noun, g: f, en: "peace", note: "Déjame en paz = Leave me alone." }
+  petado: { pos: adj, en: "packed, really full (slang)" }
+  pillar: { pos: verb, en: "to catch, to get (informal)" }
+  resaca: { pos: noun, g: f, en: "hangover" }
+  reventado: { pos: adj, en: "exhausted, dead tired (informal)" }
+  salud: { pos: noun, g: f, en: "health", note: "¡Salud! = Cheers!" }
+  seguro: { pos: adv, en: "for sure, surely", note: "Seguro que… = I'm sure that…" }
+  serio: { pos: adj, en: "serious", note: "en serio = really, seriously" }
+  tampoco: { pos: adv, en: "not … either", note: "Mañana tampoco = Not tomorrow either." }
+  taxi: { pos: noun, g: m, en: "taxi" }
+  tonic: { pos: noun, g: m, en: "tonic water", note: "un gin-tonic = a gin and tonic" }
+  venga: { pos: interj, en: "come on!; OK, right then", note: "From venir. You hear it all the time in Spain." }
+
+  # Fun packs: Christmas and New Year (20 Dec)
+  año: { pos: noun, g: m, en: "year", note: "Año Nuevo = New Year" }
+  blando: { pos: adj, en: "soft" }
+  boca: { pos: noun, g: f, en: "mouth" }
+  cagar: { pos: verb, en: "to poop (a rude word)", note: "At Christmas: hacer cagar el tió (a Catalan tradition)." }
+  campanada: { pos: noun, g: f, en: "stroke of a bell", note: "las campanadas = the 12 bells at midnight on 31 December" }
+  carbón: { pos: noun, g: m, en: "coal", note: "At Christmas, a sweet that looks like coal." }
+  cenar: { pos: verb, en: "to have dinner" }
+  duro: { pos: adj, en: "hard" }
+  echar: { pos: verb, en: "to throw; to put in", note: "echar de menos = to miss (someone)" }
+  familia: { pos: noun, g: f, en: "family" }
+  feliz: { pos: adj, en: "happy" }
+  fiesta: { pos: noun, g: f, en: "party; holiday", note: "las fiestas = the Christmas holidays" }
+  gimnasio: { pos: noun, g: m, en: "gym" }
+  gordo: { pos: adj, en: "fat", note: "el Gordo = the top prize of the Christmas lottery" }
+  interior: { pos: adj, en: "inside", note: "ropa interior = underwear" }
+  invisible: { pos: adj, en: "invisible", note: "amigo invisible = Secret Santa" }
+  jugar: { pos: verb, en: "to play", stem: "u → ue", note: "jugar a la lotería = to play the lottery" }
+  justo: { pos: adv, en: "exactly, just" }
+  les: { pos: pron, en: "them, to them; you, to you (ustedes)" }
+  lleno: { pos: adj, en: "full" }
+  lotería: { pos: noun, g: f, en: "lottery" }
+  mejor: { pos: adv, en: "better" }
+  máximo: { pos: adv, en: "at most" }
+  nochebuena: { pos: noun, g: f, en: "Christmas Eve (24 December)", note: "The big family dinner is that night." }
+  nuevo: { pos: adj, en: "new" }
+  propósito: { pos: noun, g: m, en: "(New Year's) resolution; purpose" }
+  regalar: { pos: verb, en: "to give (as a present)" }
+  rey: { pos: noun, g: m, en: "king", note: "los Reyes (Magos) = the Three Kings, who bring presents on 6 January" }
+  rojo: { pos: adj, en: "red" }
+  ropa: { pos: noun, g: f, en: "clothes", note: "ropa interior = underwear" }
+  tal: { pos: adv, en: "how (in ¿qué tal?)", note: "¿Qué tal…? = How is / How was…?" }
+  tió: { pos: noun, g: m, en: "Christmas log (a Catalan tradition)", note: "A log with a face. Children hit it and it 'poops' presents." }
+  tique: { pos: noun, g: m, en: "receipt; ticket" }
+  turrón: { pos: noun, g: m, en: "turrón (Christmas nougat)" }
+  uva: { pos: noun, g: f, en: "grape" }
+  verdad: { pos: noun, g: f, en: "truth", note: "de verdad = really, honestly" }
+
 forms:
   # Nouns and adjectives in another form
   alérgenos: { of: alérgeno, n: pl }
@@ -907,6 +975,47 @@ forms:
   vivo: { of: vivir, tense: presente, person: yo }
   vuelva: { of: volver, tense: imperativo, person: usted, note: "Vuelva a + verb = do it again" }
 
+  # Night out (20 Dec; the pack itself is on hold, and Christmas uses some of these)
+  amigas: { of: amigo, g: f, n: pl, en: "(women) friends" }
+  avísame: { of: avisar, tense: imperativo, person: tú, parts: "avisa + me", en: "let me know" }
+  bailas: { of: bailar, tense: presente, person: tú }
+  chupitos: { of: chupito, n: pl }
+  dijiste: { of: decir, tense: indefinido, person: tú }
+  guapa: { of: guapo, g: f }
+  interesa: { of: interesar, tense: presente, person: él }
+  invito: { of: invitar, tense: presente, person: yo, en: "I invite; I'm paying (for you)" }
+  llegues: { of: llegar, tense: subjuntivo, person: tú, note: "After cuando, a future action uses this form." }
+  mis: { of: mi, n: pl }
+  molestando: { of: molestar, tense: gerundio, en: "bothering", note: "me está molestando = he is bothering me" }
+  pensarlo: { of: pensar, tense: infinitivo, parts: "pensar + lo", en: "to think about it" }
+  perdido: { of: perder, tense: participio, en: "lost" }
+  pillamos: { of: pillar, tense: presente, person: nosotros, en: "(shall) we get" }
+  reventada: { of: reventado, g: f }
+  sola: { of: solo, g: f, en: "alone, on my own" }
+  vamos: { of: ir, tense: presente, person: nosotros, note: "nos vamos = we're leaving (irse = to leave)" }
+  venido: { of: venir, tense: participio }
+
+  # Fun packs: Christmas and New Year (20 Dec)
+  campanadas: { of: campanada, n: pl }
+  ceno: { of: cenar, tense: presente, person: yo }
+  comes: { of: comer, tense: presente, person: tú }
+  compañeros: { of: compañero, n: pl }
+  da: { of: dar, tense: presente, person: él }
+  echo: { of: echar, tense: presente, person: yo }
+  empiezan: { of: empezar, tense: presente, person: ellos }
+  felices: { of: feliz, n: pl }
+  fiestas: { of: fiesta, n: pl }
+  hacía: { of: hacer, tense: imperfecto, person: él, note: "No hacía falta = You didn't have to (it wasn't needed)." }
+  hecho: { of: hacer, tense: participio }
+  juegas: { of: jugar, tense: presente, person: tú }
+  llena: { of: lleno, g: f }
+  llevas: { of: llevar, tense: presente, person: tú }
+  regalado: { of: regalar, tense: participio }
+  reyes: { of: rey, n: pl }
+  roja: { of: rojo, g: f }
+  traen: { of: traer, tense: presente, person: ellos }
+  uvas: { of: uva, n: pl }
+
 cards:
   sv-como: { cómo: { en: "pardon? sorry, what?" } }
   sv-apunto: { que: { en: "so (that)", note: "…que te lo apunto = …so I can write it down" } }
@@ -1007,3 +1116,18 @@ cards:
   su-sale-ocho: { la: { en: "the (table)", note: "la ocho = table eight" } }
   su-lleva-doce: { lleva: { tense: imperativo, person: tú, en: "take" }, la: { en: "the (table)", note: "la doce = table twelve" } }
   su-zona-ventana: { te: { en: "(te toca = you get, it's yours)" } }
+
+  # Christmas and New Year (20 Dec)
+  nv-ceno-con: { ceno: { en: "I'm having dinner" }, compañeros: { en: "flatmates (compañeros de piso)" } }
+  nv-me-toca-trabajar: { toca: { en: "it's my turn (to)", note: "me toca trabajar = I have to work (it's my turn)" } }
+  nv-echo-de-menos: { echo: { en: "I miss", note: "echar de menos = to miss (someone)" }, menos: { note: "echar de menos = to miss (someone)" } }
+  nv-justo-lo-que-queria: { lo: { pos: art, en: "what (lo que = what, the thing that)" }, que: { en: "(part of lo que)" } }
+  nv-no-hacia-falta: { falta: { en: "(part of hacía falta = was needed)" } }
+  nv-reyes: { les: { en: "(to) them (= the Three Kings)" } }
+  nv-si-me-toca-el-gordo: { toca: { en: "win (a prize)", note: "si me toca = if I win" }, gordo: { pos: noun, en: "the Gordo (the top prize of the Christmas lottery)" } }
+  nv-tio: { hecho: { en: "made", note: "hacer cagar el tió = to make the tió poop" } }
+  nv-uvas: { te: { en: "(te comes = you eat up)" } }
+  nv-campanadas: { que: { en: "(here: ¡Que empiezan! = they're starting! A warning.)" } }
+  nv-no-me-da-tiempo: { da: { en: "gives", note: "no me da tiempo = I don't have time (to do it)" } }
+  nv-ropa-roja: { llevas: { en: "are you wearing", note: "llevar = to wear (clothes)" } }
+  nv-gimnasio: { sí: { en: "really, this time", note: "sí + verb = really (I will)" } }

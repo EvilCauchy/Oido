@@ -85,6 +85,14 @@ const PICTURES: Record<string, JSX.Element> = {
       <path d="M14 10h5M14 13.5h4" />
     </>
   ),
+  // Christmas and New Year: a present
+  gift: (
+    <>
+      <rect x="3.5" y="9" width="17" height="11.5" rx="1.5" />
+      <path d="M2.5 9h19M12 9v11.5" />
+      <path d="M12 9C10.5 5.5 6.5 4.5 6.5 7S10 9 12 9zM12 9c1.5-3.5 5.5-4.5 5.5-2S14 9 12 9z" />
+    </>
+  ),
   // Catalan you'll see: a street sign
   sign: (
     <>

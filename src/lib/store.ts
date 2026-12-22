@@ -13,6 +13,7 @@ export const DEFAULT_SETTINGS: Settings = {
   inactivePacks: [],
   activePacks: [],
   autoPlayRead: false,
+  christmasLook: true,
 };
 
 export type SyncStatus = 'idle' | 'syncing' | 'offline' | 'error' | 'local';

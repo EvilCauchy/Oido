@@ -26,6 +26,8 @@
   --oliva-soft: #e6eed8;
   --mostaza: #8a5a00;
   --mostaza-soft: #f6ead0;
+  --fiesta: #a3246f;
+  --fiesta-soft: #f7dbe9;
   --focus: #3b6fe0;
 
   /* Progress ramp: one hue, light to dark (new, learning, learned, mastered). */
@@ -66,6 +68,8 @@
     --oliva-soft: #22331f;
     --mostaza: #e7b75a;
     --mostaza-soft: #3a2e17;
+    --fiesta: #f08cc4;
+    --fiesta-soft: #3b1a30;
     --focus: #8fb0ff;
     --p0: #2a3a55;
     --p1: #456a96;
@@ -2525,6 +2529,18 @@ table.conj .why {
   transform: translateX(20px);
 }
 
+/* Fun packs (Christmas) are pink where the others are terracotta and ink. */
+.switch.fun[aria-checked='true'] {
+  background: var(--fiesta);
+  border-color: var(--fiesta);
+}
+
+.pack-row.fun .pack-badge,
+.pack-badge.fun {
+  background: var(--fiesta-soft);
+  color: var(--fiesta);
+}
+
 /* In dark mode the knob of a switch that is off needs to stand out from its dark track. */
 @media (prefers-color-scheme: dark) {
   .switch[aria-checked='false'] .switch-knob {
@@ -2537,4 +2553,60 @@ table.conj .why {
   .switch-knob {
     transition: none;
   }
+}
+
+/* ---------- Christmas look (24 Dec to 1 Jan, src/lib/season.ts) ---------- */
+
+.app.xmas {
+  --terra: #b3261e;
+  --terra-bright: #c62f25;
+  --terra-soft: #f8dcd8;
+  --terra-line: #e2b4ae;
+  --panot: url('./assets/panot-xmas.svg');
+}
+
+@media (prefers-color-scheme: dark) {
+  .app.xmas {
+    --terra: #f08a7e;
+    --terra-bright: #e0574a;
+    --terra-soft: #3d1c1a;
+    --terra-line: #5e2d29;
+    --panot: url('./assets/panot-xmas-dark.svg');
+  }
+}
+
+.app.xmas .panot::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--safe-t);
+  height: 26px;
+  background: url('./assets/garland.svg') 0 0 / 72px 26px repeat-x;
+}
+
+.season-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--terra-line);
+  background: var(--surface);
+  color: var(--ink);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.season-card .pack-badge {
+  width: 44px;
+  height: 44px;
+}
+
+.season-card .sub {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-2);
 }

@@ -1,0 +1,165 @@
+# Just for fun: Christmas and New Year. Starts switched off.
+# Greetings, presents, the twelve grapes, and the jokes everyone makes.
+# Jorge cut 4 draft lines on 20 Dec.
+
+id: christmas
+title: Christmas and New Year
+description: Greetings, presents, the twelve grapes and a few jokes.
+order: 21
+icon: gift
+fun: true
+items:
+  # Greetings
+  - id: nv-feliz-navidad
+    es: "¡Feliz {Navidad}!"
+    en: "Merry Christmas!"
+    speaker: you
+    priority: 1
+
+  - id: nv-felices-fiestas
+    es: "¡Felices {fiestas}!"
+    en: "Happy holidays!"
+    speaker: you
+    priority: 1
+
+  - id: nv-feliz-ano-nuevo
+    es: "¡Feliz Año {Nuevo}!"
+    en: "Happy New Year!"
+    speaker: you
+    priority: 1
+
+  - id: nv-que-tal-fiestas
+    es: "¿Qué tal las {fiestas}?"
+    en: "How were the holidays?"
+    speaker: friend
+
+  - id: nv-nochebuena
+    es: "¿Qué haces en {Nochebuena}?"
+    en: "What are you doing on Christmas Eve?"
+    speaker: friend
+    note: "Nochebuena = 24 Dec (the big dinner). Navidad = 25 Dec. Nochevieja = 31 Dec."
+
+  - id: nv-ceno-con
+    es: "Ceno con mis compañeros de {piso}."
+    en: "I'm having dinner with my flatmates."
+    speaker: you
+
+  - id: nv-me-toca-trabajar
+    es: "Me toca {trabajar} en Navidad."
+    en: "I have to work at Christmas."
+    speaker: you
+
+  - id: nv-echo-de-menos
+    es: "Echo de menos a mi {familia}."
+    en: "I miss my family."
+    speaker: you
+    note: "Echar de menos = to miss someone."
+
+  # Presents
+  - id: nv-que-te-han-regalado
+    es: "¿Qué te han {regalado}?"
+    en: "What did you get for Christmas?"
+    speaker: friend
+
+  - id: nv-justo-lo-que-queria
+    es: "¡Es justo lo que {quería}!"
+    en: "It's just what I wanted!"
+    speaker: you
+    note: "Say it with a big smile, even when it isn't true."
+
+  - id: nv-no-hacia-falta
+    es: "No hacía {falta}, de verdad."
+    en: "You really didn't have to."
+    speaker: you
+
+  - id: nv-aqui-tique
+    es: "Si no te gusta, aquí tienes el {tique}."
+    en: "If you don't like it, here's the receipt."
+    speaker: friend
+
+  - id: nv-amigo-invisible
+    es: "¿Hacemos amigo {invisible}?"
+    en: "Shall we do Secret Santa?"
+    speaker: colleague
+    note: "Amigo invisible = Secret Santa."
+
+  - id: nv-maximo-diez
+    es: "Máximo diez {euros}."
+    en: "Ten euros at most."
+    speaker: colleague
+
+  - id: nv-reyes
+    es: "¿Qué les has pedido a los {Reyes}?"
+    en: "What did you ask the Three Kings for?"
+    speaker: friend
+    note: "In Spain, presents also come on 6 January, from los Reyes Magos."
+
+  - id: nv-carbon
+    es: "Seguro que me traen {carbón}."
+    en: "I'm sure they'll bring me coal."
+    speaker: you
+    note: "Coal is for children who were naughty. It's a sweet that looks like coal."
+
+  # Food and traditions
+  - id: nv-turron
+    es: "¿Turrón duro o {blando}?"
+    en: "Hard or soft turrón?"
+    speaker: friend
+    note: "Turrón = Christmas nougat. Duro has whole almonds; blando is soft."
+
+  - id: nv-loteria
+    es: "¿Juegas a la {lotería}?"
+    en: "Are you playing the Christmas lottery?"
+    speaker: colleague
+    note: "El Gordo = the big Christmas lottery prize, drawn on 22 December. Colleagues often share tickets."
+
+  - id: nv-si-me-toca-el-gordo
+    es: "Si me toca el {Gordo}, dejo el trabajo."
+    en: "If I win the Gordo, I'm quitting my job."
+    speaker: you
+    note: "A joke everyone makes (not in front of the boss)."
+
+  - id: nv-tio
+    es: "¿Ya habéis hecho cagar el {tió}?"
+    en: "Have you made the tió poop yet?"
+    speaker: friend
+    note: "A Catalan tradition: children hit a log with a face (el tió) and it 'poops' sweets and presents."
+
+  - id: nv-uvas
+    es: "¿Te comes las {uvas}?"
+    en: "Are you eating the grapes?"
+    speaker: friend
+    priority: 1
+    note: "At midnight on 31 December you eat 12 grapes, one with each bell, for luck."
+
+  - id: nv-campanadas
+    es: "¡Que empiezan las {campanadas}!"
+    en: "The bells are starting!"
+    speaker: friend
+
+  - id: nv-no-me-da-tiempo
+    es: "¡No me da {tiempo}! Tengo la boca llena de uvas."
+    en: "I can't keep up! My mouth is full of grapes."
+    speaker: you
+
+  - id: nv-ropa-roja
+    es: "¿Llevas ropa interior {roja}?"
+    en: "Are you wearing red underwear?"
+    speaker: friend
+    note: "A New Year's Eve custom in Spain: red underwear brings luck."
+
+  - id: nv-proposito
+    es: "Mi propósito para este año: hablar mejor {español}."
+    en: "My resolution for this year: speak better Spanish."
+    speaker: you
+
+  - id: nv-gimnasio
+    es: "Y este año sí voy al {gimnasio}."
+    en: "And this year I really will go to the gym."
+    speaker: you
+    note: "Sí here = really, this time."
+
+  # Catalan you'll see
+  - { id: nv-ca-bon-nadal, ca: "Bon Nadal", es: "Feliz Navidad", en: "Merry Christmas", speaker: sign }
+  - { id: nv-ca-bon-any, ca: "Bon any nou", es: "Feliz Año Nuevo", en: "Happy New Year", speaker: sign }
+  - { id: nv-ca-bones-festes, ca: "Bones festes", es: "Felices fiestas", en: "Happy holidays", speaker: sign }

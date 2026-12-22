@@ -24,7 +24,7 @@ import {
   type ItemMark,
 } from '../lib/updates';
 
-/** Switches a pack in or out of daily practice. Optional packs are listed when on; the others when off. */
+/** Switches a pack in or out of daily practice. Optional and fun packs are listed when on; the others when off. */
 export function setPackOn(pack: Pack, on: boolean): void {
   const key = pack.optional ? 'activePacks' : 'inactivePacks';
   const list = (settings.value[key] ?? []).filter((x) => x !== pack.id);
@@ -37,7 +37,7 @@ export function PackSwitch({ pack }: { pack: Pack }) {
   const on = isPackOn(pack.id, settings.value);
   return (
     <button
-      class="switch"
+      class={`switch${pack.fun ? ' fun' : ''}`}
       role="switch"
       aria-checked={on}
       aria-label={`${pack.title}: in daily practice`}
@@ -50,6 +50,8 @@ export function PackSwitch({ pack }: { pack: Pack }) {
 
 export function PackList() {
   const onCount = packs.filter((pk) => isPackOn(pk.id, settings.value)).length;
+  const life = packs.filter((pk) => pk.optional && !pk.fun);
+  const fun = packs.filter((pk) => pk.fun);
   return (
     <main class="page">
       <h1>Packs</h1>
@@ -62,10 +64,16 @@ export function PackList() {
         .
       </p>
       <PackRows list={packs.filter((pk) => !pk.optional)} />
-      {packs.some((pk) => pk.optional) && (
+      {life.length > 0 && (
         <section class="section">
           <h2>Life outside work</h2>
-          <PackRows list={packs.filter((pk) => pk.optional)} />
+          <PackRows list={life} />
+        </section>
+      )}
+      {fun.length > 0 && (
+        <section class="section">
+          <h2>Just for fun</h2>
+          <PackRows list={fun} />
         </section>
       )}
       <PackLegend />
@@ -81,7 +89,7 @@ function PackRows({ list }: { list: Pack[] }) {
         const off = !isPackOn(pk.id, settings.value);
         const news = updatedPacks.value.has(pk.id) ? changesText(packChanges(pk, packSeenAt(pk.id))) : '';
         return (
-          <li class={`pack-row${off ? ' off' : ''}`}>
+          <li class={`pack-row${off ? ' off' : ''}${pk.fun ? ' fun' : ''}`}>
             <a class="list-row" href={`#/packs/${pk.id}`}>
               <span class="pack-badge">
                 <PackIcon name={pk.icon} />
@@ -238,7 +246,7 @@ export function PackDetail({ packId }: { packId: string }) {
         Packs
       </button>
       <h1 style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <span class="pack-badge">
+        <span class={`pack-badge${pack.fun ? ' fun' : ''}`}>
           <PackIcon name={pack.icon} />
         </span>
         {pack.title}

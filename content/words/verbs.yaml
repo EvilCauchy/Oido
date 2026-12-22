@@ -68,6 +68,14 @@ atender:
   participio: atendido
   perfecto: [he atendido, has atendido, ha atendido, hemos atendido, habéis atendido, han atendido]
   presente: [atiendo, atiendes, atiende, atendemos, atendéis, atienden]
+avisar:
+  gerundio: avisando
+  imperativo: [avisa, avise, avisad, avisen]
+  imperfecto: [avisaba, avisabas, avisaba, avisábamos, avisabais, avisaban]
+  indefinido: [avisé, avisaste, avisó, avisamos, avisasteis, avisaron]
+  participio: avisado
+  perfecto: [he avisado, has avisado, ha avisado, hemos avisado, habéis avisado, han avisado]
+  presente: [aviso, avisas, avisa, avisamos, avisáis, avisan]
 ayudar:
   gerundio: ayudando
   imperativo: [ayuda, ayude, ayudad, ayuden]
@@ -76,6 +84,14 @@ ayudar:
   participio: ayudado
   perfecto: [he ayudado, has ayudado, ha ayudado, hemos ayudado, habéis ayudado, han ayudado]
   presente: [ayudo, ayudas, ayuda, ayudamos, ayudáis, ayudan]
+bailar:
+  gerundio: bailando
+  imperativo: [baila, baile, bailad, bailen]
+  imperfecto: [bailaba, bailabas, bailaba, bailábamos, bailabais, bailaban]
+  indefinido: [bailé, bailaste, bailó, bailamos, bailasteis, bailaron]
+  participio: bailado
+  perfecto: [he bailado, has bailado, ha bailado, hemos bailado, habéis bailado, han bailado]
+  presente: [bailo, bailas, baila, bailamos, bailáis, bailan]
 barrer:
   gerundio: barriendo
   imperativo: [barre, barra, barred, barran]
@@ -108,6 +124,14 @@ caer:
   participio: caído
   perfecto: [he caído, has caído, ha caído, hemos caído, habéis caído, han caído]
   presente: [caigo, caes, cae, caemos, caéis, caen]
+cagar:
+  gerundio: cagando
+  imperativo: [caga, cague, cagad, caguen]
+  imperfecto: [cagaba, cagabas, cagaba, cagábamos, cagabais, cagaban]
+  indefinido: [cagué, cagaste, cagó, cagamos, cagasteis, cagaron]
+  participio: cagado
+  perfecto: [he cagado, has cagado, ha cagado, hemos cagado, habéis cagado, han cagado]
+  presente: [cago, cagas, caga, cagamos, cagáis, cagan]
 cambiar:
   gerundio: cambiando
   imperativo: [cambia, cambie, cambiad, cambien]
@@ -116,6 +140,14 @@ cambiar:
   participio: cambiado
   perfecto: [he cambiado, has cambiado, ha cambiado, hemos cambiado, habéis cambiado, han cambiado]
   presente: [cambio, cambias, cambia, cambiamos, cambiáis, cambian]
+cenar:
+  gerundio: cenando
+  imperativo: [cena, cene, cenad, cenen]
+  imperfecto: [cenaba, cenabas, cenaba, cenábamos, cenabais, cenaban]
+  indefinido: [cené, cenaste, cenó, cenamos, cenasteis, cenaron]
+  participio: cenado
+  perfecto: [he cenado, has cenado, ha cenado, hemos cenado, habéis cenado, han cenado]
+  presente: [ceno, cenas, cena, cenamos, cenáis, cenan]
 cerrar:
   gerundio: cerrando
   imperativo: [cierra, cierre, cerrad, cierren]
@@ -252,6 +284,14 @@ doler:
   participio: dolido
   perfecto: [he dolido, has dolido, ha dolido, hemos dolido, habéis dolido, han dolido]
   presente: [duelo, dueles, duele, dolemos, doléis, duelen]
+echar:
+  gerundio: echando
+  imperativo: [echa, eche, echad, echen]
+  imperfecto: [echaba, echabas, echaba, echábamos, echabais, echaban]
+  indefinido: [eché, echaste, echó, echamos, echasteis, echaron]
+  participio: echado
+  perfecto: [he echado, has echado, ha echado, hemos echado, habéis echado, han echado]
+  presente: [echo, echas, echa, echamos, echáis, echan]
 empadronar:
   gerundio: empadronando
   imperativo: [empadrona, empadrone, empadronad, empadronen]
@@ -420,6 +460,14 @@ intentar:
   participio: intentado
   perfecto: [he intentado, has intentado, ha intentado, hemos intentado, habéis intentado, han intentado]
   presente: [intento, intentas, intenta, intentamos, intentáis, intentan]
+interesar:
+  gerundio: interesando
+  imperativo: [interesa, interese, interesad, interesen]
+  imperfecto: [interesaba, interesabas, interesaba, interesábamos, interesabais, interesaban]
+  indefinido: [interesé, interesaste, interesó, interesamos, interesasteis, interesaron]
+  participio: interesado
+  perfecto: [he interesado, has interesado, ha interesado, hemos interesado, habéis interesado, han interesado]
+  presente: [intereso, interesas, interesa, interesamos, interesáis, interesan]
 invitar:
   gerundio: invitando
   imperativo: [invita, invite, invitad, inviten]
@@ -436,6 +484,14 @@ ir:
   participio: ido
   perfecto: [he ido, has ido, ha ido, hemos ido, habéis ido, han ido]
   presente: [voy, vas, va, vamos, vais, van]
+jugar:
+  gerundio: jugando
+  imperativo: [juega, juegue, jugad, jueguen]
+  imperfecto: [jugaba, jugabas, jugaba, jugábamos, jugabais, jugaban]
+  indefinido: [jugué, jugaste, jugó, jugamos, jugasteis, jugaron]
+  participio: jugado
+  perfecto: [he jugado, has jugado, ha jugado, hemos jugado, habéis jugado, han jugado]
+  presente: [juego, juegas, juega, jugamos, jugáis, juegan]
 librar:
   gerundio: librando
   imperativo: [libra, libre, librad, libren]
@@ -500,6 +556,14 @@ mirar:
   participio: mirado
   perfecto: [he mirado, has mirado, ha mirado, hemos mirado, habéis mirado, han mirado]
   presente: [miro, miras, mira, miramos, miráis, miran]
+molestar:
+  gerundio: molestando
+  imperativo: [molesta, moleste, molestad, molesten]
+  imperfecto: [molestaba, molestabas, molestaba, molestábamos, molestabais, molestaban]
+  indefinido: [molesté, molestaste, molestó, molestamos, molestasteis, molestaron]
+  participio: molestado
+  perfecto: [he molestado, has molestado, ha molestado, hemos molestado, habéis molestado, han molestado]
+  presente: [molesto, molestas, molesta, molestamos, molestáis, molestan]
 montar:
   gerundio: montando
   imperativo: [monta, monte, montad, monten]
@@ -588,6 +652,14 @@ picar:
   participio: picado
   perfecto: [he picado, has picado, ha picado, hemos picado, habéis picado, han picado]
   presente: [pico, picas, pica, picamos, picáis, pican]
+pillar:
+  gerundio: pillando
+  imperativo: [pilla, pille, pillad, pillen]
+  imperfecto: [pillaba, pillabas, pillaba, pillábamos, pillabais, pillaban]
+  indefinido: [pillé, pillaste, pilló, pillamos, pillasteis, pillaron]
+  participio: pillado
+  perfecto: [he pillado, has pillado, ha pillado, hemos pillado, habéis pillado, han pillado]
+  presente: [pillo, pillas, pilla, pillamos, pilláis, pillan]
 poder:
   gerundio: pudiendo
   imperativo: [puede, pueda, poded, puedan]
@@ -708,6 +780,14 @@ referir:
   participio: referido
   perfecto: [he referido, has referido, ha referido, hemos referido, habéis referido, han referido]
   presente: [refiero, refieres, refiere, referimos, referís, refieren]
+regalar:
+  gerundio: regalando
+  imperativo: [regala, regale, regalad, regalen]
+  imperfecto: [regalaba, regalabas, regalaba, regalábamos, regalabais, regalaban]
+  indefinido: [regalé, regalaste, regaló, regalamos, regalasteis, regalaron]
+  participio: regalado
+  perfecto: [he regalado, has regalado, ha regalado, hemos regalado, habéis regalado, han regalado]
+  presente: [regalo, regalas, regala, regalamos, regaláis, regalan]
 rellenar:
   gerundio: rellenando
   imperativo: [rellena, rellene, rellenad, rellenen]

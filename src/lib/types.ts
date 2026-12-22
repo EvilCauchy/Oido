@@ -10,6 +10,7 @@ export type Speaker =
   | 'receptionist'
   | 'shop'
   | 'official'
+  | 'friend'
   | 'sign'
   | 'menu';
 
@@ -43,6 +44,8 @@ export interface Pack {
   icon: string;
   /** Optional packs (life outside work) start switched off until she turns them on. */
   optional?: boolean;
+  /** Fun packs (Christmas): start off like optional ones, listed apart in their own colour. */
+  fun?: boolean;
   items: string[];
 }
 
@@ -189,6 +192,10 @@ export interface Settings {
   activePacks: string[];
   /** On Read cards, play the recording as soon as the whole Spanish line is on screen. */
   autoPlayRead: boolean;
+  /** The Christmas look from 24 December to 1 January (on unless she turns it off). */
+  christmasLook: boolean;
+  /** Teacher only: show the Christmas look now, to check it before the 24th. */
+  previewChristmas?: boolean;
 }
 
 export interface Profile {
