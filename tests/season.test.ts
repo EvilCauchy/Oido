@@ -5,8 +5,9 @@ import { DEFAULT_SETTINGS, profile, settings } from '../src/lib/store';
 const at = (m: number, d: number) => new Date(2026, m, d, 12);
 
 describe('Christmas look', () => {
-  it('runs from 24 December to 1 January', () => {
-    expect(isChristmas(at(11, 23))).toBe(false);
+  it('runs from 23 December to 1 January', () => {
+    expect(isChristmas(at(11, 22))).toBe(false);
+    expect(isChristmas(new Date(2026, 11, 23, 0, 0))).toBe(true);
     expect(isChristmas(at(11, 24))).toBe(true);
     expect(isChristmas(at(11, 31))).toBe(true);
     expect(isChristmas(at(0, 1))).toBe(true);

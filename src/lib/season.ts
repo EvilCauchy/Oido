@@ -2,13 +2,13 @@ import { settings } from './store';
 import { isAdmin } from './teacher';
 
 /**
- * The Christmas look: from 24 December to 1 January, by the phone's own date.
+ * The Christmas look: from 23 December to 1 January, by the phone's own date.
  * Today greets her for the day and the colours turn red, green and gold.
  */
 export function isChristmas(now = new Date()): boolean {
   const m = now.getMonth();
   const d = now.getDate();
-  return (m === 11 && d >= 24) || (m === 0 && d === 1);
+  return (m === 11 && d >= 23) || (m === 0 && d === 1);
 }
 
 /** The greeting on Today for the day, or null outside Christmas. */
@@ -25,7 +25,7 @@ export function christmasGreeting(now = new Date()): string | null {
 export const isNochevieja = (now = new Date()) => now.getMonth() === 11 && now.getDate() === 31;
 
 /**
- * The day the Christmas look goes by, or null when it's off: the real date from 24 Dec to 1 Jan,
+ * The day the Christmas look goes by, or null when it's off: the real date from 23 Dec to 1 Jan,
  * or 24 December while the teacher previews it. The Settings switch turns it all off.
  */
 export function christmasDay(now = new Date()): Date | null {

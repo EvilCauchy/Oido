@@ -70,7 +70,7 @@ export function Settings() {
             <span>Preview the Christmas look</span>
           </label>
           <p class="small muted">
-            Only on your account. {learnerName.value} sees it from 24 December to 1 January, unless she turns it off in
+            Only on your account. {learnerName.value} sees it from 23 December to 1 January, unless she turns it off in
             her Settings.
           </p>
         </section>
@@ -186,7 +186,7 @@ export function Settings() {
             />
             <span>Christmas look</span>
           </label>
-          <p class="small muted">Red colours, lights and a greeting on Today, from 24 December to 1 January.</p>
+          <p class="small muted">Red colours, lights and a greeting on Today, from 23 December to 1 January.</p>
         </section>
       )}
 

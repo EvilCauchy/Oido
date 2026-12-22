@@ -192,9 +192,9 @@ export interface Settings {
   activePacks: string[];
   /** On Read cards, play the recording as soon as the whole Spanish line is on screen. */
   autoPlayRead: boolean;
-  /** The Christmas look from 24 December to 1 January (on unless she turns it off). */
+  /** The Christmas look from 23 December to 1 January (on unless she turns it off). */
   christmasLook: boolean;
-  /** Teacher only: show the Christmas look now, to check it before the 24th. */
+  /** Teacher only: show the Christmas look now, to check it before the 23rd. */
   previewChristmas?: boolean;
 }
 
