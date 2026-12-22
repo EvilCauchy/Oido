@@ -4509,6 +4509,266 @@
   "text": "Esto va a la sesenta y ocho.",
   "voice": "javier"
  },
+ "nv-amigo-invisible.f": {
+  "hash": "49ffc5485e585e48",
+  "text": "¿Hacemos amigo invisible?",
+  "voice": "lucia"
+ },
+ "nv-amigo-invisible.m": {
+  "hash": "a860f9022fdfa7d5",
+  "text": "¿Hacemos amigo invisible?",
+  "voice": "dani"
+ },
+ "nv-aqui-tique.f": {
+  "hash": "74883bba2a0a49ed",
+  "text": "Si no te gusta, aquí tienes el tique.",
+  "voice": "lucia"
+ },
+ "nv-aqui-tique.m": {
+  "hash": "23ce45c467dd60fc",
+  "text": "Si no te gusta, aquí tienes el tique.",
+  "voice": "dani"
+ },
+ "nv-campanadas.f": {
+  "hash": "6eada27bf799d5e8",
+  "text": "¡Que empiezan las campanadas!",
+  "voice": "lucia"
+ },
+ "nv-campanadas.m": {
+  "hash": "8665ae18e510a2d2",
+  "text": "¡Que empiezan las campanadas!",
+  "voice": "javier"
+ },
+ "nv-carbon.f": {
+  "hash": "e09706454b010b56",
+  "text": "Seguro que me traen carbón.",
+  "voice": "carmen"
+ },
+ "nv-carbon.m": {
+  "hash": "ef2077e97d77d246",
+  "text": "Seguro que me traen carbón.",
+  "voice": "dani"
+ },
+ "nv-ceno-con.f": {
+  "hash": "e8a359034837ac06",
+  "text": "Ceno con mis compañeros de piso.",
+  "voice": "carmen"
+ },
+ "nv-ceno-con.m": {
+  "hash": "636efbddd4a3650b",
+  "text": "Ceno con mis compañeros de piso.",
+  "voice": "dani"
+ },
+ "nv-echo-de-menos.f": {
+  "hash": "f4b3f34bc0a53603",
+  "text": "Echo de menos a mi familia.",
+  "voice": "marta"
+ },
+ "nv-echo-de-menos.m": {
+  "hash": "227b5cf53a0b5e19",
+  "text": "Echo de menos a mi familia.",
+  "voice": "dani"
+ },
+ "nv-felices-fiestas.f": {
+  "hash": "0ac3c48bf19c1e06",
+  "text": "¡Felices fiestas!",
+  "voice": "lucia"
+ },
+ "nv-felices-fiestas.m": {
+  "hash": "c15e408ab6c369e9",
+  "text": "¡Felices fiestas!",
+  "voice": "javier"
+ },
+ "nv-feliz-ano-nuevo.f": {
+  "hash": "75c9a118d1640c73",
+  "text": "¡Feliz Año Nuevo!",
+  "voice": "lucia"
+ },
+ "nv-feliz-ano-nuevo.m": {
+  "hash": "21f8dbd6b8f07124",
+  "text": "¡Feliz Año Nuevo!",
+  "voice": "dani"
+ },
+ "nv-feliz-navidad.f": {
+  "hash": "f2e54b1dfa69c08a",
+  "text": "¡Feliz Navidad!",
+  "voice": "marta"
+ },
+ "nv-feliz-navidad.m": {
+  "hash": "38c841ec4b4746f8",
+  "text": "¡Feliz Navidad!",
+  "voice": "dani"
+ },
+ "nv-gimnasio.f": {
+  "hash": "5fcf7f78d450f9f7",
+  "text": "Y este año sí voy al gimnasio.",
+  "voice": "lucia"
+ },
+ "nv-gimnasio.m": {
+  "hash": "a936b57c18bdd4ea",
+  "text": "Y este año sí voy al gimnasio.",
+  "voice": "javier"
+ },
+ "nv-justo-lo-que-queria.f": {
+  "hash": "b2ef128330666f9f",
+  "text": "¡Es justo lo que quería!",
+  "voice": "lucia"
+ },
+ "nv-justo-lo-que-queria.m": {
+  "hash": "2ce56e29742805df",
+  "text": "¡Es justo lo que quería!",
+  "voice": "javier"
+ },
+ "nv-loteria.f": {
+  "hash": "0fb0bd225d8d6463",
+  "text": "¿Juegas a la lotería?",
+  "voice": "marta"
+ },
+ "nv-loteria.m": {
+  "hash": "47138f108dabace7",
+  "text": "¿Juegas a la lotería?",
+  "voice": "dani"
+ },
+ "nv-maximo-diez.f": {
+  "hash": "92ed1bb0b8aa9ff8",
+  "text": "Máximo diez euros.",
+  "voice": "lucia"
+ },
+ "nv-maximo-diez.m": {
+  "hash": "453118720c741dbd",
+  "text": "Máximo diez euros.",
+  "voice": "javier"
+ },
+ "nv-me-toca-trabajar.f": {
+  "hash": "3444079d05c9ae2a",
+  "text": "Me toca trabajar en Navidad.",
+  "voice": "lucia"
+ },
+ "nv-me-toca-trabajar.m": {
+  "hash": "566a69bbb4a802ad",
+  "text": "Me toca trabajar en Navidad.",
+  "voice": "dani"
+ },
+ "nv-no-hacia-falta.f": {
+  "hash": "06dbeb3cb2496937",
+  "text": "No hacía falta, de verdad.",
+  "voice": "marta"
+ },
+ "nv-no-hacia-falta.m": {
+  "hash": "84e45137c6f1836d",
+  "text": "No hacía falta, de verdad.",
+  "voice": "javier"
+ },
+ "nv-no-me-da-tiempo.f": {
+  "hash": "835ed90f23e33762",
+  "text": "¡No me da tiempo! Tengo la boca llena de uvas.",
+  "voice": "carmen"
+ },
+ "nv-no-me-da-tiempo.m": {
+  "hash": "88e7cdcbfd0f3611",
+  "text": "¡No me da tiempo! Tengo la boca llena de uvas.",
+  "voice": "javier"
+ },
+ "nv-nochebuena.f": {
+  "hash": "d0ca1655fe77dd52",
+  "text": "¿Qué haces en Nochebuena?",
+  "voice": "lucia"
+ },
+ "nv-nochebuena.m": {
+  "hash": "cf630d3d3f3dff5f",
+  "text": "¿Qué haces en Nochebuena?",
+  "voice": "javier"
+ },
+ "nv-proposito.f": {
+  "hash": "5a323db74286e505",
+  "text": "Mi propósito para este año: hablar mejor español.",
+  "voice": "lucia"
+ },
+ "nv-proposito.m": {
+  "hash": "0c36fab7f617dc69",
+  "text": "Mi propósito para este año: hablar mejor español.",
+  "voice": "javier"
+ },
+ "nv-que-tal-fiestas.f": {
+  "hash": "4ac55d73cfbeca3d",
+  "text": "¿Qué tal las fiestas?",
+  "voice": "carmen"
+ },
+ "nv-que-tal-fiestas.m": {
+  "hash": "c85ce0ee602cb3d6",
+  "text": "¿Qué tal las fiestas?",
+  "voice": "javier"
+ },
+ "nv-que-te-han-regalado.f": {
+  "hash": "6da0703342a2e322",
+  "text": "¿Qué te han regalado?",
+  "voice": "carmen"
+ },
+ "nv-que-te-han-regalado.m": {
+  "hash": "b6655969ae70f2a9",
+  "text": "¿Qué te han regalado?",
+  "voice": "javier"
+ },
+ "nv-reyes.f": {
+  "hash": "edc9dab97a9fa08a",
+  "text": "¿Qué les has pedido a los Reyes?",
+  "voice": "carmen"
+ },
+ "nv-reyes.m": {
+  "hash": "87d420b505b744ae",
+  "text": "¿Qué les has pedido a los Reyes?",
+  "voice": "dani"
+ },
+ "nv-ropa-roja.f": {
+  "hash": "91e2908a228954f9",
+  "text": "¿Llevas ropa interior roja?",
+  "voice": "marta"
+ },
+ "nv-ropa-roja.m": {
+  "hash": "b6cace0608afc5a4",
+  "text": "¿Llevas ropa interior roja?",
+  "voice": "javier"
+ },
+ "nv-si-me-toca-el-gordo.f": {
+  "hash": "40fb38c2955a0466",
+  "text": "Si me toca el Gordo, dejo el trabajo.",
+  "voice": "lucia"
+ },
+ "nv-si-me-toca-el-gordo.m": {
+  "hash": "d2c18167250ac889",
+  "text": "Si me toca el Gordo, dejo el trabajo.",
+  "voice": "dani"
+ },
+ "nv-tio.f": {
+  "hash": "9700c99f122d2388",
+  "text": "¿Ya habéis hecho cagar el tió?",
+  "voice": "lucia"
+ },
+ "nv-tio.m": {
+  "hash": "e46a3820cdd1a4c2",
+  "text": "¿Ya habéis hecho cagar el tió?",
+  "voice": "javier"
+ },
+ "nv-turron.f": {
+  "hash": "7552b10dc3dd8a33",
+  "text": "¿Turrón duro o blando?",
+  "voice": "carmen"
+ },
+ "nv-turron.m": {
+  "hash": "d55975c6f68a3497",
+  "text": "¿Turrón duro o blando?",
+  "voice": "dani"
+ },
+ "nv-uvas.f": {
+  "hash": "7135cc15c711b694",
+  "text": "¿Te comes las uvas?",
+  "voice": "lucia"
+ },
+ "nv-uvas.m": {
+  "hash": "6f3c13e4ad962469",
+  "text": "¿Te comes las uvas?",
+  "voice": "javier"
+ },
  "o1-agua-gas.f": {
   "hash": "379a831937e185b5",
   "text": "¿Me pones un agua con gas?",
