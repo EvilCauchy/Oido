@@ -5949,6 +5949,586 @@
   "text": "¿Quién es el último?",
   "voice": "dani"
  },
+ "so-a-que-te-dedicas.f": {
+  "hash": "fc51ad44bcd72198",
+  "text": "¿A qué te dedicas?",
+  "voice": "carmen"
+ },
+ "so-a-que-te-dedicas.m": {
+  "hash": "4e4e33469652788c",
+  "text": "¿A qué te dedicas?",
+  "voice": "dani"
+ },
+ "so-ahora-no.f": {
+  "hash": "947764d2e9aab941",
+  "text": "Ahora no, gracias. Estoy descansando.",
+  "voice": "lucia"
+ },
+ "so-ahora-no.m": {
+  "hash": "c4ddb821d111210b",
+  "text": "Ahora no, gracias. Estoy descansando.",
+  "voice": "javier"
+ },
+ "so-ayudo-japones.f": {
+  "hash": "63f162b76db162a9",
+  "text": "Yo te ayudo con el japonés.",
+  "voice": "lucia"
+ },
+ "so-ayudo-japones.m": {
+  "hash": "4d9338a9d6c52371",
+  "text": "Yo te ayudo con el japonés.",
+  "voice": "dani"
+ },
+ "so-bailamos-otra.f": {
+  "hash": "2a5ecb3c9b1814a4",
+  "text": "¿Bailamos otra?",
+  "voice": "lucia"
+ },
+ "so-bailamos-otra.m": {
+  "hash": "c42383e9bc8a5408",
+  "text": "¿Bailamos otra?",
+  "voice": "javier"
+ },
+ "so-bailamos.f": {
+  "hash": "458b441bb451f89d",
+  "text": "¿Bailamos?",
+  "voice": "marta"
+ },
+ "so-bailamos.m": {
+  "hash": "856e2b3fa4152257",
+  "text": "¿Bailamos?",
+  "voice": "dani"
+ },
+ "so-bailas-bien.f": {
+  "hash": "a20e5a7eacd109a4",
+  "text": "¡Qué bien bailas!",
+  "voice": "carmen"
+ },
+ "so-bailas-bien.m": {
+  "hash": "ebcd6bd857879ca7",
+  "text": "¡Qué bien bailas!",
+  "voice": "dani"
+ },
+ "so-bailo-cubana.f": {
+  "hash": "5aff2ff8eb3a1664",
+  "text": "Bailo cubana. ¿Y tú?",
+  "voice": "lucia"
+ },
+ "so-bailo-cubana.m": {
+  "hash": "bd47bf6b8b16b8ce",
+  "text": "Bailo cubana. ¿Y tú?",
+  "voice": "dani"
+ },
+ "so-cambio-pareja.f": {
+  "hash": "b14257a272491247",
+  "text": "¡Cambio de pareja!",
+  "voice": "carmen"
+ },
+ "so-cambio-pareja.m": {
+  "hash": "f2d0fc95120672f6",
+  "text": "¡Cambio de pareja!",
+  "voice": "dani"
+ },
+ "so-claro-vamos.f": {
+  "hash": "e6d06d6155fcd052",
+  "text": "¡Claro, vamos!",
+  "voice": "marta"
+ },
+ "so-claro-vamos.m": {
+  "hash": "31a9e7b10ed1be1e",
+  "text": "¡Claro, vamos!",
+  "voice": "javier"
+ },
+ "so-clase-gratis.f": {
+  "hash": "eb32fe1e2af3df44",
+  "text": "¿La primera clase es gratis?",
+  "voice": "carmen"
+ },
+ "so-clase-gratis.m": {
+  "hash": "8cccf95093fb82f5",
+  "text": "¿La primera clase es gratis?",
+  "voice": "javier"
+ },
+ "so-como-se-dice.f": {
+  "hash": "38b98e2099433445",
+  "text": "¿Cómo se dice esto en español?",
+  "voice": "marta"
+ },
+ "so-como-se-dice.m": {
+  "hash": "32a4015d1281498c",
+  "text": "¿Cómo se dice esto en español?",
+  "voice": "dani"
+ },
+ "so-corrigeme.f": {
+  "hash": "581809fc2ed53c55",
+  "text": "Corrígeme si digo algo mal, por favor.",
+  "voice": "marta"
+ },
+ "so-corrigeme.m": {
+  "hash": "9791fafdc1672d04",
+  "text": "Corrígeme si digo algo mal, por favor.",
+  "voice": "javier"
+ },
+ "so-cuanto-llevas.f": {
+  "hash": "c0a1ef44103ae1b4",
+  "text": "¿Cuánto tiempo llevas en Barcelona?",
+  "voice": "marta"
+ },
+ "so-cuanto-llevas.m": {
+  "hash": "f2f8a6c01630cd64",
+  "text": "¿Cuánto tiempo llevas en Barcelona?",
+  "voice": "javier"
+ },
+ "so-cubana-o-linea.f": {
+  "hash": "cdb90ae3887f392c",
+  "text": "¿Bailas cubana o en línea?",
+  "voice": "lucia"
+ },
+ "so-cubana-o-linea.m": {
+  "hash": "f245d2e4af779b4d",
+  "text": "¿Bailas cubana o en línea?",
+  "voice": "dani"
+ },
+ "so-dejaos-llevar.f": {
+  "hash": "3b9bd4020d6e98f4",
+  "text": "Chicas, no os adelantéis. Dejaos llevar.",
+  "voice": "carmen"
+ },
+ "so-dejaos-llevar.m": {
+  "hash": "6685415647139fbc",
+  "text": "Chicas, no os adelantéis. Dejaos llevar.",
+  "voice": "javier"
+ },
+ "so-dile-que-no.f": {
+  "hash": "b2b43910fe6c4af3",
+  "text": "Y ahora, dile que no.",
+  "voice": "marta"
+ },
+ "so-dile-que-no.m": {
+  "hash": "19a277a64fa04b11",
+  "text": "Y ahora, dile que no.",
+  "voice": "dani"
+ },
+ "so-esta-cancion.f": {
+  "hash": "d260bd416c6b6590",
+  "text": "¡Me encanta esta canción!",
+  "voice": "carmen"
+ },
+ "so-esta-cancion.m": {
+  "hash": "b8c8372518ef505c",
+  "text": "¡Me encanta esta canción!",
+  "voice": "javier"
+ },
+ "so-fines-de-semana.f": {
+  "hash": "19b4699819788f0d",
+  "text": "¿Qué sueles hacer los fines de semana?",
+  "voice": "lucia"
+ },
+ "so-fines-de-semana.m": {
+  "hash": "23a4e117ff436e6d",
+  "text": "¿Qué sueles hacer los fines de semana?",
+  "voice": "javier"
+ },
+ "so-fuera-de-tiempo.f": {
+  "hash": "759a0c90f2023ad5",
+  "text": "Estáis fuera de tiempo. Escuchad la música.",
+  "voice": "carmen"
+ },
+ "so-fuera-de-tiempo.m": {
+  "hash": "996264299a959e32",
+  "text": "Estáis fuera de tiempo. Escuchad la música.",
+  "voice": "javier"
+ },
+ "so-gracias-baile.f": {
+  "hash": "0e313aab373f10cc",
+  "text": "Gracias por el baile.",
+  "voice": "lucia"
+ },
+ "so-gracias-baile.m": {
+  "hash": "8865c707268e1a94",
+  "text": "Gracias por el baile.",
+  "voice": "dani"
+ },
+ "so-grupo-whatsapp.f": {
+  "hash": "1465b0c16f42b9c5",
+  "text": "Tenemos un grupo de WhatsApp. ¿Te añado?",
+  "voice": "carmen"
+ },
+ "so-grupo-whatsapp.m": {
+  "hash": "fcfa07564d5e39d8",
+  "text": "Tenemos un grupo de WhatsApp. ¿Te añado?",
+  "voice": "javier"
+ },
+ "so-guapea.f": {
+  "hash": "2aeeacbc96b441e0",
+  "text": "Empezamos con guapea.",
+  "voice": "lucia"
+ },
+ "so-guapea.m": {
+  "hash": "588dc03ad681445d",
+  "text": "Empezamos con guapea.",
+  "voice": "javier"
+ },
+ "so-hablas-bien.f": {
+  "hash": "9328cb9844607279",
+  "text": "¡Hablas muy bien español!",
+  "voice": "carmen"
+ },
+ "so-hablas-bien.m": {
+  "hash": "dfa96e0d540b2cf6",
+  "text": "¡Hablas muy bien español!",
+  "voice": "dani"
+ },
+ "so-hasta-la-proxima.f": {
+  "hash": "f65a6e15d7a42b6f",
+  "text": "Ha estado genial. ¡Hasta la próxima!",
+  "voice": "marta"
+ },
+ "so-hasta-la-proxima.m": {
+  "hash": "40233bd75a564423",
+  "text": "Ha estado genial. ¡Hasta la próxima!",
+  "voice": "javier"
+ },
+ "so-llevas-bailando.f": {
+  "hash": "672e833a06687490",
+  "text": "¿Cuánto tiempo llevas bailando?",
+  "voice": "lucia"
+ },
+ "so-llevas-bailando.m": {
+  "hash": "c945a6088aaa879c",
+  "text": "¿Cuánto tiempo llevas bailando?",
+  "voice": "javier"
+ },
+ "so-llevo-meses.f": {
+  "hash": "336bc66ebac14ec1",
+  "text": "Llevo unos meses.",
+  "voice": "carmen"
+ },
+ "so-llevo-meses.m": {
+  "hash": "e9fee11d7478f483",
+  "text": "Llevo unos meses.",
+  "voice": "javier"
+ },
+ "so-luego-te-busco.f": {
+  "hash": "1e03a22f2f099e4d",
+  "text": "Luego te busco, ¿vale?",
+  "voice": "marta"
+ },
+ "so-luego-te-busco.m": {
+  "hash": "bafaa46af895ec77",
+  "text": "Luego te busco, ¿vale?",
+  "voice": "javier"
+ },
+ "so-mas-suave.f": {
+  "hash": "4bbd525f5cdfd0ab",
+  "text": "Más suave, por favor.",
+  "voice": "lucia"
+ },
+ "so-mas-suave.m": {
+  "hash": "35af907bbaac034a",
+  "text": "Más suave, por favor.",
+  "voice": "javier"
+ },
+ "so-me-gusta-bailar.f": {
+  "hash": "58701db005b47ee8",
+  "text": "Me encanta bailar salsa y pasear por la playa.",
+  "voice": "carmen"
+ },
+ "so-me-gusta-bailar.m": {
+  "hash": "b3c3e0fc535c27d5",
+  "text": "Me encanta bailar salsa y pasear por la playa.",
+  "voice": "javier"
+ },
+ "so-me-recomiendas.f": {
+  "hash": "9b284c6530d01d39",
+  "text": "¿Me recomiendas algún sitio para bailar salsa?",
+  "voice": "carmen"
+ },
+ "so-me-recomiendas.m": {
+  "hash": "51fcc49e43749846",
+  "text": "¿Me recomiendas algún sitio para bailar salsa?",
+  "voice": "javier"
+ },
+ "so-media-hora.f": {
+  "hash": "8aa63849e1778806",
+  "text": "¿Hacemos media hora en español y media en japonés?",
+  "voice": "carmen"
+ },
+ "so-media-hora.m": {
+  "hash": "5226ea9dd3a05e95",
+  "text": "¿Hacemos media hora en español y media en japonés?",
+  "voice": "javier"
+ },
+ "so-mirad-pareja.f": {
+  "hash": "edf724ee1253f639",
+  "text": "No miréis los pies. Mirad a vuestra pareja.",
+  "voice": "marta"
+ },
+ "so-mirad-pareja.m": {
+  "hash": "309a4b3e511a09b0",
+  "text": "No miréis los pies. Mirad a vuestra pareja.",
+  "voice": "javier"
+ },
+ "so-muy-rapida.f": {
+  "hash": "0393caf99e2fe248",
+  "text": "Esta es muy rápida para mí. ¿Bailamos la siguiente?",
+  "voice": "lucia"
+ },
+ "so-muy-rapida.m": {
+  "hash": "e0bc09b80c35b0ce",
+  "text": "Esta es muy rápida para mí. ¿Bailamos la siguiente?",
+  "voice": "javier"
+ },
+ "so-no-me-sale.f": {
+  "hash": "973fde8d5b9739d0",
+  "text": "No me sale. ¿Me lo enseñas otra vez?",
+  "voice": "carmen"
+ },
+ "so-no-me-sale.m": {
+  "hash": "bc56ff5b35aa21fb",
+  "text": "No me sale. ¿Me lo enseñas otra vez?",
+  "voice": "dani"
+ },
+ "so-no-pasa-nada.f": {
+  "hash": "5b30c1c7241d4911",
+  "text": "Tranquila, no pasa nada.",
+  "voice": "carmen"
+ },
+ "so-no-pasa-nada.m": {
+  "hash": "f353b90d6c7fca37",
+  "text": "Tranquila, no pasa nada.",
+  "voice": "javier"
+ },
+ "so-no-se-bailar.f": {
+  "hash": "b38bf2f7f26d09a9",
+  "text": "No sé bailar muy bien, pero lo intento.",
+  "voice": "carmen"
+ },
+ "so-no-se-bailar.m": {
+  "hash": "00a94fee1f943839",
+  "text": "No sé bailar muy bien, pero lo intento.",
+  "voice": "javier"
+ },
+ "so-otra-vez-principio.f": {
+  "hash": "ebf4b213729369de",
+  "text": "Otra vez, desde el principio.",
+  "voice": "marta"
+ },
+ "so-otra-vez-principio.m": {
+  "hash": "49b7ce0241a74372",
+  "text": "Otra vez, desde el principio.",
+  "voice": "javier"
+ },
+ "so-paso-basico.f": {
+  "hash": "11dea40b7b91778e",
+  "text": "Primero, el paso básico.",
+  "voice": "carmen"
+ },
+ "so-paso-basico.m": {
+  "hash": "5a458399e89df99e",
+  "text": "Primero, el paso básico.",
+  "voice": "dani"
+ },
+ "so-practicar-espanol.f": {
+  "hash": "94308706ff0cf890",
+  "text": "Quiero practicar mi español.",
+  "voice": "carmen"
+ },
+ "so-practicar-espanol.m": {
+  "hash": "a2ca57786ec1ca78",
+  "text": "Quiero practicar mi español.",
+  "voice": "dani"
+ },
+ "so-primera-vez.f": {
+  "hash": "bdf1ba966a003aa1",
+  "text": "Es mi primera vez en un intercambio.",
+  "voice": "lucia"
+ },
+ "so-primera-vez.m": {
+  "hash": "015fc2774c3b7682",
+  "text": "Es mi primera vez en un intercambio.",
+  "voice": "javier"
+ },
+ "so-principiante.f": {
+  "hash": "698b5c05937e4f49",
+  "text": "Soy principiante.",
+  "voice": "marta"
+ },
+ "so-principiante.m": {
+  "hash": "1f2841dfbe962982",
+  "text": "Soy principiante.",
+  "voice": "dani"
+ },
+ "so-que-bien-llevas.f": {
+  "hash": "59d1160f541dca15",
+  "text": "¡Qué bien llevas!",
+  "voice": "carmen"
+ },
+ "so-que-bien-llevas.m": {
+  "hash": "0e395cc0aaa7ff96",
+  "text": "¡Qué bien llevas!",
+  "voice": "dani"
+ },
+ "so-que-calor.f": {
+  "hash": "152ece9de296aaac",
+  "text": "¡Qué calor! Voy a por agua.",
+  "voice": "carmen"
+ },
+ "so-que-calor.m": {
+  "hash": "1fad2fb2f9e6b088",
+  "text": "¡Qué calor! Voy a por agua.",
+  "voice": "dani"
+ },
+ "so-que-idioma.f": {
+  "hash": "e4c789dfe2d9f7b9",
+  "text": "¿Qué idioma estás aprendiendo?",
+  "voice": "lucia"
+ },
+ "so-que-idioma.m": {
+  "hash": "efca666c5ceb6706",
+  "text": "¿Qué idioma estás aprendiendo?",
+  "voice": "javier"
+ },
+ "so-que-nivel.f": {
+  "hash": "30fe6345ac6ad6a4",
+  "text": "¿Para qué nivel es esta clase?",
+  "voice": "marta"
+ },
+ "so-que-nivel.m": {
+  "hash": "f7bf49e47e0f40bd",
+  "text": "¿Para qué nivel es esta clase?",
+  "voice": "dani"
+ },
+ "so-que-va.f": {
+  "hash": "a574f9a21d056a4b",
+  "text": "¡Qué va! Todavía me cuesta mucho.",
+  "voice": "lucia"
+ },
+ "so-que-va.m": {
+  "hash": "0837ed23e431d5f8",
+  "text": "¡Qué va! Todavía me cuesta mucho.",
+  "voice": "javier"
+ },
+ "so-quedamos.f": {
+  "hash": "31d20e5555111949",
+  "text": "¿Quedamos otro día para practicar?",
+  "voice": "carmen"
+ },
+ "so-quedamos.m": {
+  "hash": "318d549d95c3c3af",
+  "text": "¿Quedamos otro día para practicar?",
+  "voice": "javier"
+ },
+ "so-rueda.f": {
+  "hash": "cc6dc200e99075b6",
+  "text": "Ahora hacemos una rueda.",
+  "voice": "lucia"
+ },
+ "so-rueda.m": {
+  "hash": "2cd225543b66f841",
+  "text": "Ahora hacemos una rueda.",
+  "voice": "javier"
+ },
+ "so-salsa-cuenta.f": {
+  "hash": "b65acc4ef1b8ab35",
+  "text": "Uno, dos, tres… cinco, seis, siete.",
+  "voice": "carmen"
+ },
+ "so-salsa-cuenta.m": {
+  "hash": "bec2eab04e1f9ebc",
+  "text": "Uno, dos, tres… cinco, seis, siete.",
+  "voice": "dani"
+ },
+ "so-se-dice-asi.f": {
+  "hash": "01f39bb0acc9bc7d",
+  "text": "¿Se dice así?",
+  "voice": "marta"
+ },
+ "so-se-dice-asi.m": {
+  "hash": "846ce03dada5e3aa",
+  "text": "¿Se dice así?",
+  "voice": "dani"
+ },
+ "so-sitio-favorito.f": {
+  "hash": "343f4ed5433d792e",
+  "text": "¿Cuál es tu sitio favorito de Barcelona?",
+  "voice": "lucia"
+ },
+ "so-sitio-favorito.m": {
+  "hash": "78ffc639befe88e8",
+  "text": "¿Cuál es tu sitio favorito de Barcelona?",
+  "voice": "javier"
+ },
+ "so-social.f": {
+  "hash": "9067f83ff83afef7",
+  "text": "¿Vienes al social del sábado?",
+  "voice": "lucia"
+ },
+ "so-social.m": {
+  "hash": "4522a231986c33e9",
+  "text": "¿Vienes al social del sábado?",
+  "voice": "javier"
+ },
+ "so-soy-de-japon.f": {
+  "hash": "89d25e4340786406",
+  "text": "Soy de Japón, pero vivo en Barcelona.",
+  "voice": "lucia"
+ },
+ "so-soy-de-japon.m": {
+  "hash": "be34ae9447c0508c",
+  "text": "Soy de Japón, pero vivo en Barcelona.",
+  "voice": "dani"
+ },
+ "so-te-he-pisado.f": {
+  "hash": "28f02b7a13923e13",
+  "text": "¡Perdona! ¿Te he pisado?",
+  "voice": "carmen"
+ },
+ "so-te-he-pisado.m": {
+  "hash": "aa20895cca5a53bc",
+  "text": "¡Perdona! ¿Te he pisado?",
+  "voice": "javier"
+ },
+ "so-te-paso-numero.f": {
+  "hash": "036f74fa42b882ea",
+  "text": "Te paso mi número.",
+  "voice": "marta"
+ },
+ "so-te-paso-numero.m": {
+  "hash": "acee5e6601d14269",
+  "text": "Te paso mi número.",
+  "voice": "javier"
+ },
+ "so-tienes-instagram.f": {
+  "hash": "500eb7e1781a41f0",
+  "text": "¿Tienes Instagram?",
+  "voice": "lucia"
+ },
+ "so-tienes-instagram.m": {
+  "hash": "0bb7a5f9ceec4517",
+  "text": "¿Tienes Instagram?",
+  "voice": "javier"
+ },
+ "so-vienes-mucho.f": {
+  "hash": "e81ac300f5267bda",
+  "text": "¿Vienes mucho por aquí?",
+  "voice": "lucia"
+ },
+ "so-vienes-mucho.m": {
+  "hash": "8d57b3406ffc0f5c",
+  "text": "¿Vienes mucho por aquí?",
+  "voice": "dani"
+ },
+ "so-vuelta-derecha.f": {
+  "hash": "74cb040b63ddb67f",
+  "text": "Ahora, una vuelta a la derecha.",
+  "voice": "carmen"
+ },
+ "so-vuelta-derecha.m": {
+  "hash": "d539e82a2e0f75fe",
+  "text": "Ahora, una vuelta a la derecha.",
+  "voice": "dani"
+ },
  "su-aceite-picante.f": {
   "hash": "922c32d1061bfbe5",
   "text": "¿Hay aceite picante?",
