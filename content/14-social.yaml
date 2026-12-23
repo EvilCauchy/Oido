@@ -23,31 +23,6 @@ items:
     en: "Do you come here often?"
     speaker: someone
 
-  - id: so-como-te-llamas
-    es: "¿Cómo te {llamas}?"
-    en: "What's your name?"
-    speaker: someone
-    priority: 1
-
-  - id: so-me-llamo
-    es: "Me {llamo} Karen. ¿Y tú?"
-    en: "My name is Karen. And you?"
-    speaker: you
-    priority: 1
-
-  - id: so-encantada
-    es: "{Encantada}."
-    en: "Nice to meet you."
-    speaker: you
-    priority: 1
-    note: "A woman says encantada, a man says encantado. In Spain people often give two kisses (dos besos) when they meet."
-
-  - id: so-de-donde-eres
-    es: "¿De dónde {eres}?"
-    en: "Where are you from?"
-    speaker: someone
-    priority: 1
-
   - id: so-soy-de-japon
     es: "Soy de {Japón}, pero vivo en Barcelona."
     en: "I'm from Japan, but I live in Barcelona."
@@ -70,11 +45,6 @@ items:
     en: "What do you do (for work)?"
     speaker: someone
     priority: 1
-
-  - id: so-camarera-sushi
-    es: "Soy camarera en un restaurante de {sushi}."
-    en: "I'm a waitress in a sushi restaurant."
-    speaker: you
 
   # Languages
   - id: so-que-idioma
@@ -114,18 +84,6 @@ items:
     es: "¿Se dice {así}?"
     en: "Is that how you say it?"
     speaker: you
-
-  - id: so-me-gusta-no-yo-gusto
-    es: "Casi. Se dice «me {gusta}», no «yo gusto»."
-    en: "Almost. You say «me gusta», not «yo gusto»."
-    speaker: someone
-    note: "Gustar works the other way round: me gusta = it pleases me."
-
-  - id: so-que-significa
-    es: "¿Qué {significa} «guiri»?"
-    en: "What does «guiri» mean?"
-    speaker: you
-    note: "Guiri = a foreign tourist (informal, often a joke)."
 
   - id: so-hablas-bien
     es: "¡Hablas muy {bien} español!"
@@ -177,12 +135,6 @@ items:
     speaker: you
     priority: 1
     note: "Principiante is the same for a man or a woman."
-
-  - id: so-con-pareja
-    es: "¿Hace falta venir con {pareja}?"
-    en: "Do I need to come with a partner?"
-    speaker: you
-    note: "Pareja = (dance) partner; also boyfriend or girlfriend."
 
   - id: so-cinco-seis
     es: "Y cinco, seis, siete, {ocho}…"
