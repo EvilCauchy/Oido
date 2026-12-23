@@ -26,6 +26,8 @@ const SPEAKERS = [
   'shop',
   'official',
   'friend',
+  'someone',
+  'instructor',
   'sign',
   'menu',
 ];

@@ -90,6 +90,8 @@ export const speakerLabel: Record<Speaker, string> = {
   shop: 'The shop assistant says',
   official: 'The person at the desk says',
   friend: 'A friend says',
+  someone: 'Someone you meet says',
+  instructor: 'The dance teacher says',
   sign: 'On a sign',
   menu: 'On the menu',
 };

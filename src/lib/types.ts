@@ -11,6 +11,8 @@ export type Speaker =
   | 'shop'
   | 'official'
   | 'friend'
+  | 'someone'
+  | 'instructor'
   | 'sign'
   | 'menu';
 

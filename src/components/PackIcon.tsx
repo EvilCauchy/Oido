@@ -85,6 +85,15 @@ const PICTURES: Record<string, JSX.Element> = {
       <path d="M14 10h5M14 13.5h4" />
     </>
   ),
+  // Meeting people: two people
+  people: (
+    <>
+      <circle cx="8.5" cy="8" r="3" />
+      <circle cx="16" cy="9" r="2.5" />
+      <path d="M3 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" />
+      <path d="M14.5 14.3c.5-.2 1-.3 1.5-.3 2.6 0 4.5 1.9 4.5 4.8" />
+    </>
+  ),
   // Christmas and New Year: a present
   gift: (
     <>
