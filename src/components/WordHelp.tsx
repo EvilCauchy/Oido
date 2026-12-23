@@ -2,7 +2,7 @@ import { createPortal } from 'preact/compat';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { parts } from '../lib/content';
 import { say } from '../lib/speech';
-import { describe, lookup, splitWords, type Person, type Tense } from '../lib/words';
+import { describe, headword, lookup, splitWords, wordIndex, type Person, type Tense } from '../lib/words';
 import { Next, Speaker } from './icons';
 
 export interface Tapped {
@@ -76,18 +76,22 @@ export function TappableSpanish({
 
 const WIDTH = 300;
 
-/** The small box under a tapped word: meaning, gender or verb form, and a way to the verb table. */
+/** The small box under a tapped word: meaning, gender or verb form, and a way to the verb table or the word's page. */
 export function WordPopup({
   tapped,
   onClose,
   onVerb,
+  onWord,
 }: {
   tapped: Tapped;
   onClose: () => void;
   onVerb: (base: string, tense?: Tense, person?: Person) => void;
+  /** Opens the word's page: what it means and every card that uses it. */
+  onWord?: (base: string) => void;
 }) {
   const found = lookup(tapped.itemId, tapped.word, tapped.nth);
   const view = found ? describe(found) : null;
+  const entry = found ? wordIndex().get(found.base) : undefined;
   const [pageWidth, setPageWidth] = useState(document.documentElement.clientWidth);
 
   useEffect(() => {
@@ -166,6 +170,14 @@ export function WordPopup({
               >
                 <span>
                   All forms of <b lang="es">{view.verb.base}</b>
+                </span>
+                <Next />
+              </button>
+            )}
+            {!view.verb && entry && onWord && (
+              <button class="btn quiet small go" onClick={() => onWord(entry.base)}>
+                <span>
+                  All cards with <b lang="es">{headword(entry).word}</b>
                 </span>
                 <Next />
               </button>

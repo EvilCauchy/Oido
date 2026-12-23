@@ -16,6 +16,7 @@ import { Sort } from './screens/Sort';
 import { PackDetail, PackList } from './screens/Packs';
 import { Numbers } from './screens/Numbers';
 import { VerbList, VerbScreen } from './screens/Verbs';
+import { WordList, WordScreen } from './screens/Words';
 import { Comanda } from './screens/Comanda';
 import { ProgressScreen } from './screens/ProgressScreen';
 import { TeacherHome, TeacherNotes, TeacherProgress } from './screens/Teacher';
@@ -145,6 +146,8 @@ function Screen() {
       return second ? <PackDetail packId={second} key={second} /> : <PackList />;
     case 'verbs':
       return second ? <VerbScreen base={second} query={query} /> : <VerbList />;
+    case 'words':
+      return second ? <WordScreen base={second} query={query} /> : <WordList query={query} />;
     case 'comanda':
       return <Comanda />;
     case 'numbers':

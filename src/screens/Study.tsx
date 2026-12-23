@@ -14,6 +14,7 @@ import { AskButton } from '../components/Ask';
 import { WhoChip } from '../components/Who';
 import { rememberWordHelpUsed, TapHint, TappableSpanish, WordPopup, type Tapped } from '../components/WordHelp';
 import { VerbView, type FromWord } from '../components/VerbTable';
+import { WordBody } from './Words';
 import { lookup, tableTarget, type Person, type Tense } from '../lib/words';
 
 const GRADES: { g: Grade; label: string; cls: string }[] = [
@@ -90,6 +91,7 @@ export function Study({ skill, packId }: Props) {
   // Word help (Read cards): the word she tapped, and the verb table she opened from it.
   const [tapped, setTapped] = useState<Tapped | null>(null);
   const [verb, setVerb] = useState<{ base: string; tense?: Tense; person?: Person; from: FromWord } | null>(null);
+  const [wordPage, setWordPage] = useState<string | null>(null);
 
   const entry = queue[pos] as QueueEntry | undefined;
   const item = entry ? items[entry.itemId] : undefined;
@@ -147,6 +149,7 @@ export function Study({ skill, packId }: Props) {
     setSwitched(false);
     setTapped(null);
     setVerb(null);
+    setWordPage(null);
   };
 
   const grade = async (g: Grade) => {
@@ -264,6 +267,27 @@ export function Study({ skill, packId }: Props) {
             </button>
           </div>
         </div>
+      </main>
+    );
+  }
+
+  if (wordPage) {
+    return (
+      <main class="page focus">
+        <div class="study-top">
+          <button class="back-btn" onClick={() => setWordPage(null)}>
+            <Back />
+            Back to the card
+          </button>
+        </div>
+        <WordBody
+          base={wordPage}
+          onVerb={(base) => {
+            setWordPage(null);
+            setVerb({ base, from: { word: base } });
+            scrollTo(0, 0);
+          }}
+        />
       </main>
     );
   }
@@ -474,6 +498,11 @@ export function Study({ skill, packId }: Props) {
           onVerb={(base, tense, person) => {
             const l = lookup(tapped.itemId, tapped.word, tapped.nth);
             setVerb({ base, tense, person, from: { word: tapped.word, parts: l?.form.parts } });
+            setTapped(null);
+            scrollTo(0, 0);
+          }}
+          onWord={(base) => {
+            setWordPage(base);
             setTapped(null);
             scrollTo(0, 0);
           }}

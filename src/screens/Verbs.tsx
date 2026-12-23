@@ -4,8 +4,8 @@ import { endingOf, tableTarget, verbsInUse, words, type Ending, type Person, typ
 import { Back, Next } from '../components/icons';
 import { VerbView } from '../components/VerbTable';
 
-/** Switches the Packs tab between the pack list and the verb list. */
-export function PacksSwitch({ on }: { on: 'packs' | 'verbs' }) {
+/** Switches the Packs tab between the pack list, the verb list and the word list. */
+export function PacksSwitch({ on }: { on: 'packs' | 'verbs' | 'words' }) {
   return (
     <div class="segmented" role="group" aria-label="Show" style={{ marginTop: '14px' }}>
       <button aria-pressed={on === 'packs'} onClick={() => go('packs')}>
@@ -14,8 +14,19 @@ export function PacksSwitch({ on }: { on: 'packs' | 'verbs' }) {
       <button aria-pressed={on === 'verbs'} onClick={() => go('verbs')}>
         Verbs
       </button>
+      <button aria-pressed={on === 'words'} onClick={() => go('words')}>
+        Words
+      </button>
     </div>
   );
+}
+
+/** Where a word or verb page's back button goes, and what it says. */
+export function backLabel(backTo: string): string {
+  if (backTo === 'verbs') return 'Verbs';
+  if (backTo.startsWith('words/')) return 'Back to the word';
+  if (backTo.startsWith('words')) return 'Words';
+  return 'Back to the pack';
 }
 
 const GROUPS: Ending[] = ['ar', 'er', 'ir'];
@@ -69,7 +80,7 @@ export function VerbList() {
   );
 }
 
-/** One verb's page. Opened from the Verbs list, or from a word tapped in a pack (?back=packs/<id>&tense=…). */
+/** One verb's page. Opened from the Verbs or Words list, or from a word tapped in a pack (?back=packs/<id>&tense=…). */
 export function VerbScreen({ base, query }: { base: string; query?: URLSearchParams }) {
   const backTo = query?.get('back') ?? 'verbs';
   const target = tableTarget(
@@ -85,7 +96,7 @@ export function VerbScreen({ base, query }: { base: string; query?: URLSearchPar
         style={{ display: 'inline-flex', gap: '4px', alignItems: 'center' }}
       >
         <Back width={18} height={18} />
-        {backTo === 'verbs' ? 'Verbs' : 'Back to the pack'}
+        {backLabel(backTo)}
       </button>
       {words.verbs[base] ? (
         <VerbView

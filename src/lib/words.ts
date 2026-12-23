@@ -294,3 +294,144 @@ export function verbsInUse(s: Settings): { base: string; lemma: Lemma; cards: nu
   }
   return out.sort((a, b) => a.base.localeCompare(b.base, 'es'));
 }
+
+/* ---------- Every word in the cards (the Words list) ---------- */
+
+export interface WordEntry {
+  /** The dictionary form, as the lexicon keys it (lowercase). */
+  base: string;
+  lemma: Lemma;
+  /** The forms written in the cards, lowercase (quiero, quieres…). */
+  forms: Set<string>;
+  /** Cards that use the word, in pack order. */
+  items: Item[];
+}
+
+let wordIdx: Map<string, WordEntry> | null = null;
+
+/** Every word with word help, and the cards that use it (all Spanish cards, in pack order). */
+export function wordIndex(): Map<string, WordEntry> {
+  if (wordIdx) return wordIdx;
+  wordIdx = new Map();
+  for (const item of allItems) {
+    if (item.ca) continue;
+    const seen = new Map<string, number>();
+    for (const piece of splitWords(item.es.replace(/[{}]/g, ''))) {
+      if (!piece.word) continue;
+      const k = piece.text.toLowerCase();
+      const nth = (seen.get(k) ?? 0) + 1;
+      seen.set(k, nth);
+      const l = lookup(item.id, piece.text, nth);
+      const lemma = l && words.lemmas[l.base];
+      if (!l || !lemma) continue;
+      let e = wordIdx.get(l.base);
+      if (!e) {
+        e = { base: l.base, lemma, forms: new Set(), items: [] };
+        wordIdx.set(l.base, e);
+      }
+      e.forms.add(k);
+      if (e.items[e.items.length - 1] !== item) e.items.push(item);
+    }
+  }
+  return wordIdx;
+}
+
+/** How a word is shown in lists: names with a capital, nouns with el or la. */
+export function headword(e: WordEntry): { art?: string; word: string } {
+  const { base, lemma } = e;
+  if (lemma.pos === 'name') return { word: base.charAt(0).toUpperCase() + base.slice(1) };
+  if (lemma.pos === 'noun' && lemma.g) return { art: lemma.art ?? article(lemma.g, false), word: base };
+  return { word: base };
+}
+
+/** The chips on a word's page: part of speech, gender, irregular. */
+export function wordChips(lemma: Lemma): Chip[] {
+  const chips: Chip[] = [{ text: POS_LABEL[lemma.pos] }];
+  if (lemma.pos === 'noun' && lemma.g) chips.push({ text: lemma.g === 'f' ? 'feminine' : 'masculine' });
+  if (lemma.irr) chips.push({ text: 'irregular', cls: 'irr' });
+  else if (lemma.stem) chips.push({ text: `stem change ${lemma.stem}`, cls: 'stem' });
+  return chips;
+}
+
+/** Words used in the packs that are switched on, A to Z, with the cards from those packs. */
+export function wordsInUse(s: Settings): WordEntry[] {
+  const out: WordEntry[] = [];
+  for (const e of wordIndex().values()) {
+    const on = e.items.filter((it) => isPackOn(it.pack, s));
+    if (on.length > 0) out.push({ ...e, items: on });
+  }
+  return out.sort((a, b) => a.base.localeCompare(b.base, 'es'));
+}
+
+/** Lowercase, without accents, one letter for one letter (so places match the original text). ñ stays ñ. */
+export function fold(text: string): string {
+  let out = '';
+  for (const ch of text.toLowerCase()) {
+    out += ch === 'ñ' ? ch : ch.normalize('NFD').charAt(0);
+  }
+  return out;
+}
+
+/** The letter a word is listed under: á under a, ñ on its own. */
+export function letterOf(base: string): string {
+  return fold(base).charAt(0).toUpperCase();
+}
+
+const startsWord = (text: string, q: string) => {
+  const i = text.indexOf(q);
+  if (i < 0) return false;
+  return text.split(/[^a-zñü0-9]+/).some((w) => w.startsWith(q));
+};
+
+/** Where q starts a word in text (both folded), or -1. */
+export function wordStart(text: string, q: string): number {
+  const re = /[a-zñü0-9]+/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m[0].startsWith(q)) return m.index;
+  }
+  return text.indexOf(q);
+}
+
+export interface SearchResult {
+  words: WordEntry[];
+  items: Item[];
+  /** Matches in packs that are switched off: not shown, only counted. */
+  offWords: number;
+  offItems: number;
+}
+
+/**
+ * Search the words and cards of the switched-on packs, in Spanish or English, with or without accents.
+ * A word matches by its base form, by any form in the cards (quieres → querer) or by its English meaning.
+ * Cards match when a word in the Spanish or the English starts with the search.
+ */
+export function search(query: string, s: Settings): SearchResult {
+  const q = fold(query.trim());
+  const res: SearchResult = { words: [], items: [], offWords: 0, offItems: 0 };
+  if (!q) return res;
+  const ranked: { e: WordEntry; rank: number }[] = [];
+  for (const e of wordIndex().values()) {
+    const b = fold(e.base);
+    let rank = -1;
+    if (b === q) rank = 0;
+    else if (b.startsWith(q)) rank = 1;
+    else if ([...e.forms].some((f) => fold(f).startsWith(q))) rank = 2;
+    else if (q.length >= 2 && startsWord(fold(e.lemma.en), q)) rank = 3;
+    if (rank < 0) continue;
+    const on = e.items.filter((it) => isPackOn(it.pack, s));
+    if (on.length === 0) res.offWords++;
+    else ranked.push({ e: { ...e, items: on }, rank });
+  }
+  res.words = ranked.sort((a, b) => a.rank - b.rank || a.e.base.localeCompare(b.e.base, 'es')).map((r) => r.e);
+  if (q.length >= 2) {
+    for (const item of allItems) {
+      if (item.ca) continue;
+      const es = fold(item.es.replace(/[{}]/g, ''));
+      if (!startsWord(es, q) && !startsWord(fold(item.en), q)) continue;
+      if (isPackOn(item.pack, s)) res.items.push(item);
+      else res.offItems++;
+    }
+  }
+  return res;
+}

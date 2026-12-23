@@ -22,7 +22,7 @@ export function TabBar() {
     teacher
       ? { path: '', label: tabName(learnerName.value), Icon: Person, match: ['', 'teacher', 'about'] }
       : { path: '', label: 'Today', Icon: Home, match: [''] },
-    { path: 'packs', label: 'Packs', Icon: Layers, match: ['packs', 'verbs'], news: packsNews },
+    { path: 'packs', label: 'Packs', Icon: Layers, match: ['packs', 'verbs', 'words'], news: packsNews },
     {
       path: 'notes',
       label: 'Notes',

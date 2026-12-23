@@ -2610,3 +2610,49 @@ table.conj .why {
   font-size: 14px;
   color: var(--ink-2);
 }
+
+/* ---------- Words list and word pages ---------- */
+
+.word-search {
+  margin-top: 14px;
+}
+
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.letters button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.vgroup[id^='letter-'] {
+  scroll-margin-top: 12px;
+}
+
+.art {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.verb-head h1 .art {
+  color: var(--ink-2);
+}
+
+.word-mean {
+  margin-top: 10px;
+  font-size: 19px;
+  font-weight: 600;
+}
