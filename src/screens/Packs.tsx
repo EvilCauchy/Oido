@@ -184,6 +184,9 @@ function ItemRow({ item, mark }: { item: Item; mark?: ItemMark }) {
                 if (parts) q.set('parts', parts);
                 go(`verbs/${encodeURIComponent(base)}?${q}`);
               }}
+              onWord={(base) =>
+                go(`words/${encodeURIComponent(base)}?${new URLSearchParams({ back: `packs/${item.pack}` })}`)
+              }
             />
           )}
           {item.note && <p class="note">{item.note}</p>}
