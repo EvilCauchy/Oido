@@ -285,7 +285,7 @@ lemmas:
   sábado: { pos: noun, g: m, en: "Saturday" }
   sacarina: { pos: noun, g: f, en: "sweetener" }
   sala: { pos: noun, g: f, en: "dining room; front of house" }
-  salsa: { pos: noun, g: f, en: "sauce" }
+  salsa: { pos: noun, g: f, en: "sauce; salsa (the dance)" }
   segundo: { pos: noun, g: m, en: "main course" }
   seguridad: { pos: noun, g: f, en: "security", note: "Seguridad Social = Social Security" }
   semana: { pos: noun, g: f, en: "week" }
@@ -342,7 +342,7 @@ lemmas:
   sanitario: { pos: adj, en: "health" }
   seco: { pos: adj, en: "dry" }
   separado: { pos: adj, en: "separate", note: "por separado = separately" }
-  social: { pos: adj, en: "social" }
+  social: { pos: adj, en: "social", note: "un social = a dance party where everyone dances with everyone" }
   templado: { pos: adj, en: "lukewarm, warm" }
   tranquilo: { pos: adj, en: "calm" }
   último: { pos: adj, en: "last" }
@@ -395,7 +395,7 @@ lemmas:
   ir: { pos: verb, en: "to go", irr: true, note: "ir a + verb = to be going to (do something)" }
   limpiar: { pos: verb, en: "to clean" }
   llamar: { pos: verb, en: "to call" }
-  llevar: { pos: verb, en: "to take, to carry; to have in it (food)" }
+  llevar: { pos: verb, en: "to take, to carry; to have in it (food); to lead (in dancing)" }
   marchar: { pos: verb, en: "to go; (kitchen) to start cooking an order" }
   mejorar: { pos: verb, en: "to get better, to improve" }
   mirar: { pos: verb, en: "to look (at)" }
@@ -412,7 +412,7 @@ lemmas:
   poner: { pos: verb, en: "to put; to give, to serve (at the bar)", irr: true }
   preguntar: { pos: verb, en: "to ask (a question)" }
   preparar: { pos: verb, en: "to prepare, to get ready" }
-  quedar: { pos: verb, en: "to be left; to fit; to stay" }
+  quedar: { pos: verb, en: "to be left; to fit; to stay; to meet up" }
   quemar: { pos: verb, en: "to burn" }
   querer: { pos: verb, en: "to want", irr: true }
   recetar: { pos: verb, en: "to prescribe" }
@@ -643,6 +643,53 @@ lemmas:
   turrón: { pos: noun, g: m, en: "turrón (Christmas nougat)" }
   uva: { pos: noun, g: f, en: "grape" }
   verdad: { pos: noun, g: f, en: "truth", note: "de verdad = really, honestly" }
+
+  # Meeting people: language exchanges and salsa (23 Dec)
+  intercambio: { pos: noun, g: m, en: "exchange; a language exchange", note: "un intercambio (de idiomas) = a meetup where people practise each other's languages" }
+  clase: { pos: noun, g: f, en: "class, lesson" }
+  nivel: { pos: noun, g: m, en: "level" }
+  principiante: { pos: noun, en: "beginner", note: "The same for a man or a woman: el or la principiante." }
+  paso: { pos: noun, g: m, en: "step" }
+  vuelta: { pos: noun, g: f, en: "turn" }
+  derecha: { pos: noun, g: f, en: "right (side)", note: "a la derecha = to the right" }
+  pie: { pos: noun, g: m, en: "foot" }
+  pareja: { pos: noun, g: f, en: "partner; couple" }
+  principio: { pos: noun, g: m, en: "beginning" }
+  chica: { pos: noun, g: f, en: "girl" }
+  música: { pos: noun, g: f, en: "music" }
+  rueda: { pos: noun, g: f, en: "wheel; in salsa, a circle of couples", note: "One person calls out the moves, and at '¡Dame!' you move on to the next partner." }
+  guapea: { pos: noun, g: f, en: "guapea: the basic step of Cuban salsa" }
+  línea: { pos: noun, g: f, en: "line", note: "en línea = salsa danced along a line (LA or New York style)" }
+  baile: { pos: noun, g: m, en: "dance" }
+  canción: { pos: noun, g: f, en: "song" }
+  calor: { pos: noun, g: m, en: "heat", note: "¡Qué calor! = It's so hot!" }
+  sitio: { pos: noun, g: m, en: "place" }
+  playa: { pos: noun, g: f, en: "beach" }
+  grupo: { pos: noun, g: m, en: "group" }
+  instagram: { pos: name, en: "Instagram (the app)" }
+  whatsapp: { pos: name, en: "WhatsApp (the app)" }
+  básico: { pos: adj, en: "basic" }
+  favorito: { pos: adj, en: "favourite" }
+  cubano: { pos: adj, en: "Cuban" }
+  próximo: { pos: adj, en: "next" }
+  suave: { pos: adj, en: "gentle, soft" }
+  genial: { pos: adj, en: "great" }
+  vuestro: { pos: pron, en: "your (belonging to several people)", note: "For people you call vosotros." }
+  así: { pos: adv, en: "like this, like that" }
+  mal: { pos: adv, en: "wrong, badly" }
+  fuera: { pos: adv, en: "out, outside", note: "fuera de tiempo = off the beat" }
+  practicar: { pos: verb, en: "to practise" }
+  pasear: { pos: verb, en: "to go for a walk" }
+  dedicar: { pos: verb, en: "to give (time) to", note: "dedicarse a… = to work as…, to do… for a living" }
+  añadir: { pos: verb, en: "to add" }
+  enseñar: { pos: verb, en: "to show; to teach" }
+  escuchar: { pos: verb, en: "to listen (to)" }
+  pisar: { pos: verb, en: "to step on" }
+  descansar: { pos: verb, en: "to rest" }
+  soler: { pos: verb, en: "to usually (do)", stem: "o → ue", note: "suelo salir = I usually go out" }
+  encantar: { pos: verb, en: "to delight", note: "Me encanta… = I love… (word for word: …delights me)" }
+  corregir: { pos: verb, en: "to correct", stem: "e → i" }
+  adelantar: { pos: verb, en: "to move forward", note: "adelantarse = to go ahead (too early)" }
 
 forms:
   # Nouns and adjectives in another form
@@ -1016,6 +1063,39 @@ forms:
   traen: { of: traer, tense: presente, person: ellos }
   uvas: { of: uva, n: pl }
 
+  # Meeting people: language exchanges and salsa (23 Dec)
+  vienes: { of: venir, tense: presente, person: tú }
+  meses: { of: mes, n: pl }
+  dedicas: { of: dedicar, tense: presente, person: tú, note: "¿A qué te dedicas? = What do you do (for work)?" }
+  corrígeme: { of: corregir, tense: imperativo, person: tú, parts: "corrige + me", en: "correct me" }
+  dice: { of: decir, tense: presente, person: él, en: "says" }
+  sueles: { of: soler, tense: presente, person: tú, en: "you usually (do)" }
+  pies: { of: pie, n: pl }
+  miréis: { of: mirar, tense: subjuntivo, person: vosotros, note: "No miréis… = Don't look at… (to several people)" }
+  mirad: { of: mirar, tense: imperativo, person: vosotros, en: "look at (to several people)" }
+  vuestra: { of: vuestro, g: f }
+  enseñas: { of: enseñar, tense: presente, person: tú, en: "you show" }
+  pisado: { of: pisar, tense: participio, en: "stepped on" }
+  bailamos: { of: bailar, tense: presente, person: nosotros, en: "we dance; shall we dance?" }
+  bailando: { of: bailar, tense: gerundio, en: "dancing" }
+  bailo: { of: bailar, tense: presente, person: yo }
+  intento: { of: intentar, tense: presente, person: yo, note: "lo intento = I'll try" }
+  descansando: { of: descansar, tense: gerundio, en: "resting" }
+  busco: { of: buscar, tense: presente, person: yo, en: "I'll look for" }
+  encanta: { of: encantar, tense: presente, person: él, note: "Me encanta… = I love…" }
+  añado: { of: añadir, tense: presente, person: yo, note: "¿Te añado? = Shall I add you?" }
+  quedamos: { of: quedar, tense: presente, person: nosotros, en: "we meet up; shall we meet up?" }
+  próxima: { of: próximo, g: f, note: "¡Hasta la próxima! = See you next time!" }
+  chicas: { of: chica, n: pl }
+  adelantéis: { of: adelantar, tense: subjuntivo, person: vosotros, note: "No os adelantéis = Don't go ahead too early (to several people)" }
+  dejaos: { of: dejar, tense: imperativo, person: vosotros, parts: "dejad + os", en: "let yourselves" }
+  estáis: { of: estar, tense: presente, person: vosotros }
+  escuchad: { of: escuchar, tense: imperativo, person: vosotros, en: "listen to (to several people)" }
+  empezamos: { of: empezar, tense: presente, person: nosotros, en: "we start, let's start" }
+  dile: { of: decir, tense: imperativo, person: tú, parts: "di + le", en: "tell him, tell her" }
+  rápida: { of: rápido, g: f }
+  cubana: { of: cubano, g: f }
+
 cards:
   sv-como: { cómo: { en: "pardon? sorry, what?" } }
   sv-apunto: { que: { en: "so (that)", note: "…que te lo apunto = …so I can write it down" } }
@@ -1131,3 +1211,22 @@ cards:
   nv-no-me-da-tiempo: { da: { en: "gives", note: "no me da tiempo = I don't have time (to do it)" } }
   nv-ropa-roja: { llevas: { en: "are you wearing", note: "llevar = to wear (clothes)" } }
   nv-gimnasio: { sí: { en: "really, this time", note: "sí + verb = really (I will)" } }
+
+  # Meeting people (23 Dec)
+  so-cuanto-llevas: { llevas: { en: "have you been", note: "¿Cuánto tiempo llevas en…? = How long have you been in…?" } }
+  so-llevo-meses: { llevo: { en: "I've been (here)", note: "Llevo + time = I've been here for that long." } }
+  so-llevas-bailando: { llevas: { en: "have you been", note: "llevar + time + -ando = to have been doing something for that long" } }
+  so-que-bien-llevas: { llevas: { en: "you lead (in dancing)" } }
+  so-dejaos-llevar:
+    llevar: { en: "to be led", note: "dejarse llevar = to let yourself be led" }
+    chicas: { en: "girls; in a salsa class, the followers" }
+  so-me-gusta-bailar: { salsa: { en: "salsa (the dance)" } }
+  so-me-recomiendas: { salsa: { en: "salsa (the dance)" } }
+  so-social: { social: { pos: noun, g: m, en: "a social: a dance party where everyone dances with everyone" } }
+  so-fuera-de-tiempo: { tiempo: { en: "time, beat (in music)", note: "fuera de tiempo = off the beat" } }
+  so-dile-que-no: { dile: { note: "Dile que no is the name of a salsa move." } }
+  so-como-se-dice: { dice: { en: "is said", note: "¿Cómo se dice…? = How do you say…?" } }
+  so-se-dice-asi: { dice: { en: "is said", note: "¿Se dice así? = Is that how you say it?" } }
+  so-cubana-o-linea: { cubana: { en: "Cuban (salsa)" } }
+  so-bailo-cubana: { cubana: { en: "Cuban (salsa)" } }
+  so-muy-rapida: { esta: { en: "this one (this song)" } }

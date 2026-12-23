@@ -1,0 +1,342 @@
+# Life outside work: meeting people at language exchanges (intercambios),
+# salsa classes and dance nights. Starts switched off.
+# Not the Night out pack (bars and clubs), which is on hold.
+# Jorge reviewed it on 23 Dec (lines cut, salsa lines added; she dances salsa).
+
+id: social
+title: Meeting people
+description: Language exchanges, dance classes and dance nights.
+order: 9.5
+icon: people
+optional: true
+items:
+  # Meeting someone
+  - id: so-primera-vez
+    es: "Es mi primera {vez} en un intercambio."
+    en: "It's my first time at a language exchange."
+    speaker: you
+    priority: 1
+    note: "Un intercambio (de idiomas) = a meetup where people practise each other's languages."
+
+  - id: so-vienes-mucho
+    es: "¿Vienes {mucho} por aquí?"
+    en: "Do you come here often?"
+    speaker: someone
+
+  - id: so-soy-de-japon
+    es: "Soy de {Japón}, pero vivo en Barcelona."
+    en: "I'm from Japan, but I live in Barcelona."
+    speaker: you
+    priority: 1
+
+  - id: so-cuanto-llevas
+    es: "¿Cuánto tiempo {llevas} en Barcelona?"
+    en: "How long have you been in Barcelona?"
+    speaker: someone
+    note: "llevar + time = to have been somewhere for that long."
+
+  - id: so-llevo-meses
+    es: "Llevo unos {meses}."
+    en: "A few months."
+    speaker: you
+
+  - id: so-a-que-te-dedicas
+    es: "¿A qué te {dedicas}?"
+    en: "What do you do (for work)?"
+    speaker: someone
+    priority: 1
+
+  # Languages
+  - id: so-que-idioma
+    es: "¿Qué idioma estás {aprendiendo}?"
+    en: "Which language are you learning?"
+    speaker: someone
+
+  - id: so-practicar-espanol
+    es: "Quiero {practicar} mi español."
+    en: "I want to practise my Spanish."
+    speaker: you
+    priority: 1
+
+  - id: so-ayudo-japones
+    es: "Yo te {ayudo} con el japonés."
+    en: "I'll help you with Japanese."
+    speaker: you
+
+  - id: so-media-hora
+    es: "¿Hacemos media hora en español y media en {japonés}?"
+    en: "Shall we do half an hour in Spanish and half in Japanese?"
+    speaker: you
+
+  - id: so-corrigeme
+    es: "Corrígeme si digo algo {mal}, por favor."
+    en: "Correct me if I say something wrong, please."
+    speaker: you
+    priority: 1
+
+  - id: so-como-se-dice
+    es: "¿Cómo se {dice} esto en español?"
+    en: "How do you say this in Spanish?"
+    speaker: you
+    priority: 1
+
+  - id: so-se-dice-asi
+    es: "¿Se dice {así}?"
+    en: "Is that how you say it?"
+    speaker: you
+
+  - id: so-hablas-bien
+    es: "¡Hablas muy {bien} español!"
+    en: "You speak Spanish really well!"
+    speaker: someone
+
+  - id: so-que-va
+    es: "¡Qué va! Todavía me {cuesta} mucho."
+    en: "Not at all! It's still hard for me."
+    speaker: you
+    note: "¡Qué va! = Not at all! (a modest answer to a compliment). Me cuesta = it's hard for me."
+
+  # Small talk
+  - id: so-fines-de-semana
+    es: "¿Qué sueles hacer los fines de {semana}?"
+    en: "What do you usually do at the weekend?"
+    speaker: someone
+
+  - id: so-me-gusta-bailar
+    es: "Me encanta bailar {salsa} y pasear por la playa."
+    en: "I love dancing salsa and walking on the beach."
+    speaker: you
+
+  - id: so-sitio-favorito
+    es: "¿Cuál es tu {sitio} favorito de Barcelona?"
+    en: "What's your favourite place in Barcelona?"
+    speaker: someone
+
+  - id: so-me-recomiendas
+    es: "¿Me {recomiendas} algún sitio para bailar salsa?"
+    en: "Can you recommend a place to dance salsa?"
+    speaker: you
+
+  # Dance class
+  - id: so-clase-gratis
+    es: "¿La primera {clase} es gratis?"
+    en: "Is the first class free?"
+    speaker: you
+    note: "Many schools offer a clase de prueba: a free first class to try."
+
+  - id: so-que-nivel
+    es: "¿Para qué {nivel} es esta clase?"
+    en: "What level is this class for?"
+    speaker: you
+
+  - id: so-principiante
+    es: "Soy {principiante}."
+    en: "I'm a beginner."
+    speaker: you
+    priority: 1
+    note: "Principiante is the same for a man or a woman."
+
+  - id: so-salsa-cuenta
+    es: "Uno, dos, tres… cinco, seis, {siete}."
+    en: "One, two, three… five, six, seven."
+    speaker: instructor
+    note: "The salsa count: you step on 1, 2, 3 and on 5, 6, 7. Beats 4 and 8 are pauses."
+
+  - id: so-paso-basico
+    es: "Primero, el paso {básico}."
+    en: "First, the basic step."
+    speaker: instructor
+
+  - id: so-guapea
+    es: "Empezamos con {guapea}."
+    en: "Let's start with guapea."
+    speaker: instructor
+    note: "Guapea = the basic step of Cuban salsa, facing your partner. Most classes start with it."
+
+  - id: so-vuelta-derecha
+    es: "Ahora, una {vuelta} a la derecha."
+    en: "Now, a turn to the right."
+    speaker: instructor
+
+  - id: so-dile-que-no
+    es: "Y ahora, {dile que no}."
+    en: "And now, dile que no."
+    speaker: instructor
+    note: "Dile que no is a basic Cuban salsa move (word for word: 'tell her no'). Every move has a name like this, and teachers call it out."
+
+  - id: so-fuera-de-tiempo
+    es: "Estáis fuera de {tiempo}. Escuchad la música."
+    en: "You're off the beat. Listen to the music."
+    speaker: instructor
+    note: "Fuera de tiempo = off the beat. A tiempo = on the beat."
+
+  - id: so-dejaos-llevar
+    es: "Chicas, no os adelantéis. Dejaos {llevar}."
+    en: "Girls, don't rush ahead. Let yourselves be led."
+    speaker: instructor
+    note: "Many classes in Spain call the leaders chicos and the followers chicas. Dejarse llevar = to let yourself be led."
+
+  - id: so-mirad-pareja
+    es: "No miréis los {pies}. Mirad a vuestra pareja."
+    en: "Don't look at your feet. Look at your partner."
+    speaker: instructor
+
+  - id: so-cambio-pareja
+    es: "¡Cambio de {pareja}!"
+    en: "Change partners!"
+    speaker: instructor
+    priority: 1
+    note: "In class you change partners every few minutes."
+
+  - id: so-rueda
+    es: "Ahora hacemos una {rueda}."
+    en: "Now we dance in a rueda."
+    speaker: instructor
+    note: "Rueda = couples in a big circle. One person calls out the moves, and at '¡Dame!' you move on to the next partner."
+
+  - id: so-otra-vez-principio
+    es: "Otra vez, desde el {principio}."
+    en: "Again, from the beginning."
+    speaker: instructor
+
+  - id: so-no-me-sale
+    es: "No me {sale}. ¿Me lo enseñas otra vez?"
+    en: "I can't get it right. Can you show me again?"
+    speaker: you
+    priority: 1
+    note: "No me sale = I can't get it right."
+
+  - id: so-te-he-pisado
+    es: "¡Perdona! ¿Te he {pisado}?"
+    en: "Sorry! Did I step on your foot?"
+    speaker: you
+
+  - id: so-no-pasa-nada
+    es: "Tranquila, no pasa {nada}."
+    en: "Don't worry, it's fine."
+    speaker: someone
+
+  # Dancing at a dance night
+  - id: so-social
+    es: "¿Vienes al {social} del sábado?"
+    en: "Are you coming to the social on Saturday?"
+    speaker: someone
+    note: "Un social = a dance party where everyone dances with everyone. Schools often hold one after class."
+
+  - id: so-bailamos
+    es: "¿{Bailamos}?"
+    en: "Shall we dance?"
+    speaker: someone
+    priority: 1
+
+  - id: so-claro-vamos
+    es: "¡Claro, {vamos}!"
+    en: "Sure, let's go!"
+    speaker: you
+
+  - id: so-no-se-bailar
+    es: "No sé bailar muy bien, pero lo {intento}."
+    en: "I can't dance very well, but I'll try."
+    speaker: you
+    priority: 1
+
+  - id: so-ahora-no
+    es: "Ahora no, gracias. Estoy {descansando}."
+    en: "Not now, thanks. I'm having a rest."
+    speaker: you
+
+  - id: so-muy-rapida
+    es: "Esta es muy {rápida} para mí. ¿Bailamos la siguiente?"
+    en: "This one is too fast for me. Shall we dance the next one?"
+    speaker: you
+    note: "Esta = this song."
+
+  - id: so-luego-te-busco
+    es: "Luego te {busco}, ¿vale?"
+    en: "I'll come and find you later, OK?"
+    speaker: you
+
+  - id: so-que-bien-llevas
+    es: "¡Qué bien {llevas}!"
+    en: "You lead really well!"
+    speaker: you
+    note: "Llevar = to lead, seguir = to follow (in couple dancing). Salsa dancers say this to a good leader."
+
+  - id: so-mas-suave
+    es: "Más {suave}, por favor."
+    en: "Gentler, please."
+    speaker: you
+    note: "Say this if someone pulls you or turns you too hard."
+
+  - id: so-cubana-o-linea
+    es: "¿Bailas cubana o en {línea}?"
+    en: "Do you dance Cuban salsa or salsa en línea?"
+    speaker: someone
+    note: "The two main salsa styles in Spain. In cubana (also called casino) the couple turns in circles. In en línea (LA or New York style) they dance along a line."
+
+  - id: so-bailo-cubana
+    es: "Bailo {cubana}. ¿Y tú?"
+    en: "I dance Cuban salsa. And you?"
+    speaker: you
+
+  - id: so-llevas-bailando
+    es: "¿Cuánto tiempo llevas {bailando}?"
+    en: "How long have you been dancing?"
+    speaker: someone
+    note: "Same pattern as '¿Cuánto tiempo llevas en Barcelona?'"
+
+  - id: so-esta-cancion
+    es: "¡Me encanta esta {canción}!"
+    en: "I love this song!"
+    speaker: you
+
+  - id: so-bailas-bien
+    es: "¡Qué bien {bailas}!"
+    en: "You dance really well!"
+    speaker: you
+
+  - id: so-bailamos-otra
+    es: "¿Bailamos {otra}?"
+    en: "Shall we dance another one?"
+    speaker: someone
+    note: "Otra = another (song)."
+
+  - id: so-gracias-baile
+    es: "Gracias por el {baile}."
+    en: "Thanks for the dance."
+    speaker: you
+    priority: 1
+    note: "At a dance night, people say this after every dance."
+
+  - id: so-que-calor
+    es: "¡Qué {calor}! Voy a por agua."
+    en: "It's so hot! I'm going to get some water."
+    speaker: you
+
+  # Keeping in touch
+  - id: so-tienes-instagram
+    es: "¿Tienes {Instagram}?"
+    en: "Are you on Instagram?"
+    speaker: someone
+
+  - id: so-te-paso-numero
+    es: "Te paso mi {número}."
+    en: "I'll give you my number."
+    speaker: you
+
+  - id: so-grupo-whatsapp
+    es: "Tenemos un grupo de {WhatsApp}. ¿Te añado?"
+    en: "We have a WhatsApp group. Shall I add you?"
+    speaker: someone
+
+  - id: so-quedamos
+    es: "¿{Quedamos} otro día para practicar?"
+    en: "Shall we meet up another day to practise?"
+    speaker: you
+    priority: 1
+    note: "Quedar = to meet up (at a time you agree)."
+
+  - id: so-hasta-la-proxima
+    es: "Ha estado {genial}. ¡Hasta la próxima!"
+    en: "It was great. See you next time!"
+    speaker: you

@@ -28,6 +28,14 @@ acercar:
   participio: acercado
   perfecto: [he acercado, has acercado, ha acercado, hemos acercado, habéis acercado, han acercado]
   presente: [acerco, acercas, acerca, acercamos, acercáis, acercan]
+adelantar:
+  gerundio: adelantando
+  imperativo: [adelanta, adelante, adelantad, adelanten]
+  imperfecto: [adelantaba, adelantabas, adelantaba, adelantábamos, adelantabais, adelantaban]
+  indefinido: [adelanté, adelantaste, adelantó, adelantamos, adelantasteis, adelantaron]
+  participio: adelantado
+  perfecto: [he adelantado, has adelantado, ha adelantado, hemos adelantado, habéis adelantado, han adelantado]
+  presente: [adelanto, adelantas, adelanta, adelantamos, adelantáis, adelantan]
 alquilar:
   gerundio: alquilando
   imperativo: [alquila, alquile, alquilad, alquilen]
@@ -84,6 +92,14 @@ ayudar:
   participio: ayudado
   perfecto: [he ayudado, has ayudado, ha ayudado, hemos ayudado, habéis ayudado, han ayudado]
   presente: [ayudo, ayudas, ayuda, ayudamos, ayudáis, ayudan]
+añadir:
+  gerundio: añadiendo
+  imperativo: [añade, añada, añadid, añadan]
+  imperfecto: [añadía, añadías, añadía, añadíamos, añadíais, añadían]
+  indefinido: [añadí, añadiste, añadió, añadimos, añadisteis, añadieron]
+  participio: añadido
+  perfecto: [he añadido, has añadido, ha añadido, hemos añadido, habéis añadido, han añadido]
+  presente: [añado, añades, añade, añadimos, añadís, añaden]
 bailar:
   gerundio: bailando
   imperativo: [baila, baile, bailad, bailen]
@@ -204,6 +220,14 @@ contar:
   participio: contado
   perfecto: [he contado, has contado, ha contado, hemos contado, habéis contado, han contado]
   presente: [cuento, cuentas, cuenta, contamos, contáis, cuentan]
+corregir:
+  gerundio: corrigiendo
+  imperativo: [corrige, corrija, corregid, corrijan]
+  imperfecto: [corregía, corregías, corregía, corregíamos, corregíais, corregían]
+  indefinido: [corregí, corregiste, corrigió, corregimos, corregisteis, corrigieron]
+  participio: correcto
+  perfecto: [he correcto, has correcto, ha correcto, hemos correcto, habéis correcto, han correcto]
+  presente: [corrijo, corriges, corrige, corregimos, corregís, corrigen]
 costar:
   gerundio: costando
   imperativo: [cuesta, cueste, costad, cuesten]
@@ -252,6 +276,14 @@ decir:
   participio: dicho
   perfecto: [he dicho, has dicho, ha dicho, hemos dicho, habéis dicho, han dicho]
   presente: [digo, dices, dice, decimos, decís, dicen]
+dedicar:
+  gerundio: dedicando
+  imperativo: [dedica, dedique, dedicad, dediquen]
+  imperfecto: [dedicaba, dedicabas, dedicaba, dedicábamos, dedicabais, dedicaban]
+  indefinido: [dediqué, dedicaste, dedicó, dedicamos, dedicasteis, dedicaron]
+  participio: dedicado
+  perfecto: [he dedicado, has dedicado, ha dedicado, hemos dedicado, habéis dedicado, han dedicado]
+  presente: [dedico, dedicas, dedica, dedicamos, dedicáis, dedican]
 dejar:
   gerundio: dejando
   imperativo: [deja, deje, dejad, dejen]
@@ -260,6 +292,14 @@ dejar:
   participio: dejado
   perfecto: [he dejado, has dejado, ha dejado, hemos dejado, habéis dejado, han dejado]
   presente: [dejo, dejas, deja, dejamos, dejáis, dejan]
+descansar:
+  gerundio: descansando
+  imperativo: [descansa, descanse, descansad, descansen]
+  imperfecto: [descansaba, descansabas, descansaba, descansábamos, descansabais, descansaban]
+  indefinido: [descansé, descansaste, descansó, descansamos, descansasteis, descansaron]
+  participio: descansado
+  perfecto: [he descansado, has descansado, ha descansado, hemos descansado, habéis descansado, han descansado]
+  presente: [descanso, descansas, descansa, descansamos, descansáis, descansan]
 devolver:
   gerundio: devolviendo
   imperativo: [devuelve, devuelva, devolved, devuelvan]
@@ -308,6 +348,22 @@ empezar:
   participio: empezado
   perfecto: [he empezado, has empezado, ha empezado, hemos empezado, habéis empezado, han empezado]
   presente: [empiezo, empiezas, empieza, empezamos, empezáis, empiezan]
+encantar:
+  gerundio: encantando
+  imperativo: [encanta, encante, encantad, encanten]
+  imperfecto: [encantaba, encantabas, encantaba, encantábamos, encantabais, encantaban]
+  indefinido: [encanté, encantaste, encantó, encantamos, encantasteis, encantaron]
+  participio: encantado
+  perfecto: [he encantado, has encantado, ha encantado, hemos encantado, habéis encantado, han encantado]
+  presente: [encanto, encantas, encanta, encantamos, encantáis, encantan]
+enseñar:
+  gerundio: enseñando
+  imperativo: [enseña, enseñe, enseñad, enseñen]
+  imperfecto: [enseñaba, enseñabas, enseñaba, enseñábamos, enseñabais, enseñaban]
+  indefinido: [enseñé, enseñaste, enseñó, enseñamos, enseñasteis, enseñaron]
+  participio: enseñado
+  perfecto: [he enseñado, has enseñado, ha enseñado, hemos enseñado, habéis enseñado, han enseñado]
+  presente: [enseño, enseñas, enseña, enseñamos, enseñáis, enseñan]
 entender:
   gerundio: entendiendo
   imperativo: [entiende, entienda, entended, entiendan]
@@ -340,6 +396,14 @@ escribir:
   participio: escrito
   perfecto: [he escrito, has escrito, ha escrito, hemos escrito, habéis escrito, han escrito]
   presente: [escribo, escribes, escribe, escribimos, escribís, escriben]
+escuchar:
+  gerundio: escuchando
+  imperativo: [escucha, escuche, escuchad, escuchen]
+  imperfecto: [escuchaba, escuchabas, escuchaba, escuchábamos, escuchabais, escuchaban]
+  indefinido: [escuché, escuchaste, escuchó, escuchamos, escuchasteis, escucharon]
+  participio: escuchado
+  perfecto: [he escuchado, has escuchado, ha escuchado, hemos escuchado, habéis escuchado, han escuchado]
+  presente: [escucho, escuchas, escucha, escuchamos, escucháis, escuchan]
 esperar:
   gerundio: esperando
   imperativo: [espera, espere, esperad, esperen]
@@ -612,6 +676,14 @@ pasar:
   participio: pasado
   perfecto: [he pasado, has pasado, ha pasado, hemos pasado, habéis pasado, han pasado]
   presente: [paso, pasas, pasa, pasamos, pasáis, pasan]
+pasear:
+  gerundio: paseando
+  imperativo: [pasea, pasee, pasead, paseen]
+  imperfecto: [paseaba, paseabas, paseaba, paseábamos, paseabais, paseaban]
+  indefinido: [paseé, paseaste, paseó, paseamos, paseasteis, pasearon]
+  participio: paseado
+  perfecto: [he paseado, has paseado, ha paseado, hemos paseado, habéis paseado, han paseado]
+  presente: [paseo, paseas, pasea, paseamos, paseáis, pasean]
 pedir:
   gerundio: pidiendo
   imperativo: [pide, pida, pedid, pidan]
@@ -660,6 +732,14 @@ pillar:
   participio: pillado
   perfecto: [he pillado, has pillado, ha pillado, hemos pillado, habéis pillado, han pillado]
   presente: [pillo, pillas, pilla, pillamos, pilláis, pillan]
+pisar:
+  gerundio: pisando
+  imperativo: [pisa, pise, pisad, pisen]
+  imperfecto: [pisaba, pisabas, pisaba, pisábamos, pisabais, pisaban]
+  indefinido: [pisé, pisaste, pisó, pisamos, pisasteis, pisaron]
+  participio: pisado
+  perfecto: [he pisado, has pisado, ha pisado, hemos pisado, habéis pisado, han pisado]
+  presente: [piso, pisas, pisa, pisamos, pisáis, pisan]
 poder:
   gerundio: pudiendo
   imperativo: [puede, pueda, poded, puedan]
@@ -676,6 +756,14 @@ poner:
   participio: puesto
   perfecto: [he puesto, has puesto, ha puesto, hemos puesto, habéis puesto, han puesto]
   presente: [pongo, pones, pone, ponemos, ponéis, ponen]
+practicar:
+  gerundio: practicando
+  imperativo: [practica, practique, practicad, practiquen]
+  imperfecto: [practicaba, practicabas, practicaba, practicábamos, practicabais, practicaban]
+  indefinido: [practiqué, practicaste, practicó, practicamos, practicasteis, practicaron]
+  participio: practicado
+  perfecto: [he practicado, has practicado, ha practicado, hemos practicado, habéis practicado, han practicado]
+  presente: [practico, practicas, practica, practicamos, practicáis, practican]
 preferir:
   gerundio: prefiriendo
   imperativo: [prefiere, prefiera, preferid, prefieran]
@@ -900,6 +988,14 @@ sobrar:
   participio: sobrado
   perfecto: [he sobrado, has sobrado, ha sobrado, hemos sobrado, habéis sobrado, han sobrado]
   presente: [sobro, sobras, sobra, sobramos, sobráis, sobran]
+soler:
+  gerundio: soliendo
+  imperativo: [suele, suela, soled, suelan]
+  imperfecto: [solía, solías, solía, solíamos, solíais, solían]
+  indefinido: [solí, soliste, solió, solimos, solisteis, solieron]
+  participio: solido
+  perfecto: [he solido, has solido, ha solido, hemos solido, habéis solido, han solido]
+  presente: [suelo, sueles, suele, solemos, soléis, suelen]
 solucionar:
   gerundio: solucionando
   imperativo: [soluciona, solucione, solucionad, solucionen]
